@@ -402,7 +402,7 @@ export default function DesignSystemPage() {
             <CircleAlert />
             <AlertTitle>You&apos;re out of credits.</AlertTitle>
             <AlertDescription>
-              Your files, search and past answers still work. New Answer and Research questions are paused until Dec 31.
+              Your files and past answers are safe. New searches, answers and research runs are paused until Dec 31.
             </AlertDescription>
             <AlertActions>
               <Button size="sm" variant="brand">
@@ -460,7 +460,7 @@ export default function DesignSystemPage() {
           <Meter label="Credits" used={60} total={500} hint="Resets Dec 31 · 1 credit = 1 query" />
           <Meter label="Credits" used={250} total={500} ticks />
           <Meter label="Credits" used={480} total={500} ticks hint="At this pace you'll run out in about 6 days." />
-          <Meter label="Credits" used={500} total={500} hint="Out of credits. Answer and Research are paused until Dec 31." />
+          <Meter label="Credits" used={500} total={500} hint="Out of credits. New queries are paused until Dec 31." />
           <Meter label="Credits" used={500} total={1500} added={1000} hint="1,000 credits added today. They don't expire at reset." />
           <Meter label="Storage" used={38} total={100} unit="GB" />
         </div>
