@@ -1,0 +1,67 @@
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { Logo } from "@/components/brand/logo"
+
+// Placeholder index while the challenge prompt is pending. Routes fill in as they are built.
+const routes = [
+  { href: "/design-system", name: "Design system", note: "Tokens and components every screen is built from", ready: true },
+  { href: "/pricing", name: "Pricing", note: "Plans, credits and top-ups", ready: false },
+  { href: "/app", name: "App · usage & billing", note: "Meters, banners, upgrade and top-up flows", ready: false },
+  { href: "/emails", name: "Emails", note: "80% used, out of credits, receipts, monthly summary", ready: false },
+  { href: "/notes", name: "Notes", note: "Rationale, questions for engineering, build log", ready: false },
+]
+
+export default function Home() {
+  return (
+    <div className="flex flex-1 flex-col">
+      <header className="wrap flex h-[60px] items-center">
+        <Logo />
+      </header>
+      <main className="wrap flex-1 pt-16 pb-24">
+        <p className="label-mono mb-5">Spark · self-serve concept · Dec 2026</p>
+        <h1 className="max-w-[900px] text-[64px] leading-[0.92] tracking-display md:text-[104px]">Spark.</h1>
+        <p className="mt-6 max-w-[560px] text-lede opacity-85">
+          A working concept for Graphon&apos;s self-serve experience: try it, pay for it, and never wonder what happens when the
+          credits run out.
+        </p>
+        <ul className="mt-16 border-t border-foreground">
+          {routes.map((r) => {
+            const row = (
+              <>
+                <span className="font-display text-[26px] leading-[1.15] tracking-heading">{r.name}</span>
+                <span className="text-sm text-muted-foreground">{r.note}</span>
+                <span className="label-mono flex items-center gap-2 justify-self-end">
+                  {r.ready ? (
+                    <>
+                      {r.href} <ArrowRight className="size-3.5" />
+                    </>
+                  ) : (
+                    "next"
+                  )}
+                </span>
+              </>
+            )
+            const cls = "grid items-baseline gap-x-8 gap-y-1 border-b py-5 md:grid-cols-[320px_1fr_auto]"
+            return (
+              <li key={r.href}>
+                {r.ready ? (
+                  <Link href={r.href} className={`${cls} hover:bg-accent/60`}>
+                    {row}
+                  </Link>
+                ) : (
+                  <div className={`${cls} opacity-55`}>{row}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </main>
+      <footer className="border-t border-foreground">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 font-mono text-[13px] tracking-mono">
+          <span>graphon · persistent intelligence</span>
+          <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>
+        </div>
+      </footer>
+    </div>
+  )
+}

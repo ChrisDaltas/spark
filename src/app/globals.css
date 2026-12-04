@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Graphon "Paper & Ink" theme for shadcn/ui.
+ * Values come from the live graphon.ai stylesheet (see DESIGN.md).
+ * Feature code uses these tokens and src/components/ui only: no raw hex, no radii, no new fonts.
+ */
+
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+
+@theme inline {
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Graphon additions */
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-pen: var(--pen);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-dark: var(--dark);
+  --color-tone-video: var(--tone-video);
+  --color-tone-audio: var(--tone-audio);
+  --color-tone-pdf: var(--tone-pdf);
+  --color-tone-text: var(--tone-text);
+  --color-tone-data: var(--tone-data);
+
+  /* Three voices */
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display--font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+
+  /* Type sizes beyond Tailwind's defaults */
+  --text-caption: 0.6875rem; /* 11px mono labels */
+  --text-caption--line-height: 1.6;
+  --text-lede: 1.1875rem; /* 19px */
+  --text-lede--line-height: 1.5;
+
+  --tracking-display: -0.0175em;
+  --tracking-heading: -0.01em;
+  --tracking-mono: 0.02em;
+  --tracking-caps: 0.08em;
+
+  /* Everything is square: every radius step resolves to 0 */
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+
+  /* Rules, not shadows. Only two shadows exist. */
+  --shadow-featured: 6px 6px 0 var(--foreground);
+  --shadow-float: 0 18px 40px rgb(17 17 17 / 0.1);
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: var(--shadow-float);
+  --shadow-lg: var(--shadow-float);
+  --shadow-xl: var(--shadow-float);
+
+  --container-wrap: 80rem; /* 1280px */
+  --breakpoint-md: 56.25rem; /* 900px */
+  --breakpoint-lg: 68.75rem; /* 1100px */
+}
+
+:root {
+  --radius: 0rem;
+
+  /* paper and ink */
+  --background: #f2f0eb;
+  --foreground: #111111;
+  --card: #f7f6f2;
+  --card-foreground: #111111;
+  --popover: #f2f0eb;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #f2f0eb;
+  --secondary: #eae7e0;
+  --secondary-foreground: #111111;
+  --muted: #eae7e0;
+  --muted-foreground: #6b6862;
+  --subtle-foreground: #8d8a83;
+  --accent: #e6e3dc;
+  --accent-foreground: #111111;
+  --border: #dcd9d2;
+  --input: #bdb9b0;
+  --ring: #111111;
+  --dark: #1a1917;
+
+  /* the one saturated color: "remembered" */
+  --brand: #08c6ca;
+  --brand-strong: #0e9aa0;
+  --brand-foreground: #111111;
+  --brand-paint:
+    repeating-linear-gradient(176deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px 3px, rgb(0 60 66 / 0.07) 3px 4px, transparent 4px 6px),
+    linear-gradient(100deg, #00ecf0 0%, #0bd3d8 38%, #10b4bb 72%, #16a0a8 100%);
+  --brand-paint-pressed:
+    repeating-linear-gradient(176deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 3px),
+    linear-gradient(100deg, #10b4bb, #138f97);
+  --brand-edge: #111111;
+  --pen: #2a3fb8;
+
+  /* status (derived from the site's chalky tones) */
+  --success: #4f7a5a;
+  --warning: #b98a1f;
+  --destructive: #b4483a;
+
+  /* file-type tones */
+  --tone-video: #d98c78;
+  --tone-audio: #d4b160;
+  --tone-pdf: #9db8c9;
+  --tone-text: #9fb096;
+  --tone-data: #b3a5c4;
+
+  --chart-1: var(--tone-video);
+  --chart-2: var(--tone-audio);
+  --chart-3: var(--tone-pdf);
+  --chart-4: var(--tone-text);
+  --chart-5: var(--tone-data);
+
+  --sidebar: #f2f0eb;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #f2f0eb;
+  --sidebar-accent: #e6e3dc;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #dcd9d2;
+  --sidebar-ring: #111111;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #0d0d0c;
+  --foreground: #eeece6;
+  --card: #161614;
+  --card-foreground: #eeece6;
+  --popover: #0d0d0c;
+  --popover-foreground: #eeece6;
+  --primary: #eeece6;
+  --primary-foreground: #0d0d0c;
+  --secondary: #1f1f1d;
+  --secondary-foreground: #eeece6;
+  --muted: #1f1f1d;
+  --muted-foreground: #8d8a83;
+  --subtle-foreground: #6b6862;
+  --accent: #262624;
+  --accent-foreground: #eeece6;
+  --border: #262624;
+  --input: #3a3936;
+  --ring: #eeece6;
+  --dark: #1a1917;
+
+  --brand-strong: #3fd5d9;
+  --brand-edge: transparent;
+  --pen: #9aaeff;
+
+  --success: #8fb89a;
+  --warning: #d9b25a;
+  --destructive: #d9705f;
+
+  --tone-video: #c27a67;
+  --tone-audio: #be9e52;
+  --tone-pdf: #7f9db0;
+  --tone-text: #889b80;
+  --tone-data: #988aae;
+
+  --sidebar: #0d0d0c;
+  --sidebar-foreground: #eeece6;
+  --sidebar-primary: #eeece6;
+  --sidebar-primary-foreground: #0d0d0c;
+  --sidebar-accent: #262624;
+  --sidebar-accent-foreground: #eeece6;
+  --sidebar-border: #262624;
+  --sidebar-ring: #eeece6;
+
+  --shadow-float: 0 18px 40px rgb(0 0 0 / 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #111111;
+  }
+  /* One focus treatment everywhere: 2px ink outline, 2px away. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The cyan paint surface. Always with an ink edge and #111 text. */
+@utility bg-paint {
+  background: var(--brand-paint);
+  color: #111111;
+  box-shadow: inset 0 0 0 1px var(--brand-edge);
+}
+
+@utility bg-paint-pressed {
+  background: var(--brand-paint-pressed);
+  color: #111111;
+}
+
+/* DM Mono label: captions, units, metadata. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+/* DM Mono key: uppercase column heads and footer keys. */
+@utility key-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+/* Content wrap with the site's gutter. */
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (max-width: 600px) {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* Floating surfaces (menus, dialogs) wear a 6px cyan stripe on top, as the site's nav menus do. */
+@utility paint-top {
+  position: relative;
+  border-top-width: 0;
+  &::before {
+    content: "";
+    position: sticky;
+    display: block;
+    top: 0;
+    height: 6px;
+    margin: calc(var(--paint-top-inset, 0.25rem) * -1) calc(var(--paint-top-inset, 0.25rem) * -1) 0.375rem;
+    background: var(--brand-paint);
+    box-shadow: inset 0 -1px 0 var(--foreground), inset 0 1px 0 var(--foreground);
+    pointer-events: none;
+    z-index: 1;
+  }
+}

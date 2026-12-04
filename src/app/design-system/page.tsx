@@ -1,0 +1,519 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowRight, ChevronDown, CircleAlert, Info, TriangleAlert } from "lucide-react"
+import { Logo } from "@/components/brand/logo"
+import { PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
+import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Checkbox } from "@/components/ui/checkbox"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { FileChip } from "@/components/ui/file-chip"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Meter } from "@/components/ui/meter"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Segmented, SegmentedItem, SegmentedNote } from "@/components/ui/segmented"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Textarea } from "@/components/ui/textarea"
+import { getPlan, plans } from "@/lib/plans"
+
+export const metadata: Metadata = { title: "Design system" }
+
+const core = [
+  { name: "Paper", token: "--background", hex: "#F2F0EB", cls: "bg-background" },
+  { name: "Card", token: "--card", hex: "#F7F6F2", cls: "bg-card" },
+  { name: "Muted", token: "--muted", hex: "#EAE7E0", cls: "bg-muted" },
+  { name: "Accent", token: "--accent", hex: "#E6E3DC", cls: "bg-accent" },
+  { name: "Border", token: "--border", hex: "#DCD9D2", cls: "bg-border" },
+  { name: "Input", token: "--input", hex: "#BDB9B0", cls: "bg-input" },
+  { name: "Subtle text", token: "--subtle-foreground", hex: "#8D8A83", cls: "bg-subtle-foreground" },
+  { name: "Muted text", token: "--muted-foreground", hex: "#6B6862", cls: "bg-muted-foreground" },
+  { name: "Ink", token: "--foreground", hex: "#111111", cls: "bg-foreground" },
+]
+
+const tones = [
+  { name: "Video", token: "--tone-video", hex: "#D98C78", cls: "bg-tone-video" },
+  { name: "Audio", token: "--tone-audio", hex: "#D4B160", cls: "bg-tone-audio" },
+  { name: "PDF", token: "--tone-pdf", hex: "#9DB8C9", cls: "bg-tone-pdf" },
+  { name: "Text", token: "--tone-text", hex: "#9FB096", cls: "bg-tone-text" },
+  { name: "Data", token: "--tone-data", hex: "#B3A5C4", cls: "bg-tone-data" },
+]
+
+const status = [
+  { name: "Success", token: "--success", hex: "#4F7A5A", cls: "bg-success", use: "Paid, topped up" },
+  { name: "Warning", token: "--warning", hex: "#B98A1F", cls: "bg-warning", use: "80% used" },
+  { name: "Destructive", token: "--destructive", hex: "#B4483A", cls: "bg-destructive", use: "Out of credits" },
+  { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
+]
+
+const typeScale = [
+  { role: "Page title", spec: "Fraunces 400 · 104/0.92 · -0.0175em", cls: "font-display text-[104px] leading-[0.92] tracking-display", text: "Pricing." },
+  { role: "H2", spec: "Fraunces 400 · 56/1.0 · -0.012em", cls: "font-display text-[56px] leading-none tracking-heading", text: "Memory that persists." },
+  { role: "Big number", spec: "Fraunces 400 · 44/1.0 · tabular", cls: "font-display text-[44px] leading-none tracking-heading tabular-nums", text: "480 of 500" },
+  { role: "H3 / card title", spec: "Fraunces 400 · 26/1.15", cls: "font-display text-[26px] leading-[1.15] tracking-heading", text: "You're almost out of credits" },
+  { role: "Lede", spec: "Instrument Sans 400 · 19/1.5", cls: "text-lede", text: "Start free, then pay as your workspace grows." },
+  { role: "Body", spec: "Instrument Sans 400 · 16/1.55", cls: "text-base", text: "Your files and answers stay put. New questions pause until credits reset or you add more." },
+  { role: "UI / button", spec: "Instrument Sans 500 · 14", cls: "text-sm font-medium", text: "Add 1,000 credits" },
+  { role: "Label", spec: "DM Mono 400 · 11/1.6 · 0.02em", cls: "label-mono", text: "Resets Dec 31 · 1 credit = 1 query" },
+  { role: "Key", spec: "DM Mono 400 · 11 · 0.08em · caps", cls: "key-mono", text: "Credits used" },
+]
+
+const members = [
+  { name: "Priya Raman", role: "Admin", used: 212, share: "44%", last: "Today" },
+  { name: "Marcus Oyelaran", role: "Member", used: 164, share: "34%", last: "Today" },
+  { name: "Lena Fischer", role: "Member", used: 104, share: "22%", last: "Dec 2" },
+]
+
+function Section({
+  id,
+  label,
+  title,
+  note,
+  wide = false,
+  children,
+}: {
+  id: string
+  label: string
+  title: string
+  note?: string
+  /** Stack the label above and give the content the full wrap (for plan cards). */
+  wide?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <section id={id} className="scroll-mt-20 border-t border-foreground">
+      <div className={`wrap grid gap-8 pt-8 pb-20 ${wide ? "" : "md:grid-cols-[240px_1fr]"}`}>
+        <div>
+          <p className="label-mono">{label}</p>
+          {note && <p className={`mt-3 text-sm text-muted-foreground ${wide ? "max-w-[420px]" : "max-w-[200px]"}`}>{note}</p>}
+        </div>
+        <div className="min-w-0">
+          <h2 className="mb-10 text-[44px] leading-none tracking-heading md:text-[56px]">{title}</h2>
+          <div className="grid gap-14">{children}</div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Group({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div>
+      <p className="key-mono mb-4 border-b pb-2">{title}</p>
+      <div className={className ?? "flex flex-wrap items-center gap-3"}>{children}</div>
+    </div>
+  )
+}
+
+function Swatch({ name, token, hex, cls, use }: { name: string; token: string; hex: string; cls: string; use?: string }) {
+  return (
+    <div className="grid gap-2">
+      <div className={`h-20 border border-foreground/15 ${cls}`} />
+      <div>
+        <p className="text-sm font-medium">{name}</p>
+        <p className="label-mono">
+          {token} · {hex}
+        </p>
+        {use && <p className="label-mono">{use}</p>}
+      </div>
+    </div>
+  )
+}
+
+const nav = [
+  ["color", "Color"],
+  ["type", "Type"],
+  ["shape", "Space & shape"],
+  ["actions", "Actions"],
+  ["forms", "Forms"],
+  ["surfaces", "Surfaces"],
+  ["plans", "Plans"],
+  ["usage", "Usage"],
+  ["data", "Data"],
+]
+
+export default function DesignSystemPage() {
+  const team = getPlan("team")
+  const free = getPlan("free")
+  return (
+    <div className="flex-1">
+      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md">
+        <div className="wrap flex h-[60px] items-center gap-10">
+          <Link href="/" aria-label="Home">
+            <Logo />
+          </Link>
+          <nav className="ml-auto hidden items-center gap-7 md:flex">
+            {nav.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="text-sm underline-offset-[3px] hover:underline">
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <div className="wrap pt-20 pb-16">
+        <p className="label-mono mb-5">Graphon · product design system · concept, Dec 2026</p>
+        <h1 className="text-[64px] leading-[0.92] tracking-display md:text-[104px]">Paper &amp; ink.</h1>
+        <p className="mt-6 max-w-[620px] text-lede opacity-85">
+          graphon.ai&apos;s brand, translated into a shadcn/ui theme for the product. Every screen in this concept is built from
+          the tokens and components on this page.
+        </p>
+      </div>
+
+      <Section id="color" label="01 · Color" title="Color." note="One saturated color. Cyan means remembered; in product it marks the one thing to do next.">
+        <Group title="Core" className="grid grid-cols-3 gap-4 lg:grid-cols-9">
+          {core.map((c) => (
+            <Swatch key={c.token} {...c} />
+          ))}
+        </Group>
+        <Group title="Cyan" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid gap-2">
+            <div className="h-20 bg-paint" />
+            <div>
+              <p className="text-sm font-medium">Cyan paint</p>
+              <p className="label-mono">.bg-paint · gradient + ink edge</p>
+            </div>
+          </div>
+          <Swatch name="Cyan" token="--brand" hex="#08C6CA" cls="bg-brand" />
+          <Swatch name="Cyan strong" token="--brand-strong" hex="#0E9AA0" cls="bg-brand-strong" />
+          <p className="self-center text-sm text-muted-foreground">
+            Allowed on: the recommended action, the featured plan tag, hover, and credit that was just added. Never as decoration.
+          </p>
+        </Group>
+        <Group title="File-type tones" className="grid grid-cols-3 gap-4 lg:grid-cols-5">
+          {tones.map((c) => (
+            <Swatch key={c.token} {...c} />
+          ))}
+        </Group>
+        <Group title="Status (derived)" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {status.map((c) => (
+            <Swatch key={c.token} {...c} />
+          ))}
+        </Group>
+      </Section>
+
+      <Section id="type" label="02 · Type" title="Type." note="Fraunces speaks. Instrument Sans works. DM Mono labels.">
+        <div className="grid">
+          {typeScale.map((t) => (
+            <div key={t.role} className="grid items-baseline gap-x-8 gap-y-2 border-b py-5 md:grid-cols-[1fr_260px]">
+              <p className={`${t.cls} min-w-0 truncate`}>{t.text}</p>
+              <div>
+                <p className="text-sm font-medium">{t.role}</p>
+                <p className="label-mono">{t.spec}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="shape" label="03 · Space & shape" title="Square, ruled." note="Radius is 0. Structure comes from 1px rules. Two shadows exist.">
+        <Group title="Spacing scale" className="flex flex-wrap items-end gap-6">
+          {[4, 8, 12, 16, 24, 32, 56, 96].map((s) => (
+            <div key={s} className="grid justify-items-start gap-2">
+              <div className="bg-foreground" style={{ width: s, height: s }} />
+              <span className="label-mono">{s}</span>
+            </div>
+          ))}
+        </Group>
+        <Group title="Edges" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Hairline", "1px --border", "border bg-card"],
+            ["Ink", "1px --foreground", "border border-foreground bg-background"],
+            ["Featured", "1.5px ink + 6px 6px 0 ink", "border-[1.5px] border-foreground bg-card shadow-featured"],
+            ["Dashed", "1px dashed muted", "border border-dashed border-muted-foreground"],
+          ].map(([name, spec, cls]) => (
+            <div key={name} className="grid gap-3">
+              <div className={`h-24 ${cls}`} />
+              <div>
+                <p className="text-sm font-medium">{name}</p>
+                <p className="label-mono">{spec}</p>
+              </div>
+            </div>
+          ))}
+        </Group>
+      </Section>
+
+      <Section id="actions" label="04 · Actions" title="Buttons, toggles, tags." note="Hover turns cyan. One brand button per view.">
+        <Group title="Button variants">
+          <Button>Get started</Button>
+          <Button variant="outline">Start free</Button>
+          <Button variant="brand">Upgrade to Team</Button>
+          <Button variant="secondary">Dismiss</Button>
+          <Button variant="ghost">Cancel</Button>
+          <Button variant="link">See all plans</Button>
+          <Button variant="destructive">Cancel plan</Button>
+          <Button disabled>Processing</Button>
+        </Group>
+        <Group title="Sizes">
+          <Button size="sm">Top up</Button>
+          <Button>Add 1,000 credits</Button>
+          <Button size="lg">
+            Continue to checkout <ArrowRight />
+          </Button>
+          <Button size="display">
+            Book a demo <ArrowRight />
+          </Button>
+        </Group>
+        <Group title="Segmented toggle">
+          <Segmented defaultValue="monthly" aria-label="Billing interval">
+            <SegmentedItem value="monthly">Monthly</SegmentedItem>
+            <SegmentedItem value="yearly">
+              Yearly <SegmentedNote>2 months free</SegmentedNote>
+            </SegmentedItem>
+          </Segmented>
+        </Group>
+        <Group title="Tags">
+          <Badge variant="brand">Most popular</Badge>
+          <Badge>Current plan</Badge>
+          <Badge variant="secondary">Monthly</Badge>
+          <Badge variant="outline">TBD pricing</Badge>
+          <Badge variant="success">Paid</Badge>
+          <Badge variant="warning">80% used</Badge>
+          <Badge variant="destructive">Out of credits</Badge>
+        </Group>
+        <Group title="Citation chips">
+          <FileChip kind="video">eva-23-helmet-cam.mp4 · 01:42:10</FileChip>
+          <FileChip kind="pdf">oven-manual.pdf · p. 14</FileChip>
+          <FileChip kind="data">lbo-model.xlsx · Sheet 2 · B14</FileChip>
+          <FileChip kind="audio">q3-earnings-call.mp3 · 12:03</FileChip>
+          <FileChip kind="text">scouting-notes.md</FileChip>
+        </Group>
+        <Group title="Menu">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">
+                Acme Robotics <ChevronDown />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="min-w-56">
+              <DropdownMenuLabel className="label-mono">Workspace</DropdownMenuLabel>
+              <DropdownMenuItem>Usage</DropdownMenuItem>
+              <DropdownMenuItem>Billing &amp; plan</DropdownMenuItem>
+              <DropdownMenuItem>Members</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Sign out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Group>
+      </Section>
+
+      <Section id="forms" label="05 · Forms" title="Forms." note="Mono labels above. Focus is an ink edge, never a glow.">
+        <div className="grid max-w-[720px] gap-x-6 gap-y-5 sm:grid-cols-2">
+          <div className="grid gap-1.5">
+            <Label htmlFor="ds-email">Work email</Label>
+            <Input id="ds-email" placeholder="you@company.com" />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="ds-cap">Monthly top-up cap</Label>
+            <Input id="ds-cap" aria-invalid defaultValue="-50" />
+            <p className="text-[12.5px] text-destructive">Enter an amount of $10 or more.</p>
+          </div>
+          <div className="grid gap-1.5">
+            <Label>Credit pack</Label>
+            <Select defaultValue="1000">
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="500">500 credits</SelectItem>
+                <SelectItem value="1000">1,000 credits</SelectItem>
+                <SelectItem value="5000">5,000 credits</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="ds-note">Note to your admin</Label>
+            <Textarea id="ds-note" placeholder="We ran out during the Q3 review." />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 sm:col-span-2">
+            <label className="flex items-center gap-2.5 text-sm">
+              <Switch defaultChecked /> Auto top-up
+            </label>
+            <label className="flex items-center gap-2.5 text-sm">
+              <Checkbox defaultChecked /> Email me at 80%
+            </label>
+            <RadioGroup defaultValue="monthly" className="flex gap-6">
+              <label className="flex items-center gap-2.5 text-sm">
+                <RadioGroupItem value="monthly" /> Monthly
+              </label>
+              <label className="flex items-center gap-2.5 text-sm">
+                <RadioGroupItem value="yearly" /> Yearly
+              </label>
+            </RadioGroup>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="surfaces" label="06 · Surfaces" title="Cards, banners, tabs.">
+        <Group title="Cards" className="grid gap-6 md:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <CardTitle>Default</CardTitle>
+              <CardDescription>Card fill, hairline border.</CardDescription>
+            </CardHeader>
+            <CardContent className="label-mono">variant=&quot;default&quot;</CardContent>
+          </Card>
+          <Card variant="featured">
+            <CardHeader>
+              <CardTitle>Featured</CardTitle>
+              <CardDescription>The recommendation. One per view.</CardDescription>
+            </CardHeader>
+            <CardContent className="label-mono">variant=&quot;featured&quot;</CardContent>
+          </Card>
+          <Card variant="dashed">
+            <CardHeader>
+              <CardTitle>Dashed</CardTitle>
+              <CardDescription>The lesser or optional choice.</CardDescription>
+            </CardHeader>
+            <CardContent className="label-mono">variant=&quot;dashed&quot;</CardContent>
+          </Card>
+        </Group>
+        <Group title="Banners at 50 / 80 / 100%" className="grid max-w-[760px] gap-4">
+          <Alert variant="info">
+            <Info />
+            <AlertTitle>You&apos;re halfway through this month&apos;s credits.</AlertTitle>
+            <AlertDescription>250 of 500 used. Credits reset Dec 31.</AlertDescription>
+          </Alert>
+          <Alert variant="warning">
+            <TriangleAlert />
+            <AlertTitle>You&apos;ve used 80% of this month&apos;s credits.</AlertTitle>
+            <AlertDescription>At this pace you&apos;ll run out in about 6 days, before credits reset on Dec 31.</AlertDescription>
+            <AlertActions>
+              <Button size="sm">Top up</Button>
+              <Button size="sm" variant="link">
+                See plans
+              </Button>
+            </AlertActions>
+          </Alert>
+          <Alert variant="destructive">
+            <CircleAlert />
+            <AlertTitle>You&apos;re out of credits.</AlertTitle>
+            <AlertDescription>
+              Your files, search and past answers still work. New Answer and Research questions are paused until Dec 31.
+            </AlertDescription>
+            <AlertActions>
+              <Button size="sm" variant="brand">
+                Add 1,000 credits
+              </Button>
+              <Button size="sm" variant="link">
+                Upgrade instead
+              </Button>
+            </AlertActions>
+          </Alert>
+        </Group>
+        <Group title="Tabs" className="max-w-[760px]">
+          <Tabs defaultValue="usage">
+            <TabsList>
+              <TabsTrigger value="usage">Usage</TabsTrigger>
+              <TabsTrigger value="billing">Billing &amp; plan</TabsTrigger>
+              <TabsTrigger value="invoices">Invoices</TabsTrigger>
+            </TabsList>
+            <TabsContent value="usage" className="text-sm text-muted-foreground">
+              Credits and storage for this billing period.
+            </TabsContent>
+            <TabsContent value="billing" className="text-sm text-muted-foreground">
+              Your plan, payment method and auto top-up.
+            </TabsContent>
+            <TabsContent value="invoices" className="text-sm text-muted-foreground">
+              Every receipt, newest first.
+            </TabsContent>
+          </Tabs>
+        </Group>
+      </Section>
+
+      <Section wide id="plans" label="07 · Plans" title="Plan cards." note="Rebuilt from graphon.ai/pricing with the same structure, in components.">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {plans
+            .filter((p) => p.id !== "free")
+            .map((p) => (
+              <PlanCard key={p.id} plan={p} />
+            ))}
+        </div>
+        <Card variant="dashed" className="grid items-center gap-4 px-6 py-[26px] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3">
+            <PlanName plan={free} />
+            <PlanPrice plan={free} />
+          </div>
+          <PlanLimits plan={free} />
+          <PlanFeatures plan={free} />
+          <Button variant="outline" className="w-full">
+            {free.cta}
+          </Button>
+        </Card>
+      </Section>
+
+      <Section id="usage" label="08 · Usage" title="Meters." note="Ink until 80%, mustard from 80%, red at the limit. Cyan is credit you just added.">
+        <div className="grid max-w-[760px] gap-8">
+          <Meter label="Credits" used={60} total={500} hint="Resets Dec 31 · 1 credit = 1 query" />
+          <Meter label="Credits" used={250} total={500} ticks />
+          <Meter label="Credits" used={480} total={500} ticks hint="At this pace you'll run out in about 6 days." />
+          <Meter label="Credits" used={500} total={500} hint="Out of credits. Answer and Research are paused until Dec 31." />
+          <Meter label="Credits" used={500} total={1500} added={1000} hint="1,000 credits added today. They don't expire at reset." />
+          <Meter label="Storage" used={38} total={100} unit="GB" />
+        </div>
+        <Card variant="plain" className="max-w-[760px] gap-5 px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="key-mono">Personal · monthly</p>
+              <p className="mt-2 font-display text-[44px] leading-none tracking-heading tabular-nums">
+                480 <span className="text-[26px] text-muted-foreground">of 500 credits</span>
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline">Top up</Button>
+              <Button variant="brand">Upgrade to {team.name}</Button>
+            </div>
+          </div>
+          <Meter label="This period" used={480} total={500} ticks hint="18 days in · resets Dec 31 · about 6 days of credits left at this pace" />
+        </Card>
+      </Section>
+
+      <Section id="data" label="09 · Data" title="Tables.">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Member</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead className="text-right">Credits used</TableHead>
+              <TableHead className="text-right">Share</TableHead>
+              <TableHead className="text-right">Last active</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {members.map((m) => (
+              <TableRow key={m.name}>
+                <TableCell className="font-medium">{m.name}</TableCell>
+                <TableCell>
+                  <Badge variant="outline">{m.role}</Badge>
+                </TableCell>
+                <TableCell className="text-right font-mono text-[13px] tabular-nums">{m.used}</TableCell>
+                <TableCell className="text-right font-mono text-[13px] tabular-nums">{m.share}</TableCell>
+                <TableCell className="text-right text-muted-foreground">{m.last}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Section>
+
+      <footer className="border-t border-foreground">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 font-mono text-[13px] tracking-mono">
+          <span>graphon · persistent intelligence</span>
+          <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>
+        </div>
+      </footer>
+    </div>
+  )
+}
