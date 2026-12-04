@@ -375,7 +375,7 @@ export default function DesignSystemPage() {
           <div className="grid gap-1.5">
             <Label htmlFor="ds-cap">Monthly top-up cap</Label>
             <Input id="ds-cap" aria-invalid defaultValue="-50" />
-            <p className="text-[12.5px] text-destructive">Enter an amount of $10 or more.</p>
+            <p className="type-caption text-destructive">Enter an amount of $10 or more.</p>
           </div>
           <div className="grid gap-1.5">
             <Label>Credit pack</Label>
