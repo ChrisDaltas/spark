@@ -46,8 +46,8 @@ If a screen needs something missing, add it to the system first (here, in `globa
 | `--brand` | `--color-brand` | `#08C6CA` | `#08C6CA` | Cyan, flat |
 | `--brand-strong` | `--color-brand-strong` | `#0E9AA0` | `#3FD5D9` | Checks, cyan text on paper |
 | `--brand-foreground` | `--color-brand-foreground` | `#111111` | `#111111` | Text on cyan |
-| `--pen` | `--color-pen` | `#2A3FB8` | `#9AAEFF` | Annotation / info |
-| `--destructive` | `--color-destructive` | `#B4483A` | `#D9705F` | Errors, out of credits |
+| `--pen` | `--color-pen` | `#2A3FB8` | `#9AAEFF` | Annotation / info (site token) |
+| `--dark` | `--color-dark` | `#1A1917` | `#1A1917` | Inverted blocks on a light page (site `--dark`). Not the dark-mode ground. |
 
 ### Cyan paint (the signature surface)
 ```css
@@ -71,12 +71,13 @@ Charts use these five in this order (`--chart-1` … `--chart-5`).
 ### Status **(derived)**
 | Token | Hex | Use |
 |---|---|---|
-| `--success` | `#4F7A5A` | Payment confirmed, top-up applied |
-| `--warning` | `#B98A1F` | 80% used |
-| `--destructive` | `#B4483A` | 100% used, failed payment |
-| `--pen` | `#2A3FB8` | Neutral info |
+| `--success` | `#456E50` | Payment confirmed, top-up applied. Safe as text (5.1:1 on paper). |
+| `--warning` | `#B98A1F` | 80% used. Bars, borders and icons only (2.7:1: never text). |
+| `--warning-strong` | `#8A6410` | Warning as text (4.7:1). |
+| `--destructive` | `#B4483A` | 100% used, failed payment, form errors (the site's own error color; 4.7:1). |
+| `--pen` | `#2A3FB8` | Neutral info (borrowed from Core). |
 
-Usage meter: fill is ink below 50%, ink 50–79%, `--warning` 80–99%, `--destructive` at 100%. Cyan paint is reserved for credit just added (the "topped up" segment).
+Usage meter: fill is ink below 80%, `--warning` 80–99%, `--destructive` at 100%. The count turns `--warning-strong` / `--destructive` with it. Cyan paint is reserved for credit just added (the "topped up" segment).
 
 ## 3. Typography
 
@@ -94,6 +95,8 @@ Usage meter: fill is ink below 50%, ink 50–79%, `--warning` 80–99%, `--destr
 | Key (footer, table head) | DM Mono | 11 / 1.6 | 400 | 0.08em | UPPERCASE |
 | Large CTA | Fraunces | 17 / 1.2 | 400 | 0 | 44px buttons in hero/footer |
 
+Sizes 13, 15 and 17 are component-internal (small buttons, list items, display buttons) and have no named token; 34 (`--text-2xl` in Paper) is the small-screen H2.
+
 Fraunces always uses `font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144` and weight 400. Never bold a serif; contrast comes from size.
 
 ## 4. Space, layout, shape
@@ -109,14 +112,14 @@ Fraunces always uses `font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144`
 |---|---|
 | **Button** | h40, px16, 14/500 sans, square, 1px ink border. `default` ink fill / paper text. `outline` transparent / ink text. `brand` cyan paint / `#111` text / ink edge (one per view). `secondary` muted fill. `ghost` no border, accent fill on hover. `link` underlined text. `destructive` `--destructive` fill. Sizes: `sm` h32 px12 13px, `lg` h44 px20 15px, `display` h44 px20 Fraunces 17 (hero and footer CTAs). Hover on default and outline: cyan paint, `#111` text. Disabled: 45% opacity. |
 | **Segmented toggle** | Inline-flex, 1px ink border, items h38 px18 14/500. Selected: ink fill, paper text. Optional mono badge on cyan paint ("2 months free"). |
-| **Tag / badge** | 12/500 sans (or 11 mono), px10 py4, square. `brand`: cyan paint + ink edge ("Most popular"). `outline`: 1px `--border`, mono. `tone`: tone color at 30% on paper with a 6px tone square. |
+| **Tag / badge** | 12/500 sans, px10 py4, square. `brand`: cyan paint + ink edge ("Most popular"). `default`: ink fill. `secondary`: muted fill. `outline`: 1px `--border`, DM Mono 11 muted. `success` / `warning` / `destructive`: 1px status border, status text (warning text uses `--warning-strong`). `tone`: no border, tone color at 32% on paper, DM Mono 11 ink, 6px tone square. |
 | **Input / select / textarea** | h40, px12, 15px sans, paper bg, 1px `--input`, square. Focus: border ink, no glow. Error: border `--destructive` + 12.5px message. Label above: DM Mono 11 muted. |
 | **Card** | `--card` bg, 1px `--border`, padding 24–28. Title Fraunces 26. `featured`: 1.5px ink + hard shadow. `dashed`: transparent bg, 1px dashed muted. |
 | **Plan card** | Card + name (icon 20 + Fraunces 26) + price (Fraunces 44 + "per month" 14 muted) + full-width button + limits list (15/500, 16px line icons) + features list (15/400, check in `--brand-strong`). Lists separated by 1px `--border` with 20px padding. |
 | **Meter** **(derived)** | Track h8 `--muted`, fill square. Label row above: mono key left, "480 / 500" tabular right. Ticks at 50 / 80 optional. |
-| **Alert / banner** **(derived)** | Paper bg, 1px ink border, 4px left bar in status color (cyan paint for promo). Title 15/600 sans, body 14 muted, one primary action + optional text link. |
+| **Alert / banner** **(derived)** | Paper bg, 1px ink border, 4px left bar in status color (cyan paint for promo). Title 15/600 sans, body 14 muted, one primary action + optional text link. 50% uses `info` (pen) and is dismissible; 80% (`warning`) and 100% (`destructive`) persist. The 100% banner may carry the view's one brand button. |
 | **Table** | Header DM Mono 11 uppercase 0.08em, 1px ink bottom rule. Rows 1px `--border`, 12×14 padding, numbers tabular and right-aligned. |
-| **Menu / popover / dialog** | Paper bg, 1px ink border, 6px cyan-paint stripe on top, `--shadow-float`. Item hover `--accent` + 4px cyan bar on the left. |
+| **Menu / popover / dialog** | Paper bg, 1px ink border, a 6px stripe on top (cyan paint between two 1px ink lines, as on the site's nav menus), `--shadow-float`. Item hover: `--accent` fill. Dialog: max-width 512, padding 28. |
 | **Tabs** | Underline style: 14/500, 2px ink underline on the active tab, 1px `--border` baseline. |
 | **Switch / checkbox / radio** | Switch and checkbox are square; radio stays round. 1px ink border, checked = ink fill with paper mark. Switch track h20 w36, thumb 14 square. |
 | **Citation chip** | Mono 11, 1px `--border`, 8px tone square by file type, e.g. `▪ video 01:42:10`. |

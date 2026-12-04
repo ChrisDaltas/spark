@@ -52,8 +52,9 @@ const tones = [
 ]
 
 const status = [
-  { name: "Success", token: "--success", hex: "#4F7A5A", cls: "bg-success", use: "Paid, topped up" },
-  { name: "Warning", token: "--warning", hex: "#B98A1F", cls: "bg-warning", use: "80% used" },
+  { name: "Success", token: "--success", hex: "#456E50", cls: "bg-success", use: "Paid, topped up" },
+  { name: "Warning", token: "--warning", hex: "#B98A1F", cls: "bg-warning", use: "80% used: bars, icons" },
+  { name: "Warning strong", token: "--warning-strong", hex: "#8A6410", cls: "bg-warning-strong", use: "Warning as text" },
   { name: "Destructive", token: "--destructive", hex: "#B4483A", cls: "bg-destructive", use: "Out of credits" },
   { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
 ]
@@ -198,7 +199,7 @@ export default function DesignSystemPage() {
             <Swatch key={c.token} {...c} />
           ))}
         </Group>
-        <Group title="Status (derived)" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Group title="Status (derived)" className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           {status.map((c) => (
             <Swatch key={c.token} {...c} />
           ))}

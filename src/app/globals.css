@@ -52,6 +52,7 @@
   --color-pen: var(--pen);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
   --color-dark: var(--dark);
   --color-tone-video: var(--tone-video);
   --color-tone-audio: var(--tone-audio);
@@ -139,8 +140,9 @@
   --pen: #2a3fb8;
 
   /* status (derived from the site's chalky tones) */
-  --success: #4f7a5a;
-  --warning: #b98a1f;
+  --success: #456e50;
+  --warning: #b98a1f; /* bars, borders, icons */
+  --warning-strong: #8a6410; /* warning as text: 4.7:1 on paper */
   --destructive: #b4483a;
 
   /* file-type tones */
@@ -194,6 +196,7 @@
 
   --success: #8fb89a;
   --warning: #d9b25a;
+  --warning-strong: #d9b25a;
   --destructive: #d9705f;
 
   --tone-video: #c27a67;

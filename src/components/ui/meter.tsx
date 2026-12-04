@@ -50,7 +50,7 @@ function Meter({
       <div className="flex items-baseline justify-between gap-4">
         <span className="key-mono">{label}</span>
         <span className="font-mono text-[13px] tabular-nums tracking-mono">
-          <span className={cn(status === "exhausted" && "text-destructive", status === "warning" && "text-warning")}>
+          <span className={cn(status === "exhausted" && "text-destructive", status === "warning" && "text-warning-strong")}>
             {fmt(used)}
           </span>
           <span className="text-muted-foreground">
