@@ -29,6 +29,7 @@ const buttonVariants = cva(
         sm: "h-8 gap-2 px-3 text-[13px]",
         lg: "h-11 px-5 text-[15px]",
         display:
+          // Marketing CTAs only (hero, footer): the one button that speaks in Fraunces.
           "h-11 px-5 font-display text-[17px] leading-[1.2] font-normal",
         icon: "size-10",
         "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",

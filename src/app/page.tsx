@@ -19,8 +19,8 @@ export default function Home() {
       </header>
       <main className="wrap flex-1 pt-16 pb-24">
         <p className="label-mono mb-5">Spark · self-serve concept · Dec 2026</p>
-        <h1 className="max-w-[900px] text-[64px] leading-[0.92] tracking-display md:text-[104px]">Spark.</h1>
-        <p className="mt-6 max-w-[560px] text-lede opacity-85">
+        <h1 className="max-w-[900px] type-display-2xl">Spark.</h1>
+        <p className="mt-6 max-w-[560px] type-body-lg opacity-85">
           A working concept for Graphon&apos;s self-serve experience: try it, pay for it, and never wonder what happens when the
           credits run out.
         </p>
@@ -28,7 +28,7 @@ export default function Home() {
           {routes.map((r) => {
             const row = (
               <>
-                <span className="font-display text-[26px] leading-[1.15] tracking-heading">{r.name}</span>
+                <span className="type-heading-md">{r.name}</span>
                 <span className="text-sm text-muted-foreground">{r.note}</span>
                 <span className="label-mono flex items-center gap-2 justify-self-end">
                   {r.ready ? (

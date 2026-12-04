@@ -21,7 +21,7 @@ If a screen needs something missing, add it to the system first (here, in `globa
 2. **Square.** Radius is 0 everywhere: buttons, inputs, cards, menus, tags, meters, switches, checkboxes. Only avatars, status dots and radio buttons are round (a square radio reads as a checkbox).
 3. **One saturated color.** Cyan means "remembered" on the site. In product it marks the single recommended action, the featured plan, hover, and progress. Never decoration.
 4. **Rules, not shadows.** Structure comes from 1px hairlines. The only shadows are the hard offset on a featured card (`6px 6px 0 ink`) and a soft drop on floating menus.
-5. **Three voices.** Fraunces speaks (titles, prices, big numbers). Instrument Sans works (body, controls). DM Mono labels (captions, keys, units, table heads, metadata).
+5. **Three voices, two scales.** Fraunces headlines marketing pages and nothing else. Instrument Sans is the system font: it runs the whole product, headings and numbers included. DM Mono labels (captions, keys, units, table heads, metadata).
 6. **Hover turns cyan.** Any ink button fills with the cyan paint on hover; text links underline with a 3px offset.
 7. **Plain, confident copy.** Short sentences, concrete numbers, a little dry wit in empty moments ("Curiosity, uncapped").
 
@@ -81,23 +81,54 @@ Usage meter: fill is ink below 80%, `--warning` 80–99%, `--destructive` at 100
 
 ## 3. Typography
 
-| Role | Font | Size / line | Weight | Tracking | Notes |
+**Two scales that never mix.** Each scale is bound to one font. In code they are composite utilities (`type-*`) that set font, size, line height, weight and tracking together, so a size cannot be paired with the wrong font. In Paper the size tokens carry the scale in their name (`--text-display-*` vs `--text-heading-*`, `--text-body-*`, `--text-ui`, `--text-caption`, `--text-stat`).
+
+### Scale 1 · Display · Fraunces
+**Marketing page headlines only**: landing, pricing page, email hero, footer closer. Never in product UI (dashboards, settings, dialogs, tables, banners). Always weight 400 with `font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144`. Never bold; contrast comes from size.
+
+| Utility | Paper token | Size / line | Tracking | Use |
+|---|---|---|---|---|
+| `type-display-2xl` | `--text-display-2xl` | 104 / 0.92 (clamps down to 52) | -0.0175em | Page title, ends with a period ("Pricing.") |
+| `type-display-xl` | `--text-display-xl` | 64 / 0.96 (clamps to 40) | -0.0175em | Long page titles, small-screen hero |
+| `type-display-lg` | `--text-display-lg` | 56 / 1.0 (clamps to 36) | -0.012em | Section headline |
+| `type-display-md` | `--text-display-md` | 44 / 1.0 | -0.0105em | Prices on the pricing page |
+| `type-display-sm` | `--text-display-sm` | 34 / 1.05 | -0.0105em | Sub-headline, step title |
+| `type-display-xs` | `--text-display-xs` | 26 / 1.15 | -0.01em | Plan names, marketing card titles |
+| `type-display-2xs` | `--text-display-2xs` | 20 / 1.15 | -0.005em | Nav menu titles |
+
+One exception to "headlines": the `display` button size (Fraunces 17) for hero and footer CTAs on marketing pages.
+
+### Scale 2 · Sans · Instrument Sans (the system font)
+**All product UI**: every heading, number, control and sentence in the app. Also body copy on marketing pages. Headings are 600; body is 400; controls are 500. **(Heading and stat steps are derived: the marketing site never needed sans headings.)**
+
+| Utility | Paper token | Size / line | Weight | Tracking | Use |
 |---|---|---|---|---|---|
-| Page title | Fraunces | 64–104 / 0.92 | 400 | -0.0175em | ends with a period on the site ("Pricing.") |
-| H2 | Fraunces | 36–56 / 1.0 | 400 | -0.012em | |
-| H3 / card title | Fraunces | 26 / 1.15 | 400 | -0.01em | |
-| Big number / price | Fraunces | 44 / 1.0 | 400 | -0.01em | tabular-nums |
-| Lede | Instrument Sans | 19 / 1.5 | 400 | 0 | |
-| Body | Instrument Sans | 16 / 1.55 | 400 | 0 | |
-| UI / button | Instrument Sans | 14 / 1.0 | 500 | 0 | |
-| List item | Instrument Sans | 15 / 1.45 | 400 (limits 500) | 0 | |
-| Label / caption | DM Mono | 11 / 1.6 | 400 | 0.02em | `--muted-foreground`, sentence case |
-| Key (footer, table head) | DM Mono | 11 / 1.6 | 400 | 0.08em | UPPERCASE |
-| Large CTA | Fraunces | 17 / 1.2 | 400 | 0 | 44px buttons in hero/footer |
+| `type-stat` | `--text-stat` | 40 / 1.0 | 600 | -0.025em, tabular | The big number in product ("480") |
+| `type-heading-xl` | `--text-heading-xl` | 32 / 1.15 | 600 | -0.02em | App page title |
+| `type-heading-lg` | `--text-heading-lg` | 24 / 1.2 | 600 | -0.015em | Section title, dialog title |
+| `type-heading-md` | `--text-heading-md` | 19 / 1.3 | 600 | -0.01em | Card title |
+| `type-heading-sm` | `--text-heading-sm` | 15 / 1.4 | 600 | -0.005em | Banner title, list group title |
+| `type-body-lg` | `--text-body-lg` | 19 / 1.5 | 400 | 0 | Lede |
+| `type-body` | `--text-body` | 16 / 1.55 | 400 | 0 | Body |
+| `type-body-sm` | `--text-body-sm` | 14 / 1.5 | 400 | 0 | Secondary body, table cells, descriptions |
+| `type-ui` | `--text-ui` | 14 / 1.0 | 500 | 0 | Buttons, nav, tabs, controls |
+| `type-caption` | `--text-caption` | 13 / 1.45 | 400 | 0 | Help text, errors, fine print |
 
-Sizes 13, 15 and 17 are component-internal (small buttons, list items, display buttons) and have no named token; 34 (`--text-2xl` in Paper) is the small-screen H2.
+List items inside plan cards are 15 / 1.45 (limits 500, features 400): a component-internal size.
 
-Fraunces always uses `font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144` and weight 400. Never bold a serif; contrast comes from size.
+### Labels · DM Mono (not a scale)
+| Utility | Paper token | Spec | Use |
+|---|---|---|---|
+| `label-mono` | `--text-label` | 11 / 1.6, 0.02em, `--muted-foreground`, sentence case | Captions, units, metadata, field labels |
+| `key-mono` | `--text-label` | 11 / 1.6, 0.08em, UPPERCASE | Column heads, meter keys, footer keys |
+
+### Which scale where
+| Surface | Headlines | Everything else |
+|---|---|---|
+| Marketing pages (landing, pricing, emails) | Display | Sans + mono labels |
+| Product UI (app, dialogs, banners, settings) | Sans headings | Sans + mono labels |
+
+The plan card is a marketing component (it mirrors graphon.ai/pricing), so its plan name and price use the display scale. In-product plan pickers use sans headings.
 
 ## 4. Space, layout, shape
 - Spacing scale: 4, 8, 12, 16, 24, 32, 56, 96. Gutter 32 (20 under 600px). Content wrap 1280.
@@ -114,10 +145,10 @@ Fraunces always uses `font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144`
 | **Segmented toggle** | Inline-flex, 1px ink border, items h38 px18 14/500. Selected: ink fill, paper text. Optional mono badge on cyan paint ("2 months free"). |
 | **Tag / badge** | 12/500 sans, px10 py4, square. `brand`: cyan paint + ink edge ("Most popular"). `default`: ink fill. `secondary`: muted fill. `outline`: 1px `--border`, DM Mono 11 muted. `success` / `warning` / `destructive`: 1px status border, status text (warning text uses `--warning-strong`). `tone`: no border, tone color at 32% on paper, DM Mono 11 ink, 6px tone square. |
 | **Input / select / textarea** | h40, px12, 15px sans, paper bg, 1px `--input`, square. Focus: border ink, no glow. Error: border `--destructive` + 12.5px message. Label above: DM Mono 11 muted. |
-| **Card** | `--card` bg, 1px `--border`, padding 24–28. Title Fraunces 26. `featured`: 1.5px ink + hard shadow. `dashed`: transparent bg, 1px dashed muted. |
-| **Plan card** | Card + name (icon 20 + Fraunces 26) + price (Fraunces 44 + "per month" 14 muted) + full-width button + limits list (15/500, 16px line icons) + features list (15/400, check in `--brand-strong`). Lists separated by 1px `--border` with 20px padding. |
+| **Card** | `--card` bg, 1px `--border`, padding 24–28. Title `type-heading-md` (sans). `featured`: 1.5px ink + hard shadow. `dashed`: transparent bg, 1px dashed muted. |
+| **Plan card** | Marketing component. Card + name (icon 20 + `type-display-xs`) + price (`type-display-md` + "per month" 14 muted) + full-width button + limits list (15/500, 16px line icons) + features list (15/400, check in `--brand-strong`). Lists separated by 1px `--border` with 20px padding. |
 | **Meter** **(derived)** | Track h8 `--muted`, fill square. Label row above: mono key left, "480 / 500" tabular right. Ticks at 50 / 80 optional. |
-| **Alert / banner** **(derived)** | Paper bg, 1px ink border, 4px left bar in status color (cyan paint for promo). Title 15/600 sans, body 14 muted, one primary action + optional text link. 50% uses `info` (pen) and is dismissible; 80% (`warning`) and 100% (`destructive`) persist. The 100% banner may carry the view's one brand button. |
+| **Alert / banner** **(derived)** | Paper bg, 1px ink border, 4px left bar in status color (cyan paint for promo). Title `type-heading-sm`, body `type-body-sm` muted, one primary action + optional text link. 50% uses `info` (pen) and is dismissible; 80% (`warning`) and 100% (`destructive`) persist. The 100% banner may carry the view's one brand button. |
 | **Table** | Header DM Mono 11 uppercase 0.08em, 1px ink bottom rule. Rows 1px `--border`, 12×14 padding, numbers tabular and right-aligned. |
 | **Menu / popover / dialog** | Paper bg, 1px ink border, a 6px stripe on top (cyan paint between two 1px ink lines, as on the site's nav menus), `--shadow-float`. Item hover: `--accent` fill. Dialog: max-width 512, padding 28. |
 | **Tabs** | Underline style: 14/500, 2px ink underline on the active tab, 1px `--border` baseline. |

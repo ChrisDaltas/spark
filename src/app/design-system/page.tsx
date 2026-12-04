@@ -59,16 +59,35 @@ const status = [
   { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
 ]
 
-const typeScale = [
-  { role: "Page title", spec: "Fraunces 400 · 104/0.92 · -0.0175em", cls: "font-display text-[104px] leading-[0.92] tracking-display", text: "Pricing." },
-  { role: "H2", spec: "Fraunces 400 · 56/1.0 · -0.012em", cls: "font-display text-[56px] leading-none tracking-heading", text: "Memory that persists." },
-  { role: "Big number", spec: "Fraunces 400 · 44/1.0 · tabular", cls: "font-display text-[44px] leading-none tracking-heading tabular-nums", text: "480 of 500" },
-  { role: "H3 / card title", spec: "Fraunces 400 · 26/1.15", cls: "font-display text-[26px] leading-[1.15] tracking-heading", text: "You're almost out of credits" },
-  { role: "Lede", spec: "Instrument Sans 400 · 19/1.5", cls: "text-lede", text: "Start free, then pay as your workspace grows." },
-  { role: "Body", spec: "Instrument Sans 400 · 16/1.55", cls: "text-base", text: "Your files and answers stay put. New questions pause until credits reset or you add more." },
-  { role: "UI / button", spec: "Instrument Sans 500 · 14", cls: "text-sm font-medium", text: "Add 1,000 credits" },
-  { role: "Label", spec: "DM Mono 400 · 11/1.6 · 0.02em", cls: "label-mono", text: "Resets Dec 31 · 1 credit = 1 query" },
-  { role: "Key", spec: "DM Mono 400 · 11 · 0.08em · caps", cls: "key-mono", text: "Credits used" },
+// Scale 1 of 2. Fraunces: marketing page headlines only.
+const displayScale = [
+  { name: "display-2xl", spec: "104 / 0.92 · -0.0175em", use: "Page title", cls: "type-display-2xl", text: "Pricing." },
+  { name: "display-xl", spec: "64 / 0.96 · -0.0175em", use: "Long page title, small-screen hero", cls: "type-display-xl", text: "Memory that persists." },
+  { name: "display-lg", spec: "56 / 1.0 · -0.012em", use: "Section headline", cls: "type-display-lg", text: "Start free. Pay as you grow." },
+  { name: "display-md", spec: "44 / 1.0 · -0.0105em", use: "Prices on the pricing page", cls: "type-display-md", text: "$25 per month" },
+  { name: "display-sm", spec: "34 / 1.05 · -0.0105em", use: "Sub-headline, step title", cls: "type-display-sm", text: "What happens when I run out?" },
+  { name: "display-xs", spec: "26 / 1.15 · -0.01em", use: "Plan names, marketing card titles", cls: "type-display-xs", text: "Business" },
+  { name: "display-2xs", spec: "20 / 1.15 · -0.005em", use: "Nav menu titles", cls: "type-display-2xs", text: "Financial Services" },
+]
+
+// Scale 2 of 2. Instrument Sans: the system font. All product UI, and body copy everywhere.
+const sansScale = [
+  { name: "stat", spec: "40 / 1.0 · 600 · -0.025em · tabular", use: "The big number in product", cls: "type-stat", text: "480 of 500" },
+  { name: "heading-xl", spec: "32 / 1.15 · 600 · -0.02em", use: "App page title", cls: "type-heading-xl", text: "Usage" },
+  { name: "heading-lg", spec: "24 / 1.2 · 600 · -0.015em", use: "Section title, dialog title", cls: "type-heading-lg", text: "Add 1,000 credits?" },
+  { name: "heading-md", spec: "19 / 1.3 · 600 · -0.01em", use: "Card title", cls: "type-heading-md", text: "Credits this period" },
+  { name: "heading-sm", spec: "15 / 1.4 · 600 · -0.005em", use: "Banner title, list group title", cls: "type-heading-sm", text: "You've used 80% of this month's credits." },
+  { name: "body-lg", spec: "19 / 1.5 · 400", use: "Lede", cls: "type-body-lg", text: "Start free, then pay as your workspace grows." },
+  { name: "body", spec: "16 / 1.55 · 400", use: "Body", cls: "type-body", text: "Your files and past answers are safe. New queries pause until credits reset or you add more." },
+  { name: "body-sm", spec: "14 / 1.5 · 400", use: "Secondary body, table cells", cls: "type-body-sm text-muted-foreground", text: "At this pace you'll run out in about 6 days, before credits reset on Dec 31." },
+  { name: "ui", spec: "14 / 1.0 · 500", use: "Buttons, nav, tabs, controls", cls: "type-ui", text: "Continue to checkout" },
+  { name: "caption", spec: "13 / 1.45 · 400", use: "Help text, errors, fine print", cls: "type-caption text-muted-foreground", text: "Top-up credits are used after your monthly credits." },
+]
+
+// Not a scale: DM Mono only labels.
+const monoLabels = [
+  { name: "label-mono", spec: "DM Mono 11 / 1.6 · 0.02em", use: "Captions, units, metadata", cls: "label-mono", text: "Resets Dec 31 · 1 credit = 1 query" },
+  { name: "key-mono", spec: "DM Mono 11 / 1.6 · 0.08em · caps", use: "Column heads, meter keys", cls: "key-mono", text: "Credits used" },
 ]
 
 const members = [
@@ -101,7 +120,7 @@ function Section({
           {note && <p className={`mt-3 text-sm text-muted-foreground ${wide ? "max-w-[420px]" : "max-w-[200px]"}`}>{note}</p>}
         </div>
         <div className="min-w-0">
-          <h2 className="mb-10 text-[44px] leading-none tracking-heading md:text-[56px]">{title}</h2>
+          <h2 className="mb-10 type-display-lg">{title}</h2>
           <div className="grid gap-14">{children}</div>
         </div>
       </div>
@@ -114,6 +133,37 @@ function Group({ title, children, className }: { title: string; children: React.
     <div>
       <p className="key-mono mb-4 border-b pb-2">{title}</p>
       <div className={className ?? "flex flex-wrap items-center gap-3"}>{children}</div>
+    </div>
+  )
+}
+
+function ScaleTable({
+  title,
+  rule,
+  rows,
+}: {
+  title: string
+  rule: string
+  rows: { name: string; spec: string; use: string; cls: string; text: string }[]
+}) {
+  return (
+    <div>
+      <div className="mb-1 grid gap-x-8 gap-y-2 border-b border-foreground pb-3 md:grid-cols-[1fr_260px] md:items-end">
+        <p className="type-heading-md">{title}</p>
+        <p className="type-caption text-muted-foreground">{rule}</p>
+      </div>
+      {rows.map((t) => (
+        <div key={t.name} className="grid items-baseline gap-x-8 gap-y-2 border-b py-5 md:grid-cols-[1fr_260px]">
+          <p className={`${t.cls} min-w-0 truncate`}>{t.text}</p>
+          <div>
+            <p className="type-ui leading-normal">
+              <span className="font-mono text-[13px] font-normal tracking-mono">.{t.name.endsWith("-mono") ? t.name : `type-${t.name}`}</span>
+            </p>
+            <p className="label-mono">{t.spec}</p>
+            <p className="label-mono">{t.use}</p>
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -167,8 +217,8 @@ export default function DesignSystemPage() {
 
       <div className="wrap pt-20 pb-16">
         <p className="label-mono mb-5">Graphon · product design system · concept, Dec 2026</p>
-        <h1 className="text-[64px] leading-[0.92] tracking-display md:text-[104px]">Paper &amp; ink.</h1>
-        <p className="mt-6 max-w-[620px] text-lede opacity-85">
+        <h1 className="type-display-2xl">Paper &amp; ink.</h1>
+        <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
           graphon.ai&apos;s brand, translated into a shadcn/ui theme for the product. Every screen in this concept is built from
           the tokens and components on this page.
         </p>
@@ -206,18 +256,23 @@ export default function DesignSystemPage() {
         </Group>
       </Section>
 
-      <Section id="type" label="02 · Type" title="Type." note="Fraunces speaks. Instrument Sans works. DM Mono labels.">
-        <div className="grid">
-          {typeScale.map((t) => (
-            <div key={t.role} className="grid items-baseline gap-x-8 gap-y-2 border-b py-5 md:grid-cols-[1fr_260px]">
-              <p className={`${t.cls} min-w-0 truncate`}>{t.text}</p>
-              <div>
-                <p className="text-sm font-medium">{t.role}</p>
-                <p className="label-mono">{t.spec}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <Section
+        id="type"
+        label="02 · Type"
+        title="Type."
+        note="Two scales that never mix. Fraunces headlines marketing pages. Instrument Sans runs the product."
+      >
+        <ScaleTable
+          title="Scale 1 · Display · Fraunces"
+          rule="Marketing page headlines only: landing, pricing, email hero, footer. Never in product UI. Weight 400, always with SOFT 100, WONK 1, opsz 144."
+          rows={displayScale}
+        />
+        <ScaleTable
+          title="Scale 2 · Sans · Instrument Sans"
+          rule="The system font. Every heading, number, control and sentence in the product, plus body copy on marketing pages."
+          rows={sansScale}
+        />
+        <ScaleTable title="Labels · DM Mono" rule="Not a scale. Two label styles, used at one size." rows={monoLabels} />
       </Section>
 
       <Section id="shape" label="03 · Space & shape" title="Square, ruled." note="Radius is 0. Structure comes from 1px rules. Two shadows exist.">
@@ -469,8 +524,8 @@ export default function DesignSystemPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="key-mono">Personal · monthly</p>
-              <p className="mt-2 font-display text-[44px] leading-none tracking-heading tabular-nums">
-                480 <span className="text-[26px] text-muted-foreground">of 500 credits</span>
+              <p className="mt-2 type-stat">
+                480 <span className="type-heading-md font-normal text-muted-foreground">of 500 credits</span>
               </p>
             </div>
             <div className="flex gap-2">

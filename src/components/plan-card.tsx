@@ -47,7 +47,7 @@ export function PlanFeatures({ plan, className }: { plan: Plan; className?: stri
 export function PlanName({ plan }: { plan: Plan }) {
   const Icon = planIcon[plan.id]
   return (
-    <h3 className="flex items-center gap-2.5 text-[26px] leading-[1.15] tracking-heading">
+    <h3 className="flex items-center gap-2.5 type-display-xs">
       <Icon className="size-5 shrink-0" strokeWidth={1.5} />
       {plan.name}
     </h3>
@@ -58,16 +58,19 @@ export function PlanPrice({ plan, price, note }: { plan: Plan; price?: number | 
   const value = price === undefined ? plan.monthly : price
   return (
     <p className="flex flex-wrap items-baseline gap-1.5">
-      <b className="font-display text-[44px] leading-none font-normal tracking-heading tabular-nums">
+      <b className="type-display-md tabular-nums">
         {value === null ? "Contact us" : `$${value}`}
       </b>
       {value !== null && <span className="text-sm text-muted-foreground">per month</span>}
-      {note && <em className="basis-full pt-1.5 font-mono text-caption tracking-mono not-italic">{note}</em>}
+      {note && <em className="basis-full pt-1.5 font-mono text-label tracking-mono not-italic">{note}</em>}
     </p>
   )
 }
 
-/** The pricing-page plan card, matching graphon.ai/pricing. */
+/**
+ * The pricing-page plan card, matching graphon.ai/pricing.
+ * A marketing component: plan name and price use the display scale, as on the live page.
+ */
 export function PlanCard({
   plan,
   price,
