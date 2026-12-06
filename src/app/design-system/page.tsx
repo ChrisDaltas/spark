@@ -2,6 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, CircleAlert, Info, TriangleAlert } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
+import { CreditBar } from "@/components/spark/credit-bar"
+import { DemoProvider } from "@/components/spark/demo-provider"
+import { ExampleCard } from "@/components/spark/example-card"
 import { CreditPackCard, PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -29,6 +32,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { getPlan, plans, topUps } from "@/lib/plans"
+import { examples } from "@/lib/spark-examples"
 
 export const metadata: Metadata = { title: "Design system" }
 
@@ -561,7 +565,22 @@ export default function DesignSystemPage() {
         </Card>
       </Section>
 
-      <Section id="data" label="09 · Data" title="Tables.">
+      <Section id="spark" label="09 · Spark" title="Credit bar, examples." note="The credit bar lives in the app's top bar. Click one: the credit panel slides in from the right.">
+        <Group title="Credit bar · visitor, 12%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
+          {(["anonymous", "p12", "p80", "p100", "topped"] as const).map((id) => (
+            <DemoProvider key={id} initial={id}>
+              <CreditBar />
+            </DemoProvider>
+          ))}
+        </Group>
+        <Group title="Example card with file mosaic" className="grid gap-4 sm:grid-cols-2">
+          {examples.slice(0, 2).map((e) => (
+            <ExampleCard key={e.slug} example={e} />
+          ))}
+        </Group>
+      </Section>
+
+      <Section id="data" label="10 · Data" title="Tables.">
         <Table>
           <TableHeader>
             <TableRow>

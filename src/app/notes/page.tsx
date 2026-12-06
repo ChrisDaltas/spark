@@ -51,6 +51,38 @@ const pricingChanges = [
   },
 ]
 
+// The Spark home, the example chat and the credit bar: what each choice is for.
+const sparkDecisions = [
+  {
+    change: "\"Try Spark\" is the filled button in the site's top bar. \"Book a demo\" becomes the outline.",
+    why: "On the live site the filled button is always \"Book a demo\". For self-serve, the product is the pitch.",
+  },
+  {
+    change: "Spark opens straight into the product: a prompt, then examples from the community. No sign-up wall.",
+    why: "People judge this kind of tool by using it. The examples show what it is for before anyone has to bring data.",
+  },
+  {
+    change: "Every example opens with a saved, cited answer, free. A visitor then gets five free questions.",
+    why: "The first answer is the moment it clicks: one answer drawn from video, a PDF and a spreadsheet. Saved answers cost nothing to serve.",
+  },
+  {
+    change: "Sign-up is asked for at two points only: bringing your own files, and running out of free questions.",
+    why: "Both are moments where an account gives something back (saved files, 100 credits), so the ask makes sense.",
+  },
+  {
+    change: "A credit bar sits in the app's top bar at all times, with the exact count.",
+    why: "The named pain is running out without warning. If the number is always visible, there is no surprise to manage.",
+  },
+  {
+    change: "Clicking the credit bar slides a panel in from the right: credits left, projected run-out date, where they went, top up or upgrade.",
+    why: "Everything about credits in one place, without leaving the conversation you are in.",
+  },
+  {
+    change: "Example thumbnails are a mosaic of the dataset's file types, not images.",
+    why: "It says what makes Graphon different (mixed file types in one place) and avoids borrowing artwork.",
+  },
+]
+
 const mobbin = (kind: "sites/sections" | "screens", id: string) => `https://mobbin.com/${kind}/${id}`
 
 const references = [
@@ -96,6 +128,44 @@ const references = [
   },
 ]
 
+const sparkReferences = [
+  {
+    name: "Luma · discover",
+    href: mobbin("screens", "abbe550d-f627-443a-8842-0de2afca8923"),
+    took: "A prompt on top, category filters, then a grid of examples with a title and one line each. Credits remaining stay visible in the frame.",
+  },
+  {
+    name: "Magnific · home",
+    href: mobbin("screens", "53794706-f104-40cc-be44-a5bd9dce1b5f"),
+    took: "One question as the headline, the composer directly under it, examples below.",
+  },
+  {
+    name: "Krea · home",
+    href: mobbin("screens", "483463b5-0767-4358-9e49-5a438352e611"),
+    took: "Example cards that are one click from a working result.",
+  },
+  {
+    name: "Manus · usage",
+    href: mobbin("screens", "8e82ac30-f4c1-47eb-b2e3-b26041bf8b15"),
+    took: "Plan and renewal date, credits by source, then a list of recent tasks with what each cost. \"Add credits\" sits at the top.",
+  },
+  {
+    name: "Emergent · credit usage",
+    href: mobbin("screens", "7f055d80-c12c-4be0-9568-cc4e3dc62ce1"),
+    took: "Plan, top-up and free credits shown as separate numbers.",
+  },
+  {
+    name: "hilos · usage remaining",
+    href: mobbin("screens", "9451f28e-56c1-4401-802c-a20c8eaa0b51"),
+    took: "A small panel opened from the balance, in plain sentences, ending in one link to plans.",
+  },
+  {
+    name: "Gemini Notebook · sources and chat",
+    href: mobbin("screens", "e5ced159-147b-4772-bb7b-78d83dba09ef"),
+    took: "Sources on the left, conversation in the middle, numbered source markers inline, suggested next questions under the answer.",
+  },
+]
+
 const questions = [
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
@@ -106,6 +176,11 @@ const questions = [
   "What happens on downgrade or cancel: end of period, or prorated? The terms say payments are non-refundable.",
   "Can sign-up accept a plan and billing interval in the URL, so the pricing choice carries through to checkout?",
   "\"No card needed\" appears on the About page only. Confirm it holds for Free before it goes on the pricing page.",
+  "Anonymous use: today every API route needs a workspace key. Can a visitor query read-only sample datasets without an account, and what does five free questions cost to serve?",
+  "Saved answers: can the first answer on each example be served from cache, so opening an example costs nothing?",
+  "Community examples: none exist yet. The gallery here is scripted. Launch could start with Graphon's own industry demos, then let people publish a dataset as read-only.",
+  "Building a dataset from a link (YouTube channel, ticker, website): the docs only describe reading from cloud storage. Is public-web ingestion on the roadmap?",
+  "Usage data for the credit panel: is there an endpoint for credits used by type and recent queries? The docs show none, and question text is not stored.",
 ]
 
 const buildLog = [
@@ -113,6 +188,7 @@ const buildLog = [
   { date: "Dec 4", what: "Extracted the site's design tokens and delivered them as a shadcn/ui theme, with a living reference at /design-system and a matching Paper file." },
   { date: "Dec 4", what: "Drew the current sitemap and two paths for where Spark could live." },
   { date: "Dec 5", what: "Built /pricing from the system, after reviewing eight shipped pricing pages on Mobbin." },
+  { date: "Dec 6", what: "Built Spark: a no-sign-up home with nine community examples, a cited chat space for each, and the credit bar with its side panel in five account states." },
 ]
 
 export default function NotesPage() {
@@ -162,7 +238,37 @@ export default function NotesPage() {
           </Table>
         </SiteSection>
 
-        <SiteSection id="references" label="02 · References">
+        <SiteSection id="spark" label="02 · Spark and the credit bar">
+          <h2 id="spark-title" className="type-heading-lg">
+            Into the product first, credits always in view
+          </h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            The same funnel from both ends: Spark gets people to a first answer without an account, and the credit bar
+            makes sure nobody is surprised later. A switch in the bottom-left corner of Spark flips between a visitor
+            and a Personal workspace at 12%, 50%, 80%, out of credits and topped up.{" "}
+            <Link href="/spark" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+              Open /spark
+            </Link>
+          </p>
+          <Table className="mt-8">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-1/2">Decision</TableHead>
+                <TableHead>Why</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {sparkDecisions.map((r) => (
+                <TableRow key={r.change} className="hover:bg-transparent">
+                  <TableCell className="align-top whitespace-normal">{r.change}</TableCell>
+                  <TableCell className="align-top whitespace-normal text-muted-foreground">{r.why}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </SiteSection>
+
+        <SiteSection id="references" label="03 · References">
           <h2 id="references-title" className="type-heading-lg">
             Pricing pages reviewed on Mobbin
           </h2>
@@ -186,9 +292,29 @@ export default function NotesPage() {
               </li>
             ))}
           </ul>
+          <h2 className="mt-14 type-heading-lg">Spark home, example chat and credit panel</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            What they share: the product opens on one question and a composer, examples are one click from a result,
+            and the credit balance opens a small panel with the number, where it went and one way to get more.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {sparkReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
         </SiteSection>
 
-        <SiteSection id="questions" label="03 · Questions for engineering">
+        <SiteSection id="questions" label="04 · Questions for engineering">
           <h2 id="questions-title" className="type-heading-lg">
             Assumptions to verify
           </h2>
@@ -202,7 +328,7 @@ export default function NotesPage() {
           </ol>
         </SiteSection>
 
-        <SiteSection id="build-log" label="04 · Build log">
+        <SiteSection id="build-log" label="05 · Build log">
           <h2 id="build-log-title" className="type-heading-lg">
             What shipped
           </h2>

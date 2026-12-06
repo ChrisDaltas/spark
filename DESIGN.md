@@ -155,13 +155,22 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | **Accordion** | 1px ink rule on top of the list, 1px `--border` under each item. Trigger: `type-heading-md`, 20px vertical padding, underline on hover, a 16px plus on the right that turns 45° into a cross when open. Content: `type-body` muted, max-width 640, 24px bottom padding. One item open at a time. |
 | **Tabs** | Underline style: 14/500, 2px ink underline on the active tab, 1px `--border` baseline. |
 | **Switch / checkbox / radio** | Switch and checkbox are square; radio stays round. 1px ink border, checked = ink fill with paper mark. Switch track h20 w36, thumb 14 square. |
+| **Side panel (sheet)** | Slides in from the right over a 20% ink scrim. Paper bg, 1px ink left border, the 6px cyan stripe across the top, `--shadow-float`. Width 420 (full width on phones). Header: `type-heading-lg` title + `type-body-sm` muted line, close button top right. Body scrolls. Footer is pinned: 1px ink rule on top, the panel's actions. |
+| **Credit bar** **(derived)** | Always in the app's top bar. h36, 1px `--input` border (ink on hover), three parts: mono key ("Credits", or "Free questions" for a visitor), a 96×6 meter, and the exact count in DM Mono 13 ("400 / 500"). Fill and count follow the meter rule (ink, `--warning` from 80%, `--destructive` at 100%); a top-up shows as a cyan segment on the right. Click opens the credit panel. |
+| **Credit panel** **(derived)** | The side panel opened by the credit bar. Member: remaining credits in `type-stat`, the period meter with the projected run-out date, a warning or out-of-credits banner when it applies, "Where they went" (three rows with 6px bars), "Recent" (last five queries, −1 each), storage meter. Footer: "Top up" (brand from 80%, outline before) + "Upgrade plan" (outline). Visitor: free questions left, what a free account adds, footer "Sign up free". |
+| **App bar** | Product top bar. h56, 1px ink bottom rule, paper bg, sticky. Logo + outline "Spark" tag, two text links, then on the right the credit bar and either "Sign in" (ghost) + "Sign up free" (ink), or a 32px round avatar. |
+| **Composer** | 1px ink border on `--card`, hard featured shadow while focused. Text area 16px, then a row: ghost actions on the left, a 32px ink send button on the right. In a conversation it is a single 40px input + 40px send button, pinned to the bottom. |
+| **Example card** | A community example. `--card` bg, 1px `--border` (ink on hover). File mosaic on top, then: mono key (category) and mono byline on one row, `type-heading-md` title, the first question in quotes (`type-body-sm` muted), file-type chips, and a footer row under a hairline with "38 files · 4,210 opens" in mono; "Open →" appears on hover. |
+| **File mosaic** | Stands in for a thumbnail: a 16×5 grid of squares with 1px paper gaps, each square in a file-type tone, in proportion to the dataset's file mix. Shuffled deterministically per dataset. No photos, no borrowed art. |
+| **Answer** | Question: mono key "You asked" + `type-heading-md`. Answer: `type-body` with a 2px ink rule on the left; sources are 18px numbered squares inline, repeated below as citation chips ("1 · Tunnel oven manual · p. 87"); a mono line states the cost and how many sources across which file types. Suggested next questions are outline `sm` buttons under a mono key "Ask next". |
 | **Citation chip** | Mono 11, 1px `--border`, 8px tone square by file type, e.g. `▪ video 01:42:10`. |
-| **Nav** | h60, sticky, paper (blurred paper once scrolled). Logo lockup 32px high. Links 14/400. Right side: outline "Try now" + ink "Book a demo". |
+| **Nav** | h60, sticky, paper (blurred paper once scrolled). Logo lockup 32px high. Links 14/400. Right side: outline "Book a demo" + ink "Try Spark" (the live site has outline "Try now" + ink "Book a demo"; self-serve flips the emphasis). |
 | **Marketing section** | 1px ink rule on top, 32px above the content and 96px below. A 240px label column (`label-mono`, numbered "02 · Top-ups", optional outline tag such as "Proposed") and a content column that opens with a `type-display-lg` headline. `wide` stacks the label above for full-width content (plan cards). |
 | **Footer** | DM Mono 13 links in 4 columns, uppercase mono keys at 60% opacity, closing line "nothing here is ever lost (except our keys)". Concept builds add: "Concept by Chris Daltas. Not an official Graphon page." |
 
 ## 6. Language
 - Unit is **credits** in UI. Explain once: "1 credit = 1 query."
+- A visitor with no account gets **free questions** (5), not credits. Saved answers on an example are free; each new question uses one.
 - Plans: Free, Personal, Team, Business, Enterprise. Intervals: Monthly, Yearly ("2 months free").
 - Buttons say what happens: "Add 1,000 credits", "Upgrade to Team", "Continue to checkout".
 - No AGI talk in product. Lead with what the user can do in the next five minutes.
@@ -172,10 +181,12 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | Tokens, utilities (`bg-paint`, `label-mono`, `key-mono`, `wrap`, `paint-top`) | `src/app/globals.css` |
 | Fonts | `src/app/layout.tsx` (next/font: Fraunces with SOFT/WONK/opsz axes, Instrument Sans, DM Mono) |
 | shadcn primitives, restyled | `src/components/ui/*` |
-| Added primitives | `ui/segmented.tsx` (Monthly/Yearly), `ui/meter.tsx` (usage), `ui/file-chip.tsx` (citations), `ui/accordion.tsx` (FAQ) |
+| Added primitives | `ui/segmented.tsx` (Monthly/Yearly), `ui/meter.tsx` (usage), `ui/file-chip.tsx` (citations), `ui/accordion.tsx` (FAQ), `ui/sheet.tsx` (side panel) |
 | Plan card + parts | `src/components/plan-card.tsx`, data (plans, yearly maths, top-up packs) in `src/lib/plans.ts` |
 | Marketing nav, footer, section | `src/components/site/site-nav.tsx`, `site-footer.tsx`, `site-section.tsx` |
 | Pricing page | `src/app/pricing/page.tsx`, plans block in `src/components/pricing/plans-section.tsx` |
+| Spark (app shell, home, example chat) | `src/app/spark/*`, components in `src/components/spark/*` (`app-bar`, `credit-bar`, `spark-home`, `example-card`, `example-workspace`, `demo-provider`) |
+| Mock data | `src/lib/spark-examples.ts` (examples and scripted answers), `src/lib/demo.ts` (account states for the demo switch) |
 | Logo | `src/components/brand/logo.tsx` |
 | Living reference | `src/app/design-system/page.tsx` → `/design-system` |
 

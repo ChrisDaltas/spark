@@ -1,0 +1,67 @@
+// Mock account states for the concept. No real usage data: every number here is invented
+// so the same screens can be shown empty, half used, nearly out, out, and topped up.
+
+import type { PlanId } from "@/lib/plans"
+
+export const FREE_QUESTIONS = 5
+/** The demo billing period: Dec 1 to Dec 31. */
+export const PERIOD_DAYS = 31
+export const RESET_LABEL = "Dec 31"
+
+export type DemoPresetId = "anonymous" | "p12" | "p50" | "p80" | "p100" | "topped"
+
+export type DemoPreset = {
+  id: DemoPresetId
+  label: string
+  mode: "anonymous" | "member"
+  plan: PlanId
+  used: number
+  /** Monthly credits plus any top-up. */
+  total: number
+  /** Top-up credits inside `total`. */
+  added: number
+  /** Day of the period it is "today". */
+  day: number
+}
+
+export const demoPresets: DemoPreset[] = [
+  { id: "anonymous", label: "Visitor · no account", mode: "anonymous", plan: "free", used: 0, total: FREE_QUESTIONS, added: 0, day: 1 },
+  { id: "p12", label: "Personal · 12% used", mode: "member", plan: "personal", used: 60, total: 500, added: 0, day: 5 },
+  { id: "p50", label: "Personal · 50% used", mode: "member", plan: "personal", used: 250, total: 500, added: 0, day: 16 },
+  { id: "p80", label: "Personal · 80% used", mode: "member", plan: "personal", used: 400, total: 500, added: 0, day: 18 },
+  { id: "p100", label: "Personal · out of credits", mode: "member", plan: "personal", used: 500, total: 500, added: 0, day: 22 },
+  { id: "topped", label: "Personal · topped up 250", mode: "member", plan: "personal", used: 500, total: 750, added: 250, day: 22 },
+]
+
+export const getPreset = (id: DemoPresetId) => demoPresets.find((p) => p.id === id)!
+
+/** One sentence on where the current pace leads. */
+export function projection(used: number, total: number, day: number): string {
+  const remaining = total - used
+  if (remaining <= 0) return `Out of credits until ${RESET_LABEL}.`
+  if (used === 0) return `Resets ${RESET_LABEL}.`
+  const pace = used / day
+  const runOut = day + remaining / pace
+  if (runOut >= PERIOD_DAYS) return `On pace to last until your credits reset on ${RESET_LABEL}.`
+  const daysLeft = Math.max(1, Math.round(runOut - day))
+  return `At this pace you'll run out around Dec ${Math.floor(runOut)}, in about ${daysLeft} ${daysLeft === 1 ? "day" : "days"}.`
+}
+
+/** How a period's credits split by query type (invented proportions). */
+export function breakdown(used: number) {
+  const research = Math.round(used * 0.1)
+  const searches = Math.round(used * 0.28)
+  return [
+    { label: "Answers", count: used - research - searches },
+    { label: "Searches", count: searches },
+    { label: "Research runs", count: research },
+  ]
+}
+
+export const recentActivity = [
+  { type: "Answer", title: "Why is the bread coming out dry?", when: "Today, 2:14 pm" },
+  { type: "Search", title: "gearbox vibration before failure", when: "Today, 11:40 am" },
+  { type: "Research", title: "Margin guidance against the model", when: "Yesterday" },
+  { type: "Answer", title: "Which takes of scene 14 are cleared?", when: "Yesterday" },
+  { type: "Search", title: "onboarding complaints, enterprise accounts", when: "Dec 14" },
+]

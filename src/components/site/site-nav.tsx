@@ -15,7 +15,10 @@ const links = [
   { label: "Company", href: `${SITE}/about` },
 ]
 
-/** Marketing nav, as on graphon.ai: logo, links, outline "Try now", ink "Book a demo". */
+/**
+ * Marketing nav, as on graphon.ai, with one change for self-serve: the filled button is
+ * "Try Spark" (straight into the product, no sign-up) and "Book a demo" becomes the outline.
+ */
 export function SiteNav({ current }: { current?: string }) {
   return (
     <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-sm">
@@ -44,12 +47,12 @@ export function SiteNav({ current }: { current?: string }) {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <Button asChild variant="outline" size="sm">
-            <Link href="/signup">Try now</Link>
-          </Button>
-          <Button asChild size="sm">
             <a href={`${SITE}/trial-request`} target="_blank" rel="noreferrer">
               Book a demo
             </a>
+          </Button>
+          <Button asChild size="sm">
+            <Link href="/spark">Try Spark</Link>
           </Button>
         </div>
       </div>
