@@ -233,7 +233,7 @@ export default function DesignSystemPage() {
         </Group>
         <Group title="Cyan" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="grid gap-2">
-            <div className="h-20 bg-paint" />
+            <div className="h-20 border border-(--brand-edge) bg-paint" />
             <div>
               <p className="text-sm font-medium">Cyan paint</p>
               <p className="label-mono">.bg-paint · gradient + ink edge</p>

@@ -245,11 +245,10 @@
   }
 }
 
-/* The cyan paint surface. Always with an ink edge and #111 text. */
+/* Cyan paint. Buttons and tags pair it with a 1px ink border (border-(--brand-edge)); small fills go without. */
 @utility bg-paint {
   background: var(--brand-paint);
   color: #111111;
-  box-shadow: inset 0 0 0 1px var(--brand-edge);
 }
 
 @utility bg-paint-pressed {

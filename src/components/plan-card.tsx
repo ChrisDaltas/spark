@@ -81,7 +81,7 @@ export function PlanPrice({
     <p className="flex flex-wrap items-baseline gap-1.5">
       <b className="type-display-md tabular-nums">{value === null ? "Contact us" : usd(value)}</b>
       {value !== null && <span className="text-sm text-muted-foreground">{period}</span>}
-      {note && <em className="basis-full pt-1.5 font-mono text-label tracking-mono not-italic">{note}</em>}
+      {note && <em className="basis-full pt-1.5 font-mono text-[length:var(--text-label)] tracking-mono not-italic">{note}</em>}
     </p>
   )
 }

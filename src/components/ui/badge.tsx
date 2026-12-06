@@ -10,14 +10,14 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "border-foreground bg-primary text-primary-foreground",
-        brand: "border-transparent bg-paint",
+        brand: "border-(--brand-edge) bg-paint",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline:
-          "border-border bg-transparent font-mono text-label leading-none font-normal tracking-mono text-muted-foreground",
+          "border-border bg-transparent font-mono text-[length:var(--text-label)] leading-none font-normal tracking-mono text-muted-foreground",
         success: "border-success bg-transparent text-success",
         warning: "border-warning bg-transparent text-warning-strong",
         destructive: "border-destructive bg-transparent text-destructive",
-        tone: "border-transparent bg-[color-mix(in_srgb,var(--tone,var(--border))_32%,var(--background))] font-mono text-label leading-none font-normal tracking-mono text-foreground before:size-1.5 before:bg-(--tone,var(--border)) before:content-['']",
+        tone: "border-transparent bg-[color-mix(in_srgb,var(--tone,var(--border))_32%,var(--background))] font-mono text-[length:var(--text-label)] leading-none font-normal tracking-mono text-foreground before:size-1.5 before:bg-(--tone,var(--border)) before:content-['']",
       },
     },
     defaultVariants: {

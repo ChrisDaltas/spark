@@ -55,7 +55,7 @@ If a screen needs something missing, add it to the system first (here, in `globa
   repeating-linear-gradient(176deg, rgba(255,255,255,.13) 0 1px, transparent 1px 3px, rgba(0,60,66,.07) 3px 4px, transparent 4px 6px),
   linear-gradient(100deg, #00ECF0 0%, #0BD3D8 38%, #10B4BB 72%, #16A0A8 100%);
 ```
-Always paired with a 1px ink edge (`box-shadow: inset 0 0 0 1px var(--foreground)`) and `#111` text. Utility: `.bg-paint`.
+`#111` text on top. Utility: `.bg-paint`. Buttons and tags pair it with a single 1px ink border (`border-(--brand-edge)`). Small fills go without an edge: the topped-up segment of a meter, the left bar of a callout, the "2 months free" note.
 
 ### File-type tones (chalky; never for status)
 | Token | Hex | Means |
@@ -88,7 +88,7 @@ Usage meter: fill is ink below 80%, `--warning` 80–99%, `--destructive` at 100
 
 | Utility | Paper token | Size / line | Tracking | Use |
 |---|---|---|---|---|
-| `type-display-2xl` | `--text-display-2xl` | 104 / 0.92 (clamps down to 52) | -0.0175em | Page title, ends with a period ("Pricing.") |
+| `type-display-2xl` | `--text-display-2xl` | 104 / 0.92 (fluid: 6.4vw, so 92 on a 1440 page, 104 from 1625 up, never under 52) | -0.0175em | Page title, ends with a period ("Pricing.") |
 | `type-display-xl` | `--text-display-xl` | 64 / 0.96 (clamps to 40) | -0.0175em | Long page titles, small-screen hero |
 | `type-display-lg` | `--text-display-lg` | 56 / 1.0 (clamps to 36) | -0.012em | Section headline |
 | `type-display-md` | `--text-display-md` | 44 / 1.0 | -0.0105em | Prices on the pricing page |
