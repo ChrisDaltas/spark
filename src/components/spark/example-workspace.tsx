@@ -120,7 +120,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
       <aside aria-label="Sources" className="border-b border-foreground lg:border-r lg:border-b-0">
         <div className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
           <div className="border-b px-5 pt-4 pb-5">
-            <Link href="/spark" className="inline-flex items-center gap-1.5 label-mono hover:text-foreground">
+            <Link href="/spark" className="flex w-fit items-center gap-1.5 label-mono hover:text-foreground">
               <ArrowLeft className="size-3" strokeWidth={1.5} /> All examples
             </Link>
             <h1 className="mt-3 type-heading-lg">{example.title}</h1>
@@ -180,7 +180,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                             <button
                               type="button"
                               onClick={() => setActiveFile(f.id)}
-                              className="cursor-pointer hover:[&>span]:border-foreground"
+                              className="flex cursor-pointer hover:[&>span]:border-foreground"
                             >
                               <FileChip kind={f.kind}>
                                 {n + 1} · {f.name.replace(/\.[a-z0-9]+$/i, "")} · {c.at}

@@ -99,7 +99,7 @@ export const examples: Example[] = [
       { id: "memo", kind: "text", name: "IC memo draft.md", meta: "2,900 words" },
     ],
     primary: {
-      q: "Does management's margin guidance match our model?",
+      q: "Does management’s margin guidance match our model?",
       a: [
         "Not quite. On the call the CFO guides to an EBITDA margin of 24 to 25% next year [1]. The model assumes 26.5% from year one [2].",
         "The gap is freight. The 10-K says freight costs are passed through on a two-quarter lag [3], and the model treats them as passed through immediately [4]. Closing that gap takes roughly 150 basis points off year-one margin.",
@@ -154,7 +154,7 @@ export const examples: Example[] = [
       q: "When did they start the robotic arm repair, and what went wrong?",
       a: [
         "Work on the arm starts 2 hours 14 minutes in, about 20 minutes later than the timeline planned [1][2].",
-        "The first attempt stalls on a fastener that won't release. You can see the crew switch tools on the broadcast, and the loop has ground control talking them through a higher torque setting [3][4]. The transcript logs the fastener free at 3:01 [5].",
+        "The first attempt stalls on a fastener that won’t release. You can see the crew switch tools on the broadcast, and the loop has ground control talking them through a higher torque setting [3][4]. The transcript logs the fastener free at 3:01 [5].",
       ],
       cites: [
         { file: "broadcast", at: "02:14:37" },
@@ -206,7 +206,7 @@ export const examples: Example[] = [
     primary: {
       q: "Which takes of scene 14 are cleared for the trailer?",
       a: [
-        "Three of the seven. Takes 2, 4 and 6 are circled in the supervisor's notes and have no music or likeness holds [1][2].",
+        "Three of the seven. Takes 2, 4 and 6 are circled in the supervisor’s notes and have no music or likeness holds [1][2].",
         "Takes 1 and 3 have a radio playing a song that is licensed for the film only, not for marketing [3]. Take 5 and take 7 include a background performer whose release is still unsigned [4]. Scene 14 is the rooftop argument on page 31 [5].",
       ],
       cites: [
@@ -308,7 +308,7 @@ export const examples: Example[] = [
     primary: {
       q: "Where does the professor explain eigenvectors, and which problems practise it?",
       a: [
-        "The main explanation is in lecture 14, starting with the \"directions that don't turn\" picture at 12:30 and the worked 2×2 example at 24:10 [1]. The same example is on slide 41 [2].",
+        "The main explanation is in lecture 14, starting with the \"directions that don’t turn\" picture at 12:30 and the worked 2×2 example at 24:10 [1]. The same example is on slide 41 [2].",
         "Problems 2, 3 and 5 on problem set 6 practise it directly [3]. Your own notes mark problem 5 as the one you got stuck on [4].",
       ],
       cites: [
@@ -320,9 +320,9 @@ export const examples: Example[] = [
     },
     followUps: [
       {
-        q: "Walk me through problem 5 using the lecture's method",
+        q: "Walk me through problem 5 using the lecture’s method",
         a: [
-          "Problem 5 is the lecture's 2×2 example with a repeated eigenvalue. The step you are missing is covered at the start of lecture 15: solve for the eigenvector first, then check whether a second independent one exists [1][2].",
+          "Problem 5 is the lecture’s 2×2 example with a repeated eigenvalue. The step you are missing is covered at the start of lecture 15: solve for the eigenvector first, then check whether a second independent one exists [1][2].",
         ],
         cites: [
           { file: "lec15", at: "04:45" },
@@ -360,7 +360,7 @@ export const examples: Example[] = [
     primary: {
       q: "What do customers say about onboarding, and does the survey agree?",
       a: [
-        "In interviews, the complaint is the first import: 14 of 38 people describe getting stuck connecting their data, often in the same words, \"I didn't know if it was working\" [1][2].",
+        "In interviews, the complaint is the first import: 14 of 38 people describe getting stuck connecting their data, often in the same words, \"I didn’t know if it was working\" [1][2].",
         "The survey agrees on where but not how much. \"Connecting data\" is the lowest-rated step at 2.9 out of 5 [3], yet only 9% of support tickets are about it [4], which suggests people give up instead of asking.",
       ],
       cites: [
@@ -412,7 +412,7 @@ export const examples: Example[] = [
     primary: {
       q: "Which turbines showed gearbox vibration before failing?",
       a: [
-        "Three: T-06, T-14 and T-21. Each crossed the manual's 7.1 mm/s alarm level between 9 and 16 days before its work order was raised [1][2][3].",
+        "Three: T-06, T-14 and T-21. Each crossed the manual’s 7.1 mm/s alarm level between 9 and 16 days before its work order was raised [1][2][3].",
         "T-14 is the clearest case. The drone footage shows oil streaking on the nacelle a week before the failure, and a technician mentions \"a rumble on 14\" in a voice note the same day [4][5].",
       ],
       cites: [

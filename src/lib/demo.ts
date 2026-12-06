@@ -8,7 +8,7 @@ export const FREE_QUESTIONS = 5
 export const PERIOD_DAYS = 31
 export const RESET_LABEL = "Dec 31"
 
-export type DemoPresetId = "anonymous" | "p12" | "p50" | "p80" | "p100" | "topped"
+export type DemoPresetId = "anonymous" | "last" | "p12" | "p50" | "p80" | "p100" | "topped"
 
 export type DemoPreset = {
   id: DemoPresetId
@@ -26,6 +26,7 @@ export type DemoPreset = {
 
 export const demoPresets: DemoPreset[] = [
   { id: "anonymous", label: "Visitor · no account", mode: "anonymous", plan: "free", used: 0, total: FREE_QUESTIONS, added: 0, day: 1 },
+  { id: "last", label: "Visitor · 1 free question left", mode: "anonymous", plan: "free", used: 4, total: FREE_QUESTIONS, added: 0, day: 1 },
   { id: "p12", label: "Personal · 12% used", mode: "member", plan: "personal", used: 60, total: 500, added: 0, day: 5 },
   { id: "p50", label: "Personal · 50% used", mode: "member", plan: "personal", used: 250, total: 500, added: 0, day: 16 },
   { id: "p80", label: "Personal · 80% used", mode: "member", plan: "personal", used: 400, total: 500, added: 0, day: 18 },
