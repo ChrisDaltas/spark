@@ -1,9 +1,20 @@
+import Link from "next/link"
 import { Building2, Check, HardDrive, Landmark, Search, Sprout, User, Users } from "lucide-react"
 import { cn } from "cn"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import type { Plan, PlanId } from "@/lib/plans"
+import {
+  centsPerCredit,
+  usd,
+  yearlyMonthly,
+  yearlySavings,
+  yearlyTotal,
+  type BillingInterval,
+  type Plan,
+  type PlanId,
+  type TopUp,
+} from "@/lib/plans"
 
 const planIcon: Record<PlanId, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   free: Sprout,
@@ -54,17 +65,42 @@ export function PlanName({ plan }: { plan: Plan }) {
   )
 }
 
-export function PlanPrice({ plan, price, note }: { plan: Plan; price?: number | null; note?: string }) {
+export function PlanPrice({
+  plan,
+  price,
+  period = "per month",
+  note,
+}: {
+  plan: Plan
+  price?: number | null
+  period?: string
+  note?: string
+}) {
   const value = price === undefined ? plan.monthly : price
   return (
     <p className="flex flex-wrap items-baseline gap-1.5">
-      <b className="type-display-md tabular-nums">
-        {value === null ? "Contact us" : `$${value}`}
-      </b>
-      {value !== null && <span className="text-sm text-muted-foreground">per month</span>}
+      <b className="type-display-md tabular-nums">{value === null ? "Contact us" : usd(value)}</b>
+      {value !== null && <span className="text-sm text-muted-foreground">{period}</span>}
       {note && <em className="basis-full pt-1.5 font-mono text-label tracking-mono not-italic">{note}</em>}
     </p>
   )
+}
+
+/**
+ * What a plan costs on a billing interval. Yearly shows the amount actually charged
+ * (ten months), with the per-month equivalent and the saving underneath.
+ */
+export function planPricing(plan: Plan, interval: BillingInterval) {
+  const m = plan.monthly
+  if (m === null) return { price: null, period: "per month", note: undefined }
+  if (m === 0) return { price: 0, period: "per month", note: "No card needed" }
+  if (interval === "yearly")
+    return {
+      price: yearlyTotal(m),
+      period: "per year",
+      note: `${usd(yearlyMonthly(m))} / mo · save ${usd(yearlySavings(m))}`,
+    }
+  return { price: m, period: "per month", note: `or ${usd(yearlyTotal(m))} per year · save ${usd(yearlySavings(m))}` }
 }
 
 /**
@@ -73,17 +109,21 @@ export function PlanPrice({ plan, price, note }: { plan: Plan; price?: number | 
  */
 export function PlanCard({
   plan,
-  price,
-  note,
+  interval = "monthly",
+  href,
   current = false,
   className,
 }: {
   plan: Plan
-  price?: number | null
-  note?: string
+  interval?: BillingInterval
+  /** Where the button goes. Carry the plan and interval so sign-up knows the choice. */
+  href?: string
   current?: boolean
   className?: string
 }) {
+  const pricing = planPricing(plan, interval)
+  const variant = current ? "outline" : plan.featured ? "brand" : plan.monthly === null ? "outline" : "default"
+  const label = current ? "Current plan" : plan.cta
   return (
     <Card variant={plan.featured ? "featured" : "default"} className={cn("gap-0 px-6 pt-7 pb-[30px]", className)}>
       {plan.featured && (
@@ -92,18 +132,45 @@ export function PlanCard({
         </Badge>
       )}
       <PlanName plan={plan} />
-      <div className="mt-5 min-h-[88px]">
-        <PlanPrice plan={plan} price={price} note={note} />
+      <p className="mt-2 min-h-[42px] type-body-sm text-muted-foreground">{plan.blurb}</p>
+      <div className="mt-3 min-h-[88px]">
+        <PlanPrice plan={plan} {...pricing} />
       </div>
-      <Button
-        variant={current ? "outline" : plan.featured ? "brand" : plan.monthly === null ? "outline" : "default"}
-        className="mt-2 w-full"
-        disabled={current}
-      >
-        {current ? "Current plan" : plan.cta}
-      </Button>
+      {href && !current ? (
+        <Button asChild variant={variant} className="mt-2 w-full">
+          <Link href={href}>{label}</Link>
+        </Button>
+      ) : (
+        <Button variant={variant} className="mt-2 w-full" disabled={current}>
+          {label}
+        </Button>
+      )}
       <PlanLimits plan={plan} className="mt-[22px] border-t pt-5" />
       <PlanFeatures plan={plan} className="mt-[22px] border-t pt-5" />
+    </Card>
+  )
+}
+
+/**
+ * A one-time credit pack on the pricing page: credits, price and the per-credit rate.
+ * Informational here (packs are bought in the app), so it carries no button.
+ */
+export function CreditPackCard({ pack, className }: { pack: TopUp; className?: string }) {
+  return (
+    <Card className={cn("gap-0 px-6 pt-6 pb-5", className)}>
+      {pack.tag && (
+        <Badge variant="default" className="absolute -top-3 left-[22px]">
+          {pack.tag}
+        </Badge>
+      )}
+      <p className="flex items-baseline gap-2">
+        <b className="type-display-md tabular-nums">{pack.credits.toLocaleString("en-US")}</b>
+        <span className="text-sm text-muted-foreground">credits</span>
+      </p>
+      <p className="mt-5 flex items-baseline justify-between gap-4 border-t pt-4">
+        <span className="type-heading-lg tabular-nums">{usd(pack.price)}</span>
+        <span className="label-mono">{centsPerCredit(pack.price, pack.credits)}¢ per credit</span>
+      </p>
     </Card>
   )
 }

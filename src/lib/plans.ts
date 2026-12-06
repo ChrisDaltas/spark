@@ -6,6 +6,8 @@ export type PlanId = "free" | "personal" | "team" | "business" | "enterprise"
 export type Plan = {
   id: PlanId
   name: string
+  /** One line on who the plan is for (concept copy; not on the live page). */
+  blurb: string
   /** USD per month on monthly billing; null = contact sales. */
   monthly: number | null
   storage: string
@@ -23,6 +25,7 @@ export const plans: Plan[] = [
   {
     id: "free",
     name: "Free",
+    blurb: "Try Graphon on your own files.",
     monthly: 0,
     storage: "100 GB storage",
     credits: 100,
@@ -34,6 +37,7 @@ export const plans: Plan[] = [
   {
     id: "personal",
     name: "Personal",
+    blurb: "For solo work and small projects.",
     monthly: 25,
     storage: "100 GB storage",
     credits: 500,
@@ -45,6 +49,7 @@ export const plans: Plan[] = [
   {
     id: "team",
     name: "Team",
+    blurb: "For a team sharing one workspace.",
     monthly: 100,
     storage: "1 TB storage",
     credits: 25_000,
@@ -56,6 +61,7 @@ export const plans: Plan[] = [
   {
     id: "business",
     name: "Business",
+    blurb: "For companies that run on Graphon every day.",
     monthly: 500,
     storage: "5 TB storage",
     credits: 100_000,
@@ -68,6 +74,7 @@ export const plans: Plan[] = [
   {
     id: "enterprise",
     name: "Enterprise",
+    blurb: "For security reviews, SSO and custom terms.",
     monthly: null,
     storage: "Bring the whole data lake",
     credits: null,
@@ -90,6 +97,30 @@ export const plans: Plan[] = [
 
 export const getPlan = (id: PlanId) => plans.find((p) => p.id === id)!
 
+export type BillingInterval = "monthly" | "yearly"
+
+/** Yearly billing = pay for 10 months. Total charged once a year. */
+export const yearlyTotal = (monthly: number) => monthly * (12 - YEARLY_MONTHS_FREE)
+
+/** What yearly billing saves over twelve monthly payments. */
+export const yearlySavings = (monthly: number) => monthly * YEARLY_MONTHS_FREE
+
 /** Yearly billing = pay for 10 months. Returns the effective monthly price. */
 export const yearlyMonthly = (monthly: number) =>
   Math.round(((monthly * (12 - YEARLY_MONTHS_FREE)) / 12) * 100) / 100
+
+// One-time credit packs. PROPOSED: Graphon has no top-ups today, and these prices are placeholders.
+// Sized for the Free and Personal gap (Personal is 500 credits; Team jumps to 25,000).
+export type TopUp = { id: string; credits: number; price: number; tag?: string }
+
+export const topUps: TopUp[] = [
+  { id: "pack-250", credits: 250, price: 15 },
+  { id: "pack-500", credits: 500, price: 25 },
+  { id: "pack-1000", credits: 1000, price: 45, tag: "Best rate" },
+]
+
+/** Cents per credit, one decimal. */
+export const centsPerCredit = (price: number, credits: number) => ((price / credits) * 100).toFixed(1)
+
+export const usd = (n: number) =>
+  `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`

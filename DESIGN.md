@@ -146,15 +146,18 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | **Tag / badge** | 12/500 sans, px10 py4, square. `brand`: cyan paint + ink edge ("Most popular"). `default`: ink fill. `secondary`: muted fill. `outline`: 1px `--border`, DM Mono 11 muted. `success` / `warning` / `destructive`: 1px status border, status text (warning text uses `--warning-strong`). `tone`: no border, tone color at 32% on paper, DM Mono 11 ink, 6px tone square. |
 | **Input / select / textarea** | h40, px12, 15px sans, paper bg, 1px `--input`, square. Focus: border ink, no glow. Error: border `--destructive` + `type-caption` message in `--destructive`. Field label above: `label-mono`. Inline option labels (beside a switch, checkbox or radio) are sans `type-body-sm` in ink, not mono. |
 | **Card** | `--card` bg, 1px `--border`, padding 24–28. Title `type-heading-md` (sans). `featured`: 1.5px ink + hard shadow. `dashed`: transparent bg, 1px dashed muted. |
-| **Plan card** | Marketing component. Card + name (icon 20 + `type-display-xs`) + price (`type-display-md` + "per month" 14 muted) + full-width button + limits list (15/500, 16px line icons) + features list (15/400, check in `--brand-strong`). Lists separated by 1px `--border` with 20px padding. |
+| **Plan card** | Marketing component. Card + name (icon 20 + `type-display-xs`) + one-line blurb (`type-body-sm` muted) + price (`type-display-md` + period 14 muted + a mono note) + full-width button + limits list (15/500, 16px line icons) + features list (15/400, check in `--brand-strong`). Lists separated by 1px `--border` with 20px padding. Monthly: "$25 per month", note "or $250 per year · save $50". Yearly: the amount charged, "$250 per year", note "$20.83 / mo · save $50". Free: note "No card needed". The button links to sign-up with the plan and interval in the URL. On the pricing page the four self-serve plans are cards in one row (Free first) and Enterprise is a full-width strip below. |
+| **Credit pack card** | Marketing component. Card + credits (`type-display-md` + "credits" 14 muted) + 1px `--border` rule + price (`type-heading-lg`) with the per-credit rate right-aligned in `label-mono`. Optional ink tag on the top edge ("Best rate"). No button on the pricing page: packs are bought in the app. |
 | **Meter** **(derived)** | Track h8 `--muted`, fill square. Label row above: mono key left, "480 / 500" tabular right. Ticks at 50 / 80 optional. |
 | **Alert / banner** **(derived)** | Paper bg, 1px ink border, 4px left bar in status color (cyan paint for promo). Title `type-heading-sm`, body `type-body-sm` muted, one primary action + optional text link. 50% uses `info` (pen) and is dismissible; 80% (`warning`) and 100% (`destructive`) persist. The 100% banner may carry the view's one brand button. |
 | **Table** | Header DM Mono 11 uppercase 0.08em, 1px ink bottom rule. Rows 1px `--border`, 12×14 padding, numbers tabular and right-aligned. |
 | **Menu / popover / dialog** | Paper bg, 1px ink border, a 6px stripe on top (cyan paint between two 1px ink lines, as on the site's nav menus), `--shadow-float`. Item hover: `--accent` fill. Dialog: max-width 512, padding 28, title `type-heading-lg`. |
+| **Accordion** | 1px ink rule on top of the list, 1px `--border` under each item. Trigger: `type-heading-md`, 20px vertical padding, underline on hover, a 16px plus on the right that turns 45° into a cross when open. Content: `type-body` muted, max-width 640, 24px bottom padding. One item open at a time. |
 | **Tabs** | Underline style: 14/500, 2px ink underline on the active tab, 1px `--border` baseline. |
 | **Switch / checkbox / radio** | Switch and checkbox are square; radio stays round. 1px ink border, checked = ink fill with paper mark. Switch track h20 w36, thumb 14 square. |
 | **Citation chip** | Mono 11, 1px `--border`, 8px tone square by file type, e.g. `▪ video 01:42:10`. |
 | **Nav** | h60, sticky, paper (blurred paper once scrolled). Logo lockup 32px high. Links 14/400. Right side: outline "Try now" + ink "Book a demo". |
+| **Marketing section** | 1px ink rule on top, 32px above the content and 96px below. A 240px label column (`label-mono`, numbered "02 · Top-ups", optional outline tag such as "Proposed") and a content column that opens with a `type-display-lg` headline. `wide` stacks the label above for full-width content (plan cards). |
 | **Footer** | DM Mono 13 links in 4 columns, uppercase mono keys at 60% opacity, closing line "nothing here is ever lost (except our keys)". Concept builds add: "Concept by Chris Daltas. Not an official Graphon page." |
 
 ## 6. Language
@@ -169,8 +172,10 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | Tokens, utilities (`bg-paint`, `label-mono`, `key-mono`, `wrap`, `paint-top`) | `src/app/globals.css` |
 | Fonts | `src/app/layout.tsx` (next/font: Fraunces with SOFT/WONK/opsz axes, Instrument Sans, DM Mono) |
 | shadcn primitives, restyled | `src/components/ui/*` |
-| Added primitives | `ui/segmented.tsx` (Monthly/Yearly), `ui/meter.tsx` (usage), `ui/file-chip.tsx` (citations) |
-| Plan card + parts | `src/components/plan-card.tsx`, data in `src/lib/plans.ts` |
+| Added primitives | `ui/segmented.tsx` (Monthly/Yearly), `ui/meter.tsx` (usage), `ui/file-chip.tsx` (citations), `ui/accordion.tsx` (FAQ) |
+| Plan card + parts | `src/components/plan-card.tsx`, data (plans, yearly maths, top-up packs) in `src/lib/plans.ts` |
+| Marketing nav, footer, section | `src/components/site/site-nav.tsx`, `site-footer.tsx`, `site-section.tsx` |
+| Pricing page | `src/app/pricing/page.tsx`, plans block in `src/components/pricing/plans-section.tsx` |
 | Logo | `src/components/brand/logo.tsx` |
 | Living reference | `src/app/design-system/page.tsx` → `/design-system` |
 

@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, CircleAlert, Info, TriangleAlert } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
-import { PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
+import { CreditPackCard, PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -27,7 +28,7 @@ import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
-import { getPlan, plans } from "@/lib/plans"
+import { getPlan, plans, topUps } from "@/lib/plans"
 
 export const metadata: Metadata = { title: "Design system" }
 
@@ -488,6 +489,24 @@ export default function DesignSystemPage() {
             </TabsContent>
           </Tabs>
         </Group>
+        <Group title="Accordion" className="max-w-[760px]">
+          <Accordion type="single" collapsible defaultValue="a">
+            <AccordionItem value="a">
+              <AccordionTrigger>What is a credit?</AccordionTrigger>
+              <AccordionContent>
+                One credit is one query: a search, an answer or a research run. Uploading, storing and browsing your
+                files doesn&apos;t use credits.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="b">
+              <AccordionTrigger>Do unused credits roll over?</AccordionTrigger>
+              <AccordionContent>
+                Monthly credits reset on your billing date and don&apos;t roll over. Top-up credits do carry over, for 12
+                months.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Group>
       </Section>
 
       <Section wide id="plans" label="07 · Plans" title="Plan cards." note="Rebuilt from graphon.ai/pricing with the same structure, in components.">
@@ -509,6 +528,11 @@ export default function DesignSystemPage() {
             {free.cta}
           </Button>
         </Card>
+        <Group title="Credit packs (proposed)" className="grid gap-4 sm:grid-cols-3">
+          {topUps.map((pack) => (
+            <CreditPackCard key={pack.id} pack={pack} />
+          ))}
+        </Group>
       </Section>
 
       <Section id="usage" label="08 · Usage" title="Meters." note="Ink until 80%, mustard from 80%, red at the limit. Cyan is credit you just added.">
