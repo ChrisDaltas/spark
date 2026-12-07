@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 import { FileChip, type FileKind } from "@/components/ui/file-chip"
+import { MOSAIC_COLS, mosaicCells } from "@/lib/mosaic"
 import type { Example } from "@/lib/spark-examples"
 
 const kinds: FileKind[] = ["video", "audio", "pdf", "text", "data"]
@@ -13,43 +14,13 @@ const toneVar: Record<FileKind, string> = {
   data: "var(--tone-data)",
 }
 
-const COLS = 16
-const ROWS = 5
-
-/** Deterministic shuffle, so a dataset always draws the same picture. */
-function seeded(seed: string) {
-  let h = 2166136261
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619)
-  return () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507)
-    h = Math.imul(h ^ (h >>> 13), 3266489909)
-    return ((h ^= h >>> 16) >>> 0) / 4294967296
-  }
-}
-
-/**
- * A dataset drawn as its file mix: one square per share of the files, in the file-type tones.
- * Stands in for a thumbnail without borrowing anyone's imagery.
- */
 export function FileMosaic({ mix, seed, className }: { mix: Example["mix"]; seed: string; className?: string }) {
-  const total = kinds.reduce((n, k) => n + (mix[k] ?? 0), 0) || 1
-  const cells: FileKind[] = []
-  for (const k of kinds) {
-    const n = Math.round(((mix[k] ?? 0) / total) * COLS * ROWS)
-    for (let i = 0; i < n; i++) cells.push(k)
-  }
-  while (cells.length < COLS * ROWS) cells.push(cells[cells.length - 1] ?? "text")
-  cells.length = COLS * ROWS
-  const rand = seeded(seed)
-  for (let i = cells.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1))
-    ;[cells[i], cells[j]] = [cells[j], cells[i]]
-  }
+  const cells = mosaicCells(mix, seed)
   return (
     <div
       aria-hidden
       className={cn("grid gap-px bg-background", className)}
-      style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}
+      style={{ gridTemplateColumns: `repeat(${MOSAIC_COLS}, minmax(0, 1fr))` }}
     >
       {cells.map((k, i) => (
         <i key={i} className="aspect-square" style={{ background: toneVar[k] }} />
@@ -86,10 +57,15 @@ export function ExampleCard({ example, className }: { example: Example; classNam
         <div className="mt-auto pt-4">
         <p className="flex items-center justify-between gap-3 border-t pt-3">
           <span className="label-mono">
-            {example.fileCount} files · {example.opens.toLocaleString("en-US")} opens
+            <span className="text-foreground">Made with {example.credits} credits</span> · {example.fileCount} files
           </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-            Open <ArrowRight className="size-3.5" strokeWidth={1.5} />
+          <span className="grid justify-items-end">
+            <span className="label-mono [grid-area:1/1] group-hover:opacity-0 group-focus-visible:opacity-0">
+              {example.opens.toLocaleString("en-US")} opens
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium opacity-0 [grid-area:1/1] group-hover:opacity-100 group-focus-visible:opacity-100">
+              Open <ArrowRight className="size-3.5" strokeWidth={1.5} />
+            </span>
           </span>
         </p>
         </div>

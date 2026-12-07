@@ -18,6 +18,11 @@ export type Example = {
   /** Who shared it. "Graphon" for the house examples. */
   by: string
   opens: number
+  /**
+   * Credits the author spent making it: indexing questions, answers and research runs
+   * (1 credit = 1 question). Shown on cards and in emails as a point of reference.
+   */
+  credits: number
   fileCount: number
   size: string
   /** Files by type across the whole dataset; drives the chips and the mosaic. */
@@ -35,6 +40,7 @@ export const examples: Example[] = [
     category: "Operations",
     by: "Graphon",
     opens: 4210,
+    credits: 42,
     fileCount: 38,
     size: "6.4 GB",
     mix: { video: 9, pdf: 14, data: 12, text: 3 },
@@ -88,6 +94,7 @@ export const examples: Example[] = [
     category: "Finance",
     by: "Graphon",
     opens: 3865,
+    credits: 118,
     fileCount: 64,
     size: "2.1 GB",
     mix: { audio: 8, pdf: 31, data: 22, text: 3 },
@@ -140,6 +147,7 @@ export const examples: Example[] = [
     category: "Research",
     by: "Graphon",
     opens: 9120,
+    credits: 64,
     fileCount: 17,
     size: "31 GB",
     mix: { video: 6, audio: 4, pdf: 5, data: 2 },
@@ -193,6 +201,7 @@ export const examples: Example[] = [
     category: "Media",
     by: "Graphon",
     opens: 2740,
+    credits: 236,
     fileCount: 412,
     size: "88 GB",
     mix: { video: 30, pdf: 4, data: 5, audio: 6 },
@@ -243,6 +252,7 @@ export const examples: Example[] = [
     category: "Sports",
     by: "Graphon",
     opens: 3380,
+    credits: 95,
     fileCount: 96,
     size: "54 GB",
     mix: { video: 24, data: 9, pdf: 4, text: 3 },
@@ -295,6 +305,7 @@ export const examples: Example[] = [
     category: "Learning",
     by: "@priya.k",
     opens: 1960,
+    credits: 57,
     fileCount: 71,
     size: "22 GB",
     mix: { video: 26, pdf: 30, text: 12, data: 3 },
@@ -347,6 +358,7 @@ export const examples: Example[] = [
     category: "Research",
     by: "@tomas.ux",
     opens: 2215,
+    credits: 140,
     fileCount: 58,
     size: "11 GB",
     mix: { audio: 24, video: 14, data: 6, text: 14 },
@@ -399,6 +411,7 @@ export const examples: Example[] = [
     category: "Operations",
     by: "@northfield.ops",
     opens: 1430,
+    credits: 182,
     fileCount: 203,
     size: "47 GB",
     mix: { video: 18, data: 40, pdf: 12, audio: 4 },
@@ -452,6 +465,7 @@ export const examples: Example[] = [
     category: "Media",
     by: "@lowfreq",
     opens: 1875,
+    credits: 210,
     fileCount: 318,
     size: "19 GB",
     mix: { audio: 44, text: 14, data: 4, pdf: 2 },
