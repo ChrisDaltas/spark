@@ -34,5 +34,5 @@ export const ef = {
   sans: "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
   mono: "'DM Mono', SFMono-Regular, Menlo, Consolas, monospace",
   display: "Fraunces, Georgia, 'Times New Roman', serif",
-  href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap",
+  href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Sans:wght@400;500;600&display=swap",
 } as const

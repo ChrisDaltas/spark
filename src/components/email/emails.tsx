@@ -258,7 +258,7 @@ const topUpReceipt: Email = (() => {
     render: (base) => (
       <EmailDoc title={subject} preheader={`$15.00 paid. ${left} credits ready to use.`}>
         <Header base={base} tag="Spark · Receipt" />
-        <Thanks name="Maya" />
+        <Thanks verb="using" name="Maya" />
         <Usage
           label="This month · Personal"
           used={p.used}
@@ -316,7 +316,7 @@ const upgradeReceipt: Email = (() => {
     render: (base) => (
       <EmailDoc title={subject} preheader={`${fmt(team.credits ?? 0)} credits a month, starting today.`}>
         <Header base={base} tag="Spark · Receipt" />
-        <Thanks name="Maya" />
+        <Thanks verb="using" name="Maya" />
         <Usage
           label="This month · Team"
           used={0}
@@ -389,7 +389,7 @@ const teamAdmin80: Email = (() => {
     render: (base) => (
       <EmailDoc title={subject} preheader={`${fmt(left)} credits left. ${pace}`}>
         <Header base={base} tag="Spark · Team plan · admin" />
-        <Thanks name="Maya" />
+        <Thanks verb="using" name="Maya" />
         <Usage label={`${TEAM.name} · Team`} used={used} total={TEAM.total} reset={`Resets ${RESET_LABEL}`} note={pace} />
         <Row bottom={32}>
           <Headline kicker="80% used · Dec 18">Your team has {fmt(left)} credits left.</Headline>
@@ -414,7 +414,7 @@ const teamAdmin80: Email = (() => {
         <Community examples={examples} hrefFor={(e) => `${base}/spark/${e.slug}`} reference={reference(left, examples)} title="What other teams are making" />
         <Feedback href={`${base}/spark/feedback?from=team-admin-80`} />
         <Footer
-          why={`Sent to ${TEAM.name}'s two admins, Maya Ortiz and Jonah Weiss.`}
+          why={`Sent to the two admins of ${TEAM.name}, Maya Ortiz and Jonah Weiss.`}
           manage={[
             { label: "Who gets usage emails", href: `${base}/spark` },
             { label: "Usage by member", href: `${base}/spark` },
@@ -440,7 +440,7 @@ const teamMemberOut: Email = (() => {
     render: (base) => (
       <EmailDoc title={subject} preheader="Your admins know. Your files and past answers are safe.">
         <Header base={base} tag={`Spark · ${TEAM.name}`} />
-        <Thanks name="Sam" />
+        <Thanks verb="using" name="Sam" />
         <Usage label={`${TEAM.name} · Team`} used={TEAM.total} total={TEAM.total} reset={`Resets ${RESET_LABEL}`} note={`New questions return on ${RESET_LABEL}, or as soon as an admin adds credits.`} />
         <Row bottom={32}>
           <Headline kicker="Out of credits · Dec 21">Your team is out of credits.</Headline>

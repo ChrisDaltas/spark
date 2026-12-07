@@ -127,7 +127,7 @@ const emailDecisions = [
     why: "The early ones are about what to try next, not about money; by 80% the same email carries the top-up. Nobody hears about credits for the first time when they hit zero.",
   },
   {
-    change: "Every email opens with \"thanks for trying Spark by Graphon\", then shows credits used and left, in numbers and a bar.",
+    change: "Every email opens with \"thanks for trying Spark by Graphon\" (\"using\" in receipts and Team emails, so paying customers aren't thanked for a trial), then shows credits used and left, in numbers and a bar.",
     why: "The answer to \"where am I?\" comes first, in the same colours as the credit bar in the app.",
   },
   {

@@ -26,7 +26,8 @@ const css = `
   @media (max-width: 520px) {
     .px { padding-left: 20px !important; padding-right: 20px !important; }
     .h1 { font-size: 28px !important; line-height: 30px !important; }
-    .col { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+    .col { display: block !important; width: 100% !important; height: auto !important; padding: 0 0 12px 0 !important; }
+    .col:last-child { padding-bottom: 0 !important; }
     .stat { font-size: 28px !important; }
     .stack-left { display: block !important; text-align: left !important; padding: 10px 0 0 0 !important; }
   }
@@ -125,12 +126,15 @@ export function P({ children, size = 16, muted = false, top = 12 }: Children & {
   return <p style={{ ...text(size, muted ? et.muted : et.ink), marginTop: top }}>{children}</p>
 }
 
-/** Every email opens with this line, before anything else. */
-export function Thanks({ name }: { name: string }) {
+/**
+ * Every email opens with this line, before anything else.
+ * "trying" while someone is on the free credits; "using" once they've paid (receipts, Team).
+ */
+export function Thanks({ name, verb = "trying" }: { name: string; verb?: "trying" | "using" }) {
   return (
     <Row top={4} bottom={20}>
       <p style={{ ...text(16), margin: 0 }}>
-        Hi {name}, thanks for trying <strong style={{ fontWeight: 600 }}>Spark by Graphon</strong>.
+        Hi {name}, thanks for {verb} <strong style={{ fontWeight: 600 }}>Spark by Graphon</strong>.
       </p>
     </Row>
   )
@@ -143,7 +147,7 @@ export function Headline({ children, kicker }: Children & { kicker?: string }) {
       {kicker && <Key>{kicker}</Key>}
       <h1
         className="h1"
-        style={{ margin: kicker ? "8px 0 0" : 0, fontFamily: ef.display, fontWeight: 400, fontSize: 34, lineHeight: "36px", letterSpacing: "-0.01em", color: et.ink }}
+        style={{ margin: kicker ? "8px 0 0" : 0, fontFamily: ef.display, fontWeight: 400, fontVariationSettings: '"SOFT" 100, "WONK" 1, "opsz" 144', fontSize: 34, lineHeight: "36px", letterSpacing: "-0.01em", color: et.ink }}
       >
         {children}
       </h1>
@@ -225,7 +229,7 @@ export function Usage({
                 </td>
               </tr>
             </T>
-            <p style={{ margin: "2px 0 12px", fontFamily: ef.mono, fontSize: 12, color: et.muted }}>
+            <p style={{ margin: "2px 0 12px", fontFamily: ef.mono, fontSize: 11, color: et.muted }}>
               {fmt(used)} of {fmt(total)} {unit}
               {added > 0 ? ` · includes ${fmt(added)} top-up` : ""}
             </p>
@@ -387,8 +391,8 @@ function ExampleCard({ example, href }: { example: Example; href: string }) {
   const rows = 4
   const cells = mosaicCells(example.mix, example.slug, cols, rows)
   return (
-    <a href={href} target="_blank" rel="noreferrer" style={{ textDecoration: "none", color: et.ink, display: "block" }}>
-      <T style={{ border: `1px solid ${et.rule}`, background: et.card }}>
+    <a href={href} target="_blank" rel="noreferrer" style={{ textDecoration: "none", color: et.ink, display: "block", height: "100%" }}>
+      <T style={{ height: "100%", border: `1px solid ${et.rule}`, background: et.card }}>
         <tr>
           <td style={{ padding: 0, borderBottom: `1px solid ${et.rule}` }}>
             <T>
@@ -405,7 +409,7 @@ function ExampleCard({ example, href }: { example: Example; href: string }) {
           </td>
         </tr>
         <tr>
-          <td style={{ padding: "12px 14px 0" }}>
+          <td style={{ height: "100%", padding: "12px 14px 0", verticalAlign: "top" }}>
             <Key>{example.category}</Key>
             <p style={{ margin: "6px 0 0", fontFamily: ef.sans, fontSize: 16, fontWeight: 600, lineHeight: "21px", color: et.ink }}>{example.title}</p>
             <p style={{ ...text(13, et.muted), marginTop: 4 }}>“{example.primary.q}”</p>
@@ -430,12 +434,12 @@ function ExampleCard({ example, href }: { example: Example; href: string }) {
 export function Community({ examples, hrefFor, reference, title = "From the community" }: { examples: Example[]; hrefFor: (e: Example) => string; reference: React.ReactNode; title?: string }) {
   return (
     <Row top={28} bottom={28} rule>
-      <p style={{ margin: 0, fontFamily: ef.sans, fontSize: 20, fontWeight: 600, lineHeight: "26px", letterSpacing: "-0.01em", color: et.ink }}>{title}</p>
+      <p style={{ margin: 0, fontFamily: ef.sans, fontSize: 19, fontWeight: 600, lineHeight: "25px", letterSpacing: "-0.01em", color: et.ink }}>{title}</p>
       <p style={{ ...text(14, et.muted), marginTop: 4 }}>{reference}</p>
       <T style={{ marginTop: 16 }}>
         <tr>
           {examples.slice(0, 3).map((e, i) => (
-            <td key={e.slug} className="col" width="33%" style={{ verticalAlign: "top", padding: i === 0 ? "0 8px 0 0" : i === 2 ? "0 0 0 8px" : "0 4px" }}>
+            <td key={e.slug} className="col" width="33%" style={{ height: 1, verticalAlign: "top", padding: i === 0 ? "0 8px 0 0" : i === 2 ? "0 0 0 8px" : "0 4px" }}>
               <ExampleCard example={e} href={hrefFor(e)} />
             </td>
           ))}
@@ -470,8 +474,8 @@ export function Feedback({ href }: { href: string }) {
 export function Footer({ why, manage }: { why: React.ReactNode; manage: { label: string; href: string }[] }) {
   return (
     <Row top={20} bottom={24} rule>
-      <p style={{ margin: 0, fontFamily: ef.mono, fontSize: 12, lineHeight: "19px", color: et.muted }}>{why}</p>
-      <p style={{ margin: "8px 0 0", fontFamily: ef.mono, fontSize: 12, lineHeight: "19px" }}>
+      <p style={{ margin: 0, fontFamily: ef.mono, fontSize: 11, lineHeight: "18px", color: et.muted }}>{why}</p>
+      <p style={{ margin: "8px 0 0", fontFamily: ef.mono, fontSize: 11, lineHeight: "18px" }}>
         {manage.map((m, i) => (
           <React.Fragment key={m.label}>
             {i > 0 && <span style={{ color: et.muted }}> · </span>}
@@ -481,7 +485,7 @@ export function Footer({ why, manage }: { why: React.ReactNode; manage: { label:
           </React.Fragment>
         ))}
       </p>
-      <p style={{ margin: "16px 0 0", fontFamily: ef.mono, fontSize: 12, lineHeight: "19px", color: et.muted }}>
+      <p style={{ margin: "16px 0 0", fontFamily: ef.mono, fontSize: 11, lineHeight: "18px", color: et.muted }}>
         Graphon Labs, San Francisco · nothing here is ever lost (except our keys).
         <br />
         Concept for Graphon&apos;s review. Not an official email.

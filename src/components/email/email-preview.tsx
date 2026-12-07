@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 const groups: EmailGroup[] = ["Usage, every 20%", "Receipts", "Team"]
 
 const rules = [
-  "Opens with “thanks for trying Spark by Graphon”.",
+  "Opens with “thanks for trying Spark by Graphon” (“using” once they pay).",
   "Shows credits used and left at the top, as numbers and a bar.",
   "One button to go try something (or, from 80%, to top up), plus at most one text link.",
   "Three community examples, each with what it cost to make, and one line that puts the reader's balance next to those costs.",
