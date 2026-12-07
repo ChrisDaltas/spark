@@ -8,7 +8,7 @@ export const FREE_QUESTIONS = 5
 export const PERIOD_DAYS = 31
 export const RESET_LABEL = "Dec 31"
 
-export type DemoPresetId = "anonymous" | "last" | "p12" | "p50" | "p80" | "p100" | "topped" | "heavy"
+export type DemoPresetId = "anonymous" | "last" | "p20" | "p40" | "p50" | "p60" | "p80" | "p100" | "topped" | "heavy"
 
 export type DemoPreset = {
   id: DemoPresetId
@@ -27,8 +27,10 @@ export type DemoPreset = {
 export const demoPresets: DemoPreset[] = [
   { id: "anonymous", label: "Visitor · no account", mode: "anonymous", plan: "free", used: 0, total: FREE_QUESTIONS, added: 0, day: 1 },
   { id: "last", label: "Visitor · 1 free question left", mode: "anonymous", plan: "free", used: 4, total: FREE_QUESTIONS, added: 0, day: 1 },
-  { id: "p12", label: "Personal · 12% used", mode: "member", plan: "personal", used: 60, total: 500, added: 0, day: 5 },
+  { id: "p20", label: "Personal · 20% used", mode: "member", plan: "personal", used: 100, total: 500, added: 0, day: 7 },
+  { id: "p40", label: "Personal · 40% used", mode: "member", plan: "personal", used: 200, total: 500, added: 0, day: 13 },
   { id: "p50", label: "Personal · 50% used", mode: "member", plan: "personal", used: 250, total: 500, added: 0, day: 16 },
+  { id: "p60", label: "Personal · 60% used", mode: "member", plan: "personal", used: 300, total: 500, added: 0, day: 15 },
   { id: "p80", label: "Personal · 80% used", mode: "member", plan: "personal", used: 400, total: 500, added: 0, day: 18 },
   { id: "p100", label: "Personal · out of credits", mode: "member", plan: "personal", used: 500, total: 500, added: 0, day: 22 },
   { id: "topped", label: "Personal · topped up 250", mode: "member", plan: "personal", used: 500, total: 750, added: 250, day: 22 },
@@ -36,17 +38,26 @@ export const demoPresets: DemoPreset[] = [
 ]
 
 export const getPreset = (id: DemoPresetId) => demoPresets.find((p) => p.id === id)!
+export const isPresetId = (id: string | null): id is DemoPresetId => demoPresets.some((p) => p.id === id)
+
+/** The day of the period credits run out at the current pace, or null if they last. */
+export function runOutDay(used: number, total: number, day: number): number | null {
+  const remaining = total - used
+  if (remaining <= 0) return day
+  if (used === 0) return null
+  const runOut = day + remaining / (used / day)
+  if (runOut >= PERIOD_DAYS) return null
+  return Math.max(day + 1, Math.floor(runOut))
+}
 
 /** One sentence on where the current pace leads. */
 export function projection(used: number, total: number, day: number): string {
   const remaining = total - used
   if (remaining <= 0) return `Out of credits until ${RESET_LABEL}.`
   if (used === 0) return `Resets ${RESET_LABEL}.`
-  const pace = used / day
-  const runOut = day + remaining / pace
-  if (runOut >= PERIOD_DAYS) return `On pace to last until your credits reset on ${RESET_LABEL}.`
+  const runDay = runOutDay(used, total, day)
+  if (runDay === null) return `On pace to last until your credits reset on ${RESET_LABEL}.`
   // Count days to the same date we name, so "Dec 22" on Dec 18 reads "4 days", not 5.
-  const runDay = Math.max(day + 1, Math.floor(runOut))
   const daysLeft = runDay - day
   return `At this pace you'll run out around Dec ${runDay}, in about ${daysLeft} ${daysLeft === 1 ? "day" : "days"}.`
 }

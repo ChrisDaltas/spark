@@ -121,6 +121,71 @@ const sparkDecisions = [
 
 const mobbin = (kind: "sites/sections" | "screens" | "flows", id: string) => `https://mobbin.com/${kind}/${id}`
 
+const emailDecisions = [
+  {
+    change: "A usage email at every 20%: 20, 40, 60, 80 and 100%.",
+    why: "The early ones are about what to try next, not about money; by 80% the same email carries the top-up. Nobody hears about credits for the first time when they hit zero.",
+  },
+  {
+    change: "Every email opens with \"thanks for trying Spark by Graphon\", then shows credits used and left, in numbers and a bar.",
+    why: "The answer to \"where am I?\" comes first, in the same colours as the credit bar in the app.",
+  },
+  {
+    change: "Every email has one thing to try and three community examples, each showing what it cost to make.",
+    why: "\"100 credits left\" means little on its own. \"Bakery Line was made with 42\" turns the number into something you can picture, and each card is a reason to come back.",
+  },
+  {
+    change: "Every email ends with a feedback line: reply, or one click to a two-question form.",
+    why: "Spark is also market discovery. Asking at every touch is how the team learns what people use it for.",
+  },
+  {
+    change: "Links open the app in the state the email describes, with the dialog open when it's about credits.",
+    why: "\"Top up · $15\" in an email should land on the $15 top-up, not on a home page.",
+  },
+  {
+    change: "On a team, admins get usage emails; a member is only emailed when they are stopped, and told the admins know.",
+    why: "Members can't buy credits, so warning them is noise. The 80% admin email shows who used what, so the decision has context.",
+  },
+  {
+    change: "Community example cards in the app now show \"Made with N credits\" too.",
+    why: "The email and the app use the same point of reference.",
+  },
+]
+
+const emailReferences = [
+  {
+    name: "Intercom · alerts and limits",
+    href: mobbin("screens", "9aeff485-05f3-42e2-851e-f02b7ed549d3"),
+    took: "Billing contacts are emailed at 50, 80 and 100%. Thresholds as a short list, not a slider.",
+  },
+  {
+    name: "OpenAI Platform · budget alerts",
+    href: mobbin("screens", "d3edd9c6-7339-42b0-8e1e-368bee4b43b0"),
+    took: "Alerts go to owners by default, with extra addresses added by hand.",
+  },
+  {
+    name: "ElevenLabs · workspace notifications",
+    href: mobbin("screens", "2820a39c-9241-4fd7-863b-ef008fec5f39"),
+    took: "Usage emails go to admins only, per kind of usage.",
+  },
+  {
+    name: "Midday · invoice email",
+    href: mobbin("screens", "78f098ad-a73b-4383-8130-bb2a88aebc35"),
+    took: "Receipt: the amount large, one button, a line saying you can just reply.",
+  },
+  {
+    name: "Churnkey · payment email preview",
+    href: mobbin("screens", "e9a3c357-1097-49cf-8b5b-89b5e2ac1a06"),
+    took: "Inbox view and message view side by side, the way /emails previews subject and preheader.",
+  },
+  {
+    name: "Obvious · team activity",
+    href: mobbin("screens", "80d9fa7d-5ed7-44e8-b1b3-2756cbc330a8"),
+    took: "Usage per person as a bar and a count, for the admin email.",
+  },
+]
+
+
 const references = [
   {
     name: "Zaro · top-up section",
@@ -280,6 +345,9 @@ const questions = [
   "Usage data for the credit panel: is there an endpoint for credits used by type and recent queries? The docs show none, and question text is not stored.",
   "Upgrading mid-period: this concept starts the new plan today and credits the unused days of the old one (simple day proration). How is Stripe set up to prorate?",
   "Auto top-up needs a saved card for self-serve workspaces. Is there one, and what monthly cap should be the default?",
+  "Emails: five usage emails a month (every 20%) may be a lot for a heavy user. Should 20, 40 and 60% be off by default for anyone who has had them once, and is there an email service and a sending domain (spark@graphon.ai is a placeholder)?",
+  "At 0 credits the out-of-credits email promises that files, past answers, uploads and community examples still work. Confirm that's what the API does (it hard-stops at 200% today).",
+  "\"Made with N credits\" needs per-dataset usage counts for community examples, and an author's OK to show them. Is that data kept?",
   "Usage banners: should the 50% / 80% / 100% thresholds be the same for every plan, and can a workspace change them (as OpenAI and Intercom let you)? The same thresholds would drive the emails.",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
@@ -292,6 +360,7 @@ const buildLog = [
   { date: "Dec 6", what: "Built Spark: a no-sign-up home with nine community examples, a cited chat space for each, and the credit bar with its side panel in five account states." },
   { date: "Dec 7", what: "Built Get more credits: top up or upgrade from inside the app, with a recommendation worked out from usage, a checkout placeholder and a receipt. Reviewed six top-up and upgrade flows on Mobbin first." },
   { date: "Dec 7", what: "Added the usage banner at 50, 80 and 100%, each opening Get more credits with the recommended option. Reviewed five usage-limit screens on Mobbin first." },
+  { date: "Dec 7", what: "Built nine emails from one set of parts (usage at every 20%, receipts, team admin and member), each with thanks, used and left, something to try, costed community examples and a feedback line. Previews at /emails; raw HTML per email. Added \"Made with N credits\" to the example cards." },
 ]
 
 export default function NotesPage() {
@@ -348,7 +417,7 @@ export default function NotesPage() {
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             The same funnel from both ends: Spark gets people to a first answer without an account, and the credit bar
             makes sure nobody is surprised later. A switch in the bottom-left corner of Spark flips between a visitor
-            and a Personal workspace at 12%, 50%, 80%, out of credits, topped up, and heavy use (where Team is the better
+            and a Personal workspace at 20%, 40%, 50%, 60%, 80%, out of credits, topped up, and heavy use (where Team is the better
             deal). Top up or upgrade from the credit panel to walk through Get more credits.{" "}
             <Link href="/spark" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
               Open /spark
@@ -363,6 +432,30 @@ export default function NotesPage() {
             </TableHeader>
             <TableBody>
               {sparkDecisions.map((r) => (
+                <TableRow key={r.change} className="hover:bg-transparent">
+                  <TableCell className="align-top whitespace-normal">{r.change}</TableCell>
+                  <TableCell className="align-top whitespace-normal text-muted-foreground">{r.why}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <h2 className="mt-14 type-heading-lg">Emails</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            Nine emails built from one set of parts: usage at every 20%, two receipts, and a Team admin and member pair. Each
+            is real HTML (tables, inline styles) that a sending service could take as it is.{" "}
+            <Link href="/emails" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+              Open /emails
+            </Link>
+          </p>
+          <Table className="mt-8">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-1/2">Decision</TableHead>
+                <TableHead>Why</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {emailDecisions.map((r) => (
                 <TableRow key={r.change} className="hover:bg-transparent">
                   <TableCell className="align-top whitespace-normal">{r.change}</TableCell>
                   <TableCell className="align-top whitespace-normal text-muted-foreground">{r.why}</TableCell>
@@ -443,6 +536,26 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {bannerReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Emails</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            Mobbin has few emails, but it has the settings behind them. They agree: usage alerts go to owners and admins,
+            at a few fixed thresholds; receipts lead with the amount and one button.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {emailReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

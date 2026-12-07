@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { meterStatus, type MeterStatus } from "@/components/ui/meter"
-import { demoPresets, getPreset, type CreditPick, type DemoPreset, type DemoPresetId } from "@/lib/demo"
+import { demoPresets, getPreset, isPresetId, type CreditPick, type DemoPreset, type DemoPresetId } from "@/lib/demo"
 import { getPlan, type BillingInterval, type PlanId } from "@/lib/plans"
 
 type DemoContext = {
@@ -62,6 +62,18 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
   } | null>(null)
   const [creditsDialog, setCreditsDialog] = React.useState<{ open: boolean; pick?: CreditPick }>({ open: false })
   const [noticeDismissed, setNoticeDismissed] = React.useState(false)
+
+  // Links from the emails carry the account state (?demo=p80) and can open the dialog (?credits=topup).
+  React.useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const demo = q.get("demo")
+    const credits = q.get("credits")
+    // One read of the URL after hydration (the server render can't see it), not a render loop.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (isPresetId(demo)) setPresetId(demo)
+    if (credits === "topup" || credits === "monthly" || credits === "yearly") setCreditsDialog({ open: true, pick: credits })
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [])
 
   const preset = getPreset(presetId)
   const planId = upgradedTo?.plan ?? preset.plan

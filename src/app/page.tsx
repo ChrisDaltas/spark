@@ -8,7 +8,7 @@ const routes = [
   { href: "/spark", name: "Spark · try without signing up", note: "Community examples, cited answers, and the credit bar with its side panel", ready: true },
   { href: "/pricing", name: "Pricing", note: "Plans, credits, top-ups and what happens when you run out", ready: true },
   { href: "/app", name: "App · usage & billing", note: "Meters, banners, upgrade and top-up flows", ready: false },
-  { href: "/emails", name: "Emails", note: "80% used, out of credits, receipts, monthly summary", ready: false },
+  { href: "/emails", name: "Emails", note: "Every 20% of usage, receipts, team admin and member, each with community examples", ready: true },
   { href: "/notes", name: "Notes", note: "Rationale, references, questions for engineering, build log", ready: true },
 ]
 

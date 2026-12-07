@@ -632,8 +632,8 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section id="spark" label="09 · Spark" title="Credit bar, examples." note="The credit bar lives in the app's top bar. Click one: the credit panel slides in from the right.">
-        <Group title="Credit bar · visitor, 12%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
-          {(["anonymous", "p12", "p80", "p100", "topped"] as const).map((id) => (
+        <Group title="Credit bar · visitor, 20%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
+          {(["anonymous", "p20", "p80", "p100", "topped"] as const).map((id) => (
             <DemoProvider key={id} initial={id}>
               <CreditBar />
             </DemoProvider>
@@ -643,6 +643,17 @@ export default function DesignSystemPage() {
           {examples.slice(0, 2).map((e) => (
             <ExampleCard key={e.slug} example={e} />
           ))}
+        </Group>
+        <Group title="Email" className="grid max-w-[760px] gap-3">
+          <p className="type-body-sm text-muted-foreground">
+            Emails use the same tokens as literal values (<code className="key-mono">src/lib/email-tokens.ts</code>), tables and
+            inline styles. Every one opens with thanks, shows used and left, offers one thing to try, three community examples
+            with what they cost, and a feedback line.
+          </p>
+          <iframe src="/emails/usage-80/html" title="80% used email" className="h-[1150px] w-full max-w-[680px] border border-input" />
+          <Link href="/emails" className="w-fit label-mono underline underline-offset-[3px] hover:text-foreground">
+            All nine emails at /emails
+          </Link>
         </Group>
       </Section>
 
