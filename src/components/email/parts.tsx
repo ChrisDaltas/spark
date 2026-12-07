@@ -29,7 +29,7 @@ const css = `
     .col { display: block !important; width: 100% !important; height: auto !important; padding: 0 0 12px 0 !important; }
     .col:last-child { padding-bottom: 0 !important; }
     .stat { font-size: 28px !important; }
-    .stack-left { display: block !important; text-align: left !important; padding: 10px 0 0 0 !important; }
+    .stack-left { display: block !important; text-align: left !important; padding: 0 !important; }
   }
 `
 
