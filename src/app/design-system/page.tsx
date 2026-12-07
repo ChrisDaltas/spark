@@ -8,6 +8,7 @@ import { ExampleCard } from "@/components/spark/example-card"
 import { CreditPackCard, PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Banner, BannerActions, BannerText } from "@/components/ui/banner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -473,7 +474,7 @@ export default function DesignSystemPage() {
             <CardContent className="label-mono">variant=&quot;dashed&quot;</CardContent>
           </Card>
         </Group>
-        <Group title="Banners at 50 / 80 / 100%" className="grid max-w-[760px] gap-4">
+        <Group title="Boxed banners (inside a panel or a conversation)" className="grid max-w-[760px] gap-4">
           <Alert variant="info">
             <Info />
             <AlertTitle>You&apos;re halfway through this month&apos;s credits.</AlertTitle>
@@ -505,6 +506,40 @@ export default function DesignSystemPage() {
               </Button>
             </AlertActions>
           </Alert>
+        </Group>
+        <Group title="Page banner (under the app bar)" className="grid gap-4">
+          <div className="border-x border-t border-foreground">
+            <Banner variant="info" dismissible>
+              <BannerText title="50% of your credits used.">250 of 500. On pace to last until your credits reset on Dec 31.</BannerText>
+              <BannerActions>
+                <Button variant="link" size="sm" className="px-0">
+                  Get more credits
+                </Button>
+              </BannerActions>
+            </Banner>
+          </div>
+          <div className="border-x border-t border-foreground">
+            <Banner variant="warning">
+              <BannerText title="80% of your credits used.">
+                At this pace you&apos;ll run out around Dec 22, in about 4 days. Then new questions pause until Dec 31.
+              </BannerText>
+              <BannerActions>
+                <Button variant="brand" size="sm">
+                  Top up
+                </Button>
+              </BannerActions>
+            </Banner>
+          </div>
+          <div className="border-x border-t border-foreground">
+            <Banner variant="destructive">
+              <BannerText title="You're out of credits.">
+                Your files and past answers are safe. New questions are paused until Dec 31, or until you add credits.
+              </BannerText>
+              <BannerActions>
+                <Button size="sm">Top up</Button>
+              </BannerActions>
+            </Banner>
+          </div>
         </Group>
         <Group title="Tabs" className="max-w-[760px]">
           <Tabs defaultValue="usage">
