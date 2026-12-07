@@ -510,7 +510,7 @@ export default function DesignSystemPage() {
         <Group title="Page banner (under the app bar)" className="grid gap-4">
           <div className="border-x border-t border-foreground">
             <Banner variant="info" dismissible>
-              <BannerText title="50% of your credits used.">250 of 500. On pace to last until your credits reset on Dec 31.</BannerText>
+              <BannerText title="50% of your credits used.">On pace to last until your credits reset on Dec 31.</BannerText>
               <BannerActions>
                 <Button variant="link" size="sm" className="px-0">
                   Get more credits

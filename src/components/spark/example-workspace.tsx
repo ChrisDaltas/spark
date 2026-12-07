@@ -129,7 +129,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
     <div className="grid flex-1 lg:grid-cols-[320px_minmax(0,1fr)]">
       <aside aria-label="Sources" className="border-b border-foreground lg:border-r lg:border-b-0">
         <div className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
-          <div className="border-b px-5 pt-4 pb-5">
+          <div className="px-5 pt-4 pb-5 lg:border-b">
             <Link href="/spark" className="flex w-fit items-center gap-1.5 label-mono hover:text-foreground">
               <ArrowLeft className="size-3" strokeWidth={1.5} /> All examples
             </Link>

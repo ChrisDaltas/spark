@@ -5,8 +5,6 @@ import { Banner, BannerActions, BannerText } from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
 import { creditAdvice, projection, RESET_LABEL } from "@/lib/demo"
 
-const fmt = (n: number) => n.toLocaleString("en-US")
-
 /**
  * The usage banner under the app bar, for signed-in workspaces only.
  * 50%: info, can be closed. 80%: warning, stays. 100%: out of credits, stays.
@@ -54,7 +52,7 @@ export function UsageBanner() {
     return (
       <Banner variant="info" onDismiss={dismissNotice}>
         <BannerText title={`${pct}% of your credits used.`}>
-          {fmt(used)} of {fmt(total)}. {projection(used, total, preset.day)}
+          {projection(used, total, preset.day)}
         </BannerText>
         <BannerActions>
           <Button variant="link" size="sm" className="px-0" onClick={() => openCredits(advice.pick)}>
