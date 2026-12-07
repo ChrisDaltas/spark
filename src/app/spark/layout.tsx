@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { AppBar } from "@/components/spark/app-bar"
 import { DemoMenu, DemoProvider } from "@/components/spark/demo-provider"
 import { GetCreditsDialog } from "@/components/spark/get-credits-dialog"
+import { UsageBanner } from "@/components/spark/usage-banner"
 
 export const metadata: Metadata = {
   title: { default: "Spark", template: "%s · Spark concept" },
@@ -14,6 +15,7 @@ export default function SparkLayout({ children }: LayoutProps<"/spark">) {
     <DemoProvider>
       <div className="flex min-h-screen flex-1 flex-col">
         <AppBar />
+        <UsageBanner />
         {children}
       </div>
       <GetCreditsDialog />

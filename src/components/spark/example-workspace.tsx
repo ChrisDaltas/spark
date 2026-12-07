@@ -8,8 +8,11 @@ import { useDemo } from "@/components/spark/demo-provider"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { FileChip } from "@/components/ui/file-chip"
-import { RESET_LABEL } from "@/lib/demo"
+import { creditAdvice, RESET_LABEL } from "@/lib/demo"
+import { usd } from "@/lib/plans"
 import type { Example, QA } from "@/lib/spark-examples"
+
+const fmt = (n: number) => n.toLocaleString("en-US")
 
 type Turn = { qa: QA; cost: "saved" | "credit" } | { note: string; q: string }
 
@@ -43,7 +46,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (file: string) => void }) 
 
 /** The gate when there is nothing left to spend: sign-up for visitors, top-up or upgrade for members. */
 function OutOfCredits() {
-  const { preset, openCredits } = useDemo()
+  const { preset, planId, used, total, openCredits } = useDemo()
   if (preset.mode === "anonymous")
     return (
       <Alert variant="brand">
@@ -61,20 +64,27 @@ function OutOfCredits() {
         </AlertActions>
       </Alert>
     )
+  // The banner above already says what's paused and what's safe; here, at the point of asking,
+  // say what it takes to keep going, with the price.
+  const advice = creditAdvice(planId, used, total, preset.day)
+  const topUpFirst = advice.pick === "topup"
   return (
     <Alert variant="destructive">
-      <AlertTitle>You&apos;re out of credits</AlertTitle>
+      <AlertTitle>Add credits to keep asking</AlertTitle>
       <AlertDescription>
         <p>
-          Your files and past answers are safe. New questions are paused until {RESET_LABEL}, or until you add credits.
+          {topUpFirst
+            ? `A ${fmt(advice.pack.credits)}-credit top-up is ${usd(advice.pack.price)} and keeps for 12 months. Or move to ${advice.next.name}: ${fmt(advice.next.credits ?? 0)} credits a month for ${usd(advice.next.monthly ?? 0)}.`
+            : `${advice.next.name} is ${usd(advice.next.monthly ?? 0)} a month for ${fmt(advice.next.credits ?? 0)} credits, less than topping up at your pace. Or add a one-time pack.`}{" "}
+          Otherwise questions return on {RESET_LABEL}.
         </p>
       </AlertDescription>
       <AlertActions>
-        <Button variant="brand" size="sm" onClick={() => openCredits("topup")}>
-          Top up
+        <Button variant="brand" size="sm" onClick={() => openCredits(advice.pick)}>
+          {topUpFirst ? "Top up" : `Upgrade to ${advice.next.name}`}
         </Button>
-        <Button variant="link" size="sm" onClick={() => openCredits("monthly")}>
-          Upgrade plan
+        <Button variant="link" size="sm" onClick={() => openCredits(topUpFirst ? "monthly" : "topup")}>
+          {topUpFirst ? "Upgrade plan" : "Top up instead"}
         </Button>
       </AlertActions>
     </Alert>

@@ -34,6 +34,9 @@ type DemoContext = {
   creditsDialog: { open: boolean; pick?: CreditPick }
   openCredits: (pick?: CreditPick) => void
   closeCredits: () => void
+  /** The 50% banner can be closed; 80% and 100% can't. A purchase also closes it. */
+  noticeDismissed: boolean
+  dismissNotice: () => void
 }
 
 const Ctx = React.createContext<DemoContext | null>(null)
@@ -58,6 +61,7 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
     usedBefore: number
   } | null>(null)
   const [creditsDialog, setCreditsDialog] = React.useState<{ open: boolean; pick?: CreditPick }>({ open: false })
+  const [noticeDismissed, setNoticeDismissed] = React.useState(false)
 
   const preset = getPreset(presetId)
   const planId = upgradedTo?.plan ?? preset.plan
@@ -75,6 +79,7 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
       setBonus(0)
       setUpgradedTo(null)
       setCreditsDialog({ open: false })
+      setNoticeDismissed(false)
     },
     planId,
     interval: upgradedTo?.interval ?? "monthly",
@@ -88,14 +93,20 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
       setSpent((n) => n + 1)
       return true
     },
-    topUp: (credits) => setBonus((n) => n + credits),
+    topUp: (credits) => {
+      setBonus((n) => n + credits)
+      setNoticeDismissed(true)
+    },
     upgrade: (plan, interval) => {
       setUpgradedTo({ plan, interval, carried: Math.min(added, remaining), usedBefore: preset.used + spent })
       setBonus(0)
+      setNoticeDismissed(true)
     },
     creditsDialog,
     openCredits: (pick) => setCreditsDialog({ open: true, pick }),
     closeCredits: () => setCreditsDialog((d) => ({ ...d, open: false })),
+    noticeDismissed,
+    dismissNotice: () => setNoticeDismissed(true),
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

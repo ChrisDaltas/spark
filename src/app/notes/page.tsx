@@ -98,6 +98,22 @@ const sparkDecisions = [
     why: "No card fields in a concept. The receipt says what changed, and the credit bar updates straight away, top-up credits in cyan.",
   },
   {
+    change: "A usage banner runs under the app bar from 50%: blue and closable at 50%, mustard at 80%, red at 100%. The last two stay.",
+    why: "The \"you're almost out\" moment, inside the app rather than only by email. Each one says what happens next (\"At this pace you'll run out around Dec 22, in about 4 days\") and offers one action.",
+  },
+  {
+    change: "The banner's button is whatever the advice recommends: \"Top up\" for most, \"Upgrade to Team\" for a heavy user.",
+    why: "The same advice everywhere: banner, credit panel and dialog never disagree about what to do.",
+  },
+  {
+    change: "At 100% the banner states what's paused and what's safe; the message in the chat says what it costs to keep going.",
+    why: "Two messages on one screen should not repeat each other. The one next to the question carries the price and the cyan button.",
+  },
+  {
+    change: "After a top-up or upgrade, the 50% notice stays closed.",
+    why: "Someone who just paid shouldn't be told they're half way through.",
+  },
+  {
     change: "Example thumbnails are a mosaic of the dataset's file types, not images.",
     why: "It says what makes Graphon different (mixed file types in one place) and avoids borrowing artwork.",
   },
@@ -219,6 +235,34 @@ const creditReferences = [
   },
 ]
 
+const bannerReferences = [
+  {
+    name: "Sprig · usage limit reached",
+    href: mobbin("screens", "83f67504-08a2-499e-823d-03a52c3f28a3"),
+    took: "A thin strip across the top of every page, one sentence and a close button, with the full detail one click away.",
+  },
+  {
+    name: "Elicit · monthly limit reached",
+    href: mobbin("screens", "3a0f60e0-0ed9-46b0-bd0e-5b1b5e13e690"),
+    took: "Says what you can still do at the limit before it says how to get more.",
+  },
+  {
+    name: "Copy.ai · tip above the composer",
+    href: mobbin("screens", "667e4b99-7a8d-4713-a9a2-0860377456c2"),
+    took: "A closable notice that sits where you are about to type, not in a modal.",
+  },
+  {
+    name: "Sana · messages left this month",
+    href: mobbin("screens", "dbf12e8b-be75-444f-9198-bf0bab1650df"),
+    took: "The count in words (\"20 messages left this month\") next to one Upgrade button.",
+  },
+  {
+    name: "Emergent · credits exhausted in chat",
+    href: mobbin("screens", "821ee5aa-8dbc-4885-ac84-265a17a7cc9b"),
+    took: "At zero, the message lands in the conversation itself, with Buy Credits right there.",
+  },
+]
+
 const questions = [
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
@@ -236,6 +280,7 @@ const questions = [
   "Usage data for the credit panel: is there an endpoint for credits used by type and recent queries? The docs show none, and question text is not stored.",
   "Upgrading mid-period: this concept starts the new plan today and credits the unused days of the old one (simple day proration). How is Stripe set up to prorate?",
   "Auto top-up needs a saved card for self-serve workspaces. Is there one, and what monthly cap should be the default?",
+  "Usage banners: should the 50% / 80% / 100% thresholds be the same for every plan, and can a workspace change them (as OpenAI and Intercom let you)? The same thresholds would drive the emails.",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -246,6 +291,7 @@ const buildLog = [
   { date: "Dec 5", what: "Built /pricing from the system, after reviewing eight shipped pricing pages on Mobbin." },
   { date: "Dec 6", what: "Built Spark: a no-sign-up home with nine community examples, a cited chat space for each, and the credit bar with its side panel in five account states." },
   { date: "Dec 7", what: "Built Get more credits: top up or upgrade from inside the app, with a recommendation worked out from usage, a checkout placeholder and a receipt. Reviewed six top-up and upgrade flows on Mobbin first." },
+  { date: "Dec 7", what: "Added the usage banner at 50, 80 and 100%, each opening Get more credits with the recommended option. Reviewed five usage-limit screens on Mobbin first." },
 ]
 
 export default function NotesPage() {
@@ -377,6 +423,26 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {creditReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Usage banners</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            What they share: one line, a close button for the early warning, and at the limit, what still works. Most
+            say only that you are near a limit; the Spark banner adds when you will hit it at your pace.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {bannerReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

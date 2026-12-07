@@ -204,12 +204,12 @@ export function CreditBar({ className }: { className?: string }) {
         data-status={status}
         aria-label={`${visitor ? "Free questions" : "Credits"}: ${fmt(used)} of ${fmt(total)} used. Open details.`}
         className={cn(
-          "inline-flex h-9 cursor-pointer items-center gap-3 border border-input px-3 hover:border-foreground",
+          "inline-flex h-9 cursor-pointer items-center gap-2 border border-input px-2.5 hover:border-foreground sm:gap-3 sm:px-3",
           className
         )}
       >
         <span className="key-mono hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
-        <span aria-hidden className="relative h-1.5 w-20 bg-muted sm:w-24">
+        <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
           {added > 0 && (
             <i className="absolute inset-y-0 right-0 bg-(image:--brand-paint)" style={{ width: `${addedPct}%` }} />
           )}

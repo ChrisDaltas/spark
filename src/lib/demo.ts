@@ -45,8 +45,10 @@ export function projection(used: number, total: number, day: number): string {
   const pace = used / day
   const runOut = day + remaining / pace
   if (runOut >= PERIOD_DAYS) return `On pace to last until your credits reset on ${RESET_LABEL}.`
-  const daysLeft = Math.max(1, Math.round(runOut - day))
-  return `At this pace you'll run out around Dec ${Math.floor(runOut)}, in about ${daysLeft} ${daysLeft === 1 ? "day" : "days"}.`
+  // Count days to the same date we name, so "Dec 22" on Dec 18 reads "4 days", not 5.
+  const runDay = Math.max(day + 1, Math.floor(runOut))
+  const daysLeft = runDay - day
+  return `At this pace you'll run out around Dec ${runDay}, in about ${daysLeft} ${daysLeft === 1 ? "day" : "days"}.`
 }
 
 /** How a period's credits split by query type (invented proportions). */
