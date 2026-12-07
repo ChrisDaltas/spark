@@ -1,0 +1,91 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+// Choice list: a radio group drawn as stacked rows (pick one plan, one pack, one option).
+// Row: 1px --border, ink on hover and when chosen. The chosen row can open extra controls below.
+
+const ChoiceCtx = React.createContext<string | undefined>(undefined)
+
+function ChoiceGroup({
+  value,
+  defaultValue,
+  onValueChange,
+  className,
+  ...props
+}: React.ComponentProps<typeof RadioGroup>) {
+  const [internal, setInternal] = React.useState(defaultValue)
+  const current = value ?? internal
+  return (
+    <ChoiceCtx.Provider value={current}>
+      <RadioGroup
+        data-slot="choice-group"
+        value={current}
+        onValueChange={(v) => {
+          setInternal(v)
+          onValueChange?.(v)
+        }}
+        className={cn("gap-2", className)}
+        {...props}
+      />
+    </ChoiceCtx.Provider>
+  )
+}
+
+function ChoiceItem({
+  value,
+  title,
+  description,
+  badge,
+  aside,
+  children,
+  className,
+}: {
+  value: string
+  title: React.ReactNode
+  description?: React.ReactNode
+  /** A tag beside the title, e.g. "Recommended". */
+  badge?: React.ReactNode
+  /** Right column, usually the price. */
+  aside?: React.ReactNode
+  /** Shown under the row only while it is chosen. */
+  children?: React.ReactNode
+  className?: string
+}) {
+  const id = React.useId()
+  const checked = React.useContext(ChoiceCtx) === value
+  return (
+    <div
+      data-slot="choice"
+      data-state={checked ? "checked" : "unchecked"}
+      className={cn("border border-border hover:border-foreground data-[state=checked]:border-foreground", className)}
+    >
+      <label htmlFor={id} className="grid cursor-pointer grid-cols-[16px_1fr_auto] items-start gap-x-3 px-4 py-3.5">
+        <RadioGroupItem id={id} value={value} className="mt-[3px]" />
+        <span className="grid gap-1">
+          <span className="flex flex-wrap items-center gap-2 type-heading-sm">
+            {title}
+            {badge}
+          </span>
+          {description && <span className="type-body-sm text-muted-foreground">{description}</span>}
+        </span>
+        {aside && <span className="grid justify-items-end gap-1 text-right">{aside}</span>}
+      </label>
+      {checked && children && <div className="grid gap-4 px-4 pb-4 pl-11">{children}</div>}
+    </div>
+  )
+}
+
+/** Price in the aside: amount on top, mono note under it. */
+function ChoicePrice({ amount, note }: { amount: React.ReactNode; note?: React.ReactNode }) {
+  return (
+    <>
+      <span className="type-heading-sm tabular-nums">{amount}</span>
+      {note && <span className="label-mono">{note}</span>}
+    </>
+  )
+}
+
+export { ChoiceGroup, ChoiceItem, ChoicePrice }

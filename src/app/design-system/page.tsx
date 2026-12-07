@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { ChoiceGroup, ChoiceItem, ChoicePrice } from "@/components/ui/choice"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -416,6 +417,36 @@ export default function DesignSystemPage() {
             </RadioGroup>
           </div>
         </div>
+        <div className="mt-10" />
+        <Group title="Choice list" className="max-w-[560px]">
+          <ChoiceGroup defaultValue="topup" aria-label="How to get more credits">
+            <ChoiceItem
+              value="topup"
+              title="Top up"
+              badge={<Badge variant="brand">Recommended</Badge>}
+              description="One-time. Keeps 12 months. Your plan stays the same."
+              aside={<ChoicePrice amount="$15" note="once" />}
+            >
+              <Segmented defaultValue="250" aria-label="Pack size" className="w-fit">
+                <SegmentedItem value="250" className="h-9 px-3.5">250 · $15</SegmentedItem>
+                <SegmentedItem value="500" className="h-9 px-3.5">500 · $25</SegmentedItem>
+                <SegmentedItem value="1000" className="h-9 px-3.5">1,000 · $45</SegmentedItem>
+              </Segmented>
+            </ChoiceItem>
+            <ChoiceItem
+              value="monthly"
+              title="Team, monthly"
+              description="25,000 credits a month · 1 TB storage · 10 users"
+              aside={<ChoicePrice amount="$100" note="per month" />}
+            />
+            <ChoiceItem
+              value="yearly"
+              title="Team, yearly"
+              description="$83.33 a month with two months free."
+              aside={<ChoicePrice amount="$1,000" note="per year" />}
+            />
+          </ChoiceGroup>
+        </Group>
       </Section>
 
       <Section id="surfaces" label="06 · Surfaces" title="Cards, banners, tabs.">
