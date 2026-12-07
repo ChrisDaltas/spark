@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { AppBar } from "@/components/spark/app-bar"
 import { DemoMenu, DemoProvider } from "@/components/spark/demo-provider"
+import { GetCreditsDialog } from "@/components/spark/get-credits-dialog"
 
 export const metadata: Metadata = {
   title: { default: "Spark", template: "%s · Spark concept" },
@@ -15,6 +16,7 @@ export default function SparkLayout({ children }: LayoutProps<"/spark">) {
         <AppBar />
         {children}
       </div>
+      <GetCreditsDialog />
       <DemoMenu />
     </DemoProvider>
   )

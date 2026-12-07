@@ -1,14 +1,14 @@
 // Mock account states for the concept. No real usage data: every number here is invented
 // so the same screens can be shown empty, half used, nearly out, out, and topped up.
 
-import type { PlanId } from "@/lib/plans"
+import { getPlan, topUps, usd, type Plan, type PlanId, type TopUp } from "@/lib/plans"
 
 export const FREE_QUESTIONS = 5
 /** The demo billing period: Dec 1 to Dec 31. */
 export const PERIOD_DAYS = 31
 export const RESET_LABEL = "Dec 31"
 
-export type DemoPresetId = "anonymous" | "last" | "p12" | "p50" | "p80" | "p100" | "topped"
+export type DemoPresetId = "anonymous" | "last" | "p12" | "p50" | "p80" | "p100" | "topped" | "heavy"
 
 export type DemoPreset = {
   id: DemoPresetId
@@ -32,6 +32,7 @@ export const demoPresets: DemoPreset[] = [
   { id: "p80", label: "Personal · 80% used", mode: "member", plan: "personal", used: 400, total: 500, added: 0, day: 18 },
   { id: "p100", label: "Personal · out of credits", mode: "member", plan: "personal", used: 500, total: 500, added: 0, day: 22 },
   { id: "topped", label: "Personal · topped up 250", mode: "member", plan: "personal", used: 500, total: 750, added: 250, day: 22 },
+  { id: "heavy", label: "Personal · heavy use, Team pays off", mode: "member", plan: "personal", used: 1400, total: 1500, added: 1000, day: 14 },
 ]
 
 export const getPreset = (id: DemoPresetId) => demoPresets.find((p) => p.id === id)!
@@ -66,3 +67,63 @@ export const recentActivity = [
   { type: "Answer", title: "Which takes of scene 14 are cleared?", when: "Yesterday" },
   { type: "Search", title: "onboarding complaints, enterprise accounts", when: "Dec 14" },
 ]
+
+// ── Top up or upgrade? ────────────────────────────────────────────────────────
+// The advice in the "Get more credits" dialog. It only uses what the app already knows:
+// credits used, the day of the period, and the plan. Top-up prices are placeholders.
+
+const NEXT_PLAN: Partial<Record<PlanId, PlanId>> = { free: "personal", personal: "team", team: "business" }
+
+export type CreditPick = "topup" | "monthly" | "yearly"
+
+export type CreditAdvice = {
+  /** Credits this period would need at the current pace, rounded to 10. */
+  projected: number
+  /** How far `projected` runs past what the workspace has (monthly + top-ups). */
+  shortfall: number
+  /** The smallest pack that covers the shortfall. */
+  pack: TopUp
+  next: Plan
+  /** Monthly credits above which the next plan costs less than this plan plus packs. Rounded to 50. */
+  breakEven: number
+  pick: CreditPick
+  reason: string
+}
+
+const round = (n: number, to: number) => Math.round(n / to) * to
+const fmt = (n: number) => n.toLocaleString("en-US")
+
+export function creditAdvice(planId: PlanId, used: number, total: number, day: number): CreditAdvice {
+  const plan = getPlan(planId)
+  const next = getPlan(NEXT_PLAN[planId] ?? "enterprise")
+  const monthly = plan.credits ?? 0
+  const projected = round((used / Math.max(1, day)) * PERIOD_DAYS, 10)
+  const shortfall = Math.max(0, projected - total)
+  const pack = topUps.find((t) => t.credits >= shortfall) ?? topUps[topUps.length - 1]
+
+  // Packs at the best rate: when does "this plan + packs" cost more than the next plan?
+  const best = topUps.reduce((a, b) => (b.price / b.credits < a.price / a.credits ? b : a))
+  const gap = (next.monthly ?? 0) - (plan.monthly ?? 0)
+  const breakEven = round(monthly + gap / (best.price / best.credits), 50)
+
+  if (projected > breakEven && next.monthly !== null) {
+    const packCost = Math.ceil((projected - monthly) / best.credits) * best.price
+    return {
+      projected, shortfall, pack, next, breakEven,
+      pick: "monthly",
+      reason: `You're on pace for about ${fmt(projected)} credits a month. ${plan.name} plus top-ups would cost about ${usd((plan.monthly ?? 0) + packCost)} a month. ${next.name} is ${usd(next.monthly)} and includes ${fmt(next.credits ?? 0)}.`,
+    }
+  }
+  if (shortfall === 0) {
+    return {
+      projected, shortfall, pack, next, breakEven,
+      pick: "topup",
+      reason: `At this pace your credits last until they reset on ${RESET_LABEL}. A pack is a safety net: it keeps for 12 months and is only used once your monthly credits run out.`,
+    }
+  }
+  return {
+    projected, shortfall, pack, next, breakEven,
+    pick: "topup",
+    reason: `You're on pace for about ${fmt(projected)} credits this month, ${fmt(shortfall)} more than you have. A ${fmt(pack.credits)}-credit pack covers that for ${usd(pack.price)}. ${next.name} only costs less once you need about ${fmt(breakEven)} a month.`,
+  }
+}

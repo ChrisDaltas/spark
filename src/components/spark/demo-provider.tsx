@@ -11,11 +11,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { meterStatus, type MeterStatus } from "@/components/ui/meter"
-import { demoPresets, getPreset, type DemoPreset, type DemoPresetId } from "@/lib/demo"
+import { demoPresets, getPreset, type CreditPick, type DemoPreset, type DemoPresetId } from "@/lib/demo"
+import { getPlan, type BillingInterval, type PlanId } from "@/lib/plans"
 
 type DemoContext = {
   preset: DemoPreset
   setPreset: (id: DemoPresetId) => void
+  /** The plan right now: the preset's, or the one bought in this session. */
+  planId: PlanId
+  interval: BillingInterval
   used: number
   total: number
   added: number
@@ -23,6 +27,13 @@ type DemoContext = {
   status: MeterStatus
   /** Spend one credit (or one free question). Returns false when there is none left. */
   ask: () => boolean
+  /** Mock purchases. Nothing is charged: they only move the demo state. */
+  topUp: (credits: number) => void
+  upgrade: (plan: PlanId, interval: BillingInterval) => void
+  /** The "Get more credits" dialog, opened from the credit panel, banners and the out-of-credits gate. */
+  creditsDialog: { open: boolean; pick?: CreditPick }
+  openCredits: (pick?: CreditPick) => void
+  closeCredits: () => void
 }
 
 const Ctx = React.createContext<DemoContext | null>(null)
@@ -33,30 +44,58 @@ export function useDemo() {
   return ctx
 }
 
-/** Holds the mock account state for the Spark screens, so the credit bar and the chat agree. */
+/** Holds the mock account state for the Spark screens, so the credit bar, the chat and checkout agree. */
 export function DemoProvider({ initial = "anonymous", children }: { initial?: DemoPresetId; children: React.ReactNode }) {
   const [presetId, setPresetId] = React.useState<DemoPresetId>(initial)
   const [spent, setSpent] = React.useState(0)
+  const [bonus, setBonus] = React.useState(0)
+  // An upgrade starts a fresh period on the new plan: usage restarts, and only the unused
+  // top-up credits come along (monthly credits are used before top-up credits).
+  const [upgradedTo, setUpgradedTo] = React.useState<{
+    plan: PlanId
+    interval: BillingInterval
+    carried: number
+    usedBefore: number
+  } | null>(null)
+  const [creditsDialog, setCreditsDialog] = React.useState<{ open: boolean; pick?: CreditPick }>({ open: false })
+
   const preset = getPreset(presetId)
-  const used = Math.min(preset.total, preset.used + spent)
-  const remaining = preset.total - used
+  const planId = upgradedTo?.plan ?? preset.plan
+  const added = (upgradedTo ? upgradedTo.carried : preset.added) + bonus
+  const monthly = upgradedTo ? (getPlan(upgradedTo.plan).credits ?? 0) : preset.total - preset.added
+  const total = monthly + added
+  const used = Math.min(total, preset.used + spent - (upgradedTo?.usedBefore ?? 0))
+  const remaining = total - used
 
   const value: DemoContext = {
     preset,
     setPreset: (id) => {
       setPresetId(id)
       setSpent(0)
+      setBonus(0)
+      setUpgradedTo(null)
+      setCreditsDialog({ open: false })
     },
+    planId,
+    interval: upgradedTo?.interval ?? "monthly",
     used,
-    total: preset.total,
-    added: preset.added,
+    total,
+    added,
     remaining,
-    status: meterStatus(used, preset.total),
+    status: meterStatus(used, total),
     ask: () => {
       if (remaining <= 0) return false
       setSpent((n) => n + 1)
       return true
     },
+    topUp: (credits) => setBonus((n) => n + credits),
+    upgrade: (plan, interval) => {
+      setUpgradedTo({ plan, interval, carried: Math.min(added, remaining), usedBefore: preset.used + spent })
+      setBonus(0)
+    },
+    creditsDialog,
+    openCredits: (pick) => setCreditsDialog({ open: true, pick }),
+    closeCredits: () => setCreditsDialog((d) => ({ ...d, open: false })),
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

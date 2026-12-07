@@ -43,7 +43,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (file: string) => void }) 
 
 /** The gate when there is nothing left to spend: sign-up for visitors, top-up or upgrade for members. */
 function OutOfCredits() {
-  const { preset } = useDemo()
+  const { preset, openCredits } = useDemo()
   if (preset.mode === "anonymous")
     return (
       <Alert variant="brand">
@@ -70,12 +70,12 @@ function OutOfCredits() {
         </p>
       </AlertDescription>
       <AlertActions>
-        <Button asChild variant="brand" size="sm">
-          <Link href="/pricing#top-ups">Top up</Link>
+        <Button variant="brand" size="sm" onClick={() => openCredits("topup")}>
+          Top up
         </Button>
-        <Link href="/pricing" className="text-sm underline underline-offset-[3px]">
+        <Button variant="link" size="sm" onClick={() => openCredits("monthly")}>
           Upgrade plan
-        </Link>
+        </Button>
       </AlertActions>
     </Alert>
   )
@@ -243,7 +243,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               disabled={out}
-              placeholder={out ? "Out of questions" : `Ask about ${example.title}`}
+              placeholder={out ? demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits" : `Ask about ${example.title}`}
               className={cn(
                 "h-10 min-w-0 flex-1 border border-input bg-background px-3 text-[15px] outline-none placeholder:text-subtle-foreground focus:border-foreground disabled:opacity-45"
               )}

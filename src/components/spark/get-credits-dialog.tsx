@@ -1,0 +1,315 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { Check } from "lucide-react"
+import { cn } from "cn"
+import { useDemo } from "@/components/spark/demo-provider"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { ChoiceGroup, ChoiceItem, ChoicePrice } from "@/components/ui/choice"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Meter } from "@/components/ui/meter"
+import { Segmented, SegmentedItem } from "@/components/ui/segmented"
+import { creditAdvice, PERIOD_DAYS, projection, RESET_LABEL, type CreditPick } from "@/lib/demo"
+import { getPlan, topUps, usd, yearlyMonthly, yearlyTotal, type Plan, type TopUp } from "@/lib/plans"
+
+const fmt = (n: number) => n.toLocaleString("en-US")
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const AUTO_CAP = 45
+/** The footer stays on screen when the dialog scrolls (phones, short windows), under an ink rule. */
+const pinned = "sticky bottom-0 -mx-7 border-t border-foreground bg-background px-7 py-5"
+
+type Step = "choose" | "review" | "done"
+type Order =
+  | { kind: "topup"; pack: TopUp; auto: boolean }
+  | { kind: "plan"; plan: Plan; interval: "monthly" | "yearly"; from: Plan }
+
+const listPrice = (o: Order) =>
+  o.kind === "topup" ? o.pack.price : o.interval === "yearly" ? yearlyTotal(o.plan.monthly ?? 0) : (o.plan.monthly ?? 0)
+
+/** Unused days of the old plan, credited against an upgrade (simple day proration; to confirm with billing). */
+const proration = (o: Order, day: number) =>
+  o.kind === "topup" ? 0 : Math.round((o.from.monthly ?? 0) * ((PERIOD_DAYS - day) / PERIOD_DAYS) * 100) / 100
+
+const orderToday = (o: Order, day: number) => listPrice(o) - proration(o, day)
+
+/** Review and receipt rows: mono key on the left, value on the right, hairline between. */
+function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
+  return (
+    <dl className="border-t border-foreground">
+      {rows.map(([k, v]) => (
+        <div key={k} className="grid grid-cols-[120px_1fr] gap-4 border-b py-2.5 sm:grid-cols-[150px_1fr]">
+          <dt className="key-mono pt-0.5">{k}</dt>
+          <dd className="type-body-sm">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/**
+ * Get more credits: one dialog for "top up or upgrade". It shows the usage, puts a pack, the next
+ * plan and the next plan yearly side by side, recommends one with the reason, then hands off to a
+ * checkout placeholder and ends on a receipt. No card is ever collected here.
+ */
+export function GetCreditsDialog() {
+  const demo = useDemo()
+  const { preset, planId, used, total, remaining, creditsDialog, closeCredits } = demo
+  const plan = getPlan(planId)
+  const advice = creditAdvice(planId, used, total, preset.day)
+  const canUpgrade = advice.next.monthly !== null && advice.next.id !== plan.id
+
+  const [step, setStep] = React.useState<Step>("choose")
+  const [pick, setPick] = React.useState<CreditPick>("topup")
+  const [packId, setPackId] = React.useState(advice.pack.id)
+  const [auto, setAuto] = React.useState(false)
+  const [order, setOrder] = React.useState<Order | null>(null)
+  const [receiptNo, setReceiptNo] = React.useState("")
+
+  // Each time the dialog opens, start over on the choice, preselecting what the person clicked
+  // (or the recommendation when they didn't say).
+  const [wasOpen, setWasOpen] = React.useState(false)
+  if (creditsDialog.open !== wasOpen) {
+    setWasOpen(creditsDialog.open)
+    if (creditsDialog.open) {
+      const wanted = creditsDialog.pick ?? advice.pick
+      setStep("choose")
+      setPick(!canUpgrade && wanted !== "topup" ? "topup" : wanted)
+      setPackId(advice.pack.id)
+      setAuto(false)
+      setOrder(null)
+    }
+  }
+
+  if (preset.mode === "anonymous") return null
+
+  const pack = topUps.find((t) => t.id === packId) ?? advice.pack
+  const next = advice.next
+  const recommended = (p: CreditPick) =>
+    advice.pick === p ? <Badge variant="brand">Recommended</Badge> : null
+  const suggestion =
+    advice.pick === "topup" ? `a ${fmt(advice.pack.credits)}-credit top-up` : `${next.name}, monthly`
+
+  function confirm() {
+    const o: Order =
+      pick === "topup"
+        ? { kind: "topup", pack, auto }
+        : { kind: "plan", plan: next, interval: pick, from: plan }
+    setOrder(o)
+    setStep("review")
+  }
+
+  function pay() {
+    if (!order) return
+    if (order.kind === "topup") demo.topUp(order.pack.credits)
+    else demo.upgrade(order.plan.id, order.interval)
+    setReceiptNo(`GR-12${String(preset.day).padStart(2, "0")}-${String(1000 + used).slice(-4)}`)
+    setStep("done")
+  }
+
+  return (
+    <Dialog open={creditsDialog.open} onOpenChange={(open) => !open && closeCredits()}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto pb-0 sm:max-w-[600px]">
+        {step === "choose" && (
+          <>
+            <DialogHeader>
+              <p className="label-mono">
+                {plan.name} plan · resets {RESET_LABEL}
+              </p>
+              <DialogTitle>Get more credits</DialogTitle>
+              <DialogDescription>
+                {remaining === 0
+                  ? `You used all ${fmt(total)} credits in ${preset.day} days. Your files and answers are safe; new questions are paused until you add credits.`
+                  : `You've used ${fmt(used)} of ${fmt(total)} credits in ${preset.day} days. ${projection(used, total, preset.day)}`}
+              </DialogDescription>
+            </DialogHeader>
+
+            <Alert variant="brand">
+              <AlertTitle>Our suggestion: {suggestion}</AlertTitle>
+              <AlertDescription>
+                <p>{advice.reason}</p>
+              </AlertDescription>
+            </Alert>
+
+            <ChoiceGroup value={pick} onValueChange={(v) => setPick(v as CreditPick)} aria-label="How to get more credits">
+              <ChoiceItem
+                value="topup"
+                title="Top up"
+                badge={recommended("topup")}
+                description="One-time. Keeps for 12 months. Your plan stays the same."
+                aside={<ChoicePrice amount={usd(pack.price)} note="once" />}
+              >
+                <Segmented value={pack.id} onValueChange={setPackId} aria-label="Pack size" className="flex w-full sm:w-fit">
+                  {topUps.map((t) => (
+                    <SegmentedItem key={t.id} value={t.id} className="h-9 flex-1 justify-center px-2 whitespace-nowrap tabular-nums sm:px-3.5">
+                      {fmt(t.credits)} · {usd(t.price)}
+                    </SegmentedItem>
+                  ))}
+                </Segmented>
+                <div className="grid grid-cols-[16px_1fr] items-start gap-x-3 gap-y-1">
+                  <Checkbox id="auto-topup" checked={auto} onCheckedChange={(c) => setAuto(c === true)} className="mt-0.5" />
+                  <label htmlFor="auto-topup" className="cursor-pointer type-body-sm">
+                    Top up automatically when I run out
+                  </label>
+                  <span className="label-mono col-start-2">
+                    Same pack, up to {usd(AUTO_CAP)} a month. Change it any time in Billing.
+                  </span>
+                </div>
+              </ChoiceItem>
+
+              {canUpgrade && (
+                <>
+                  <ChoiceItem
+                    value="monthly"
+                    title={`${next.name}, monthly`}
+                    badge={recommended("monthly")}
+                    description={`${fmt(next.credits ?? 0)} credits a month · ${next.storage} · ${next.users}`}
+                    aside={<ChoicePrice amount={usd(next.monthly ?? 0)} note="per month" />}
+                  />
+                  <ChoiceItem
+                    value="yearly"
+                    title={`${next.name}, yearly`}
+                    badge={recommended("yearly")}
+                    description={`${usd(yearlyMonthly(next.monthly ?? 0))} a month with two months free. Credits still arrive monthly.`}
+                    aside={<ChoicePrice amount={usd(yearlyTotal(next.monthly ?? 0))} note="per year" />}
+                  />
+                </>
+              )}
+            </ChoiceGroup>
+
+            <DialogFooter className={cn(pinned, "sm:items-center sm:justify-between")}>
+              <p className="label-mono">Top-up prices are placeholders.</p>
+              <Button onClick={confirm}>
+                Continue ·{" "}
+                {pick === "topup"
+                  ? usd(pack.price)
+                  : usd(pick === "yearly" ? yearlyTotal(next.monthly ?? 0) : (next.monthly ?? 0))}
+              </Button>
+            </DialogFooter>
+          </>
+        )}
+
+        {step === "review" && order && (
+          <>
+            <DialogHeader>
+              <p className="label-mono">Get more credits · review</p>
+              <DialogTitle>Review your order</DialogTitle>
+              <DialogDescription>
+                You pay on Stripe&apos;s checkout page. Nothing is charged until you confirm there.
+              </DialogDescription>
+            </DialogHeader>
+
+            <Rows
+              rows={
+                order.kind === "topup"
+                  ? [
+                      ["Order", `${fmt(order.pack.credits)} credits, one-time`],
+                      ["Due today", money(order.pack.price)],
+                      [
+                        "After that",
+                        order.auto
+                          ? `The same pack whenever you run out, up to ${usd(AUTO_CAP)} a month`
+                          : "Nothing. Your plan doesn't change.",
+                      ],
+                      ["Credits", `Added right away. Used after your monthly credits, and keep for 12 months.`],
+                    ]
+                  : [
+                      ["Order", `${order.plan.name} plan, billed ${order.interval}`],
+                      [
+                        "Due today",
+                        `${money(orderToday(order, preset.day))}: ${money(listPrice(order))} less ${money(proration(order, preset.day))} for the unused days of ${order.from.name}`,
+                      ],
+                      [
+                        "After that",
+                        order.interval === "yearly"
+                          ? `${usd(listPrice(order))} a year, from today`
+                          : `${usd(order.plan.monthly ?? 0)} a month, from today`,
+                      ],
+                      ["Credits", `${fmt(order.plan.credits ?? 0)} a month, starting now. Unused top-up credits come with you.`],
+                    ]
+              }
+            />
+
+            <div className="grid gap-1 bg-muted px-5 py-4">
+              <p className="key-mono">Stripe Checkout</p>
+              <p className="type-body-sm text-muted-foreground">
+                In the product this opens Stripe&apos;s page with the saved card. This concept stops here: no card is
+                collected.
+              </p>
+            </div>
+
+            <DialogFooter className={cn(pinned, "sm:justify-between")}>
+              <Button variant="ghost" onClick={() => setStep("choose")}>
+                Back
+              </Button>
+              <Button variant="brand" onClick={pay}>
+                Continue to checkout (Stripe)
+              </Button>
+            </DialogFooter>
+          </>
+        )}
+
+        {step === "done" && order && (
+          <>
+            <DialogHeader>
+              <p className="label-mono flex items-center gap-1.5">
+                <Check className="size-3.5 text-success" strokeWidth={2} />
+                Payment confirmed
+              </p>
+              <DialogTitle>
+                {order.kind === "topup" ? `${fmt(order.pack.credits)} credits added` : `You're on ${order.plan.name}`}
+              </DialogTitle>
+              <DialogDescription>
+                {order.kind === "topup"
+                  ? "Ask your next question whenever you're ready."
+                  : `Your workspace has ${order.plan.name} limits from now on. Ask your next question whenever you're ready.`}
+              </DialogDescription>
+            </DialogHeader>
+
+            <Meter
+              label="This period"
+              used={used}
+              total={total}
+              added={demo.added}
+              hint={`${fmt(remaining)} credits left. ${projection(used, total, preset.day)}`}
+            />
+
+            <Rows
+              rows={[
+                ["Receipt", receiptNo],
+                [
+                  "Paid",
+                  order.kind === "topup"
+                    ? `${money(order.pack.price)} · ${fmt(order.pack.credits)} credits`
+                    : `${money(orderToday(order, preset.day))} · ${order.plan.name}, ${order.interval}`,
+                ],
+                ["Date", `Dec ${preset.day}, 2026`],
+                ...(order.kind === "topup" && order.auto
+                  ? ([["Auto top-up", `On. The same pack when you run out, up to ${usd(AUTO_CAP)} a month.`]] as [string, string][])
+                  : []),
+                ["Email", "A copy of this receipt is on its way to you."],
+              ]}
+            />
+
+            <DialogFooter className={cn(pinned, "sm:items-center sm:justify-between")}>
+              <Link href="/pricing#faq" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+                How credits work
+              </Link>
+              <Button onClick={closeCredits}>Back to work</Button>
+            </DialogFooter>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}

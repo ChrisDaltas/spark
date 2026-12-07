@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
@@ -16,7 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { breakdown, projection, recentActivity, RESET_LABEL } from "@/lib/demo"
+import { breakdown, creditAdvice, projection, recentActivity, RESET_LABEL, type CreditPick } from "@/lib/demo"
 import { getPlan } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -29,9 +30,12 @@ function PanelHeading({ children }: { children: React.ReactNode }) {
 }
 
 /** What a signed-in workspace sees: where the credits stand, where they went, and what to do. */
-function MemberPanel() {
-  const { preset, used, total, added, remaining, status } = useDemo()
-  const plan = getPlan(preset.plan)
+function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => void }) {
+  const { preset, planId, used, total, added, remaining, status } = useDemo()
+  const plan = getPlan(planId)
+  const advice = creditAdvice(planId, used, total, preset.day)
+  // From 80% the recommended action gets the cyan button; before that both stay quiet.
+  const lead = status === "ok" ? null : advice.pick === "topup" ? "topup" : "upgrade"
   const split = breakdown(used)
   const max = Math.max(...split.map((s) => s.count), 1)
 
@@ -78,7 +82,11 @@ function MemberPanel() {
           <Alert variant="warning">
             <AlertTitle>{Math.round((used / total) * 100)}% used</AlertTitle>
             <AlertDescription>
-              <p>A top-up covers this month. If this happens most months, a bigger plan costs less.</p>
+              <p>
+                {advice.pick === "topup"
+                  ? `On pace for about ${fmt(advice.projected)} this month. A ${fmt(advice.pack.credits)}-credit top-up covers it.`
+                  : `On pace for about ${fmt(advice.projected)} a month. ${advice.next.name} costs less than topping up.`}
+              </p>
             </AlertDescription>
           </Alert>
         )}
@@ -117,11 +125,11 @@ function MemberPanel() {
       </SheetBody>
       <SheetFooter>
         <div className="grid grid-cols-2 gap-2">
-          <Button asChild variant={status === "ok" ? "outline" : "brand"}>
-            <Link href="/pricing#top-ups">Top up</Link>
+          <Button variant={lead === "topup" ? "brand" : "outline"} onClick={() => onGetCredits("topup")}>
+            Top up
           </Button>
-          <Button asChild variant="outline">
-            <Link href="/pricing">Upgrade plan</Link>
+          <Button variant={lead === "upgrade" ? "brand" : "outline"} onClick={() => onGetCredits("monthly")}>
+            Upgrade plan
           </Button>
         </div>
         <Link href="/pricing#faq" className="label-mono underline underline-offset-[3px] hover:text-foreground">
@@ -183,13 +191,14 @@ function VisitorPanel() {
  * Click it and the credit panel slides in from the right.
  */
 export function CreditBar({ className }: { className?: string }) {
-  const { preset, used, total, added, status } = useDemo()
+  const { preset, used, total, added, status, openCredits } = useDemo()
+  const [open, setOpen] = React.useState(false)
   const visitor = preset.mode === "anonymous"
   const pct = Math.min(100, (used / total) * 100)
   const addedPct = Math.min(100, (added / total) * 100)
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         data-slot="credit-bar"
         data-status={status}
@@ -206,12 +215,23 @@ export function CreditBar({ className }: { className?: string }) {
           )}
           <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
         </span>
-        <span className="font-mono text-[13px] leading-none tabular-nums tracking-mono">
+        <span className="font-mono text-[13px] leading-none whitespace-nowrap tabular-nums tracking-mono">
           <span className={countByStatus[status]}>{fmt(used)}</span>
           <span className="text-muted-foreground"> / {fmt(total)}</span>
         </span>
       </SheetTrigger>
-      <SheetContent>{visitor ? <VisitorPanel /> : <MemberPanel />}</SheetContent>
+      <SheetContent>
+        {visitor ? (
+          <VisitorPanel />
+        ) : (
+          <MemberPanel
+            onGetCredits={(pick) => {
+              setOpen(false)
+              openCredits(pick)
+            }}
+          />
+        )}
+      </SheetContent>
     </Sheet>
   )
 }

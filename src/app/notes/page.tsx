@@ -78,12 +78,32 @@ const sparkDecisions = [
     why: "Everything about credits in one place, without leaving the conversation you are in.",
   },
   {
+    change: "\"Top up\" and \"Upgrade plan\" open one dialog, Get more credits, from the credit panel and from the out-of-credits message in the chat.",
+    why: "Before this, the only way to more credits was the pricing page. When someone runs out they are in the middle of a question; they should be able to fix it there.",
+  },
+  {
+    change: "The dialog puts a top-up, the next plan and the next plan yearly side by side, recommends one, and gives the reason in numbers.",
+    why: "Upgrade options based on usage, as asked: \"You're on pace for about 690 this month, 190 more than you have. A $15 pack covers it. Team only costs less once you need about 2,150 a month.\"",
+  },
+  {
+    change: "The advice is honest. Someone 190 credits short is told to top up; Team is recommended only when the maths says so.",
+    why: "Pushing a $100 plan on a $15 problem wins once and costs trust. A heavy user on pace for 3,100 a month is told Team is cheaper than topping up ($100 against about $160).",
+  },
+  {
+    change: "Auto top-up is a checkbox on the top-up option, with its monthly cap written next to it.",
+    why: "For people who would rather never be stopped, without a surprise bill.",
+  },
+  {
+    change: "Checkout is a review step and a \"Continue to checkout (Stripe)\" button, then a receipt with the new balance.",
+    why: "No card fields in a concept. The receipt says what changed, and the credit bar updates straight away, top-up credits in cyan.",
+  },
+  {
     change: "Example thumbnails are a mosaic of the dataset's file types, not images.",
     why: "It says what makes Graphon different (mixed file types in one place) and avoids borrowing artwork.",
   },
 ]
 
-const mobbin = (kind: "sites/sections" | "screens", id: string) => `https://mobbin.com/${kind}/${id}`
+const mobbin = (kind: "sites/sections" | "screens" | "flows", id: string) => `https://mobbin.com/${kind}/${id}`
 
 const references = [
   {
@@ -166,6 +186,39 @@ const sparkReferences = [
   },
 ]
 
+const creditReferences = [
+  {
+    name: "Replit · add credits",
+    href: mobbin("flows", "12e22b03-14ae-49ae-a11c-b4bba07b4a9c"),
+    took: "One dialog with a one-time top-up and auto-reload side by side, preset amounts, then a review step.",
+  },
+  {
+    name: "Manus · add more credits",
+    href: mobbin("flows", "d8f8144a-9679-4c5f-a709-0504bcd2efd7"),
+    took: "Says what is due today and, in three short lines, what changes after.",
+  },
+  {
+    name: "Fabric · add to credit balance",
+    href: mobbin("flows", "a728f6b7-47e3-4ff2-88dc-8fe21ba8c25b"),
+    took: "Amount first, payment second, one Continue. Short enough to finish mid-task.",
+  },
+  {
+    name: "Proton · add credits",
+    href: mobbin("flows", "734a6af1-76a5-411c-a724-d120a396b7f2"),
+    took: "Fixed amounts as buttons rather than a free number field.",
+  },
+  {
+    name: "Air · find your new plan",
+    href: mobbin("screens", "44a74164-1dbb-4964-994a-ee27510a9d2b"),
+    took: "The current plan and how credits work sit next to the options, so the comparison has a starting point.",
+  },
+  {
+    name: "Visual Electric · upgrade workspace",
+    href: mobbin("screens", "e13355d7-ccc9-4996-8cc5-ea7b97d84cd3"),
+    took: "Opens with one line on why you are here (\"You've used all of your free volts\").",
+  },
+]
+
 const questions = [
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
@@ -181,6 +234,9 @@ const questions = [
   "Community examples: none exist yet. The gallery here is scripted. Launch could start with Graphon's own industry demos, then let people publish a dataset as read-only.",
   "Building a dataset from a link (YouTube channel, ticker, website): the docs only describe reading from cloud storage. Is public-web ingestion on the roadmap?",
   "Usage data for the credit panel: is there an endpoint for credits used by type and recent queries? The docs show none, and question text is not stored.",
+  "Upgrading mid-period: this concept starts the new plan today and credits the unused days of the old one (simple day proration). How is Stripe set up to prorate?",
+  "Auto top-up needs a saved card for self-serve workspaces. Is there one, and what monthly cap should be the default?",
+  "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
 const buildLog = [
@@ -189,6 +245,7 @@ const buildLog = [
   { date: "Dec 4", what: "Drew the current sitemap and two paths for where Spark could live." },
   { date: "Dec 5", what: "Built /pricing from the system, after reviewing eight shipped pricing pages on Mobbin." },
   { date: "Dec 6", what: "Built Spark: a no-sign-up home with nine community examples, a cited chat space for each, and the credit bar with its side panel in five account states." },
+  { date: "Dec 7", what: "Built Get more credits: top up or upgrade from inside the app, with a recommendation worked out from usage, a checkout placeholder and a receipt. Reviewed six top-up and upgrade flows on Mobbin first." },
 ]
 
 export default function NotesPage() {
@@ -245,7 +302,8 @@ export default function NotesPage() {
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             The same funnel from both ends: Spark gets people to a first answer without an account, and the credit bar
             makes sure nobody is surprised later. A switch in the bottom-left corner of Spark flips between a visitor
-            and a Personal workspace at 12%, 50%, 80%, out of credits and topped up.{" "}
+            and a Personal workspace at 12%, 50%, 80%, out of credits, topped up, and heavy use (where Team is the better
+            deal). Top up or upgrade from the credit panel to walk through Get more credits.{" "}
             <Link href="/spark" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
               Open /spark
             </Link>
@@ -299,6 +357,26 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {sparkReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Top up and upgrade</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            What they share: one short dialog, fixed amounts, the price due today, and a line on what happens after.
+            None of them recommends an option from your own usage; that is what Get more credits adds.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {creditReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}
