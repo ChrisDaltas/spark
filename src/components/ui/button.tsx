@@ -5,24 +5,26 @@ import { Slot } from "radix-ui"
 
 // Graphon button: 1px edge, solid fills only (no cyan paint: text on the gradient was hard to read).
 // `brand` is the one recommended action in a view; it reads as the ink button.
+// Depth comes from the surface: on paper the control tokens are flat (square ink, as graphon.ai);
+// in the tool they give a raised fill, a drop shadow, a sheen on the ink button and a 1px press.
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer rounded-md items-center justify-center gap-2.5 border text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer rounded-md items-center transition-[background-color,border-color,box-shadow,translate] duration-150 active:translate-y-(--control-press) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground justify-center gap-2.5 border text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "border-edge bg-primary text-primary-foreground hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))]",
+          "border-control-primary-edge bg-primary bg-(image:--control-sheen) text-primary-foreground shadow-control-primary hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))] active:shadow-none",
         outline:
-          "border-edge bg-transparent text-foreground hover:bg-accent",
+          "border-edge bg-control text-foreground shadow-control hover:bg-accent active:shadow-none",
         brand:
-          "border-edge bg-primary text-primary-foreground hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))]",
+          "border-control-primary-edge bg-primary bg-(image:--control-sheen) text-primary-foreground shadow-control-primary hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))] active:shadow-none",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-accent",
+          "border-transparent bg-secondary text-secondary-foreground shadow-control hover:bg-accent active:shadow-none",
         destructive:
           "border-destructive bg-destructive text-white hover:opacity-90",
         ghost:
           "border-transparent bg-transparent text-foreground hover:bg-accent",
-        link: "h-auto border-transparent bg-transparent p-0 text-foreground underline underline-offset-[3px] hover:text-brand-strong",
+        link: "h-auto border-transparent bg-transparent p-0 text-foreground underline underline-offset-[3px] hover:decoration-2",
       },
       size: {
         default: "h-10 px-4",

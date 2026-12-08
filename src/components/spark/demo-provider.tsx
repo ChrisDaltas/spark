@@ -44,9 +44,6 @@ type DemoContext = {
   creditsDialog: { open: boolean; pick?: CreditPick }
   openCredits: (pick?: CreditPick) => void
   closeCredits: () => void
-  /** The 50% banner can be closed; 80% and 100% can't. A purchase also closes it. */
-  noticeDismissed: boolean
-  dismissNotice: () => void
 }
 
 const Ctx = React.createContext<DemoContext | null>(null)
@@ -71,7 +68,6 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
     usedBefore: number
   } | null>(null)
   const [creditsDialog, setCreditsDialog] = React.useState<{ open: boolean; pick?: CreditPick }>({ open: false })
-  const [noticeDismissed, setNoticeDismissed] = React.useState(false)
   const [purchases, setPurchases] = React.useState<Purchase[]>([])
   const [autoTopUp, setAutoTopUp] = React.useState<AutoTopUp | null>(null)
   const record = (description: string, amount: number) =>
@@ -105,7 +101,6 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
       setBonus(0)
       setUpgradedTo(null)
       setCreditsDialog({ open: false })
-      setNoticeDismissed(false)
       setPurchases([])
       setAutoTopUp(null)
     },
@@ -123,13 +118,11 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
     },
     topUp: (credits, price) => {
       setBonus((n) => n + credits)
-      setNoticeDismissed(true)
       record(`Top-up · ${credits.toLocaleString("en-US")} credits`, price)
     },
     upgrade: (plan, interval, charged) => {
       setUpgradedTo({ plan, interval, carried: Math.min(added, remaining), usedBefore: preset.used + spent })
       setBonus(0)
-      setNoticeDismissed(true)
       record(`${getPlan(plan).name}, ${interval} · upgrade, less unused days`, charged)
     },
     purchases,
@@ -138,8 +131,6 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
     creditsDialog,
     openCredits: (pick) => setCreditsDialog({ open: true, pick }),
     closeCredits: () => setCreditsDialog((d) => ({ ...d, open: false })),
-    noticeDismissed,
-    dismissNotice: () => setNoticeDismissed(true),
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

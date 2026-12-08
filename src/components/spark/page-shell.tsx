@@ -76,7 +76,7 @@ export function NeedsAccount({ title, children }: { title: string; children: Rea
         <Button asChild>
           <Link href="/signup?plan=free">Sign up free</Link>
         </Button>
-        <Button variant="ghost" onClick={() => setPreset("p80")}>
+        <Button variant="outline" onClick={() => setPreset("p80")}>
           Show a signed-in account
         </Button>
       </div>

@@ -23,7 +23,6 @@ import { getPlan } from "@/lib/plans"
 const fmt = (n: number) => n.toLocaleString("en-US")
 
 const fillByStatus = { ok: "bg-success", warning: "bg-warning", exhausted: "bg-destructive" } as const
-const countByStatus = { ok: "", warning: "text-warning-strong", exhausted: "text-destructive-strong" } as const
 
 function PanelHeading({ children }: { children: React.ReactNode }) {
   return <h3 className="type-key border-b pb-2">{children}</h3>
@@ -50,7 +49,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
       <SheetBody className="grid content-start gap-8">
         <div className="grid gap-4">
           <p className="flex items-baseline gap-2.5">
-            <span className={cn("type-stat", countByStatus[status])}>{fmt(remaining)}</span>
+            <span className="type-stat">{fmt(remaining)}</span>
             <span className="type-body-sm text-muted-foreground">credits left</span>
           </p>
           <Meter
@@ -142,7 +141,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
 
 /** What a visitor with no account sees: free questions left, and what signing up adds. */
 function VisitorPanel() {
-  const { used, total, remaining, status } = useDemo()
+  const { used, total, remaining } = useDemo()
   return (
     <>
       <SheetHeader>
@@ -152,7 +151,7 @@ function VisitorPanel() {
       <SheetBody className="grid content-start gap-8">
         <div className="grid gap-4">
           <p className="flex items-baseline gap-2.5">
-            <span className={cn("type-stat", countByStatus[status])}>{remaining}</span>
+            <span className="type-stat">{remaining}</span>
             <span className="type-body-sm text-muted-foreground">of {total} free questions left</span>
           </p>
           <Meter
@@ -187,8 +186,9 @@ function VisitorPanel() {
 }
 
 /**
- * The credit bar: always in the app's top bar, always showing the exact count.
- * Click it and the credit panel slides in from the right.
+ * The credit bar: always in the app's top bar, showing the share used as a percentage (green,
+ * yellow from 80%, red at 100%). The exact count lives one click away: the bar opens the credit
+ * panel, which leads with the number of credits left.
  */
 export function CreditBar({ className }: { className?: string }) {
   const { preset, used, total, added, status, openCredits } = useDemo()
@@ -202,9 +202,9 @@ export function CreditBar({ className }: { className?: string }) {
       <SheetTrigger
         data-slot="credit-bar"
         data-status={status}
-        aria-label={`${visitor ? "Free questions" : "Credits"}: ${fmt(used)} of ${fmt(total)} used. Open details.`}
+        aria-label={`${visitor ? "Free questions" : "Credits"}: ${Math.round(pct)}% used. Open details.`}
         className={cn(
-          "inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-input px-2.5 hover:border-foreground sm:gap-3 sm:px-3",
+          "inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-edge bg-control px-2.5 shadow-control transition-[background-color,translate] duration-150 hover:bg-accent active:translate-y-(--control-press) sm:gap-3 sm:px-3",
           className
         )}
       >
@@ -216,8 +216,7 @@ export function CreditBar({ className }: { className?: string }) {
           <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
         </span>
         <span className="text-[13px] leading-none whitespace-nowrap tabular-nums">
-          <span className={countByStatus[status]}>{fmt(used)}</span>
-          <span className="text-muted-foreground"> / {fmt(total)}</span>
+          {Math.round(pct)}%
         </span>
       </SheetTrigger>
       <SheetContent>

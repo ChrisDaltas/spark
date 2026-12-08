@@ -14,9 +14,9 @@ const badgeVariants = cva(
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline:
           "border-border bg-transparent text-[length:var(--text-label)] leading-none font-normal text-muted-foreground",
-        success: "border-success bg-transparent text-success-strong",
-        warning: "border-warning bg-transparent text-warning-strong",
-        destructive: "border-destructive bg-transparent text-destructive-strong",
+        success: "border-success bg-transparent text-foreground",
+        warning: "border-warning bg-transparent text-foreground",
+        destructive: "border-destructive bg-transparent text-foreground",
         tone: "border-transparent bg-[color-mix(in_srgb,var(--tone,var(--border))_32%,var(--background))] text-[length:var(--text-label)] leading-none font-normal text-foreground before:size-1.5 before:bg-(--tone,var(--border)) before:content-['']",
       },
     },

@@ -50,9 +50,7 @@ function Meter({
       <div className="flex items-baseline justify-between gap-4">
         <span className="type-key">{label}</span>
         <span className="text-[13px] tabular-nums">
-          <span className={cn(status === "exhausted" && "text-destructive-strong", status === "warning" && "text-warning-strong")}>
-            {fmt(used)}
-          </span>
+          <span>{fmt(used)}</span>
           <span className="text-muted-foreground">
             {" / "}
             {fmt(total)}

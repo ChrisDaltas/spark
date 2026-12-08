@@ -194,7 +194,7 @@ export function SparkHome() {
       <div className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
         {!paneOpen && (
           <div className="hidden justify-end px-6 pt-4 lg:flex">
-            <Button type="button" variant="ghost" size="sm" onClick={() => setPaneOpen(true)}>
+            <Button type="button" variant="outline" size="sm" onClick={() => setPaneOpen(true)}>
               <PanelRightOpen strokeWidth={1.5} /> Show community
             </Button>
           </div>

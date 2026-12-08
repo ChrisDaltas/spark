@@ -142,7 +142,7 @@ export function Billing() {
       <PageSection id="usage" title="This period" description={`Credits and storage. Credits reset ${upgraded ? renews : RESET_LABEL}; top-up credits keep for 12 months.`}>
         <div className="grid gap-2">
           <p className="flex items-baseline gap-2.5">
-            <span className={cn("type-stat", demo.status === "warning" && "text-warning-strong", demo.status === "exhausted" && "text-destructive-strong")}>
+            <span className="type-stat">
               {fmt(remaining)}
             </span>
             <span className="type-body-sm text-muted-foreground">credits left</span>

@@ -396,16 +396,16 @@ export function TopBar() {
         <SparkLogo />
       </Link>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
-        <Button asChild variant="ghost" size="sm" className="px-2 sm:px-3">
+        <Button asChild variant="outline" size="sm" className="h-9 px-2.5 sm:px-3">
           <Link href="/pricing">Pricing</Link>
         </Button>
         <CreditBar />
         {visitor && (
           <>
-            <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
+            <Button asChild variant="outline" size="sm" className="hidden h-9 md:inline-flex">
               <Link href="/signup">Sign in</Link>
             </Button>
-            <Button asChild size="sm" className="hidden sm:inline-flex">
+            <Button asChild size="sm" className="hidden h-9 sm:inline-flex">
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
           </>

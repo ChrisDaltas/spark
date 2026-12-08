@@ -116,6 +116,11 @@
   /* Rules, not shadows. Only two shadows exist. */
   --shadow-featured: var(--featured-shadow);
   --shadow-float: var(--float-shadow);
+  /* Buttons: none on paper (square ink, as graphon.ai); lift and depth in the tool. */
+  --shadow-control: var(--control-shadow);
+  --shadow-control-primary: var(--control-primary-shadow);
+  --color-control: var(--control);
+  --color-control-primary-edge: var(--control-primary-edge);
   --shadow-2xs: none;
   --shadow-xs: none;
   --shadow-sm: none;
@@ -155,6 +160,12 @@
   --edge: var(--foreground);
   --featured-shadow: 6px 6px 0 var(--foreground);
   --float-shadow: 0 18px 40px rgb(17 17 17 / 0.1);
+  --control: transparent;
+  --control-shadow: none;
+  --control-primary-shadow: none;
+  --control-primary-edge: var(--edge);
+  --control-sheen: none;
+  --control-press: 0px;
   --dark: #1a1917;
 
   /* the one saturated color: "remembered" */
@@ -293,9 +304,21 @@
   --sidebar: var(--card);
   --featured-shadow: 0 0 0 3px color-mix(in oklab, var(--foreground) 10%, transparent);
   --float-shadow: 0 8px 24px rgb(17 17 17 / 0.08), 0 1px 2px rgb(17 17 17 / 0.06);
+  /* Buttons read as buttons: a raised fill, a soft drop shadow, a top sheen on the ink one,
+     and a 1px press. */
+  --control: #fdfcfa;
+  --control-shadow: 0 1px 2px rgb(17 17 17 / 0.1), 0 2px 6px rgb(17 17 17 / 0.05), inset 0 -1px 0 rgb(17 17 17 / 0.06);
+  --control-primary-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(17 17 17 / 0.28), 0 3px 10px rgb(17 17 17 / 0.14);
+  --control-primary-edge: var(--primary);
+  --control-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0));
+  --control-press: 1px;
 }
 [data-surface="tool"][data-theme="dark"] {
   --float-shadow: 0 8px 24px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --control: #242421;
+  --control-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5);
+  --control-primary-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(0 0 0 / 0.6), 0 3px 10px rgb(0 0 0 / 0.35);
+  --control-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.06));
 }
 /* Unlayered on purpose: these win over the component utilities without touching the components. */
 /* No all-caps in the tool: keys (column heads, group titles, meter keys) read in sentence case. */

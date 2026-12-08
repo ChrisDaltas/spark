@@ -63,13 +63,13 @@ const tones = [
 
 const status = [
   { name: "Go · green", token: "--success", hex: "#16A34A", cls: "bg-success", use: "Plenty left, paid, connected: bars, icons" },
-  { name: "Go · text", token: "--success-strong", hex: "#166534", cls: "bg-success-strong", use: "Green as text" },
+  { name: "Go · strong", token: "--success-strong", hex: "#166534", cls: "bg-success-strong", use: "Small icons that need contrast. Never text" },
   { name: "Slow down · yellow", token: "--warning", hex: "#EAB308", cls: "bg-warning", use: "80% used, getting close: bars, icons" },
-  { name: "Slow down · text", token: "--warning-strong", hex: "#854D0E", cls: "bg-warning-strong", use: "Yellow as text" },
+  { name: "Slow down · strong", token: "--warning-strong", hex: "#854D0E", cls: "bg-warning-strong", use: "Small icons that need contrast. Never text" },
   { name: "Stop · red", token: "--destructive", hex: "#DC2626", cls: "bg-destructive", use: "Out of credits, errors: bars, icons" },
-  { name: "Stop · text", token: "--destructive-strong", hex: "#B91C1C", cls: "bg-destructive-strong", use: "Red as text" },
-  { name: "Info · blue", token: "--info", hex: "#2563EB", cls: "bg-info", use: "Neutral notes, the 50% banner" },
-  { name: "Info · text", token: "--info-strong", hex: "#1D4ED8", cls: "bg-info-strong", use: "Blue as text" },
+  { name: "Stop · strong", token: "--destructive-strong", hex: "#B91C1C", cls: "bg-destructive-strong", use: "Small icons that need contrast. Never text" },
+  { name: "Info · blue", token: "--info", hex: "#2563EB", cls: "bg-info", use: "Neutral notes, tips" },
+  { name: "Info · strong", token: "--info-strong", hex: "#1D4ED8", cls: "bg-info-strong", use: "Small icons that need contrast. Never text" },
   { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
 ]
 
@@ -415,7 +415,7 @@ export default function DesignSystemPage() {
           <div className="grid gap-1.5">
             <Label htmlFor="ds-cap">Monthly top-up cap</Label>
             <Input id="ds-cap" aria-invalid defaultValue="-50" />
-            <p className="type-caption text-destructive-strong">Enter an amount of $10 or more.</p>
+            <p className="flex items-center gap-1.5 type-caption text-foreground"><CircleAlert aria-hidden className="size-3.5 shrink-0 text-destructive-strong" strokeWidth={2} />Enter an amount of $10 or more.</p>
           </div>
           <div className="grid gap-1.5">
             <Label>Credit pack</Label>
@@ -543,17 +543,17 @@ export default function DesignSystemPage() {
         <Group title="Page banner (under the app bar)" className="grid gap-4">
           <div className="border-x border-t border-foreground">
             <Banner variant="info" dismissible>
-              <BannerText title="50% of your credits used.">On pace to last until your credits reset on Dec 31.</BannerText>
+              <BannerText title="New: answers from audio.">Spark now reads podcasts and call recordings.</BannerText>
               <BannerActions>
                 <Button variant="link" size="sm" className="px-0">
-                  Get more credits
+                  See what&apos;s new
                 </Button>
               </BannerActions>
             </Banner>
           </div>
           <div className="border-x border-t border-foreground">
             <Banner variant="warning">
-              <BannerText title="80% of your credits used.">
+              <BannerText title="Running low on credits.">
                 At this pace you&apos;ll run out around Dec 22, in about 4 days. Then new questions pause until Dec 31.
               </BannerText>
               <BannerActions>

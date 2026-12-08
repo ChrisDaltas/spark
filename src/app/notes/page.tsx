@@ -146,8 +146,8 @@ const sparkDecisions = [
     why: "A narrow screen can't hold three columns; the order of reading (question, then results) stays the same.",
   },
   {
-    change: "A credit bar sits in the top bar at all times, with the exact count, next to Pricing.",
-    why: "The named pain is running out without warning. If the number is always visible, there is no surprise to manage.",
+    change: "A credit bar sits in the top bar at all times, next to Pricing, showing the percentage used. The exact count is in the panel it opens.",
+    why: "The named pain is running out without warning. If where you stand is always visible, there is no surprise to manage. A percentage reads at a glance on any plan; \"250 / 500\" made you do the sum.",
   },
   {
     change: "Clicking the credit bar slides a panel in from the right: credits left, projected run-out date, where they went, top up or upgrade.",
@@ -174,8 +174,16 @@ const sparkDecisions = [
     why: "No card fields in a concept. The receipt says what changed, and the credit bar updates straight away, top-up credits in cyan.",
   },
   {
-    change: "A usage banner runs across the top of the page from 50%: blue and closable at 50%, mustard at 80%, red at 100%. The last two stay.",
-    why: "The \"you're almost out\" moment, inside the app rather than only by email. Each one says what happens next (\"At this pace you'll run out around Dec 22, in about 4 days\") and offers one action.",
+    change: "Text is never colored. Status lives in fills: the bar, a tag's border, a banner's edge, a small icon.",
+    why: "Colored text is harder to read (yellow-brown on paper especially) and competes with the one thing the color is for: the bar that says where you stand.",
+  },
+  {
+    change: "Spark's buttons are raised: a near-white fill, a soft shadow, a sheen on the ink one, a 1px press. Real actions are outline, not ghost.",
+    why: "Flat outlines on a paper-colored page disappeared; people couldn't find what to click. Tools people use every day (Linear, Vercel, Stripe) give buttons a little depth. The marketing site keeps its flat, square ink buttons.",
+  },
+  {
+    change: "A usage banner runs across the top of the page at 80% (yellow) and 100% (red), and stays. No banner at 50%.",
+    why: "The \"you're almost out\" moment, inside the app rather than only by email. Each one says what happens next (\"At this pace you'll run out around Dec 22, in about 4 days\") and offers one action, without repeating the percentage the credit bar already shows. A 50% banner only said the same thing twice."
   },
   {
     change: "The banner's button is whatever the advice recommends: \"Top up\" for most, \"Upgrade to Team\" for a heavy user.",
@@ -184,10 +192,6 @@ const sparkDecisions = [
   {
     change: "At 100% the banner states what's paused and what's safe; the message in the chat says what it costs to keep going.",
     why: "Two messages on one screen should not repeat each other. The one next to the question carries the price and the cyan button.",
-  },
-  {
-    change: "After a top-up or upgrade, the 50% notice stays closed.",
-    why: "Someone who just paid shouldn't be told they're half way through.",
   },
   {
     change: "Example cards open with a painted cover (made with Higgsfield, GPT Image 2.6, in the site's illustration pastels) over a thin bar of the dataset's file types.",
@@ -615,6 +619,8 @@ const buildLog = [
   { date: "Dec 8", what: "Took the modes out entirely: one composer, no \"Ask\" label anywhere (\"Follow up\", \"Your question\", \"Pick up where you left off\" instead). Removed all-caps labels in Spark, made the nav's groups fold with a chevron, and gave Spark its own logo (cyan spark tile, \"Spark\", \"by Graphon\") in place of the Graphon Labs lockup. Fixed two things the Paper sync caught: the out-of-credits alert shrinking inside the credit panel, and the cyan stripe still on sheets." },
   { date: "Dec 8", what: "Replaced the chalky status colors with a functional palette (green go, yellow slow down, red stop, blue info, each with a text shade), in the app, the pricing page and the emails. Took the cyan paint gradient off every button, tag and note: the recommended action is solid ink. Dropped the last \"ask\" wording (\"Your question\", \"Add credits to keep going\")." },
   { date: "Dec 8", what: "Swapped the placeholder Spark tile for the real Spark artwork (mark, wordmark and lockup in public/brand/spark), drawn in the text color for light and dark, standing alone in the header the way ChatGPT and Claude do, with \"Spark by Graphon Labs\" in the nav footer. The Graphon Labs lockup and marketing pages are unchanged." },
+  { date: "Dec 8", what: "Credits show in one place: the credit bar in the top bar now shows the percentage used (\"50%\"), and the exact count lives in the panel it opens. Dropped the 50% banner, which only repeated the bar; the 80% and 100% banners now lead with what happens next (\"Running low on credits.\") instead of the number." },
+  { date: "Dec 8", what: "Stopped coloring text: counts, percentages, tags and the credit panel are ink or gray, and status shows in the bar, the tag border or a small icon (the panel's yellow-brown count is gone). Gave Spark's buttons depth so they're easy to find: a raised near-white fill with a soft shadow, a sheen on the ink button, a 1px press; Pricing, Sign in and other real actions moved from ghost to outline. graphon.ai's square, flat buttons are unchanged." },
 ]
 
 export default function NotesPage() {

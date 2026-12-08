@@ -44,7 +44,7 @@ function ConnectionCard({ c, visitor, onConnect }: { c: Connection; visitor: boo
           <span className="type-label">{c.concept ? "Not in the docs yet" : "Available on every plan"}</span>
         )}
         {connected ? (
-          <Button variant="ghost" size="sm" onClick={() => onConnect(c)}>
+          <Button variant="outline" size="sm" onClick={() => onConnect(c)}>
             Manage
           </Button>
         ) : visitor ? (
