@@ -129,10 +129,10 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
         className="group/fold flex h-7 cursor-pointer items-center gap-1 rounded-md px-2.5 text-left type-key hover:text-foreground"
       >
         <span className="flex-1">{title}</span>
+        {/* Full strength, like the title: at 60% it was too faint to find. */}
         <ChevronDown
           aria-hidden
-          className={cn("size-3.5 shrink-0 opacity-60 transition-transform group-hover/fold:opacity-100", folded && "-rotate-90")}
-         
+          className={cn("size-4 shrink-0 transition-transform group-hover/fold:text-foreground", folded && "-rotate-90")}
         />
       </button>
       <div id={id} hidden={folded} className="grid grid-cols-1 gap-0.5">

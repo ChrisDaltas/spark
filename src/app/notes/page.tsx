@@ -674,6 +674,7 @@ const buildLog = [
   { date: "Dec 8", what: "Swapped in the final Spark mark everywhere (the app, the tab icon, the mark and lockup files): nine strokes turning around a center, drawn in the text color so it works in light and dark, and still the mark that turns while Spark reads. Sign-up now carries the Spark tab icon too." },
   { date: "Dec 8", what: "Split the nav's \"Projects and chats\" into Projects and Recent (your recent Sparks), each with its own empty line. And the nav no longer vanishes on mid-size screens: from 640 to 1023 it's an icon rail with names on hover, like Perplexity's; Projects and Recent open their lists from the rail, and the mark at the top opens the full nav over the page. Phones keep the menu button." },
   { date: "Dec 8", what: "Easier to see: product icons went from a 1.5 to a 2px stroke and nav icons from gray to ink, gray text in the product got darker (8:1 and 5.9:1 in light, 9.5:1 and 6.7:1 in dark), and New Spark stopped looking selected on the home, since it's an action, as Claude's New chat is." },
+  { date: "Dec 8", what: "The nav's fold arrows are full strength and 16px (they were 14px at 60% and hard to find)." },
 ]
 
 export default function NotesPage() {
