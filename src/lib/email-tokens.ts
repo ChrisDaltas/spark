@@ -20,8 +20,8 @@ export const et = {
   warningStrong: "#854D0E", // --warning-strong
   destructive: "#DC2626", // --destructive
   destructiveStrong: "#B91C1C", // --destructive-strong
-  info: "#2563EB", // --info
-  infoStrong: "#1D4ED8", // --info-strong
+  info: "#2A3FB8", // --info (= --pen: one blue)
+  infoStrong: "#2A3FB8", // --info-strong (= --pen)
   tone: {
     video: "#D98C78",
     audio: "#D4B160",

@@ -31,6 +31,7 @@ The same palette and the same type family, worn two ways.
 | Keys (`type-key`) | Caps, 0.06em tracking | Sentence case, no tracking (no all-caps in the product) |
 | Buttons | Flat: square, 1px ink, no shadow (as graphon.ai) | Raised so they read as buttons: `outline` on a `--control` fill (near-white; `#242421` in dark) with `--control-shadow`; the ink button gets a top sheen (`--control-sheen`) and `--control-primary-shadow`; 1px press (`--control-press`). Hover on both: `default` darkens a little, `outline` takes the `--accent` fill |
 | Sidebar ground | Paper | `--card` |
+| Contrast | Hairlines: `--border` 1.24:1, hover fill 1.13:1, `--input` 1.7:1 (fine on an editorial page) | Firmer, for dense software (decided Dec 8, 2026): `--border` `#CCC8BF` 1.5:1 (dividers, card edges) · `--edge` `#A29E95` 2.35:1 (buttons, menus, framed things) · `--input` `#8A867E` 3.2:1 (form fields, check boxes; WCAG 1.4.11) · `--accent` `#E0DCD3` (hover, selected rows) · `--muted` `#E6E2DA` · muted text `#5C5953` 6.1:1 · subtle text `#74716A` 4.3:1. Dark: border `#33322F`, edge `#4D4B47`, input `#5F5D58`, accent `#2C2C29`, muted text `#9E9B94`, subtle `#7D7A73` |
 | Light / dark | Light (dark variant exists) | The person's setting: Light, Dark or Match system |
 
 Why: Spark is software people work in for hours, not a page they read once. The paper look (square ink boxes,
@@ -57,7 +58,7 @@ credit just added), never behind text. Feature code doesn't change between surfa
 | `--foreground` | `--color-foreground` | `#111111` | `#EEECE6` | Text, rules (site `--ink`) |
 | `--card` | `--color-card` | `#F7F6F2` | `#161614` | Raised surface (pricing cards) |
 | `--popover` | — | `#F2F0EB` | `#0D0D0C` | Menus, dialogs: paper with a 1px `--edge` border |
-| `--edge` | `--color-edge` | ink (tool: `--input`) | ink (tool: `--input`) | Outline of controls and framed things: buttons, inputs, cards, menus, checkboxes. Ink on paper, quiet gray in the tool |
+| `--edge` | `--color-edge` | ink (tool: `#A29E95`) | ink (tool: `#4D4B47`) | Outline of controls and framed things: buttons, menus, framed cards. Ink on paper, a firm gray in the tool (form fields use `--input`) |
 | `--muted` / `--secondary` | `--color-muted` | `#EAE7E0` | `#1F1F1D` | Sunken surface, meter track |
 | `--accent` | — | `#E6E3DC` | `#262624` | Row / menu-item hover |
 | `--muted-foreground` | `--color-muted-foreground` | `#6B6862` | `#8D8A83` | Secondary text, labels |
@@ -70,7 +71,7 @@ credit just added), never behind text. Feature code doesn't change between surfa
 | `--brand` | `--color-brand` | `#08C6CA` | `#08C6CA` | Cyan, flat |
 | `--brand-strong` | `--color-brand-strong` | `#0E9AA0` | `#3FD5D9` | Checks, cyan text on paper |
 | `--brand-foreground` | `--color-brand-foreground` | `#111111` | `#111111` | Text on cyan |
-| `--pen` | `--color-pen` | `#2A3FB8` | `#9AAEFF` | Annotation / info (site token) |
+| `--pen` | `--color-pen` | `#2A3FB8` | `#9AAEFF` | The one blue: annotation and info (`--info` points here) |
 | `--dark` | `--color-dark` | `#1A1917` | `#1A1917` | Inverted blocks on a light page (site `--dark`). Not the dark-mode ground. |
 
 ### Cyan paint (the signature surface)
@@ -102,10 +103,10 @@ Neutral software around Graphon: browser chrome and a Gmail-style mail client, u
 | `--stage-canvas` | `#F6F8FC` | Mail app background, read rows |
 | `--stage-surface` | `#FFFFFF` | Message list and message panel, unread rows |
 | `--stage-hover` | `#F2F4F7` | Icon button hover, label chip |
-| `--stage-selected` | `#D3E3FD` | Selected folder, search pill (45%) |
-| `--stage-compose` | `#C2E7FF` | Compose button |
+| `--stage-selected` | `#E1E3E6` | Selected folder, search pill (45%) |
+| `--stage-compose` | `#E8EAED` | Compose button |
 | `--stage-text` / `--stage-muted` / `--stage-rule` | `#1F1F1F` / `#5F6368` / `#E3E6EA` | Text, secondary text, row rules |
-| `--stage-accent` | `#0B57D0` | Active category tab |
+| `--stage-accent` | `#1F1F1F` | Active category tab |
 | `--stage-close` / `-minimize` / `-zoom` | `#FF5F57` / `#FEBC2E` / `#28C840` | Window buttons |
 
 Plus `font-stage` (the system UI stack, nothing loaded), `rounded-stage` 8px, `rounded-stage-window` 12px, `rounded-stage-pill`, and `shadow-stage` for the window. Letter avatars reuse the file-type tones; the Spark sender's avatar is ink.
@@ -120,7 +121,7 @@ Plain traffic-light meanings, the same everywhere (app, pricing, emails). Each c
 | **Go** (green) | `--success` | `#16A34A` | `#22C55E` | `--success-strong` | `#166534` | `#4ADE80` | Plenty left, paid, topped up, connected |
 | **Slow down** (yellow) | `--warning` | `#EAB308` | `#EAB308` | `--warning-strong` | `#854D0E` | `#FACC15` | 80% used, getting close, needs attention soon |
 | **Stop** (red) | `--destructive` | `#DC2626` | `#EF4444` | `--destructive-strong` | `#B91C1C` | `#F87171` | Out of credits, failed payment, errors, can't |
-| **Info** (blue) | `--info` | `#2563EB` | `#3B82F6` | `--info-strong` | `#1D4ED8` | `#60A5FA` | Neutral notes, tips |
+| **Info** (blue) | `--info` = `--pen` | `#2A3FB8` | `#9AAEFF` | `--info-strong` = `--pen` | `#2A3FB8` | `#9AAEFF` | Neutral notes, tips. Pen is the only blue in the system: no second, almost-the-same blue for status, and the email stage is neutral gray (decided Dec 8, 2026) |
 
 Usage meter and credit bar: green below 80%, yellow 80–99%, red at 100%; the percentage and counts stay ink. Credit just added (a top-up) is a flat `--brand` cyan segment. Emails use the same values (`src/lib/email-tokens.ts`).
 

@@ -68,9 +68,7 @@ const status = [
   { name: "Slow down · strong", token: "--warning-strong", hex: "#854D0E", cls: "bg-warning-strong", use: "Small icons that need contrast. Never text" },
   { name: "Stop · red", token: "--destructive", hex: "#DC2626", cls: "bg-destructive", use: "Out of credits, errors: bars, icons" },
   { name: "Stop · strong", token: "--destructive-strong", hex: "#B91C1C", cls: "bg-destructive-strong", use: "Small icons that need contrast. Never text" },
-  { name: "Info · blue", token: "--info", hex: "#2563EB", cls: "bg-info", use: "Neutral notes, tips" },
-  { name: "Info · strong", token: "--info-strong", hex: "#1D4ED8", cls: "bg-info-strong", use: "Small icons that need contrast. Never text" },
-  { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
+  { name: "Info · pen blue", token: "--info = --pen", hex: "#2A3FB8", cls: "bg-info", use: "Neutral notes, tips. The only blue in the system" },
 ]
 
 // Stage: other people's software around Graphon (the inbox preview). Never Graphon's own UI.
@@ -78,11 +76,11 @@ const stage = [
   { name: "Chrome", token: "--stage-chrome", hex: "#DEE1E6", cls: "bg-stage-chrome", use: "Browser tab strip" },
   { name: "Canvas", token: "--stage-canvas", hex: "#F6F8FC", cls: "bg-stage-canvas", use: "Mail app, read rows" },
   { name: "Surface", token: "--stage-surface", hex: "#FFFFFF", cls: "bg-stage-surface", use: "List, unread rows" },
-  { name: "Selected", token: "--stage-selected", hex: "#D3E3FD", cls: "bg-stage-selected", use: "Selected folder" },
-  { name: "Compose", token: "--stage-compose", hex: "#C2E7FF", cls: "bg-stage-compose", use: "Compose button" },
+  { name: "Selected", token: "--stage-selected", hex: "#E1E3E6", cls: "bg-stage-selected", use: "Selected folder" },
+  { name: "Compose", token: "--stage-compose", hex: "#E8EAED", cls: "bg-stage-compose", use: "Compose button" },
   { name: "Text", token: "--stage-text", hex: "#1F1F1F", cls: "bg-stage-text", use: "Text" },
   { name: "Muted", token: "--stage-muted", hex: "#5F6368", cls: "bg-stage-muted", use: "Secondary text, icons" },
-  { name: "Accent", token: "--stage-accent", hex: "#0B57D0", cls: "bg-stage-accent", use: "Active tab" },
+  { name: "Accent", token: "--stage-accent", hex: "#1F1F1F", cls: "bg-stage-accent", use: "Active tab" },
 ]
 
 // Scale 1 of 2. Fraunces: marketing page headlines only.

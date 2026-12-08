@@ -628,6 +628,8 @@ const buildLog = [
   { date: "Dec 8", what: "Swapped in the updated Spark mark. The top-left corner now shows the wordmark alone, centered on its capitals; the mark moved to where Claude puts its own: beside the home heading, under the latest answer, turning while Spark reads, at the top of the collapsed rail, and as the tab icon. Fixed the \"2 months free\" note, which had gone dark-on-dark on the selected Yearly segment." },
   { date: "Dec 8", what: "Folded Explore into Home (the nav item is now Home; /spark/explore redirects) and reframed the gallery as sample data to try: \"Try it on sample data\", cards with file count, \"Free to try · no account\" and an always-visible \"Try it →\" instead of author handles, open counts and credits spent." },
   { date: "Dec 8", what: "Made the nav work like Claude's: \"New Spark\" is home (a nav row with an ink plus circle, highlighted when you're on it), and the separate Home item is gone, on the rail too." },
+  { date: "Dec 8", what: "Firmed up contrast in the product only. graphon.ai's hairline grays read fine on a page but vanished in Spark, so the tool surface now has its own steps: dividers 1.5:1, button and menu edges 2.35:1, form fields 3.2:1, a visible hover fill, darker gray text. Marketing pages keep the paper look." },
+  { date: "Dec 8", what: "One blue. Pen (#2A3FB8) and three near-identical status and stage blues were doing overlapping jobs; info alerts and banners now use pen, and the email preview's mail-client stage went neutral gray." },
 ]
 
 export default function NotesPage() {

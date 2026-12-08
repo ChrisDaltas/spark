@@ -166,6 +166,8 @@
   --control-primary-edge: var(--edge);
   --control-sheen: none;
   --control-press: 0px;
+  /* Onboarding glow: a soft cyan light rising from the bottom edge. Tool surface only. */
+  --glow: none;
   --dark: #1a1917;
 
   /* the one saturated color: "remembered" */
@@ -189,8 +191,9 @@
   --warning-strong: #854d0e;
   --destructive: #dc2626; /* red: stop, out, can't */
   --destructive-strong: #b91c1c;
-  --info: #2563eb; /* blue: for your information */
-  --info-strong: #1d4ed8;
+  /* Info is the one blue in the system: pen. No second, almost-the-same blue for alerts. */
+  --info: var(--pen); /* blue: for your information */
+  --info-strong: var(--pen);
 
   /* file-type tones */
   --tone-video: #d98c78;
@@ -225,12 +228,13 @@
   --stage-canvas: #f6f8fc;
   --stage-surface: #ffffff;
   --stage-hover: #f2f4f7;
-  --stage-selected: #d3e3fd;
-  --stage-compose: #c2e7ff;
+  /* Neutral on purpose: the stage is anyone's software, and Graphon's pen is the only blue. */
+  --stage-selected: #e1e3e6;
+  --stage-compose: #e8eaed;
   --stage-text: #1f1f1f;
   --stage-muted: #5f6368;
   --stage-rule: #e3e6ea;
-  --stage-accent: #0b57d0;
+  --stage-accent: #1f1f1f;
   --stage-close: #ff5f57;
   --stage-minimize: #febc2e;
   --stage-zoom: #28c840;
@@ -270,8 +274,8 @@
   --warning-strong: #facc15;
   --destructive: #ef4444;
   --destructive-strong: #f87171;
-  --info: #3b82f6;
-  --info-strong: #60a5fa;
+  --info: var(--pen);
+  --info-strong: var(--pen);
 
   --tone-video: #c27a67;
   --tone-audio: #be9e52;
@@ -300,7 +304,21 @@
  */
 [data-surface="tool"] {
   --radius: 0.375rem;
-  --edge: var(--input);
+  /* Contrast for software, not print. Paper's hairlines (border 1.24:1, hover fills 1.13:1) are
+     fine on an editorial page but vanish in a dense tool, so the tool firms them up:
+     border 1.5:1 (dividers, card edges) · edge 2.35:1 (buttons, menus, framed things) ·
+     input 3.2:1 (form fields and check boxes, WCAG 1.4.11) · accent 1.2:1 (hover, selected rows) ·
+     muted text 6.1:1 · subtle text 4.3:1. Ratios against --background. */
+  --border: #ccc8bf;
+  --input: #8a867e;
+  --edge: #a29e95;
+  --accent: #e0dcd3;
+  --muted: #e6e2da;
+  --secondary: #e6e2da;
+  --muted-foreground: #5c5953;
+  --subtle-foreground: #74716a;
+  --sidebar-border: var(--border);
+  --sidebar-accent: var(--accent);
   --sidebar: var(--card);
   --featured-shadow: 0 0 0 3px color-mix(in oklab, var(--foreground) 10%, transparent);
   --float-shadow: 0 8px 24px rgb(17 17 17 / 0.08), 0 1px 2px rgb(17 17 17 / 0.06);
@@ -312,13 +330,24 @@
   --control-primary-edge: var(--primary);
   --control-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0));
   --control-press: 1px;
+  --glow: radial-gradient(60% 42% at 50% 100%, rgb(8 198 202 / 0.16), rgb(8 198 202 / 0) 100%);
 }
 [data-surface="tool"][data-theme="dark"] {
+  /* The same steps in dark: border 1.5:1 · edge 2.2:1 · input 3:1 · muted text 7:1 · subtle 4.5:1. */
+  --border: #33322f;
+  --input: #5f5d58;
+  --edge: #4d4b47;
+  --accent: #2c2c29;
+  --muted: #232321;
+  --secondary: #232321;
+  --muted-foreground: #9e9b94;
+  --subtle-foreground: #7d7a73;
   --float-shadow: 0 8px 24px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
   --control: #242421;
   --control-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5);
   --control-primary-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(0 0 0 / 0.6), 0 3px 10px rgb(0 0 0 / 0.35);
   --control-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.06));
+  --glow: radial-gradient(60% 42% at 50% 100%, rgb(8 198 202 / 0.2), rgb(8 198 202 / 0) 100%);
 }
 /* Unlayered on purpose: these win over the component utilities without touching the components. */
 /* No all-caps in the tool: keys (column heads, group titles, meter keys) read in sentence case. */
@@ -591,6 +620,12 @@
   50% { transform: rotate(180deg) scale(0.86); }
   100% { transform: rotate(360deg) scale(1); }
 }
+/* Full-screen onboarding backdrop (sign-up). The glow sits behind content, fixed to the viewport. */
+@utility glow {
+  background-image: var(--glow);
+  background-attachment: fixed;
+}
+
 @utility spark-thinking {
   transform-origin: 50% 50%;
   @media (prefers-reduced-motion: no-preference) {
