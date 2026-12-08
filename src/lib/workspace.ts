@@ -1,0 +1,131 @@
+// Maya's workspace for the concept: her projects, pinned and recent questions, data sources,
+// connections and API access. All scripted. Facts about the real product (buckets, the S3 API,
+// the CLI, the MCP server, the plugin, curated datasets) follow docs.graphon.ai as of Dec 4, 2026;
+// anything the docs don't describe is marked `concept`.
+
+import type { FileKind } from "@/components/ui/file-chip"
+
+// ── Side nav ────────────────────────────────────────────────────────────────
+
+/** A project: one data source and the questions asked of it. Opens its workspace. */
+export type Project = { id: string; name: string; slug: string; source: string }
+
+export const projects: Project[] = [
+  { id: "line-2", name: "Line 2 quality", slug: "bakery-line", source: "line-2-quality" },
+  { id: "q3", name: "Q3 diligence", slug: "deal-room", source: "q3-diligence" },
+  { id: "turbines", name: "Turbine service", slug: "wind-farm", source: "turbine-service" },
+]
+
+export type Chat = { slug: string; q: string }
+
+export const pinned: Chat[] = [{ slug: "bakery-line", q: "Why is the bread coming out dry?" }]
+
+export const recent: Chat[] = [
+  { slug: "deal-room", q: "Does management’s margin guidance match our model?" },
+  { slug: "wind-farm", q: "Which turbines showed gearbox vibration before failing?" },
+  { slug: "customer-calls", q: "What do customers say about onboarding, and does the survey agree?" },
+  { slug: "bakery-line", q: "Show me the damper reset step" },
+]
+
+// ── Data sources ────────────────────────────────────────────────────────────
+
+/** A data source is a bucket: files Graphon stores and indexes so you can ask across them. */
+export type DataSource = {
+  id: string
+  name: string
+  files: number
+  /** GB stored. */
+  size: number
+  mix: Partial<Record<FileKind, number>>
+  from: string
+  updated: string
+  /** Indexed, or still indexing with a percentage. */
+  status: { state: "indexed" } | { state: "indexing"; pct: number }
+}
+
+export const dataSources: DataSource[] = [
+  {
+    id: "line-2-quality",
+    name: "Line 2 quality",
+    files: 38,
+    size: 12.4,
+    mix: { pdf: 6, video: 9, data: 17, text: 6 },
+    from: "Google Drive",
+    updated: "Dec 8",
+    status: { state: "indexed" },
+  },
+  {
+    id: "q3-diligence",
+    name: "Q3 diligence",
+    files: 24,
+    size: 4.1,
+    mix: { audio: 4, pdf: 11, data: 6, text: 3 },
+    from: "Uploaded",
+    updated: "Dec 6",
+    status: { state: "indexed" },
+  },
+  {
+    id: "turbine-service",
+    name: "Turbine service",
+    files: 112,
+    size: 21.5,
+    mix: { data: 41, video: 28, pdf: 9, audio: 31, text: 3 },
+    from: "Amazon S3, with the CLI",
+    updated: "Today",
+    status: { state: "indexing", pct: 64 },
+  },
+]
+
+/** Public data Graphon curates and keeps indexed. Counts toward none of your storage. */
+export const curated = [
+  { id: "us-case-law", name: "US case law", source: "CourtListener", license: "Public domain", documents: 412904 },
+]
+
+// ── Connections ─────────────────────────────────────────────────────────────
+
+export type Connection = {
+  id: string
+  name: string
+  blurb: string
+  /** Two letters for the tile. No borrowed logos. */
+  mark: string
+  group: "storage" | "apps" | "web"
+  /** Not described in Graphon's docs: shown as an idea to check with engineering. */
+  concept?: boolean
+  /** Connected for Maya: what it feeds. */
+  connected?: string
+}
+
+export const connections: Connection[] = [
+  { id: "s3", name: "Amazon S3", blurb: "Copy a bucket in with the CLI. Also R2, GCS and MinIO.", mark: "S3", group: "storage", connected: "Turbine service" },
+  { id: "upload", name: "Upload from your computer", blurb: "Drag files or folders in. Up to 200 MB a file in one go, larger in parts.", mark: "UP", group: "storage" },
+  { id: "s3api", name: "S3-compatible API", blurb: "Point any S3 tool at your workspace and write files straight in.", mark: "API", group: "storage" },
+  { id: "gdrive", name: "Google Drive", blurb: "Keep a folder in sync. New files are indexed as they land.", mark: "GD", group: "apps", concept: true, connected: "Line 2 quality" },
+  { id: "dropbox", name: "Dropbox", blurb: "Keep a folder in sync.", mark: "DB", group: "apps", concept: true },
+  { id: "onedrive", name: "OneDrive and SharePoint", blurb: "Sites, libraries and folders.", mark: "OD", group: "apps", concept: true },
+  { id: "box", name: "Box", blurb: "Folders you choose, with their permissions.", mark: "BX", group: "apps", concept: true },
+  { id: "zoom", name: "Zoom recordings", blurb: "Meetings and their transcripts, as they finish.", mark: "ZM", group: "apps", concept: true },
+  { id: "youtube", name: "YouTube channel", blurb: "Paste a channel. Graphon builds a dataset from its videos.", mark: "YT", group: "web", concept: true },
+  { id: "website", name: "Website", blurb: "Paste a site. Graphon reads its pages and PDFs.", mark: "WW", group: "web", concept: true },
+]
+
+// ── API ─────────────────────────────────────────────────────────────────────
+
+/** A key as the app lists it: never the secret, only its last four characters. */
+export const apiKeys = [
+  { name: "Default", last4: "3f9a", created: "Nov 14", lastUsed: "Today", role: "Editor" },
+  { name: "Notebook", last4: "c21e", created: "Dec 2", lastUsed: "Dec 6", role: "Viewer" },
+]
+
+export const apis = [
+  { name: "Storage", what: "Buckets and objects, plus an S3-compatible endpoint.", href: "https://docs.graphon.ai/api/s3" },
+  { name: "Search", what: "Rank the files or passages that match a text. Returns in milliseconds.", href: "https://docs.graphon.ai/guides/search" },
+  { name: "Answer", what: "One written answer, every claim marked with its source.", href: "https://docs.graphon.ai/guides/answer" },
+  { name: "Research", what: "Works on its own for minutes and returns a cited report.", href: "https://docs.graphon.ai/guides/research" },
+]
+
+export const agentSetups = [
+  { name: "Claude Code, Codex, Cursor", what: "The Graphon plugin: the MCP server, the CLI and Graphon skills in one install.", href: "https://docs.graphon.ai/plugin", plan: "Free" },
+  { name: "MCP server", what: "One remote server for any MCP client. Sign in with OAuth, or send an API key.", line: "https://api.graphon.ai/mcp", href: "https://docs.graphon.ai/mcp", plan: "Personal" },
+  { name: "CLI", what: "Upload, sync, search and ask from a terminal.", line: "curl -fsSL https://get.graphon.ai/install.sh | sh", href: "https://docs.graphon.ai/cli", plan: "Free" },
+]

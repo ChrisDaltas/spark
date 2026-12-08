@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
+import { Facts, NeedsAccount, PageSection, PageShell } from "@/components/spark/page-shell"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -18,34 +19,6 @@ const fmt = (n: number) => n.toLocaleString("en-US")
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 /** A settings section: 1px ink rule on top, a 240px label column beside the content on wide screens. */
-function Section({ title, description, children, id }: { title: string; description?: React.ReactNode; children: React.ReactNode; id?: string }) {
-  return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="grid gap-5 border-t border-foreground pt-6 pb-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
-      <div className="grid content-start gap-1.5">
-        <h2 id={id ? `${id}-title` : undefined} className="type-heading-md">
-          {title}
-        </h2>
-        {description && <p className="type-body-sm text-muted-foreground">{description}</p>}
-      </div>
-      <div className="grid min-w-0 content-start gap-6">{children}</div>
-    </section>
-  )
-}
-
-/** Key / value rows under an ink rule. */
-function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
-  return (
-    <dl className="border-t border-foreground">
-      {rows.map(([k, v]) => (
-        <div key={k} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-2.5 sm:grid-cols-[160px_minmax(0,1fr)]">
-          <dt className="type-key pt-0.5">{k}</dt>
-          <dd className="type-body-sm">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /**
  * Credits used per month. Ink up to the plan's monthly credits, cyan for what came from top-ups,
  * and this month drawn as used so far plus a dashed outline to where the pace leads.
@@ -97,34 +70,17 @@ function UsageChart({ months, current, projected, monthly, planName }: {
 }
 
 /** Shown to a visitor: there's no plan to bill yet. */
-function NoPlan() {
-  const { setPreset } = useDemo()
-  return (
-    <Section title="No plan yet" description="You're trying Spark without an account.">
-      <p className="type-body text-muted-foreground">
-        Sign up free for 100 credits a month and 100 GB for your own files. No card needed. Your plan, credits and invoices live
-        here once you have an account.
-      </p>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button asChild>
-          <Link href="/signup?plan=free">Sign up free</Link>
-        </Button>
-        <Button variant="ghost" onClick={() => setPreset("p80")}>
-          Show a signed-in account
-        </Button>
-      </div>
-    </Section>
-  )
-}
-
 export function Billing() {
   const demo = useDemo()
   const { preset, planId, interval, used, total, added, remaining, purchases, autoTopUp, setAutoTopUp, openCredits } = demo
   if (preset.mode === "anonymous") {
     return (
-      <Shell visitor>
-        <NoPlan />
-      </Shell>
+      <PageShell title="Billing and plan">
+        <NeedsAccount title="No plan yet">
+          Sign up free for 100 credits a month and 100 GB for your own files. No card needed. Your plan, credits and invoices live
+          here once you have an account.
+        </NeedsAccount>
+      </PageShell>
     )
   }
 
@@ -146,9 +102,9 @@ export function Billing() {
   ]
 
   return (
-    <Shell>
+    <PageShell title="Billing and plan">
       {/* 01 · Plan */}
-      <Section id="plan" title="Plan" description="What you pay for, and when it renews.">
+      <PageSection id="plan" title="Plan" description="What you pay for, and when it renews.">
         <div className="grid gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <p className="type-heading-lg">{plan.name}</p>
@@ -180,10 +136,10 @@ export function Billing() {
             Compare plans
           </Link>
         </div>
-      </Section>
+      </PageSection>
 
       {/* 02 · Usage this period */}
-      <Section id="usage" title="This period" description={`Credits and storage. Credits reset ${upgraded ? renews : RESET_LABEL}; top-up credits keep for 12 months.`}>
+      <PageSection id="usage" title="This period" description={`Credits and storage. Credits reset ${upgraded ? renews : RESET_LABEL}; top-up credits keep for 12 months.`}>
         <div className="grid gap-2">
           <p className="flex items-baseline gap-2.5">
             <span className={cn("type-stat", demo.status === "warning" && "text-warning-strong", demo.status === "exhausted" && "text-destructive")}>
@@ -207,10 +163,10 @@ export function Billing() {
           </Button>
           <span className="type-label">From {usd(topUps[0].price)} for {fmt(topUps[0].credits)} credits. Prices are placeholders.</span>
         </div>
-      </Section>
+      </PageSection>
 
       {/* 03 · History */}
-      <Section id="history" title="Usage history" description="Credits used each month. Anything above the dashed line came from top-ups.">
+      <PageSection id="history" title="Usage history" description="Credits used each month. Anything above the dashed line came from top-ups.">
         <UsageChart
           months={usageHistory(preset.id)}
           current={upgraded ? preset.used : used}
@@ -218,10 +174,10 @@ export function Billing() {
           monthly={basePlan.credits ?? 0}
           planName={basePlan.name}
         />
-      </Section>
+      </PageSection>
 
       {/* 04 · Auto top-up */}
-      <Section
+      <PageSection
         id="auto-top-up"
         title="Auto top-up"
         description="So questions never pause. A pack is bought only when your credits run out, never before."
@@ -286,10 +242,10 @@ export function Billing() {
             </Alert>
           </>
         )}
-      </Section>
+      </PageSection>
 
       {/* 05 · Payment */}
-      <Section id="payment" title="Payment" description="Card details stay with Stripe. Nothing is entered here.">
+      <PageSection id="payment" title="Payment" description="Card details stay with Stripe. Nothing is entered here.">
         <Facts
           rows={[
             ["Card", "Visa ending 4242 · expires 08/28"],
@@ -303,10 +259,10 @@ export function Billing() {
           </Button>
           <span className="type-label">Opens Stripe&apos;s billing portal in production. Concept: no card details anywhere.</span>
         </div>
-      </Section>
+      </PageSection>
 
       {/* 06 · Invoices */}
-      <Section id="invoices" title="Invoices" description="Every charge, newest first. Each one has a PDF in Stripe.">
+      <PageSection id="invoices" title="Invoices" description="Every charge, newest first. Each one has a PDF in Stripe.">
         <Table>
           <TableHeader>
             <TableRow>
@@ -329,19 +285,8 @@ export function Billing() {
             ))}
           </TableBody>
         </Table>
-      </Section>
-    </Shell>
+      </PageSection>
+    </PageShell>
   )
 }
 
-function Shell({ children, visitor = false }: { children: React.ReactNode; visitor?: boolean }) {
-  return (
-    <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
-      <header className="grid gap-2 pb-10">
-        <p className="type-label">{visitor ? "Spark · no account yet" : "Maya Ortiz\u2019s workspace"}</p>
-        <h1 className="type-heading-xl">Billing and plan</h1>
-      </header>
-      {children}
-    </main>
-  )
-}
