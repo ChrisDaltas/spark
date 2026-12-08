@@ -15,7 +15,6 @@ import {
   HelpCircle,
   Inbox as InboxIcon,
   Lock,
-  Mail,
   MailOpen,
   Menu,
   MoreVertical,
@@ -286,7 +285,8 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
             <i className="size-3 rounded-stage-pill bg-stage-zoom" />
           </span>
           <span className="ml-3 flex h-8 w-64 items-center gap-2 rounded-t-stage bg-stage-surface px-3 text-xs text-stage-text">
-            <Mail className="size-3.5 text-stage-close" strokeWidth={2} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/third-party/gmail-logo.svg" alt="" className="h-3 w-4 shrink-0" />
             <span className="truncate">
               {open ? subjectOf(open, meta) : `Inbox${unreadCount ? ` (${unreadCount})` : ""}`} - {account.email} - Gmail
             </span>
@@ -313,7 +313,8 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
           <header className="flex h-16 shrink-0 items-center gap-2 px-2 md:px-4">
             <IconButton label="Main menu" className="hidden md:inline-flex"><Menu className="size-5" strokeWidth={1.75} /></IconButton>
             <span className="hidden w-[190px] items-center gap-2 pl-1 md:flex">
-              <Mail className="size-7 text-stage-close" strokeWidth={1.75} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/third-party/gmail-logo.svg" alt="" className="h-6 w-8 shrink-0" />
               <span className="text-[22px] leading-none text-stage-muted">Gmail</span>
             </span>
             <span className="flex h-12 max-w-[720px] flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1 md:bg-stage-selected/45">
@@ -416,7 +417,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
           )}
         </div>
       </div>
-      <p className="label-mono">Gmail-style preview. Not a real account: nothing is sent, and the buttons don&apos;t do anything.</p>
+      <p className="label-mono">Gmail-style preview. Not a real account: nothing is sent, and the buttons don&apos;t do anything. Gmail and its logo are trademarks of Google, shown only to picture where the emails land.</p>
     </div>
   )
 }
