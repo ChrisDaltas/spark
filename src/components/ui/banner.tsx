@@ -13,10 +13,10 @@ const bannerVariants = cva(
     variants: {
       variant: {
         default: "before:bg-foreground",
-        info: "before:bg-pen",
+        info: "before:bg-info",
         warning: "before:bg-warning",
         destructive: "before:bg-destructive",
-        brand: "before:bg-(image:--brand-paint)",
+        brand: "before:bg-brand",
       },
     },
     defaultVariants: { variant: "default" },

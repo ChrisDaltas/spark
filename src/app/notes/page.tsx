@@ -98,6 +98,14 @@ const sparkDecisions = [
     why: "The product is Spark by Graphon Labs, the way Claude is by Anthropic. The cyan tile carries the parent brand's one color. A concept: the real mark is a founder decision.",
   },
   {
+    change: "A functional status palette: green means go (plenty left, paid), yellow means slow down (80% used), red means stop (out of credits, errors), blue is information. Each has a fill and a darker shade for text.",
+    why: "The old status colors were the site's chalky tones: tasteful, but an 80% warning and a healthy bar looked alike. Usage is the one place people need to read state at a glance, so it uses the colors everyone already knows. Credit bars are now green until 80%.",
+  },
+  {
+    change: "No more cyan paint gradient on buttons, tags or notes. The recommended action is a solid ink button; \"Most popular\" and \"Recommended\" are ink tags.",
+    why: "Text on the textured cyan gradient was hard to read. Cyan stays as a flat color for the Spark mark and for credit just added, never behind text.",
+  },
+  {
     change: "Light, Dark or Match system, in the account menu. Match system is the default.",
     why: "A tool people keep open all day should follow their system. The choice is applied before the first paint, so dark never flashes paper.",
   },
@@ -605,6 +613,7 @@ const buildLog = [
   { date: "Dec 8", what: "Made the side nav collapsible to an icon rail and resizable (200–520), and the Sources and Community panes resizable, with a new resize handle in the system. The conversation keeps 480: a wider nav goes over it and steps back when you click into the chat." },
   { date: "Dec 8", what: "Moved Ask, Search and Research from the side nav into a mode picker in the composer, and put chats ahead of the workspace pages in the nav. Gave Spark a tool surface (6px corners, gray edges, hairlines, no cyan stripe or hard shadow) through a new --edge token and radius steps that scale from --radius, so marketing stays square and ink. Added Light / Dark / Match system to the account menu. Fixed the floating shadow, which ignored dark mode. Checked light and dark, the mode switch keeping the draft, the theme switch, phones at 375, and that /pricing still renders square and ink." },
   { date: "Dec 8", what: "Took the modes out entirely: one composer, no \"Ask\" label anywhere (\"Follow up\", \"Your question\", \"Pick up where you left off\" instead). Removed all-caps labels in Spark, made the nav's groups fold with a chevron, and gave Spark its own logo (cyan spark tile, \"Spark\", \"by Graphon\") in place of the Graphon Labs lockup. Fixed two things the Paper sync caught: the out-of-credits alert shrinking inside the credit panel, and the cyan stripe still on sheets." },
+  { date: "Dec 8", what: "Replaced the chalky status colors with a functional palette (green go, yellow slow down, red stop, blue info, each with a text shade), in the app, the pricing page and the emails. Took the cyan paint gradient off every button, tag and note: the recommended action is solid ink. Dropped the last \"ask\" wording (\"Your question\", \"Add credits to keep going\")." },
 ]
 
 export default function NotesPage() {

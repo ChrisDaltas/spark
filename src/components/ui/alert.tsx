@@ -9,11 +9,11 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "before:bg-foreground",
-        info: "before:bg-pen [&>svg]:text-pen",
-        success: "before:bg-success [&>svg]:text-success",
+        info: "before:bg-info [&>svg]:text-info",
+        success: "before:bg-success [&>svg]:text-success-strong",
         warning: "before:bg-warning [&>svg]:text-warning",
-        destructive: "before:bg-destructive [&>svg]:text-destructive",
-        brand: "before:bg-(image:--brand-paint)",
+        destructive: "before:bg-destructive [&>svg]:text-destructive-strong",
+        brand: "before:bg-brand",
       },
     },
     defaultVariants: {

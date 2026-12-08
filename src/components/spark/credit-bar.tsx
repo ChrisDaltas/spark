@@ -22,8 +22,8 @@ import { getPlan } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 
-const fillByStatus = { ok: "bg-foreground", warning: "bg-warning", exhausted: "bg-destructive" } as const
-const countByStatus = { ok: "", warning: "text-warning-strong", exhausted: "text-destructive" } as const
+const fillByStatus = { ok: "bg-success", warning: "bg-warning", exhausted: "bg-destructive" } as const
+const countByStatus = { ok: "", warning: "text-warning-strong", exhausted: "text-destructive-strong" } as const
 
 function PanelHeading({ children }: { children: React.ReactNode }) {
   return <h3 className="type-key border-b pb-2">{children}</h3>
@@ -211,7 +211,7 @@ export function CreditBar({ className }: { className?: string }) {
         <span className="type-key hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
         <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
           {added > 0 && (
-            <i className="absolute inset-y-0 right-0 bg-(image:--brand-paint)" style={{ width: `${addedPct}%` }} />
+            <i className="absolute inset-y-0 right-0 bg-brand" style={{ width: `${addedPct}%` }} />
           )}
           <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
         </span>

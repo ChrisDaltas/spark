@@ -11,14 +11,14 @@ export function meterStatus(used: number, total: number): MeterStatus {
 }
 
 const fillByStatus: Record<MeterStatus, string> = {
-  ok: "bg-foreground",
+  ok: "bg-success",
   warning: "bg-warning",
   exhausted: "bg-destructive",
 }
 
 /**
  * Usage meter. Ink until 80%, mustard from 80%, red at the limit.
- * `added` draws credit that was just topped up as a cyan-paint segment on the end of the track.
+ * `added` draws credit that was just topped up as a flat cyan segment on the end of the track.
  */
 function Meter({
   label,
@@ -50,7 +50,7 @@ function Meter({
       <div className="flex items-baseline justify-between gap-4">
         <span className="type-key">{label}</span>
         <span className="text-[13px] tabular-nums">
-          <span className={cn(status === "exhausted" && "text-destructive", status === "warning" && "text-warning-strong")}>
+          <span className={cn(status === "exhausted" && "text-destructive-strong", status === "warning" && "text-warning-strong")}>
             {fmt(used)}
           </span>
           <span className="text-muted-foreground">
@@ -70,7 +70,7 @@ function Meter({
       >
         {added > 0 && (
           <div
-            className="absolute inset-y-0 right-0 bg-(image:--brand-paint)"
+            className="absolute inset-y-0 right-0 bg-brand"
             style={{ width: `${addedPct}%` }}
           />
         )}

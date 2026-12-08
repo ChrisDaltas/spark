@@ -51,9 +51,15 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
   --color-pen: var(--pen);
+  /* Functional status: green go, yellow slow down, red stop, blue for information. Each has a
+     fill (bars, dots, edges, icons) and a -strong shade for text that reads on the ground. */
   --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
   --color-warning: var(--warning);
   --color-warning-strong: var(--warning-strong);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-info: var(--info);
+  --color-info-strong: var(--info-strong);
   --color-dark: var(--dark);
   --color-tone-video: var(--tone-video);
   --color-tone-audio: var(--tone-audio);
@@ -164,11 +170,16 @@
   --brand-edge: #111111;
   --pen: #2a3fb8;
 
-  /* status (derived from the site's chalky tones) */
-  --success: #456e50;
-  --warning: #b98a1f; /* bars, borders, icons */
-  --warning-strong: #8a6410; /* warning as text: 4.7:1 on paper */
-  --destructive: #b4483a;
+  /* Functional status. Plain traffic-light meanings, not the site's chalky tones.
+     Fill = bars, dots, edges, icons. Strong = text (all 4.5:1 or better on paper). */
+  --success: #16a34a; /* green: good to go */
+  --success-strong: #166534;
+  --warning: #eab308; /* yellow: slow down, getting close */
+  --warning-strong: #854d0e;
+  --destructive: #dc2626; /* red: stop, out, can't */
+  --destructive-strong: #b91c1c;
+  --info: #2563eb; /* blue: for your information */
+  --info-strong: #1d4ed8;
 
   /* file-type tones */
   --tone-video: #d98c78;
@@ -242,10 +253,14 @@
   --brand-edge: transparent;
   --pen: #9aaeff;
 
-  --success: #8fb89a;
-  --warning: #d9b25a;
-  --warning-strong: #d9b25a;
-  --destructive: #d9705f;
+  --success: #22c55e;
+  --success-strong: #4ade80;
+  --warning: #eab308;
+  --warning-strong: #facc15;
+  --destructive: #ef4444;
+  --destructive-strong: #f87171;
+  --info: #3b82f6;
+  --info-strong: #60a5fa;
 
   --tone-video: #c27a67;
   --tone-audio: #be9e52;
@@ -269,7 +284,7 @@
  * TOOL SURFACE · Spark, the product (data-surface="tool" on <html>).
  * Same palette, same type family; it stops looking like a printed page and starts looking like
  * software: small radii, quiet gray edges instead of ink, no cyan stripe on menus, no hard offset
- * shadow, and buttons that darken on hover instead of turning cyan. Cyan stays for what Graphon
+ * shadow. (Buttons darken on hover on both surfaces; no button uses the cyan paint.) Cyan stays for what Graphon
  * remembers (credit bars, citations, the brand button). Works in light and dark.
  */
 [data-surface="tool"] {
@@ -297,14 +312,6 @@
 /* Sheets (credit panel, phone nav) carry their own stripe element. */
 [data-surface="tool"] [data-slot="sheet-stripe"] {
   display: none;
-}
-[data-surface="tool"] [data-slot="button"][data-variant="default"]:hover {
-  background: color-mix(in oklab, var(--primary) 84%, var(--background));
-  border-color: transparent;
-}
-[data-surface="tool"] [data-slot="button"][data-variant="outline"]:hover {
-  background: var(--accent);
-  border-color: var(--edge);
 }
 
 @layer base {

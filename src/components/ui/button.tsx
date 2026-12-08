@@ -3,18 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
 
-// Graphon button: square, 1px ink edge, and every solid button turns cyan paint on hover.
+// Graphon button: 1px edge, solid fills only (no cyan paint: text on the gradient was hard to read).
+// `brand` is the one recommended action in a view; it reads as the ink button.
 const buttonVariants = cva(
   "inline-flex shrink-0 cursor-pointer rounded-md items-center justify-center gap-2.5 border text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "border-edge bg-primary text-primary-foreground hover:border-(--brand-edge) hover:bg-paint",
+          "border-edge bg-primary text-primary-foreground hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))]",
         outline:
-          "border-edge bg-transparent text-foreground hover:border-(--brand-edge) hover:bg-paint",
+          "border-edge bg-transparent text-foreground hover:bg-accent",
         brand:
-          "border-(--brand-edge) bg-paint hover:bg-paint-pressed",
+          "border-edge bg-primary text-primary-foreground hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))]",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-accent",
         destructive:

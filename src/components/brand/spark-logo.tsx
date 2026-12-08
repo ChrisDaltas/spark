@@ -1,13 +1,13 @@
 import { cn } from "cn"
 
 /**
- * The Spark mark: a four-point spark, ink on a small cyan-paint tile. Cyan is Graphon's "remembered"
+ * The Spark mark: a four-point spark, ink on a small flat cyan tile. Cyan is Graphon's "remembered"
  * color, so the product's mark carries the parent brand without its lockup. Concept: the real mark
  * is a founder decision.
  */
 export function SparkMark({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cn("inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-(--brand-edge) bg-paint", className)}>
+    <span aria-hidden className={cn("inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-brand text-brand-foreground", className)}>
       <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
         <path d="M12 1.5c.7 5.6 3.3 9.4 10.5 10.5-7.2 1.1-9.8 4.9-10.5 10.5C11.3 16.9 8.7 13.1 1.5 12 8.7 10.9 11.3 7.1 12 1.5Z" />
       </svg>

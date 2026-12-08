@@ -75,7 +75,7 @@ function OutOfCredits() {
   const topUpFirst = advice.pick === "topup"
   return (
     <Alert variant="destructive">
-      <AlertTitle>Add credits to keep asking</AlertTitle>
+      <AlertTitle>Add credits to keep going</AlertTitle>
       <AlertDescription>
         <p>
           {topUpFirst
@@ -370,7 +370,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             {turns.map((t, i) => (
               <li key={i} className="grid gap-4">
                 <div>
-                  <p className="type-key">You asked</p>
+                  <p className="type-key">Your question</p>
                   <p className="mt-1.5 type-heading-md">{"qa" in t ? t.qa.q : t.q}</p>
                 </div>
                 {"qa" in t && t.pending ? (

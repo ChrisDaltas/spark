@@ -57,7 +57,7 @@ export function EmailDoc({ title, preheader, children }: Children & { title: str
             <td align="center" style={{ padding: "24px 12px 40px" }}>
               <T width={600} style={{ width: "100%", maxWidth: 600, border: `1px solid ${et.ink}`, background: et.paper }}>
                 <tr>
-                  <td style={{ height: 6, lineHeight: "6px", fontSize: 0, background: et.brand, backgroundImage: et.paint, borderBottom: `1px solid ${et.ink}` }}>
+                  <td style={{ height: 6, lineHeight: "6px", fontSize: 0, background: et.brand, borderBottom: `1px solid ${et.ink}` }}>
                     &nbsp;
                   </td>
                 </tr>
@@ -155,9 +155,9 @@ export function Headline({ children, kicker }: Children & { kicker?: string }) {
 }
 
 const statusColor = (used: number, total: number) =>
-  total > 0 && used >= total ? et.destructive : total > 0 && used / total >= 0.8 ? et.warning : et.ink
+  total > 0 && used >= total ? et.destructive : total > 0 && used / total >= 0.8 ? et.warning : et.success
 const statusText = (used: number, total: number) =>
-  total > 0 && used >= total ? et.destructive : total > 0 && used / total >= 0.8 ? et.warningStrong : et.ink
+  total > 0 && used >= total ? et.destructiveStrong : total > 0 && used / total >= 0.8 ? et.warningStrong : et.ink
 
 /** The bar: ink until 80%, mustard from 80%, red at the limit; unused top-up credits in cyan on the right. */
 export function Bar({ used, total, added = 0 }: { used: number; total: number; added?: number }) {
@@ -171,7 +171,7 @@ export function Bar({ used, total, added = 0 }: { used: number; total: number; a
       <tr>
         {cell(pct, { background: statusColor(used, total) })}
         {cell(rest, { background: et.track })}
-        {cell(cyan, { background: et.brand, backgroundImage: et.paint })}
+        {cell(cyan, { background: et.brand })}
       </tr>
     </T>
   )
@@ -224,7 +224,7 @@ export function Usage({
                 </td>
                 <td width="50%" style={{ verticalAlign: "top" }}>
                   <Small>Left</Small>
-                  {stat(fmt(left), left === 0 ? et.destructive : et.ink)}
+                  {stat(fmt(left), left === 0 ? et.destructiveStrong : et.ink)}
                 </td>
               </tr>
             </T>
@@ -243,7 +243,8 @@ export function Usage({
 
 type ButtonVariant = "brand" | "ink" | "outline"
 const buttonCell: Record<ButtonVariant, React.CSSProperties> = {
-  brand: { background: et.brand, backgroundImage: et.paint, border: `1px solid ${et.ink}` },
+  // The recommended action: ink, like the app (no cyan paint behind text).
+  brand: { background: et.ink, color: et.paper, border: `1px solid ${et.ink}` },
   ink: { background: et.ink, border: `1px solid ${et.ink}` },
   outline: { background: "transparent", border: `1px solid ${et.ink}` },
 }
@@ -258,7 +259,7 @@ export function Button({ href, children, variant = "ink" }: Children & { href: s
             href={href}
             target="_blank"
             rel="noreferrer"
-            style={{ display: "inline-block", padding: "12px 20px", fontFamily: ef.sans, fontSize: 15, fontWeight: 500, lineHeight: "20px", color: variant === "ink" ? et.paper : et.ink, textDecoration: "none" }}
+            style={{ display: "inline-block", padding: "12px 20px", fontFamily: ef.sans, fontSize: 15, fontWeight: 500, lineHeight: "20px", color: variant === "outline" ? et.ink : et.paper, textDecoration: "none" }}
           >
             {children}
           </a>
@@ -292,12 +293,12 @@ export function Actions({ children, top = 20 }: Children & { top?: number }) {
   )
 }
 
-/** The boxed callout: paper, ink edge, a 4px bar in the status color (cyan paint for the suggestion). */
+/** The boxed callout: paper, ink edge, a 4px bar in the status color (flat cyan for the suggestion). */
 export function Callout({ title, children, tone = "brand", top = 20 }: Children & { title: string; tone?: "brand" | "info" | "warning" | "destructive"; top?: number }) {
   const bar: React.CSSProperties =
     tone === "brand"
-      ? { background: et.brand, backgroundImage: et.paint }
-      : { background: tone === "info" ? et.pen : tone === "warning" ? et.warning : et.destructive }
+      ? { background: et.brand }
+      : { background: tone === "info" ? et.info : tone === "warning" ? et.warning : et.destructive }
   return (
     <T style={{ marginTop: top, border: `1px solid ${et.ink}` }}>
       <tr>
@@ -343,10 +344,10 @@ export function TwoLists({ left, right }: { left: { title: string; items: string
     <T style={{ marginTop: 20, borderTop: `1px solid ${et.ink}` }}>
       <tr>
         <td className="col" width="50%" style={{ padding: "14px 16px 0 0", verticalAlign: "top" }}>
-          {list(left, "✓", et.success)}
+          {list(left, "✓", et.successStrong)}
         </td>
         <td className="col" width="50%" style={{ padding: "14px 0 0", verticalAlign: "top" }}>
-          {list(right, "‖", et.destructive)}
+          {list(right, "‖", et.destructiveStrong)}
         </td>
       </tr>
     </T>

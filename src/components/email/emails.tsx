@@ -109,7 +109,7 @@ function usageEmail(step: Step): Email {
     40: "300 credits left, on pace to last the month. Here's what people are asking.",
     60: `${pace} A ${advice.pack.credits}-credit top-up is ${usd(advice.pack.price)} if you need it.`,
     80: `${pace} A ${advice.pack.credits}-credit top-up is ${usd(advice.pack.price)}.`,
-    100: `Your files are safe. Add ${advice.pack.credits} credits for ${usd(advice.pack.price)} to keep asking today.`,
+    100: `Your files are safe. Add ${advice.pack.credits} credits for ${usd(advice.pack.price)} to keep going today.`,
   }[step.pct]
 
   const app = (q = "") => `/spark?demo=${step.preset}${q}`

@@ -264,7 +264,7 @@ export function GetCreditsDialog() {
           <>
             <DialogHeader>
               <p className="type-label flex items-center gap-1.5">
-                <Check className="size-3.5 text-success" strokeWidth={2} />
+                <Check className="size-3.5 text-success-strong" strokeWidth={2} />
                 Payment confirmed
               </p>
               <DialogTitle>

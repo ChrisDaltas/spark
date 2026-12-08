@@ -62,10 +62,14 @@ const tones = [
 ]
 
 const status = [
-  { name: "Success", token: "--success", hex: "#456E50", cls: "bg-success", use: "Paid, topped up" },
-  { name: "Warning", token: "--warning", hex: "#B98A1F", cls: "bg-warning", use: "80% used: bars, icons" },
-  { name: "Warning strong", token: "--warning-strong", hex: "#8A6410", cls: "bg-warning-strong", use: "Warning as text" },
-  { name: "Destructive", token: "--destructive", hex: "#B4483A", cls: "bg-destructive", use: "Out of credits" },
+  { name: "Go · green", token: "--success", hex: "#16A34A", cls: "bg-success", use: "Plenty left, paid, connected: bars, icons" },
+  { name: "Go · text", token: "--success-strong", hex: "#166534", cls: "bg-success-strong", use: "Green as text" },
+  { name: "Slow down · yellow", token: "--warning", hex: "#EAB308", cls: "bg-warning", use: "80% used, getting close: bars, icons" },
+  { name: "Slow down · text", token: "--warning-strong", hex: "#854D0E", cls: "bg-warning-strong", use: "Yellow as text" },
+  { name: "Stop · red", token: "--destructive", hex: "#DC2626", cls: "bg-destructive", use: "Out of credits, errors: bars, icons" },
+  { name: "Stop · text", token: "--destructive-strong", hex: "#B91C1C", cls: "bg-destructive-strong", use: "Red as text" },
+  { name: "Info · blue", token: "--info", hex: "#2563EB", cls: "bg-info", use: "Neutral notes, the 50% banner" },
+  { name: "Info · text", token: "--info-strong", hex: "#1D4ED8", cls: "bg-info-strong", use: "Blue as text" },
   { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
 ]
 
@@ -257,13 +261,13 @@ export default function DesignSystemPage() {
             <div className="h-20 border border-(--brand-edge) bg-paint" />
             <div>
               <p className="text-sm font-medium">Cyan paint</p>
-              <p className="type-label">.bg-paint · gradient + ink edge</p>
+              <p className="type-label">.bg-paint · marketing stripes only, never behind text</p>
             </div>
           </div>
           <Swatch name="Cyan" token="--brand" hex="#08C6CA" cls="bg-brand" />
           <Swatch name="Cyan strong" token="--brand-strong" hex="#0E9AA0" cls="bg-brand-strong" />
           <p className="self-center text-sm text-muted-foreground">
-            Allowed on: the recommended action, the featured plan tag, hover, and credit that was just added. Never as decoration.
+            Cyan means remembered: the Spark mark, credit that was just added, a recommendation&apos;s edge. Never a button fill, never behind text. Status uses the functional palette below.
           </p>
         </Group>
         <Group title="File-type tones" className="grid grid-cols-3 gap-4 lg:grid-cols-5">
@@ -411,7 +415,7 @@ export default function DesignSystemPage() {
           <div className="grid gap-1.5">
             <Label htmlFor="ds-cap">Monthly top-up cap</Label>
             <Input id="ds-cap" aria-invalid defaultValue="-50" />
-            <p className="type-caption text-destructive">Enter an amount of $10 or more.</p>
+            <p className="type-caption text-destructive-strong">Enter an amount of $10 or more.</p>
           </div>
           <div className="grid gap-1.5">
             <Label>Credit pack</Label>

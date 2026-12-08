@@ -65,7 +65,7 @@ export function DataSources() {
 
       {visitor ? (
         <NeedsAccount title="Bring your own files">
-          Sign up free to keep 100 GB of your own video, audio, PDFs and spreadsheets, and ask across them the way the community
+          Sign up free to keep 100 GB of your own video, audio, PDFs and spreadsheets, and get answers across them the way the community
           examples do. No card needed.
         </NeedsAccount>
       ) : (
@@ -74,7 +74,7 @@ export function DataSources() {
             <Meter label="Storage" used={Math.round(used)} total={storageGB[plan.id] ?? 100} unit="GB" />
           </PageSection>
 
-          <PageSection title="Your sources" description="A source stays indexed as files change. Projects ask across one source.">
+          <PageSection title="Your sources" description="A source stays indexed as files change. A project answers from one source.">
             <Table>
               <TableHeader>
                 <TableRow>

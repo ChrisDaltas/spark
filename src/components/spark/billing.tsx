@@ -46,7 +46,7 @@ function UsageChart({ months, current, projected, monthly, planName }: {
           {bars.map((b) => (
             <div key={b.month} className="flex h-full flex-col justify-end">
               {b.ahead > 0 && <div className="border border-b-0 border-dashed border-muted-foreground" style={{ height: h(b.ahead) }} />}
-              {b.fromTopUps > 0 && <div className="bg-(image:--brand-paint)" style={{ height: h(b.fromTopUps) }} />}
+              {b.fromTopUps > 0 && <div className="bg-brand" style={{ height: h(b.fromTopUps) }} />}
               <div className={cn("bg-foreground", b.now && "opacity-100")} style={{ height: h(b.used - b.fromTopUps) }} />
             </div>
           ))}
@@ -62,7 +62,7 @@ function UsageChart({ months, current, projected, monthly, planName }: {
       </div>
       <figcaption className="flex flex-wrap gap-x-5 gap-y-1.5 type-label">
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-foreground" />Plan credits</span>
-        <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-(image:--brand-paint)" />Top-up credits</span>
+        <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-brand" />Top-up credits</span>
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 border border-dashed border-muted-foreground" />Rest of December at this pace</span>
       </figcaption>
     </figure>
@@ -142,7 +142,7 @@ export function Billing() {
       <PageSection id="usage" title="This period" description={`Credits and storage. Credits reset ${upgraded ? renews : RESET_LABEL}; top-up credits keep for 12 months.`}>
         <div className="grid gap-2">
           <p className="flex items-baseline gap-2.5">
-            <span className={cn("type-stat", demo.status === "warning" && "text-warning-strong", demo.status === "exhausted" && "text-destructive")}>
+            <span className={cn("type-stat", demo.status === "warning" && "text-warning-strong", demo.status === "exhausted" && "text-destructive-strong")}>
               {fmt(remaining)}
             </span>
             <span className="type-body-sm text-muted-foreground">credits left</span>

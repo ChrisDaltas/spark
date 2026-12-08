@@ -30,7 +30,7 @@ function CopyLine({ text, label }: { text: string; label: string }) {
           window.setTimeout(() => setCopied(false), 1600)
         }}
       >
-        {copied ? <Check className="text-success" /> : <Copy />}
+        {copied ? <Check className="text-success-strong" /> : <Copy />}
       </Button>
     </div>
   )
