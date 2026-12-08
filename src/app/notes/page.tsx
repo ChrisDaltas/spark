@@ -94,8 +94,8 @@ const sparkDecisions = [
     why: "As the lists grow, people hide what they don't use. Claude, ChatGPT and Linear all let you fold sections.",
   },
   {
-    change: "Spark has its own logo: a cyan tile with an ink spark, \"Spark\", then \"by Graphon\". The Graphon Labs lockup is gone from the app.",
-    why: "The product is Spark by Graphon Labs, the way Claude is by Anthropic. The cyan tile carries the parent brand's one color. A concept: the real mark is a founder decision.",
+    change: "Spark has its own logo: the brush-stroke spark and \"Spark\" lockup, on its own. The Graphon Labs lockup is gone from the app and stays on the marketing site; the nav footer says \"Spark by Graphon Labs\".",
+    why: "Graphon Labs is to Spark what OpenAI is to ChatGPT or Anthropic to Claude: neither app puts the company in its header. The logo is drawn in the text color, so it reads as ink on light and paper on dark.",
   },
   {
     change: "A functional status palette: green means go (plenty left, paid), yellow means slow down (80% used), red means stop (out of credits, errors), blue is information. Each has a fill and a darker shade for text.",
@@ -614,6 +614,7 @@ const buildLog = [
   { date: "Dec 8", what: "Moved Ask, Search and Research from the side nav into a mode picker in the composer, and put chats ahead of the workspace pages in the nav. Gave Spark a tool surface (6px corners, gray edges, hairlines, no cyan stripe or hard shadow) through a new --edge token and radius steps that scale from --radius, so marketing stays square and ink. Added Light / Dark / Match system to the account menu. Fixed the floating shadow, which ignored dark mode. Checked light and dark, the mode switch keeping the draft, the theme switch, phones at 375, and that /pricing still renders square and ink." },
   { date: "Dec 8", what: "Took the modes out entirely: one composer, no \"Ask\" label anywhere (\"Follow up\", \"Your question\", \"Pick up where you left off\" instead). Removed all-caps labels in Spark, made the nav's groups fold with a chevron, and gave Spark its own logo (cyan spark tile, \"Spark\", \"by Graphon\") in place of the Graphon Labs lockup. Fixed two things the Paper sync caught: the out-of-credits alert shrinking inside the credit panel, and the cyan stripe still on sheets." },
   { date: "Dec 8", what: "Replaced the chalky status colors with a functional palette (green go, yellow slow down, red stop, blue info, each with a text shade), in the app, the pricing page and the emails. Took the cyan paint gradient off every button, tag and note: the recommended action is solid ink. Dropped the last \"ask\" wording (\"Your question\", \"Add credits to keep going\")." },
+  { date: "Dec 8", what: "Swapped the placeholder Spark tile for the real Spark artwork (mark, wordmark and lockup in public/brand/spark), drawn in the text color for light and dark, standing alone in the header the way ChatGPT and Claude do, with \"Spark by Graphon Labs\" in the nav footer. The Graphon Labs lockup and marketing pages are unchanged." },
 ]
 
 export default function NotesPage() {

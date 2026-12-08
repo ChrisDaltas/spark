@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, CircleAlert, Info, TriangleAlert } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
-import { SparkLogo } from "@/components/brand/spark-logo"
+import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { DemoProvider } from "@/components/spark/demo-provider"
 import { ExampleCard } from "@/components/spark/example-card"
@@ -665,13 +665,18 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for your work (New Spark, Explore, projects, pinned, recent, workspace), collapsible to a rail and resizable; a top bar for plan things (Pricing, credits, sign-up); the conversation (never under 480); and a resizable right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
-        <Group title="Spark logo · the product's own mark (concept)" className="grid gap-3">
+        <Group title="Spark logo · the product's own mark" className="grid gap-3">
           <div data-surface="tool" className="flex flex-wrap items-center gap-8 border bg-background p-5">
             <SparkLogo />
-            <SparkLogo by={false} />
+            <SparkLogo by />
+            <SparkMark className="h-8" />
+          </div>
+          <div data-surface="tool" data-theme="dark" className="flex flex-wrap items-center gap-8 border bg-background p-5 text-foreground">
+            <SparkLogo />
+            <SparkMark className="h-8" />
           </div>
           <p className="type-caption text-muted-foreground">
-            Spark by Graphon Labs, the way Claude is by Anthropic. In the app it replaces the Graphon Labs lockup, which stays on the marketing site. The real mark is a founder decision.
+            Graphon Labs is to Spark what OpenAI is to ChatGPT or Anthropic to Claude. The app shows the Spark lockup alone; &ldquo;by Graphon Labs&rdquo; is for places that introduce the product (sign-up, a launch page) and the nav footer. The Graphon Labs lockup stays on the marketing site. Drawn in the current text color, so it is ink on light and paper on dark.
           </p>
         </Group>
 

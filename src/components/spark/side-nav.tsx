@@ -190,7 +190,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-14 shrink-0 items-center gap-3 border-b pr-2 pl-4">
-        <Link href="/spark" aria-label="Spark by Graphon, home" onClick={onNavigate} className="flex min-w-0 items-center">
+        <Link href="/spark" aria-label="Spark, home" onClick={onNavigate} className="flex min-w-0 items-center">
           <SparkLogo />
         </Link>
         {!drawer && (
@@ -279,7 +279,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         ) : (
           <AccountMenu />
         )}
-        <p className="px-1 type-label">Concept · not an official Graphon page</p>
+        <p className="px-1 type-label">Spark by Graphon Labs · concept, not an official page</p>
       </div>
     </div>
   )
@@ -392,9 +392,8 @@ export function TopBar() {
           <NavContent onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
-      <Link href="/spark" aria-label="Spark by Graphon, home" className="shrink-0 lg:hidden">
-        <SparkLogo by={false} className="sm:hidden" />
-        <SparkLogo className="hidden sm:inline-flex" />
+      <Link href="/spark" aria-label="Spark, home" className="shrink-0 lg:hidden">
+        <SparkLogo />
       </Link>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
         <Button asChild variant="ghost" size="sm" className="px-2 sm:px-3">
