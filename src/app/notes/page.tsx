@@ -661,6 +661,7 @@ const buildLog = [
   { date: "Dec 8", what: "One blue. Pen (#2A3FB8) and three near-identical status and stage blues were doing overlapping jobs; info alerts and banners now use pen, and the email preview's mail-client stage went neutral gray. Then cut the stage to one gray per job: selected folder and compose share the tab-strip gray, hover shares the search field's." },
   { date: "Dec 8", what: "One color per status: green, yellow, red, blue. Dropped the \"strong\" shades (dark brown for warning, dark green, dark red): they only existed for colored text, which the system no longer uses, and the brown never read as a warning. Email numbers are ink too." },
   { date: "Dec 8", what: "Built sign-up like Perplexity's (/signup): a placeholder account step, a welcome with two quiet cards (a row of file chips, a title, one line), three one-at-a-time questions with earlier answers stacked faded above, and a plan step that suggests a plan from the answers. Paid plans stop at a Stripe placeholder. New accounts land on a Claude-style home (\"Good afternoon, Maya\") with their field's sample data first and an empty nav. Added Options (multi-select chips and cards) and the sign-up glow to the system." },
+  { date: "Dec 8", what: "Swapped in the newest Spark mark everywhere (the app, the tab icon, the mark and lockup files). Its inner star is cut out rather than painted white, so the background shows through in light, dark and on hover fills. Sign-up now carries the Spark tab icon too." },
 ]
 
 export default function NotesPage() {
