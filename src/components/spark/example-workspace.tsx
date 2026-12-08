@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { SparkMark } from "@/components/brand/spark-logo"
 import Link from "next/link"
 import { ArrowLeft, ArrowUp, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
 import { cn } from "cn"
@@ -375,7 +376,10 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                 </div>
                 {"qa" in t && t.pending ? (
                   <div className="grid gap-2 border-l-2 border-border pl-5" aria-live="polite">
-                    <p className="type-body-sm">Reading {reading.length} files…</p>
+                    <p className="flex items-center gap-2 type-body-sm">
+                      <SparkMark thinking className="size-4" />
+                      Reading {reading.length} files…
+                    </p>
                     <ul className="grid gap-1">
                       {reading.map((id) => (
                         <li key={id} className="flex items-center gap-2 type-label animate-pulse">
@@ -407,7 +411,10 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                         )
                       })}
                     </ul>
-                    <p className="type-label">
+                    <p className="flex flex-wrap items-center gap-x-2 type-label">
+                      {/* As in Claude: the mark rests under the latest answer. */}
+                      {t === latest && <SparkMark className="size-4 text-foreground" />}
+                      <span>
                       {t.cost === "saved"
                         ? "Saved answer · free"
                         : visitor
@@ -415,6 +422,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                           : "1 credit"}{" "}
                       · {t.qa.cites.length} sources across{" "}
                       {[...new Set(t.qa.cites.map((c) => fileById(c.file)?.kind).filter(Boolean))].join(", ")}
+                      </span>
                     </p>
                   </div>
                 ) : (

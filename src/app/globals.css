@@ -584,3 +584,16 @@
   line-height: 1.45;
   letter-spacing: 0;
 }
+
+/* The Spark mark while Spark reads: a slow turn with a breath, like Claude's spark. */
+@keyframes spark-thinking {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(0.86); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@utility spark-thinking {
+  transform-origin: 50% 50%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spark-thinking 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}

@@ -94,8 +94,8 @@ const sparkDecisions = [
     why: "As the lists grow, people hide what they don't use. Claude, ChatGPT and Linear all let you fold sections.",
   },
   {
-    change: "Spark has its own logo: the brush-stroke spark and \"Spark\" lockup, on its own. The Graphon Labs lockup is gone from the app and stays on the marketing site; the nav footer says \"Spark by Graphon Labs\".",
-    why: "Graphon Labs is to Spark what OpenAI is to ChatGPT or Anthropic to Claude: neither app puts the company in its header. The logo is drawn in the text color, so it reads as ink on light and paper on dark.",
+    change: "Spark has its own logo, used the way Claude uses its own: the wordmark alone in the top-left corner; the spark mark beside the home heading, under the latest answer, turning while Spark reads files, at the top of the collapsed rail, and as the tab icon. The nav footer says \"Spark by Graphon Labs\".",
+    why: "Graphon Labs is to Spark what Anthropic is to Claude: neither app puts the company in its header. The mark is Spark's voice, so it shows up where Spark is speaking or working, not as a badge in the corner.",
   },
   {
     change: "A functional status palette: green means go (plenty left, paid), yellow means slow down (80% used), red means stop (out of credits, errors), blue is information. Each has a fill and a darker shade for text.",
@@ -621,6 +621,7 @@ const buildLog = [
   { date: "Dec 8", what: "Swapped the placeholder Spark tile for the real Spark artwork (mark, wordmark and lockup in public/brand/spark), drawn in the text color for light and dark, standing alone in the header the way ChatGPT and Claude do, with \"Spark by Graphon Labs\" in the nav footer. The Graphon Labs lockup and marketing pages are unchanged." },
   { date: "Dec 8", what: "Credits show in one place: the credit bar in the top bar now shows the percentage used (\"50%\"), and the exact count lives in the panel it opens. Dropped the 50% banner, which only repeated the bar; the 80% and 100% banners now lead with what happens next (\"Running low on credits.\") instead of the number." },
   { date: "Dec 8", what: "Stopped coloring text: counts, percentages, tags and the credit panel are ink or gray, and status shows in the bar, the tag border or a small icon (the panel's yellow-brown count is gone). Gave Spark's buttons depth so they're easy to find: a raised near-white fill with a soft shadow, a sheen on the ink button, a 1px press; Pricing, Sign in and other real actions moved from ghost to outline. graphon.ai's square, flat buttons are unchanged." },
+  { date: "Dec 8", what: "Swapped in the updated Spark mark. The top-left corner now shows the wordmark alone, centered on its capitals; the mark moved to where Claude puts its own: beside the home heading, under the latest answer, turning while Spark reads, at the top of the collapsed rail, and as the tab icon. Fixed the \"2 months free\" note, which had gone dark-on-dark on the selected Yearly segment." },
 ]
 
 export default function NotesPage() {

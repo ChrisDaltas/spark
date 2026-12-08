@@ -665,18 +665,24 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for your work (New Spark, Explore, projects, pinned, recent, workspace), collapsible to a rail and resizable; a top bar for plan things (Pricing, credits, sign-up); the conversation (never under 480); and a resizable right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
-        <Group title="Spark logo · the product's own mark" className="grid gap-3">
-          <div data-surface="tool" className="flex flex-wrap items-center gap-8 border bg-background p-5">
-            <SparkLogo />
-            <SparkLogo by />
-            <SparkMark className="h-8" />
-          </div>
-          <div data-surface="tool" data-theme="dark" className="flex flex-wrap items-center gap-8 border bg-background p-5 text-foreground">
-            <SparkLogo />
-            <SparkMark className="h-8" />
-          </div>
+        <Group title="Spark logo · wordmark in the corner, the mark everywhere else" className="grid gap-3">
+          {(["light", "dark"] as const).map((theme) => (
+            <div
+              key={theme}
+              data-surface="tool"
+              data-theme={theme === "dark" ? "dark" : undefined}
+              className="flex flex-wrap items-center gap-8 border bg-background p-5 text-foreground"
+            >
+              <SparkLogo />
+              <SparkLogo by />
+              <SparkMark className="size-6" />
+              <span className="flex items-center gap-2 type-body-sm">
+                <SparkMark thinking className="size-4" /> Reading 4 files…
+              </span>
+            </div>
+          ))}
           <p className="type-caption text-muted-foreground">
-            Graphon Labs is to Spark what OpenAI is to ChatGPT or Anthropic to Claude. The app shows the Spark lockup alone; &ldquo;by Graphon Labs&rdquo; is for places that introduce the product (sign-up, a launch page) and the nav footer. The Graphon Labs lockup stays on the marketing site. Drawn in the current text color, so it is ink on light and paper on dark.
+            Graphon Labs is to Spark what Anthropic is to Claude, and the logo is used the way Claude uses its own: the wordmark alone in the top-left corner (15px caps, the p hanging below the line); the mark beside the home heading, under the latest answer, turning while Spark reads, at the top of the collapsed rail (it becomes the open button on hover) and as the tab icon. &ldquo;by Graphon Labs&rdquo; is for places that introduce the product. Drawn in the current text color: ink on light, paper on dark.
           </p>
         </Group>
 

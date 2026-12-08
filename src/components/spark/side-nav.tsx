@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Braces, ChevronDown, Compass, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
 import { cn } from "cn"
-import { SparkLogo } from "@/components/brand/spark-logo"
+import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { useDemo } from "@/components/spark/demo-provider"
@@ -294,7 +294,21 @@ function NavRail() {
   return (
     <div className="flex h-full flex-col items-center">
       <div className="flex h-14 w-full shrink-0 items-center justify-center border-b">
-        <RailItem icon={PanelLeftOpen} label="Open side nav" onClick={toggleCollapsed} />
+        {/* As in Claude and ChatGPT: the mark sits at the top of the rail and turns into the open button on hover. */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              aria-label="Open side nav"
+              onClick={toggleCollapsed}
+              className="group/open inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent"
+            >
+              <SparkMark className="size-5 group-hover/open:hidden group-focus-visible/open:hidden" />
+              <PanelLeftOpen className="hidden size-4 group-hover/open:block group-focus-visible/open:block" strokeWidth={1.5} />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="right">Open side nav</TooltipContent>
+        </Tooltip>
       </div>
       <div className="grid justify-items-center gap-1 overflow-y-auto pt-4 pb-4">
         <Tooltip>

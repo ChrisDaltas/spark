@@ -8,6 +8,7 @@ import { cn } from "cn"
 import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
 import { ResizeHandle } from "@/components/ui/resize-handle"
 import { ExampleCard } from "@/components/spark/example-card"
+import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Chip, ChipGroup } from "@/components/ui/chip"
@@ -201,7 +202,10 @@ export function SparkHome() {
         )}
         <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
           <div className="mx-auto w-full max-w-[640px]">
-            <h1 className="type-heading-lg">What do you want Graphon to remember?</h1>
+            <h1 className="flex items-center gap-3 type-heading-lg">
+              <SparkMark className="size-6" />
+              What do you want Graphon to remember?
+            </h1>
             <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
               Get answers across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from.
             </p>
