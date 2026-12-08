@@ -287,7 +287,7 @@ const topUpReceipt: Email = (() => {
         <Feedback href={`${base}/spark/feedback?from=receipt-topup`} />
         <Footer
           why="You're getting this because you bought credits for Maya's workspace. Receipts always email."
-          manage={[{ label: "Billing and invoices", href: `${base}/spark` }]}
+          manage={[{ label: "Billing and invoices", href: `${base}/spark/billing?demo=topped` }]}
         />
       </EmailDoc>
     ),
@@ -351,7 +351,7 @@ const upgradeReceipt: Email = (() => {
         <Feedback href={`${base}/spark/feedback?from=receipt-upgrade`} />
         <Footer
           why="You're getting this because you changed the plan for Maya's workspace. Receipts always email."
-          manage={[{ label: "Billing and invoices", href: `${base}/spark` }]}
+          manage={[{ label: "Billing and invoices", href: `${base}/spark/billing?demo=heavy` }]}
         />
       </EmailDoc>
     ),

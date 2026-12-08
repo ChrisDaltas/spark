@@ -35,9 +35,14 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
             <Logo />
           </Link>
           <span className="label-mono">Spark emails · concept</span>
-          <Link href="/notes" className="ml-auto text-sm underline-offset-[3px] hover:underline">
-            Notes
-          </Link>
+          <nav className="ml-auto flex items-center gap-5">
+            <Link href="/emails/inbox" className="text-sm underline-offset-[3px] hover:underline">
+              In an inbox
+            </Link>
+            <Link href="/notes" className="text-sm underline-offset-[3px] hover:underline">
+              Notes
+            </Link>
+          </nav>
         </div>
       </header>
 

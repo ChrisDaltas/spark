@@ -21,11 +21,10 @@ import {
 import { Meter } from "@/components/ui/meter"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { creditAdvice, PERIOD_DAYS, projection, RESET_LABEL, type CreditPick } from "@/lib/demo"
-import { getPlan, topUps, usd, yearlyMonthly, yearlyTotal, type Plan, type TopUp } from "@/lib/plans"
+import { AUTO_TOPUP_CAP as AUTO_CAP, getPlan, topUps, usd, yearlyMonthly, yearlyTotal, type Plan, type TopUp } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-const AUTO_CAP = 45
 /** The footer stays on screen when the dialog scrolls (phones, short windows), under an ink rule. */
 const pinned = "sticky bottom-0 -mx-7 border-t border-foreground bg-background px-7 py-5"
 
@@ -111,8 +110,10 @@ export function GetCreditsDialog() {
 
   function pay() {
     if (!order) return
-    if (order.kind === "topup") demo.topUp(order.pack.credits)
-    else demo.upgrade(order.plan.id, order.interval)
+    if (order.kind === "topup") {
+      demo.topUp(order.pack.credits, order.pack.price)
+      if (order.auto) demo.setAutoTopUp({ packId: order.pack.id, cap: AUTO_CAP })
+    } else demo.upgrade(order.plan.id, order.interval, orderToday(order, preset.day))
     setReceiptNo(`GR-12${String(preset.day).padStart(2, "0")}-${String(1000 + used).slice(-4)}`)
     setStep("done")
   }

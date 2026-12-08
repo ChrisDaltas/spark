@@ -14,6 +14,12 @@ import { meterStatus, type MeterStatus } from "@/components/ui/meter"
 import { demoPresets, getPreset, isPresetId, type CreditPick, type DemoPreset, type DemoPresetId } from "@/lib/demo"
 import { getPlan, type BillingInterval, type PlanId } from "@/lib/plans"
 
+/** Something bought in this session (mock: nothing is charged). Shown first in the invoice list. */
+export type Purchase = { id: string; description: string; amount: number }
+
+/** Auto top-up: buy `packId` whenever credits run out, up to `cap` dollars a month. */
+export type AutoTopUp = { packId: string; cap: number }
+
 type DemoContext = {
   preset: DemoPreset
   setPreset: (id: DemoPresetId) => void
@@ -28,8 +34,12 @@ type DemoContext = {
   /** Spend one credit (or one free question). Returns false when there is none left. */
   ask: () => boolean
   /** Mock purchases. Nothing is charged: they only move the demo state. */
-  topUp: (credits: number) => void
-  upgrade: (plan: PlanId, interval: BillingInterval) => void
+  topUp: (credits: number, price: number) => void
+  upgrade: (plan: PlanId, interval: BillingInterval, charged: number) => void
+  purchases: Purchase[]
+  /** null = off. Set from Billing, or from the checkbox in Get more credits. */
+  autoTopUp: AutoTopUp | null
+  setAutoTopUp: (a: AutoTopUp | null) => void
   /** The "Get more credits" dialog, opened from the credit panel, banners and the out-of-credits gate. */
   creditsDialog: { open: boolean; pick?: CreditPick }
   openCredits: (pick?: CreditPick) => void
@@ -62,6 +72,10 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
   } | null>(null)
   const [creditsDialog, setCreditsDialog] = React.useState<{ open: boolean; pick?: CreditPick }>({ open: false })
   const [noticeDismissed, setNoticeDismissed] = React.useState(false)
+  const [purchases, setPurchases] = React.useState<Purchase[]>([])
+  const [autoTopUp, setAutoTopUp] = React.useState<AutoTopUp | null>(null)
+  const record = (description: string, amount: number) =>
+    setPurchases((list) => [{ id: `S-${list.length + 1}`, description, amount }, ...list])
 
   // Links from the emails carry the account state (?demo=p80) and can open the dialog (?credits=topup).
   React.useEffect(() => {
@@ -92,6 +106,8 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
       setUpgradedTo(null)
       setCreditsDialog({ open: false })
       setNoticeDismissed(false)
+      setPurchases([])
+      setAutoTopUp(null)
     },
     planId,
     interval: upgradedTo?.interval ?? "monthly",
@@ -105,15 +121,20 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
       setSpent((n) => n + 1)
       return true
     },
-    topUp: (credits) => {
+    topUp: (credits, price) => {
       setBonus((n) => n + credits)
       setNoticeDismissed(true)
+      record(`Top-up · ${credits.toLocaleString("en-US")} credits`, price)
     },
-    upgrade: (plan, interval) => {
+    upgrade: (plan, interval, charged) => {
       setUpgradedTo({ plan, interval, carried: Math.min(added, remaining), usedBefore: preset.used + spent })
       setBonus(0)
       setNoticeDismissed(true)
+      record(`${getPlan(plan).name}, ${interval} · upgrade, less unused days`, charged)
     },
+    purchases,
+    autoTopUp,
+    setAutoTopUp,
     creditsDialog,
     openCredits: (pick) => setCreditsDialog({ open: true, pick }),
     closeCredits: () => setCreditsDialog((d) => ({ ...d, open: false })),

@@ -119,6 +119,10 @@ export const topUps: TopUp[] = [
   { id: "pack-1000", credits: 1000, price: 45, tag: "Best rate" },
 ]
 
+/** Auto top-up: the most it can charge in a month, by default and as choices. PROPOSED. */
+export const AUTO_TOPUP_CAP = 45
+export const autoTopUpCaps = [15, 30, 45, 90, 150]
+
 /** Cents per credit, one decimal. */
 export const centsPerCredit = (price: number, credits: number) => ((price / credits) * 100).toFixed(1)
 

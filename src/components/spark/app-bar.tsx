@@ -6,10 +6,19 @@ import { CreditBar } from "@/components/spark/credit-bar"
 import { useDemo } from "@/components/spark/demo-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { getPlan } from "@/lib/plans"
 
 /** The app's top bar: logo, two links, the credit bar, and sign-up (or the account) on the right. */
 export function AppBar() {
-  const { preset } = useDemo()
+  const { preset, planId } = useDemo()
   const visitor = preset.mode === "anonymous"
   return (
     <header className="sticky top-0 z-40 border-b border-foreground bg-background">
@@ -38,12 +47,27 @@ export function AppBar() {
               </Button>
             </>
           ) : (
-            <span
-              aria-label="Account"
-              className="inline-flex size-8 items-center justify-center rounded-full bg-foreground text-xs font-medium text-background"
-            >
-              AK
-            </span>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label="Account"
+                className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground text-xs font-medium text-background outline-offset-2"
+              >
+                MO
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[220px]">
+                <DropdownMenuLabel>Maya Ortiz · {getPlan(planId).name}</DropdownMenuLabel>
+                <DropdownMenuItem asChild>
+                  <Link href="/spark/billing">Billing and plan</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/spark/feedback">Give feedback</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/emails">See the emails</Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
         </div>
       </div>

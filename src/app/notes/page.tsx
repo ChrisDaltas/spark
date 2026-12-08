@@ -147,8 +147,76 @@ const emailDecisions = [
     why: "Members can't buy credits, so warning them is noise. The 80% admin email shows who used what, so the decision has context.",
   },
   {
+    change: "An inbox preview: the emails among ordinary mail in a Gmail-style inbox, for the owner (Maya) and a team member (Sam).",
+    why: "An email is judged in a list first: sender, subject and the preview line. Seeing \"Spark by Graphon\" next to a running club and a colleague shows whether the subject lines hold up.",
+  },
+  {
     change: "Community example cards in the app now show \"Made with N credits\" too.",
     why: "The email and the app use the same point of reference.",
+  },
+]
+
+const billingDecisions = [
+  {
+    change: "One page, six sections, each under an ink rule with its title on the left: plan, this period, usage history, auto top-up, payment, invoices.",
+    why: "Every billing page on Mobbin answers the same questions in roughly this order: what am I on, how much is left, what did it cost. The rule-and-label layout is the site's own section rhythm.",
+  },
+  {
+    change: "When the numbers say the next plan costs less, the plan section says so, with the sum, and the button becomes \"Upgrade to Team\".",
+    why: "Advice on usage belongs where the plan is chosen, not only in a dialog. Below that point the page stays quiet: \"Change plan\" and \"Compare plans\".",
+  },
+  {
+    change: "Usage history: five months and this one, ink up to the plan's monthly credits, cyan above it for credits that came from top-ups, and the rest of December dashed at the current pace.",
+    why: "A heavy user sees at a glance that they've topped up every month since September, which is the case for Team without a sales line.",
+  },
+  {
+    change: "Auto top-up: a switch, a pack, a monthly limit, and one sentence that says exactly what will be charged and how often.",
+    why: "Fresha, Manus and Perplexity all end the setting with a plain summary of the charge. People turn auto-pay on when they can see the ceiling.",
+  },
+  {
+    change: "No card fields. Payment shows the card on file and a \"Manage in Stripe\" button (disabled in the concept).",
+    why: "Stripe's billing portal already does cards, addresses and tax IDs. Building them again is risk for no gain.",
+  },
+  {
+    change: "Purchases made in the demo show up first in Invoices, and an auto top-up chosen in Get more credits appears here already on.",
+    why: "The page is the record of what the other screens did, so the story holds together when you click through it.",
+  },
+  {
+    change: "The avatar in the app bar opens an account menu: Billing and plan, Give feedback.",
+    why: "Billing needed a way in that isn't an email link. The receipts' \"Billing and invoices\" links now land here too.",
+  },
+]
+
+const billingReferences = [
+  {
+    name: "Attio · billing",
+    href: mobbin("screens", "6e18b2b4-c628-4f51-bf6c-c7833c7af2e9"),
+    took: "Plan, then usage meters with the reset date, then billing details, in one column.",
+  },
+  {
+    name: "Browserbase · usage and billing",
+    href: mobbin("screens", "e53c8b1d-85e9-4bde-a820-97da8cbf0720"),
+    took: "Current plan with \"Change plan\", usage next to it, past invoices as a plain table.",
+  },
+  {
+    name: "Braintrust · billing",
+    href: mobbin("screens", "dbdfbea8-9952-418a-ba6a-ce0c09e19d0c"),
+    took: "Usage over time as bars, right under the plan.",
+  },
+  {
+    name: "Fresha · automatic top-ups",
+    href: mobbin("screens", "9626a7b9-c0b6-4167-821e-af87cc28c3a3"),
+    took: "Top up by, when the balance drops to, and a summary sentence of the charge.",
+  },
+  {
+    name: "Manus · manage auto top-up",
+    href: mobbin("screens", "eca69bcf-8c77-46bf-9e26-2751a1b02262"),
+    took: "A switch, a monthly spending limit and the amount of each top-up. Nothing more.",
+  },
+  {
+    name: "Perplexity · auto-refill",
+    href: mobbin("screens", "207ddc78-371f-4b25-9f69-6f35060448dd"),
+    took: "Refill amount and a monthly maximum, with a plain consent line about when the card is charged.",
   },
 ]
 
@@ -349,6 +417,8 @@ const questions = [
   "At 0 credits the out-of-credits email promises that files, past answers, uploads and community examples still work. Confirm that's what the API does (it hard-stops at 200% today).",
   "\"Made with N credits\" needs per-dataset usage counts for community examples, and an author's OK to show them. Is that data kept?",
   "Usage banners: should the 50% / 80% / 100% thresholds be the same for every plan, and can a workspace change them (as OpenAI and Intercom let you)? The same thresholds would drive the emails.",
+  "Billing: is Stripe's customer portal the plan for cards, addresses, tax IDs and invoice PDFs? This concept links out to it and builds none of them.",
+  "Usage history needs monthly credit totals per workspace, split into plan credits and top-up credits. Is that kept, and for how long?",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -361,6 +431,8 @@ const buildLog = [
   { date: "Dec 7", what: "Built Get more credits: top up or upgrade from inside the app, with a recommendation worked out from usage, a checkout placeholder and a receipt. Reviewed six top-up and upgrade flows on Mobbin first." },
   { date: "Dec 7", what: "Added the usage banner at 50, 80 and 100%, each opening Get more credits with the recommended option. Reviewed five usage-limit screens on Mobbin first." },
   { date: "Dec 7", what: "Built nine emails from one set of parts (usage at every 20%, receipts, team admin and member), each with thanks, used and left, something to try, costed community examples and a feedback line. Previews at /emails; raw HTML per email. Added \"Made with N credits\" to the example cards." },
+  { date: "Dec 7", what: "Built Billing and plan (plan with usage-based advice, this period, six months of usage, auto top-up with a limit, payment via Stripe, invoices) after reviewing eight billing pages and six auto top-up settings on Mobbin. Added an account menu to the app bar." },
+  { date: "Dec 7", what: "Built an inbox preview: the Spark emails among ordinary mail in a Gmail-style inbox inside a browser window, for an owner and a team member, on desktop and phone. Added neutral stage tokens to the system for software that isn't Graphon's." },
 ]
 
 export default function NotesPage() {
@@ -439,6 +511,30 @@ export default function NotesPage() {
               ))}
             </TableBody>
           </Table>
+          <h2 className="mt-14 type-heading-lg">Billing and plan</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            Where a workspace sees its plan, its credits over time, auto top-up and invoices. Every number follows the demo
+            state, so it agrees with the credit bar, the banners and the emails.{" "}
+            <Link href="/spark/billing?demo=heavy" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+              Open /spark/billing
+            </Link>
+          </p>
+          <Table className="mt-8">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-1/2">Decision</TableHead>
+                <TableHead>Why</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {billingDecisions.map((r) => (
+                <TableRow key={r.change} className="hover:bg-transparent">
+                  <TableCell className="align-top whitespace-normal">{r.change}</TableCell>
+                  <TableCell className="align-top whitespace-normal text-muted-foreground">{r.why}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
           <h2 className="mt-14 type-heading-lg">Emails</h2>
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             Nine emails built from one set of parts: usage at every 20%, two receipts, and a Team admin and member pair. Each
@@ -446,6 +542,11 @@ export default function NotesPage() {
             <Link href="/emails" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
               Open /emails
             </Link>
+            , or{" "}
+            <Link href="/emails/inbox" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+              see them in an inbox
+            </Link>
+            .
           </p>
           <Table className="mt-8">
             <TableHeader>
@@ -536,6 +637,26 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {bannerReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Billing and plan</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            Nine billing pages and six auto top-up settings. They agree on the order (plan, usage, payment, invoices) and on
+            ending auto top-up with a sentence that names the charge and the ceiling.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {billingReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

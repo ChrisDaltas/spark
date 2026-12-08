@@ -73,6 +73,47 @@ export function breakdown(used: number) {
   ]
 }
 
+// ── Billing history (invented) ────────────────────────────────────────────────
+
+export type MonthUsage = {
+  month: string
+  /** Credits used that month. */
+  used: number
+  /** Of those, how many came from top-up packs (above the plan's monthly credits). */
+  fromTopUps: number
+}
+
+/** The five finished months before this one, shaped to tell each preset's story. */
+export function usageHistory(id: DemoPresetId): MonthUsage[] {
+  const months = ["Jul", "Aug", "Sep", "Oct", "Nov"]
+  const series: Record<"light" | "near" | "heavy", number[]> = {
+    light: [120, 150, 190, 210, 240],
+    near: [280, 340, 410, 470, 500],
+    heavy: [480, 500, 750, 1000, 1250],
+  }
+  const pick = id === "heavy" ? "heavy" : id === "p80" || id === "p100" || id === "topped" ? "near" : "light"
+  return series[pick].map((used, i) => ({ month: months[i], used, fromTopUps: Math.max(0, used - 500) }))
+}
+
+export type Invoice = { id: string; date: string; description: string; amount: number; status: "Paid" }
+
+/** Past invoices for a preset: the monthly plan, plus the top-ups its story includes. */
+export function pastInvoices(id: DemoPresetId): Invoice[] {
+  const plan = (date: string, period: string): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}`, date, description: `Personal, monthly · ${period}`, amount: 25, status: "Paid" })
+  const pack = (date: string, credits: number, amount: number): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}-T`, date, description: `Top-up · ${credits.toLocaleString("en-US")} credits`, amount, status: "Paid" })
+  const list: Invoice[] = []
+  if (id === "topped") list.push(pack("Dec 22", 250, 15))
+  if (id === "heavy") list.push(pack("Dec 9", 1000, 45))
+  list.push(plan("Dec 1", "Dec 1–31"))
+  if (id === "heavy") list.push(pack("Nov 17", 500, 25), pack("Nov 6", 250, 15))
+  list.push(plan("Nov 1", "Nov 1–30"))
+  if (id === "heavy") list.push(pack("Oct 12", 500, 25))
+  list.push(plan("Oct 1", "Oct 1–31"))
+  if (id === "heavy") list.push(pack("Sep 20", 250, 15))
+  list.push(plan("Sep 1", "Sep 1–30"))
+  return list
+}
+
 export const recentActivity = [
   { type: "Answer", title: "Why is the bread coming out dry?", when: "Today, 2:14 pm" },
   { type: "Search", title: "gearbox vibration before failure", when: "Today, 11:40 am" },

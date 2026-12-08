@@ -66,6 +66,18 @@ const status = [
   { name: "Pen", token: "--pen", hex: "#2A3FB8", cls: "bg-pen", use: "Notes, info" },
 ]
 
+// Stage: other people's software around Graphon (the inbox preview). Never Graphon's own UI.
+const stage = [
+  { name: "Chrome", token: "--stage-chrome", hex: "#DEE1E6", cls: "bg-stage-chrome", use: "Browser tab strip" },
+  { name: "Canvas", token: "--stage-canvas", hex: "#F6F8FC", cls: "bg-stage-canvas", use: "Mail app, read rows" },
+  { name: "Surface", token: "--stage-surface", hex: "#FFFFFF", cls: "bg-stage-surface", use: "List, unread rows" },
+  { name: "Selected", token: "--stage-selected", hex: "#D3E3FD", cls: "bg-stage-selected", use: "Selected folder" },
+  { name: "Compose", token: "--stage-compose", hex: "#C2E7FF", cls: "bg-stage-compose", use: "Compose button" },
+  { name: "Text", token: "--stage-text", hex: "#1F1F1F", cls: "bg-stage-text", use: "Text" },
+  { name: "Muted", token: "--stage-muted", hex: "#5F6368", cls: "bg-stage-muted", use: "Secondary text, icons" },
+  { name: "Accent", token: "--stage-accent", hex: "#0B57D0", cls: "bg-stage-accent", use: "Active tab" },
+]
+
 // Scale 1 of 2. Fraunces: marketing page headlines only.
 const displayScale = [
   { name: "display-2xl", spec: "104 / 0.92 · -0.0175em", use: "Page title", cls: "type-display-2xl", text: "Pricing." },
@@ -258,6 +270,11 @@ export default function DesignSystemPage() {
         </Group>
         <Group title="Status (derived)" className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           {status.map((c) => (
+            <Swatch key={c.token} {...c} />
+          ))}
+        </Group>
+        <Group title="Stage (derived) · other people's software, for the inbox preview only" className="grid grid-cols-2 gap-4 lg:grid-cols-8">
+          {stage.map((c) => (
             <Swatch key={c.token} {...c} />
           ))}
         </Group>
