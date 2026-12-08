@@ -109,6 +109,27 @@ export const connections: Connection[] = [
   { id: "website", name: "Website", blurb: "Paste a site. Graphon reads its pages and PDFs.", mark: "WW", group: "web", concept: true },
 ]
 
+/**
+ * The kinds of data you can connect, as buttons over the home's prompt box. Each lists where that
+ * kind usually lives. Names only, no borrowed logos; all concept apart from uploading.
+ */
+export type ConnectKind = {
+  id: "photos" | "videos" | "sheets" | "docs" | "assets"
+  label: string
+  /** Menu title: "Connect a video library". */
+  title: string
+  sources: string[]
+  upload: string
+}
+
+export const connectKinds: ConnectKind[] = [
+  { id: "photos", label: "Photo library", title: "Connect a photo library", sources: ["Google Photos", "iCloud Photos", "Adobe Lightroom"], upload: "Upload photos" },
+  { id: "videos", label: "Video library", title: "Connect a video library", sources: ["YouTube channel", "Vimeo", "Frame.io", "Zoom recordings"], upload: "Upload videos" },
+  { id: "sheets", label: "Spreadsheets", title: "Connect spreadsheets", sources: ["Google Sheets", "Excel on OneDrive", "Airtable"], upload: "Upload spreadsheets" },
+  { id: "docs", label: "Documents", title: "Connect documents", sources: ["Google Drive", "Dropbox", "SharePoint", "Notion"], upload: "Upload PDFs and docs" },
+  { id: "assets", label: "Asset library", title: "Connect an asset library", sources: ["Bynder", "Adobe Experience Manager", "Box"], upload: "Upload assets" },
+]
+
 // ── API ─────────────────────────────────────────────────────────────────────
 
 /** A key as the app lists it: never the secret, only its last four characters. */

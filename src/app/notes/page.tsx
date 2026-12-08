@@ -621,6 +621,7 @@ const bannerReferences = [
 ]
 
 const questions = [
+  "Which connectors are realistic first? The home offers photo libraries (Google Photos, iCloud, Lightroom), video libraries (YouTube, Vimeo, Frame.io, Zoom), spreadsheets (Sheets, Excel, Airtable), documents (Drive, Dropbox, SharePoint, Notion) and asset libraries (Bynder, AEM, Box). The docs describe S3-style storage and upload only.",
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
   "Spark has one composer and no modes: it never asks people to choose between the Answer, Search and Research APIs. Can one request decide which to run (or run Answer and return the cited spots, as Search would)? And how long does a research run take, if it comes back as an option?",
@@ -686,6 +687,7 @@ const buildLog = [
   { date: "Dec 8", what: "Easier to see: product icons went from a 1.5 to a 2px stroke and nav icons from gray to ink, gray text in the product got darker (8:1 and 5.9:1 in light, 9.5:1 and 6.7:1 in dark), and New Spark stopped looking selected on the home, since it's an action, as Claude's New chat is." },
   { date: "Dec 8", what: "The nav's fold arrows are full strength and 16px (they were 14px at 60% and hard to find)." },
   { date: "Dec 8", what: "A real prompt box, shared by the home and the examples (Composer): a raised, rounded box with an add-files button, the cost and a round send button that wakes up when you type, like ChatGPT's, Claude's and Perplexity's. On the home it sits right under the greeting. Removed the \"Try one\" starter questions and the \"A question about bread, margins…\" placeholder; the home now says what Spark does (remembers your files and how they connect) rather than \"ask a question, get answers\"." },
+  { date: "Dec 8", what: "Swapped the prompt box's generic + for a row of connect buttons over it, one per kind of data: photo library, video library, spreadsheets, documents, asset library. Each opens where that kind lives (YouTube, Frame.io, Google Sheets, Bynder…) plus Upload; connectors beyond upload are a concept." },
 ]
 
 export default function NotesPage() {

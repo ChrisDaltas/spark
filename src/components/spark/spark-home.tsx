@@ -12,6 +12,7 @@ import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Composer } from "@/components/ui/composer"
+import { ConnectKinds } from "@/components/spark/connect-kinds"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
 import { preferredCategories, useProfile } from "@/lib/profile"
@@ -241,8 +242,10 @@ export function SparkHome() {
                 ? "Your workspace is ready. Bring your own files, or start with sample data."
                 : "Spark remembers your videos, calls, PDFs and spreadsheets, and how they connect, so you can work across all of them at once."}
             </p>
-            {/* The prompt box sits right under the greeting, as on Claude's and ChatGPT's home. */}
-            <div className="mt-8">
+            {/* The prompt box sits right under the greeting, as on Claude's and ChatGPT's home, with
+                a button for each kind of data you can connect over it. */}
+            <div className="mt-8 grid gap-3">
+              <ConnectKinds />
           <Composer
             id="spark-composer"
             inputRef={input}
@@ -256,7 +259,6 @@ export function SparkHome() {
               setPaneOpen(true)
             }}
             onSubmit={submit}
-            addHref={member ? "/spark/data" : "/signup?plan=free"}
             cost="1 credit"
             sendLabel={best ? `Open ${best.title}` : "Send"}
             hint={
@@ -276,7 +278,7 @@ export function SparkHome() {
             className="w-full"
           />
           {notice && (
-            <Alert variant="info" className="mt-3">
+            <Alert variant="info">
               <AlertTitle>{looksLikeSource(draft) ? "Building from a link is a concept" : "Nothing to work from yet"}</AlertTitle>
               <AlertDescription>
                 <p>
