@@ -38,6 +38,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { getPlan, plans, topUps } from "@/lib/plans"
 import { examples } from "@/lib/spark-examples"
+import { OptionDemo } from "./option-demo"
 
 export const metadata: Metadata = { title: "Design system" }
 
@@ -475,6 +476,14 @@ export default function DesignSystemPage() {
               aside={<ChoicePrice amount="$1,000" note="per year" />}
             />
           </ChoiceGroup>
+        </Group>
+        <div className="mt-10" />
+        <Group title="Options · choose all that apply (sign-up)">
+          <OptionDemo />
+          <p className="mt-3 max-w-[640px] type-caption text-muted-foreground">
+            Multi-select chips and cards for onboarding questions. Chosen is unmistakable in both themes: a chip fills solid ink, a card
+            gets a 2px ink edge and a filled check box. The glow behind them is the sign-up backdrop (<code>--glow</code>), tool surface only.
+          </p>
         </Group>
       </Section>
 

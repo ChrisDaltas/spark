@@ -12,7 +12,9 @@ import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Chip, ChipGroup } from "@/components/ui/chip"
-import { exampleCategories, examples, type Example } from "@/lib/spark-examples"
+import { useDemo } from "@/components/spark/demo-provider"
+import { preferredCategories, useProfile } from "@/lib/profile"
+import { exampleCategories, examples, type Example, type ExampleCategory } from "@/lib/spark-examples"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
 // What the right pane does with what you type: score each sample dataset on its title,
@@ -42,7 +44,7 @@ const looksLikeSource = (s: string) => /https?:\/\/|www\.|\.com|\.org|youtube|@\
 
 // ── Pieces ───────────────────────────────────────────────────────────────────
 
-function GetStarted({ onLink }: { onLink: () => void }) {
+function GetStarted({ onLink, member }: { onLink: () => void; member: boolean }) {
   const row = "group flex w-full cursor-pointer items-center gap-4 rounded-md border bg-card px-4 py-3.5 text-left hover:border-edge"
   const icon = "size-5 shrink-0"
   return (
@@ -65,11 +67,11 @@ function GetStarted({ onLink }: { onLink: () => void }) {
           </span>
           <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
         </button>
-        <Link href="/signup?plan=free" className={row}>
+        <Link href={member ? "/spark/data" : "/signup?plan=free"} className={row}>
           <FolderUp className={icon} strokeWidth={1.5} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Bring your own files</span>
-            <span className="type-label">Video, audio, PDFs, spreadsheets · free account</span>
+            <span className="type-label">Video, audio, PDFs, spreadsheets{member ? " · upload or connect" : " · free account"}</span>
           </span>
           <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
         </Link>
@@ -82,9 +84,23 @@ function GetStarted({ onLink }: { onLink: () => void }) {
  * The sample data: sandboxes of real files to try Spark on, and ideas for what to do with your own.
  * Lives on Home (the right pane on wide screens, under the composer on phones), filtered by field.
  */
-export function SampleGallery({ query = "", wide = false, title = "Try it on sample data" }: { query?: string; wide?: boolean; title?: string }) {
+export function SampleGallery({
+  query = "",
+  wide = false,
+  title = "Try it on sample data",
+  prefer = [],
+  member = false,
+}: {
+  query?: string
+  wide?: boolean
+  title?: string
+  /** Fields to show first (from sign-up), in order. */
+  prefer?: ExampleCategory[]
+  member?: boolean
+}) {
   const [tag, setTag] = React.useState("All")
-  const pool = query.trim() ? matchExamples(query) : examples
+  const rank = (e: Example) => (prefer.includes(e.category) ? prefer.indexOf(e.category) : prefer.length)
+  const pool = query.trim() ? matchExamples(query) : [...examples].sort((a, b) => rank(a) - rank(b))
   const shown = tag === "All" ? pool : pool.filter((e) => e.category === tag)
   const count = (c: string) => pool.filter((e) => e.category === c).length
   return (
@@ -95,7 +111,7 @@ export function SampleGallery({ query = "", wide = false, title = "Try it on sam
         </h2>
         {!wide && (
           <p className="type-body-sm text-muted-foreground">
-            Real files to play with, and ideas for your own. Free, no account.
+            {member ? "Real files to play with, and ideas for your own. Trying them is free." : "Real files to play with, and ideas for your own. Free, no account."}
           </p>
         )}
       </div>
@@ -164,14 +180,31 @@ function Matches({ query, onClear }: { query: string; onClear: () => void }) {
 // ── The home ─────────────────────────────────────────────────────────────────
 
 const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
+/** Three starter questions: one from each field the person picked at sign-up, then the defaults. */
+const startersFor = (prefer: ExampleCategory[]) => {
+  const picked = prefer.map((c) => examples.find((e) => e.category === c)?.slug).filter((x): x is string => !!x)
+  return [...new Set([...picked, ...starters])].slice(0, 3)
+}
 
 /**
  * The Spark home, Mindtrip-style: the question and the composer in the middle, and a right pane
  * that starts as the sample data and turns into matches as you type. Enter opens the
  * closest example. On phones the pane's content follows the composer.
  */
+/** "Good morning" etc., from the reader's clock. Server render has none, so it fills in after hydration. */
+const partOfDay = () => {
+  const h = new Date().getHours()
+  return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"
+}
+const noSubscribe = () => () => {}
+
 export function SparkHome() {
   const router = useRouter()
+  const { preset } = useDemo()
+  const member = preset.mode === "member"
+  const profile = useProfile()
+  const prefer = member ? preferredCategories(profile) : []
+  const greeting = React.useSyncExternalStore(noSubscribe, partOfDay, () => null)
   const [draft, setDraft] = React.useState("")
   const [paneOpen, setPaneOpen] = React.useState(true)
   const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.community", 560, paneOpen)
@@ -207,15 +240,17 @@ export function SparkHome() {
           <div className="mx-auto w-full max-w-[640px]">
             <h1 className="flex items-center gap-3 type-heading-lg">
               <SparkMark className="size-6" />
-              What do you want Graphon to remember?
+              {member ? `${greeting ?? "Hello"}, Maya` : "What do you want Graphon to remember?"}
             </h1>
             <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
-              Get answers across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from.
+              {member && preset.used === 0
+                ? "Your workspace is ready. Bring your own files, or try a sample first: every answer shows where it came from."
+                : "Get answers across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from."}
             </p>
             <div className="mt-6 grid gap-2">
               <p className="type-key">Try one</p>
               <div className="flex flex-wrap gap-2">
-                {starters.map((slug) => {
+                {startersFor(prefer).map((slug) => {
                   const e = examples.find((x) => x.slug === slug)!
                   return (
                     <Button key={slug} asChild variant="outline" size="sm" className="h-auto max-w-full shrink py-2 text-left whitespace-normal">
@@ -323,8 +358,8 @@ export function SparkHome() {
               <Matches query={draft} onClear={() => setDraft("")} />
             ) : (
               <>
-                <SampleGallery />
-                <GetStarted onLink={focusForLink} />
+                <SampleGallery prefer={prefer} member={member} title={prefer.length ? `Sample data for ${prefer.slice(0, 2).join(" and ").toLowerCase()}` : undefined} />
+                <GetStarted onLink={focusForLink} member={member} />
               </>
             )}
           </div>

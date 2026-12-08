@@ -186,6 +186,8 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const { toggleCollapsed } = useShell()
   const path = usePathname()
   const visitor = preset.mode === "anonymous"
+  // Just signed up: no projects, pins or history yet.
+  const fresh = preset.id.startsWith("new-")
   const drawer = !!onNavigate
   return (
     <div className="flex h-full flex-col">
@@ -226,10 +228,12 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           New Spark
         </Link>
 
-        {visitor ? (
+        {visitor || fresh ? (
           <Group title="Projects and chats">
             <p className="px-3 type-body-sm text-muted-foreground">
-              Your projects, pinned Sparks and recent Sparks show up here once you have an account.
+              {visitor
+                ? "Your projects, pinned Sparks and recent Sparks show up here once you have an account."
+                : "Your projects, pinned Sparks and recent Sparks show up here as you work."}
             </p>
           </Group>
         ) : (
@@ -426,7 +430,7 @@ export function TopBar() {
         {visitor && (
           <>
             <Button asChild variant="outline" size="sm" className="hidden h-9 md:inline-flex">
-              <Link href="/signup">Sign in</Link>
+              <Link href="/signup?mode=signin">Sign in</Link>
             </Button>
             <Button asChild size="sm" className="hidden h-9 sm:inline-flex">
               <Link href="/signup?plan=free">Sign up free</Link>

@@ -54,6 +54,10 @@ const pricingChanges = [
 // The Spark home, the example chat and the credit bar: what each choice is for.
 const sparkDecisions = [
   {
+    change: "Sign-up is the first screen of the product, Perplexity-style: account, a welcome that shows what Spark does, three quick questions (your work, what you want it to do, where your files live), then a plan.",
+    why: "Every answer is used right away: your field puts its sample data and starter questions first, \"share with my team\" or \"build on it\" suggests Team or Personal with a one-line reason, and your file sources go first on Connections. A plan picked on /pricing arrives preselected.",
+  },
+  {
     change: "\"Try Spark\" is the filled button in the site's top bar. \"Book a demo\" becomes the outline.",
     why: "On the live site the filled button is always \"Book a demo\". For self-serve, the product is the pitch.",
   },
@@ -204,6 +208,29 @@ const sparkDecisions = [
 ]
 
 const mobbin = (kind: "sites/sections" | "screens" | "flows", id: string) => `https://mobbin.com/${kind}/${id}`
+
+const signupReferences = [
+  {
+    name: "Gumloop · onboarding",
+    href: mobbin("flows", "a91e29a5-28f5-486a-a159-184e2ed2bc01"),
+    took: "Role, then apps to connect, one question per step, with Back and Continue in the same places every time.",
+  },
+  {
+    name: "Gamma · onboarding",
+    href: mobbin("flows", "8e0065e3-76f8-476d-8da5-c8a4017a7093"),
+    took: "Big tappable choices with an icon each, and \"optional (but appreciated)\" questions you can skip.",
+  },
+  {
+    name: "Recraft · onboarding",
+    href: mobbin("flows", "3378d083-079d-4599-9e0f-7ce881323859"),
+    took: "\"Select all that apply\" as wrapping chips, a quiet progress row, and a welcome card before the product opens.",
+  },
+  {
+    name: "Vapi · onboarding",
+    href: mobbin("flows", "d1fcf409-b382-4149-8729-19210a0adc70"),
+    took: "Asks business user or developer up front, and sends each to a different first screen (dashboard or API).",
+  },
+]
 
 const emailDecisions = [
   {
@@ -600,6 +627,8 @@ const questions = [
   "Connectors: the docs describe upload, the S3-compatible API and copying a bucket with the CLI (S3, R2, GCS, MinIO). Google Drive, Dropbox, OneDrive, Box, Zoom, YouTube and websites are marked Concept. Which, if any, are planned, and would they sync or copy once?",
   "API keys: what do keys look like (prefix, length), are they shown only once, and do roles (Editor, Viewer) exist for keys on Personal, or only with Team's RBAC?",
   "The MCP server: the pricing page lists it from Personal, the docs offer it to any workspace with an API key. Which is right? The API page here says Personal and up.",
+  "Sign-up: which sign-in providers (Google, Microsoft, email link, password)? Does app.graphon.ai already have accounts this would reuse, and can a visitor's free questions carry into the new account?",
+  "Onboarding answers (field, uses, file sources) are kept in the browser here. Should they live on the account, and can they feed the sample data, the plan suggestion and later emails?",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -631,6 +660,7 @@ const buildLog = [
   { date: "Dec 8", what: "Firmed up contrast in the product only. graphon.ai's hairline grays read fine on a page but vanished in Spark, so the tool surface now has its own steps: dividers 1.5:1, button and menu edges 2.35:1, form fields 3.2:1, a visible hover fill, darker gray text. Marketing pages keep the paper look." },
   { date: "Dec 8", what: "One blue. Pen (#2A3FB8) and three near-identical status and stage blues were doing overlapping jobs; info alerts and banners now use pen, and the email preview's mail-client stage went neutral gray. Then cut the stage to one gray per job: selected folder and compose share the tab-strip gray, hover shares the search field's." },
   { date: "Dec 8", what: "One color per status: green, yellow, red, blue. Dropped the \"strong\" shades (dark brown for warning, dark green, dark red): they only existed for colored text, which the system no longer uses, and the brown never read as a warning. Email numbers are ink too." },
+  { date: "Dec 8", what: "Built sign-up like Perplexity's (/signup): a placeholder account step, a welcome with two cards drawn from real components, three one-at-a-time questions with earlier answers stacked faded above, and a plan step that suggests a plan from the answers. Paid plans stop at a Stripe placeholder. New accounts land on a Claude-style home (\"Good afternoon, Maya\") with their field's sample data first and an empty nav. Added Options (multi-select chips and cards) and the sign-up glow to the system." },
 ]
 
 export default function NotesPage() {
@@ -836,6 +866,27 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {creditReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Sign-up and onboarding</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            The model is Perplexity&rsquo;s (from Chris&rsquo;s screenshots): one question per screen, earlier answers stacked faded
+            above, ⌘↵ to go on, a plan at the end. On Mobbin they agree on the rest: big choices you can tap, several answers
+            allowed, every question skippable, and the answers changing what you see first.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {signupReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

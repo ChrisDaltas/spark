@@ -8,7 +8,7 @@ export const FREE_QUESTIONS = 5
 export const PERIOD_DAYS = 31
 export const RESET_LABEL = "Dec 31"
 
-export type DemoPresetId = "anonymous" | "last" | "p20" | "p40" | "p50" | "p60" | "p80" | "p100" | "topped" | "heavy"
+export type DemoPresetId = "anonymous" | "last" | "new-free" | "new-personal" | "new-team" | "new-business" | "p20" | "p40" | "p50" | "p60" | "p80" | "p100" | "topped" | "heavy"
 
 export type DemoPreset = {
   id: DemoPresetId
@@ -27,6 +27,11 @@ export type DemoPreset = {
 export const demoPresets: DemoPreset[] = [
   { id: "anonymous", label: "Visitor · no account", mode: "anonymous", plan: "free", used: 0, total: FREE_QUESTIONS, added: 0, day: 1 },
   { id: "last", label: "Visitor · 1 free question left", mode: "anonymous", plan: "free", used: 4, total: FREE_QUESTIONS, added: 0, day: 1 },
+  // Just signed up (where /signup lands): nothing used yet.
+  { id: "new-free", label: "New account · Free", mode: "member", plan: "free", used: 0, total: 100, added: 0, day: 8 },
+  { id: "new-personal", label: "New account · Personal", mode: "member", plan: "personal", used: 0, total: 500, added: 0, day: 8 },
+  { id: "new-team", label: "New account · Team", mode: "member", plan: "team", used: 0, total: 25_000, added: 0, day: 8 },
+  { id: "new-business", label: "New account · Business", mode: "member", plan: "business", used: 0, total: 100_000, added: 0, day: 8 },
   { id: "p20", label: "Personal · 20% used", mode: "member", plan: "personal", used: 100, total: 500, added: 0, day: 7 },
   { id: "p40", label: "Personal · 40% used", mode: "member", plan: "personal", used: 200, total: 500, added: 0, day: 13 },
   { id: "p50", label: "Personal · 50% used", mode: "member", plan: "personal", used: 250, total: 500, added: 0, day: 16 },
@@ -85,6 +90,7 @@ export type MonthUsage = {
 
 /** The five finished months before this one, shaped to tell each preset's story. */
 export function usageHistory(id: DemoPresetId): MonthUsage[] {
+  if (id.startsWith("new-")) return []
   const months = ["Jul", "Aug", "Sep", "Oct", "Nov"]
   const series: Record<"light" | "near" | "heavy", number[]> = {
     light: [120, 150, 190, 210, 240],
@@ -99,6 +105,7 @@ export type Invoice = { id: string; date: string; description: string; amount: n
 
 /** Past invoices for a preset: the monthly plan, plus the top-ups its story includes. */
 export function pastInvoices(id: DemoPresetId): Invoice[] {
+  if (id.startsWith("new-")) return []
   const plan = (date: string, period: string): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}`, date, description: `Personal, monthly · ${period}`, amount: 25, status: "Paid" })
   const pack = (date: string, credits: number, amount: number): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}-T`, date, description: `Top-up · ${credits.toLocaleString("en-US")} credits`, amount, status: "Paid" })
   const list: Invoice[] = []

@@ -1,69 +1,33 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
-import { planPricing } from "@/components/plan-card"
-import { SiteFooter } from "@/components/site/site-footer"
-import { SiteNav } from "@/components/site/site-nav"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { plans, usd, type BillingInterval } from "@/lib/plans"
+import { ToolSurface } from "@/components/spark/appearance"
+import { SignupFlow } from "@/components/spark/signup-flow"
+import type { BillingInterval, PlanId } from "@/lib/plans"
 
-export const metadata: Metadata = { title: "Sign up (placeholder)" }
+export const metadata: Metadata = { title: "Sign up for Spark" }
 
-type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
+const PLAN_IDS: PlanId[] = ["free", "personal", "team", "business"]
 
-/** Reads the plan and interval from the URL. Streams in, so the rest of the page can prerender. */
-async function Picked({ searchParams }: { searchParams: SearchParams }) {
+type SearchParams = PageProps<"/signup">["searchParams"]
+
+/** Reads the plan and interval picked on /pricing. Streams in, so the shell can prerender. */
+async function Flow({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams
-  const plan = plans.find((p) => p.id === sp.plan && p.monthly !== null) ?? plans[0]
-  const interval: BillingInterval = sp.billing === "yearly" ? "yearly" : "monthly"
-  const pricing = planPricing(plan, interval)
-  return (
-    <>
-      <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="type-heading-lg">{plan.name}</span>
-        <span className="type-body-sm text-muted-foreground">
-          {usd(pricing.price ?? 0)} {pricing.period}
-          {plan.monthly ? `, billed ${interval}` : ""}
-        </span>
-      </p>
-      <p className="mt-2 type-body-sm text-muted-foreground">
-        {plan.creditsLabel} · {plan.storage} · {plan.users}
-      </p>
-    </>
-  )
+  const plan = PLAN_IDS.find((id) => id === sp.plan)
+  const billing: BillingInterval = sp.billing === "yearly" ? "yearly" : "monthly"
+  const signIn = sp.mode === "signin"
+  return <SignupFlow key={signIn ? "in" : "up"} initialPlan={plan} initialBilling={billing} signIn={signIn} />
 }
 
-// A stand-in, not a designed screen. It exists to show that the plan chosen on /pricing
-// arrives at sign-up. No account is created and nothing is collected.
-export default function SignupPlaceholder({ searchParams }: { searchParams: SearchParams }) {
+// Sign-up wears Spark's tool surface (and the person's Light / Dark setting): it's the first
+// screen of the product, not a marketing page.
+export default function SignupPage({ searchParams }: PageProps<"/signup">) {
   return (
-    <div className="flex flex-1 flex-col">
-      <SiteNav />
-      <main className="wrap flex-1 pt-16 pb-24">
-        <Badge variant="outline">Placeholder · sign-up is not built yet</Badge>
-        <h1 className="mt-5 type-display-xl">Your choice came with you.</h1>
-        <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
-          On graphon.ai today, every pricing button opens the app with no memory of what you picked. In this concept the
-          plan and billing interval travel into sign-up and checkout.
-        </p>
-
-        <Card variant="plain" className="mt-12 min-h-[132px] max-w-[520px] gap-0 px-6 py-6">
-          <p className="type-key">You picked</p>
-          <Suspense fallback={<p className="mt-3 type-body-sm text-muted-foreground">Reading your choice…</p>}>
-            <Picked searchParams={searchParams} />
-          </Suspense>
-        </Card>
-
-        <Button asChild variant="outline" className="mt-8">
-          <Link href="/pricing">
-            <ArrowLeft strokeWidth={1.5} /> Back to pricing
-          </Link>
-        </Button>
-      </main>
-      <SiteFooter />
-    </div>
+    <>
+      <ToolSurface />
+      <Suspense fallback={<div className="glow min-h-dvh bg-background" />}>
+        <Flow searchParams={searchParams} />
+      </Suspense>
+    </>
   )
 }

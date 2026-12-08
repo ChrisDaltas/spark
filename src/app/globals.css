@@ -601,10 +601,9 @@
   50% { transform: rotate(180deg) scale(0.86); }
   100% { transform: rotate(360deg) scale(1); }
 }
-/* Full-screen onboarding backdrop (sign-up). The glow sits behind content, fixed to the viewport. */
+/* Full-screen onboarding backdrop (sign-up): a soft cyan light rising from the element's bottom edge. */
 @utility glow {
   background-image: var(--glow);
-  background-attachment: fixed;
 }
 
 @utility spark-thinking {
