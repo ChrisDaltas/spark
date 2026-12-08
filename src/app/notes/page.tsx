@@ -71,7 +71,11 @@ const sparkDecisions = [
   },
   {
     change: "The app is three columns: a side nav on the left, the conversation in the middle, and a right pane that follows what you type (the Mindtrip and Luma pattern).",
-    why: "The side nav keeps New question, Explore, your recent examples and credits in one fixed place. The right pane is where results land, so the conversation never has to scroll away to show them.",
+    why: "The right pane is where results land, so the conversation never has to scroll away to show them.",
+  },
+  {
+    change: "The side nav is only for asking: New question, the kinds of question (Ask, Search, Research), Explore, Saved and Recent, with the account at the foot. Pricing, the credit bar and sign-up sit in a top bar.",
+    why: "It's how ChatGPT and Claude split it, so it reads at once: the left is your work, the top is your plan. Ask, Search and Research are Graphon's Answer, Search and Research APIs, so the nav also explains what the product does.",
   },
   {
     change: "On the home, community examples fill the right pane with tag chips (All, Operations, Finance…), not a grid under the fold.",
@@ -90,7 +94,7 @@ const sparkDecisions = [
     why: "A narrow screen can't hold three columns; the order of reading (question, then results) stays the same.",
   },
   {
-    change: "A credit bar sits at the foot of the side nav at all times, with the exact count (in the top bar on phones).",
+    change: "A credit bar sits in the top bar at all times, with the exact count, next to Pricing.",
     why: "The named pain is running out without warning. If the number is always visible, there is no surprise to manage.",
   },
   {
@@ -381,6 +385,21 @@ const shellReferences = [
     href: mobbin("screens", "e9a65087-a722-4dae-a645-5fe9d8ec32bb"),
     took: "A side nav with search, recents and the team's pages, credits remaining pinned at its foot; the main area opens on one question and a prompt.",
   },
+  {
+    name: "ChatGPT · home",
+    href: mobbin("screens", "eebd03db-a802-47aa-a61b-8d68a5fe78f7"),
+    took: "Side nav for work only (New chat, Search chats, Images, Codex, Projects, Your chats), account and Upgrade at its foot; \"Get Plus\" in a thin top bar.",
+  },
+  {
+    name: "Claude · home",
+    href: mobbin("screens", "33b8745d-b1f7-405b-aa9c-a50c06e44ab4"),
+    took: "New chat, Search, Chats, Projects, Artifacts, then Recents; \"Free plan · Upgrade\" sits over the prompt, not in the nav.",
+  },
+  {
+    name: "Base44 · chat",
+    href: mobbin("screens", "e3c8f50f-2ee3-4140-9331-937d4ccb77d4"),
+    took: "Kinds of work in the side nav (Chat, Workflows, Files, Data), Upgrade alone in the top bar.",
+  },
 ]
 
 const creditReferences = [
@@ -447,6 +466,7 @@ const bannerReferences = [
 const questions = [
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
+  "The side nav offers Ask, Search and Research as kinds of question. Does the Search API return clips, pages and rows that can open at the spot without an answer, and how long does a research run take? Only Ask is scripted in this concept.",
   "The API hard-stops at 200% of the plan limit today (403 plan_limit_reached). What is meant to happen between 100% and 200%? This concept pauses new queries at 100% and offers a top-up.",
   "Top-ups don't exist yet. Pack sizes, prices and the 12-month expiry are placeholders. Can a Free workspace buy a pack without subscribing?",
   "Personal works out to 5¢ a credit and Team to 0.4¢. Packs priced for Personal make no sense on Team, so Team and Business need their own packs.",
@@ -483,6 +503,7 @@ const buildLog = [
   { date: "Dec 7", what: "Built an inbox preview: the Spark emails among ordinary mail in a Gmail-style inbox inside a browser window, for an owner and a team member, on desktop and phone. Added neutral stage tokens to the system for software that isn't Graphon's." },
   { date: "Dec 7", what: "Rebuilt Spark's layout after Mindtrip and Luma: a side nav (New question, Explore, recent examples, credits, account), community examples with tag chips in a right pane that narrows to matches as you type, and a Sources pane in each example that shows files being read and opens each citation at its page, row or timestamp. Phones get a menu drawer and a Chat / Sources switch. Added tag chips to the system and an Explore page." },
   { date: "Dec 8", what: "Dropped DM Mono everywhere: labels and keys are now Instrument Sans 12 (keys in caps), in the app, the site and the emails. Painted a cover for each of the nine community examples with Higgsfield (GPT Image 2.6) and put them on the cards and in the emails, with a file-mix bar under each in place of the mosaic." },
+  { date: "Dec 8", what: "Split the shell the way ChatGPT and Claude do: the side nav is only for asking (New question; Ask, Search and Research, one per Graphon API; Explore; Saved; Recent; the account), and a top bar holds Pricing, the credit bar and sign-up. The home's heading, placeholder and cost hint follow the kind of question. Reviewed eight AI app shells on Mobbin first." },
 ]
 
 export default function NotesPage() {
@@ -660,10 +681,10 @@ export default function NotesPage() {
               </li>
             ))}
           </ul>
-          <h2 className="mt-14 type-heading-lg">The app shell: side nav and right pane</h2>
+          <h2 className="mt-14 type-heading-lg">The app shell: side nav, top bar and right pane</h2>
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
-            What they share: navigation and credits live in a fixed column on the left, the conversation stays in the middle,
-            and whatever the conversation is about opens on the right. Layout and behaviour come from these; colours, type
+            What they share: what you ask and what you saved live in a fixed column on the left, the plan and upgrade sit up
+            top, the conversation stays in the middle, and whatever it is about opens on the right. Layout and behaviour come from these; colours, type
             and buttons stay Graphon&apos;s.
           </p>
           <ul className="mt-8 border-t border-foreground">

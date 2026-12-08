@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { exampleCategories, examples, type Example } from "@/lib/spark-examples"
+import { getMode, type SparkMode } from "@/lib/spark-modes"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
 // What the right pane does with what you type: score each community example on its title,
@@ -164,7 +165,8 @@ const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
  * that starts as the community gallery and turns into matches as you type. Enter opens the
  * closest example. On phones the pane's content follows the composer.
  */
-export function SparkHome() {
+export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
+  const mode = getMode(modeId)
   const router = useRouter()
   const [draft, setDraft] = React.useState("")
   const [paneOpen, setPaneOpen] = React.useState(true)
@@ -189,25 +191,20 @@ export function SparkHome() {
     <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
       {/* Middle: the question */}
       <div className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
-        <div className="hidden h-14 shrink-0 items-center justify-between border-b px-6 lg:flex">
-          <span className="type-ui">New question</span>
-          <button
-            type="button"
-            onClick={() => setPaneOpen((o) => !o)}
-            aria-label={paneOpen ? "Hide the community pane" : "Show the community pane"}
-            aria-pressed={paneOpen}
-            className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent"
-          >
-            {paneOpen ? <PanelRightClose className="size-4" strokeWidth={1.5} /> : <PanelRightOpen className="size-4" strokeWidth={1.5} />}
-          </button>
-        </div>
+        {!paneOpen && (
+          <div className="hidden justify-end px-6 pt-4 lg:flex">
+            <Button type="button" variant="ghost" size="sm" onClick={() => setPaneOpen(true)}>
+              <PanelRightOpen strokeWidth={1.5} /> Show community
+            </Button>
+          </div>
+        )}
         <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
           <div className="mx-auto w-full max-w-[640px]">
-            <p className="type-label">Spark · no sign-up needed</p>
-            <h1 className="mt-3 type-heading-xl">What do you want Graphon to remember?</h1>
-            <p className="mt-3 max-w-[540px] type-body text-muted-foreground">
-              Ask across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from.
+            <p className="type-label">
+              {mode.label} · {mode.blurb.toLowerCase()} · no sign-up needed
             </p>
+            <h1 className="mt-3 type-heading-xl">{mode.heading}</h1>
+            <p className="mt-3 max-w-[540px] type-body text-muted-foreground">{mode.lede}</p>
             <div className="mt-6 grid gap-2">
               <p className="type-key">Try one</p>
               <div className="flex flex-wrap gap-2">
@@ -234,7 +231,7 @@ export function SparkHome() {
             className="mx-auto w-full max-w-[640px] border border-foreground bg-card focus-within:shadow-featured"
           >
             <label htmlFor="spark-composer" className="sr-only">
-              Ask a question, or paste a link
+              {mode.label}: {mode.placeholder}
             </label>
             <textarea
               id="spark-composer"
@@ -252,7 +249,7 @@ export function SparkHome() {
                   submit()
                 }
               }}
-              placeholder="Ask about bread, margins, game film… or paste a link"
+              placeholder={mode.placeholder}
               className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
             />
             <div className="flex items-center gap-3 px-3 pb-3">
@@ -266,8 +263,11 @@ export function SparkHome() {
                   "No close example. Enter to try it anyway."
                 ) : (
                   <span className="inline-flex items-center gap-1.5">
-                    <Search className="size-3" strokeWidth={1.5} /> Matches show <span className="lg:hidden">below</span>
-                    <span className="hidden lg:inline">on the right</span> as you type
+                    <Search className="size-3" strokeWidth={1.5} /> {mode.label} · {mode.cost}
+                    <span className="hidden sm:inline">
+                      {" "}· matches show <span className="lg:hidden">below</span>
+                      <span className="hidden lg:inline">on the right</span>
+                    </span>
                   </span>
                 )}
               </span>
@@ -298,6 +298,14 @@ export function SparkHome() {
           className="border-t border-foreground bg-card lg:w-[46%] lg:max-w-[720px] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
           <div className="grid gap-10 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
+            <button
+              type="button"
+              onClick={() => setPaneOpen(false)}
+              aria-label="Hide this pane"
+              className="-mb-8 hidden size-8 cursor-pointer items-center justify-center justify-self-end hover:bg-accent lg:inline-flex"
+            >
+              <PanelRightClose className="size-4" strokeWidth={1.5} />
+            </button>
             {typing ? (
               <Matches query={draft} onClear={() => setDraft("")} />
             ) : (

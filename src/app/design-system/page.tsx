@@ -658,18 +658,11 @@ export default function DesignSystemPage() {
         </Card>
       </Section>
 
-      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav, the conversation, and a right pane that follows it. The credit bar sits at the foot of the side nav (block) and in the phone top bar (bar). Click one: the credit panel slides in from the right.">
-        <Group title="Credit bar · visitor, 20%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
+      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for asking (new question, Ask / Search / Research, Explore, saved, recent), a top bar for plan things (Pricing, credits, sign-up), the conversation, and a right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
+        <Group title="Credit bar (in the top bar) · visitor, 20%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
           {(["anonymous", "p20", "p80", "p100", "topped"] as const).map((id) => (
             <DemoProvider key={id} initial={id}>
               <CreditBar />
-            </DemoProvider>
-          ))}
-        </Group>
-        <Group title="Credit bar · block, at the foot of the side nav" className="grid max-w-[240px] gap-3">
-          {(["anonymous", "p80"] as const).map((id) => (
-            <DemoProvider key={id} initial={id}>
-              <CreditBar layout="block" />
             </DemoProvider>
           ))}
         </Group>
