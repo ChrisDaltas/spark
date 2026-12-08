@@ -21,9 +21,9 @@ const groups: { id: Connection["group"]; title: string; description: string }[] 
 function ConnectionCard({ c, visitor, onConnect }: { c: Connection; visitor: boolean; onConnect: (c: Connection) => void }) {
   const connected = !visitor && c.connected
   return (
-    <li className="flex flex-col gap-4 border bg-card p-4">
+    <li className="flex flex-col gap-4 rounded-lg border bg-card p-4">
       <div className="flex items-start gap-3">
-        <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center border border-foreground bg-background type-ui">
+        <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-edge bg-background type-ui">
           {c.mark}
         </span>
         <div className="grid min-w-0 flex-1 gap-1">

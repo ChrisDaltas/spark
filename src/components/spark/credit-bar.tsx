@@ -204,7 +204,7 @@ export function CreditBar({ className }: { className?: string }) {
         data-status={status}
         aria-label={`${visitor ? "Free questions" : "Credits"}: ${fmt(used)} of ${fmt(total)} used. Open details.`}
         className={cn(
-          "inline-flex h-9 cursor-pointer items-center gap-2 border border-input px-2.5 hover:border-foreground sm:gap-3 sm:px-3",
+          "inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-input px-2.5 hover:border-foreground sm:gap-3 sm:px-3",
           className
         )}
       >

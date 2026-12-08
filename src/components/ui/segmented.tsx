@@ -34,7 +34,7 @@ function Segmented({
         setInternal(next)
         onValueChange?.(next)
       }}
-      className={cn("inline-flex border border-foreground", className)}
+      className={cn("inline-flex overflow-hidden rounded-md border border-edge", className)}
     >
       {children}
     </ToggleGroupPrimitive.Root>

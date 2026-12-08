@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, ArrowUp, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen, Search } from "lucide-react"
+import { ArrowRight, ArrowUp, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen } from "lucide-react"
 import { cn } from "cn"
 import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
 import { ResizeHandle } from "@/components/ui/resize-handle"
@@ -12,6 +12,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { exampleCategories, examples, type Example } from "@/lib/spark-examples"
+import { ModePicker } from "@/components/spark/mode-picker"
 import { getMode, type SparkMode } from "@/lib/spark-modes"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
@@ -43,7 +44,7 @@ const looksLikeSource = (s: string) => /https?:\/\/|www\.|\.com|\.org|youtube|@\
 // ── Pieces ───────────────────────────────────────────────────────────────────
 
 function GetStarted({ onLink }: { onLink: () => void }) {
-  const row = "group flex w-full cursor-pointer items-center gap-4 border bg-card px-4 py-3.5 text-left hover:border-foreground"
+  const row = "group flex w-full cursor-pointer items-center gap-4 rounded-md border bg-card px-4 py-3.5 text-left hover:border-edge"
   const icon = "size-5 shrink-0"
   return (
     <section aria-labelledby="start-title" className="grid gap-3">
@@ -167,7 +168,8 @@ const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
  * that starts as the community gallery and turns into matches as you type. Enter opens the
  * closest example. On phones the pane's content follows the composer.
  */
-export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
+export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
+  const [modeId, setModeId] = React.useState<SparkMode>(initialMode)
   const mode = getMode(modeId)
   const router = useRouter()
   const [draft, setDraft] = React.useState("")
@@ -182,6 +184,14 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
     if (!draft.trim()) return
     if (best) router.push(`/spark/${best.slug}`)
     else setNotice(true)
+  }
+
+  /** Switch the kind of question in place, keeping the draft; the URL follows so it can be shared. */
+  function pickMode(next: SparkMode) {
+    setModeId(next)
+    const url = next === "ask" ? "/spark" : `/spark?mode=${next}`
+    window.history.replaceState(null, "", url)
+    input.current?.focus()
   }
 
   function focusForLink() {
@@ -203,11 +213,8 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
         )}
         <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
           <div className="mx-auto w-full max-w-[640px]">
-            <p className="type-label">
-              {mode.label} · {mode.blurb.toLowerCase()} · no sign-up needed
-            </p>
-            <h1 className="mt-3 type-heading-xl">{mode.heading}</h1>
-            <p className="mt-3 max-w-[540px] type-body text-muted-foreground">{mode.lede}</p>
+            <h1 className="type-heading-lg">{mode.heading}</h1>
+            <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">{mode.lede}</p>
             <div className="mt-6 grid gap-2">
               <p className="type-key">Try one</p>
               <div className="flex flex-wrap gap-2">
@@ -231,7 +238,7 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
               e.preventDefault()
               submit()
             }}
-            className="mx-auto w-full max-w-[640px] border border-foreground bg-card focus-within:shadow-featured"
+            className="mx-auto w-full max-w-[640px] rounded-lg border border-edge bg-card focus-within:shadow-featured"
           >
             <label htmlFor="spark-composer" className="sr-only">
               {mode.label}: {mode.placeholder}
@@ -256,6 +263,7 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
               className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
             />
             <div className="flex items-center gap-3 px-3 pb-3">
+              <ModePicker value={modeId} onChange={pickMode} />
               <span className="min-w-0 flex-1 truncate type-label" aria-live="polite">
                 {best ? (
                   <>
@@ -265,8 +273,8 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
                 ) : typing ? (
                   "No close example. Enter to try it anyway."
                 ) : (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Search className="size-3" strokeWidth={1.5} /> {mode.label} · {mode.cost}
+                  <span>
+                    {mode.cost}
                     <span className="hidden sm:inline">
                       {" "}· matches show <span className="lg:hidden">below</span>
                       <span className="hidden lg:inline">on the right</span>
@@ -274,7 +282,7 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
                   </span>
                 )}
               </span>
-              <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : "Ask"}>
+              <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : mode.label}>
                 <ArrowUp strokeWidth={1.5} />
               </Button>
             </div>
@@ -304,7 +312,7 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
         <aside
           aria-label={typing ? "Matching examples" : "Community"}
           style={{ "--pane-w": `${paneWidth}px` } as React.CSSProperties}
-          className="border-t border-foreground bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
+          className="border-t bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
           <div className="grid gap-10 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
             <button

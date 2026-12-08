@@ -46,14 +46,14 @@ function SheetContent({
         className={cn(
           "fixed inset-y-0 z-50 flex h-full w-full flex-col bg-background shadow-float transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:duration-300 sm:max-w-[420px]",
           side === "right" &&
-            "right-0 border-l border-foreground data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
+            "right-0 border-l border-edge data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
           side === "left" &&
-            "left-0 border-r border-foreground data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
+            "left-0 border-r border-edge data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
           className
         )}
         {...props}
       >
-        <div aria-hidden className="h-1.5 shrink-0 border-y border-foreground bg-(image:--brand-paint)" />
+        <div aria-hidden className="h-1.5 shrink-0 border-y border-edge bg-(image:--brand-paint)" />
         {children}
         <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center hover:bg-accent">
           <XIcon className="size-4" strokeWidth={1.5} />
@@ -77,7 +77,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 border-t border-foreground px-6 py-4", className)}
+      className={cn("mt-auto flex flex-col gap-2 border-t border-edge px-6 py-4", className)}
       {...props}
     />
   )

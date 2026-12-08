@@ -48,7 +48,7 @@ function Chip({ className, count, children, ...props }: React.ComponentProps<typ
     <ToggleGroupPrimitive.Item
       data-slot="chip"
       className={cn(
-        "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 border border-input bg-background px-3 type-ui text-[13px] whitespace-nowrap",
+        "inline-flex h-8 shrink-0 cursor-pointer rounded-md items-center gap-1.5 border border-input bg-background px-3 type-ui text-[13px] whitespace-nowrap",
         "hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
         "data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background",
         className

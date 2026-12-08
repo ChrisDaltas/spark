@@ -3,13 +3,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 // Rules, not shadows. `featured` is the only card with a shadow (hard ink offset).
-const cardVariants = cva("relative flex flex-col gap-6 py-7 text-card-foreground", {
+const cardVariants = cva("relative flex flex-col rounded-lg gap-6 py-7 text-card-foreground", {
   variants: {
     variant: {
       default: "border bg-card",
-      featured: "border-[1.5px] border-foreground bg-card shadow-featured",
+      featured: "border-[1.5px] border-edge bg-card shadow-featured",
       dashed: "border border-dashed border-muted-foreground bg-transparent",
-      plain: "border border-foreground bg-background",
+      plain: "border border-edge bg-background",
     },
   },
   defaultVariants: { variant: "default" },

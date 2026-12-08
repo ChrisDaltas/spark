@@ -13,7 +13,7 @@ function Accordion({
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("border-t border-foreground", className)}
+      className={cn("border-t border-edge", className)}
       {...props}
     />
   )

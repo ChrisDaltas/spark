@@ -26,7 +26,7 @@ import { AUTO_TOPUP_CAP as AUTO_CAP, getPlan, topUps, usd, yearlyMonthly, yearly
 const fmt = (n: number) => n.toLocaleString("en-US")
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 /** The footer stays on screen when the dialog scrolls (phones, short windows), under an ink rule. */
-const pinned = "sticky bottom-0 -mx-7 border-t border-foreground bg-background px-7 py-5"
+const pinned = "sticky bottom-0 -mx-7 border-t border-edge bg-background px-7 py-5"
 
 type Step = "choose" | "review" | "done"
 type Order =
@@ -45,7 +45,7 @@ const orderToday = (o: Order, day: number) => listPrice(o) - proration(o, day)
 /** Review and receipt rows: small key on the left, value on the right, hairline between. */
 function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <dl className="border-t border-foreground">
+    <dl className="border-t border-edge">
       {rows.map(([k, v]) => (
         <div key={k} className="grid grid-cols-[120px_1fr] gap-4 border-b py-2.5 sm:grid-cols-[150px_1fr]">
           <dt className="type-key pt-0.5">{k}</dt>

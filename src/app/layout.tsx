@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
+import Script from "next/script";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { appearanceScript } from "@/lib/appearance-script";
 import "./globals.css";
 
 // Two voices: Instrument Sans for everything, Fraunces for marketing headlines. Fraunces carries the SOFT / WONK / opsz axes the brand relies on.
@@ -32,10 +34,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      // Spark sets data-surface and data-theme on <html> before hydration (see spark/appearance.tsx)
+      suppressHydrationWarning
       className={`${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <TooltipProvider>{children}</TooltipProvider>
+        <Script id="spark-appearance" strategy="beforeInteractive">
+          {appearanceScript}
+        </Script>
       </body>
     </html>
   );

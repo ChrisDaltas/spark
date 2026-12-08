@@ -5,14 +5,14 @@ import { Slot } from "radix-ui"
 
 // Graphon button: square, 1px ink edge, and every solid button turns cyan paint on hover.
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 border text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer rounded-md items-center justify-center gap-2.5 border text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "border-foreground bg-primary text-primary-foreground hover:border-(--brand-edge) hover:bg-paint",
+          "border-edge bg-primary text-primary-foreground hover:border-(--brand-edge) hover:bg-paint",
         outline:
-          "border-foreground bg-transparent text-foreground hover:border-(--brand-edge) hover:bg-paint",
+          "border-edge bg-transparent text-foreground hover:border-(--brand-edge) hover:bg-paint",
         brand:
           "border-(--brand-edge) bg-paint hover:bg-paint-pressed",
         secondary:

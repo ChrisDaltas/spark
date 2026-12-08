@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/logo"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { DemoProvider } from "@/components/spark/demo-provider"
 import { ExampleCard } from "@/components/spark/example-card"
+import { ModePickerDemo } from "@/components/spark/mode-picker"
 import { ResizeDemo } from "@/components/spark/resize-demo"
 import { CreditPackCard, PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -660,6 +661,35 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for your work (New Spark, Ask / Search / Research, Explore, workspace, projects, pinned, recent), collapsible to a rail and resizable; a top bar for plan things (Pricing, credits, sign-up); the conversation (never under 480); and a resizable right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
+        <Group title="Surfaces · the same parts on paper (marketing) and in the tool (Spark)" className="grid gap-3">
+          <div className="grid gap-4 md:grid-cols-2">
+            {(["paper", "tool"] as const).map((surface) => (
+              <div key={surface} data-surface={surface === "tool" ? "tool" : undefined} className="grid content-start gap-4 border bg-background p-5">
+                <p className="type-key">{surface === "tool" ? "Tool · data-surface=\"tool\"" : "Paper · default"}</p>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm">Continue</Button>
+                  <Button size="sm" variant="outline">Cancel</Button>
+                  <Badge variant="outline">Concept</Badge>
+                </div>
+                <Input placeholder="Search your files" />
+                <Card variant="plain" className="py-4">
+                  <CardContent className="px-4 type-body-sm">A card: corners and edge follow the surface.</CardContent>
+                </Card>
+              </div>
+            ))}
+          </div>
+          <p className="type-caption text-muted-foreground">
+            Tool: 6px corners, --edge in gray, hairline structure, no cyan stripe on menus, a soft focus ring, buttons that darken on hover. Spark also follows Light / Dark / Match system from the account menu.
+          </p>
+        </Group>
+
+        <Group title="Mode picker · in the Spark composer (Ask, Search, Research)" className="grid gap-3">
+          <div className="flex items-center gap-3">
+            <ModePickerDemo />
+            <span className="type-label">1 credit · matches show on the right</span>
+          </div>
+        </Group>
+
         <Group title="Resize handle · on the side nav and each right pane" className="grid gap-3">
           <ResizeDemo />
         </Group>

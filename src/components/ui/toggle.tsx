@@ -12,7 +12,7 @@ const toggleVariants = cva(
       variant: {
         default: "bg-transparent",
         outline:
-          "border border-foreground bg-transparent",
+          "border border-edge bg-transparent",
       },
       size: {
         default: "h-9 min-w-9 px-2",

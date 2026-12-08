@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolSurface } from "@/components/spark/appearance";
 import { DemoMenu, DemoProvider } from "@/components/spark/demo-provider";
 import { GetCreditsDialog } from "@/components/spark/get-credits-dialog";
 import { ShellProvider } from "@/components/spark/shell";
@@ -16,10 +17,12 @@ export const metadata: Metadata = {
 // banner, the page. From 1024 up the page column is exactly one screen tall: bars on top, the page below
 // scrolling on its own. Pages with a conversation split that into two columns that each scroll (the
 // conversation, and the right pane), so the pane always fits under the banner.
-// Product UI: sans headings only, no display type.
+// Product UI: sans headings only, no display type. Spark is a tool, so it wears the tool surface
+// (quiet edges, small radii) and the person's Light / Dark / System setting; see appearance.tsx.
 export default function SparkLayout({ children }: LayoutProps<"/spark">) {
   return (
     <DemoProvider>
+      <ToolSurface />
       <ShellProvider>
         <div className="flex min-h-dvh flex-1">
           <SideNav />

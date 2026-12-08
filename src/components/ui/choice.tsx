@@ -60,7 +60,7 @@ function ChoiceItem({
     <div
       data-slot="choice"
       data-state={checked ? "checked" : "unchecked"}
-      className={cn("border border-border hover:border-foreground data-[state=checked]:border-foreground", className)}
+      className={cn("rounded-md border border-border hover:border-foreground data-[state=checked]:border-foreground", className)}
     >
       <label htmlFor={id} className="grid cursor-pointer grid-cols-[16px_1fr_auto] items-start gap-x-3 px-4 py-3.5">
         <RadioGroupItem id={id} value={value} className="mt-[3px]" />

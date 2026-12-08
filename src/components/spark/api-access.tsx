@@ -18,7 +18,7 @@ const API_BASE = "https://api.graphon.ai/v1"
 function CopyLine({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = React.useState(false)
   return (
-    <div className="flex min-w-0 items-center gap-2 border border-input bg-background py-1 pr-1 pl-3">
+    <div className="flex min-w-0 items-center gap-2 rounded-md border border-input bg-background py-1 pr-1 pl-3">
       <code className="min-w-0 flex-1 truncate font-sans type-body-sm leading-normal">{text}</code>
       <Button
         variant="ghost"
@@ -122,7 +122,7 @@ export function ApiAccess() {
       >
         <ul className="grid grid-cols-1 gap-3">
           {agentSetups.map((a) => (
-            <li key={a.name} className="grid gap-3 border bg-card p-4">
+            <li key={a.name} className="grid gap-3 rounded-lg border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="grid min-w-0 gap-1">
                   <p className="type-heading-sm">{a.name}</p>
@@ -146,7 +146,7 @@ export function ApiAccess() {
 
       <PageSection id="endpoints" title="Endpoints" description="Four APIs on one base URL.">
         <CopyLine text={API_BASE} label="the base URL" />
-        <dl className="border-t border-foreground">
+        <dl className="border-t border-edge">
           {apis.map((a) => (
             <div key={a.name} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-3 sm:grid-cols-[160px_minmax(0,1fr)_auto]">
               <dt className="type-heading-sm">{a.name}</dt>

@@ -37,7 +37,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
                 type="button"
                 onClick={() => cite && onCite(cite)}
                 aria-label={`Source ${m[1]}`}
-                className="mx-0.5 inline-flex size-[18px] -translate-y-px cursor-pointer items-center justify-center border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
+                className="mx-0.5 inline-flex size-[18px] -translate-y-px cursor-pointer items-center justify-center rounded-xs border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
               >
                 {m[1]}
               </button>
@@ -120,7 +120,7 @@ const previewRows = [
 function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
   const tone = toneBg[file.kind]
   return (
-    <figure className="border border-foreground bg-background">
+    <figure className="overflow-hidden rounded-md border border-edge bg-background">
       {file.kind === "video" || file.kind === "audio" ? (
         <div className={cn("relative flex aspect-video items-center justify-center", tone)}>
           {file.kind === "video" ? (
@@ -151,7 +151,7 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
           ))}
         </div>
       )}
-      <figcaption className="flex items-center justify-between gap-3 border-t border-foreground px-3 py-2">
+      <figcaption className="flex items-center justify-between gap-3 border-t border-edge px-3 py-2">
         <span className="min-w-0 truncate type-body-sm font-medium">{file.name}</span>
         <span className="shrink-0 type-label">{at}</span>
       </figcaption>
@@ -195,7 +195,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
 
       {focused && focus && reading.length === 0 && <SourcePreview file={focused} at={focus.at} />}
 
-      <ul className="border-t border-foreground">
+      <ul className="border-t border-edge">
         {ordered.map((f) => {
           // While a new answer is being worked out, the last answer's numbers no longer apply.
           const marks = reading.length > 0 ? [] : (cited.get(f.id) ?? [])
@@ -222,7 +222,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
                     <span className="type-label animate-pulse">reading</span>
                   ) : (
                     marks.map((m) => (
-                      <span key={m.n} className="inline-flex size-[18px] items-center justify-center border border-foreground text-[length:var(--text-label)] leading-none">
+                      <span key={m.n} className="inline-flex size-[18px] items-center justify-center rounded-xs border border-edge text-[length:var(--text-label)] leading-none">
                         {m.n}
                       </span>
                     ))
@@ -386,7 +386,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                     </ul>
                   </div>
                 ) : "qa" in t ? (
-                  <div className="grid gap-4 border-l-2 border-foreground pl-5">
+                  <div className="grid gap-4 border-l-2 border-edge pl-5">
                     <AnswerText qa={t.qa} onCite={showSource} />
                     <ul className="flex flex-wrap gap-1.5" aria-label="Sources for this answer">
                       {t.qa.cites.map((c, n) => {
@@ -462,7 +462,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               disabled={out}
               placeholder={out ? demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits" : `Ask about ${example.title}`}
               className={cn(
-                "h-10 min-w-0 flex-1 border border-input bg-background px-3 text-[15px] outline-none placeholder:text-subtle-foreground focus:border-foreground disabled:opacity-45"
+                "h-10 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-[15px] outline-none placeholder:text-subtle-foreground focus:border-foreground disabled:opacity-45"
               )}
             />
             <Button type="submit" size="icon" disabled={out} aria-label="Ask">
@@ -482,7 +482,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           aria-label="Sources"
           style={{ "--pane-w": `${paneWidth}px` } as React.CSSProperties}
           className={cn(
-            "bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-foreground",
+            "bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-l",
             view === "chat" && "hidden lg:block",
             !paneOpen && "lg:hidden"
           )}

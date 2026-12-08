@@ -28,6 +28,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-edge: var(--edge);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
@@ -96,25 +97,25 @@
 
   --tracking-caps: 0.06em;
 
-  /* Everything is square: every radius step resolves to 0 */
-  --radius-xs: var(--radius);
-  --radius-sm: var(--radius);
+  /* Radius steps scale from --radius: 0 on paper (everything square), 6px on the tool surface. */
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.75);
   --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
-  --radius-2xl: var(--radius);
-  --radius-3xl: var(--radius);
-  --radius-4xl: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2);
 
   /* Rules, not shadows. Only two shadows exist. */
-  --shadow-featured: 6px 6px 0 var(--foreground);
-  --shadow-float: 0 18px 40px rgb(17 17 17 / 0.1);
+  --shadow-featured: var(--featured-shadow);
+  --shadow-float: var(--float-shadow);
   --shadow-2xs: none;
   --shadow-xs: none;
   --shadow-sm: none;
-  --shadow-md: var(--shadow-float);
-  --shadow-lg: var(--shadow-float);
-  --shadow-xl: var(--shadow-float);
+  --shadow-md: var(--float-shadow);
+  --shadow-lg: var(--float-shadow);
+  --shadow-xl: var(--float-shadow);
 
   --container-wrap: 80rem; /* 1280px */
   --breakpoint-md: 56.25rem; /* 900px */
@@ -143,6 +144,11 @@
   --border: #dcd9d2;
   --input: #bdb9b0;
   --ring: #111111;
+  /* Edge: the outline of controls and framed things (buttons, inputs, cards, menus). Ink on paper;
+     the tool surface turns it to a quiet gray. */
+  --edge: var(--foreground);
+  --featured-shadow: 6px 6px 0 var(--foreground);
+  --float-shadow: 0 18px 40px rgb(17 17 17 / 0.1);
   --dark: #1a1917;
 
   /* the one saturated color: "remembered" */
@@ -228,6 +234,8 @@
   --border: #262624;
   --input: #3a3936;
   --ring: #eeece6;
+  --edge: var(--foreground);
+  --featured-shadow: 6px 6px 0 var(--foreground);
   --dark: #1a1917;
 
   --brand-strong: #3fd5d9;
@@ -254,7 +262,40 @@
   --sidebar-border: #262624;
   --sidebar-ring: #eeece6;
 
-  --shadow-float: 0 18px 40px rgb(0 0 0 / 0.5);
+  --float-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+}
+
+/*
+ * TOOL SURFACE · Spark, the product (data-surface="tool" on <html>).
+ * Same palette, same type family; it stops looking like a printed page and starts looking like
+ * software: small radii, quiet gray edges instead of ink, no cyan stripe on menus, no hard offset
+ * shadow, and buttons that darken on hover instead of turning cyan. Cyan stays for what Graphon
+ * remembers (credit bars, citations, the brand button). Works in light and dark.
+ */
+[data-surface="tool"] {
+  --radius: 0.375rem;
+  --edge: var(--input);
+  --sidebar: var(--card);
+  --featured-shadow: 0 0 0 3px color-mix(in oklab, var(--foreground) 10%, transparent);
+  --float-shadow: 0 8px 24px rgb(17 17 17 / 0.08), 0 1px 2px rgb(17 17 17 / 0.06);
+}
+[data-surface="tool"][data-theme="dark"] {
+  --float-shadow: 0 8px 24px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+}
+/* Unlayered on purpose: these win over the component utilities without touching the components. */
+[data-surface="tool"] .paint-top {
+  border-top-width: 1px;
+}
+[data-surface="tool"] .paint-top::before {
+  display: none;
+}
+[data-surface="tool"] [data-slot="button"][data-variant="default"]:hover {
+  background: color-mix(in oklab, var(--primary) 84%, var(--background));
+  border-color: transparent;
+}
+[data-surface="tool"] [data-slot="button"][data-variant="outline"]:hover {
+  background: var(--accent);
+  border-color: var(--edge);
 }
 
 @layer base {

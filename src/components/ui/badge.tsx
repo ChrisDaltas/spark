@@ -5,11 +5,11 @@ import { Slot } from "radix-ui"
 
 // Square tags. `brand` is the "Most popular" treatment; `tone` takes a --tone color (file types).
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 border px-2.5 py-1 text-xs leading-none font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 rounded-sm items-center justify-center gap-1.5 border px-2.5 py-1 text-xs leading-none font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
-        default: "border-foreground bg-primary text-primary-foreground",
+        default: "border-edge bg-primary text-primary-foreground",
         brand: "border-(--brand-edge) bg-paint",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline:

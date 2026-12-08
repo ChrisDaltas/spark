@@ -1,6 +1,6 @@
 // The kinds of question Spark takes, one per Graphon API: Ask (Answer API), Search (Search API)
-// and Research (Research API). They live at the top of the side nav, as ChatGPT and Claude list
-// their kinds of work, and set what the composer on the home asks for.
+// and Research (Research API). Picked in the composer (ModePicker), as Mistral, Copilot and Devin do;
+// the choice sets the home's heading, placeholder and cost, and ?mode keeps it in the URL.
 // Concept: only Ask has scripted answers; Search and Research open the same examples.
 
 export type SparkMode = "ask" | "search" | "research"
@@ -8,7 +8,7 @@ export type SparkMode = "ask" | "search" | "research"
 export type ModeInfo = {
   id: SparkMode
   label: string
-  /** One line under the label in the side nav's tooltip and on the home. */
+  /** One line under the label in the composer's mode menu and on the home. */
   blurb: string
   heading: string
   lede: string

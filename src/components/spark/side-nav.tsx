@@ -2,10 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname, useSearchParams } from "next/navigation"
-import { Braces, Compass, Database, FileText, Folder, Menu, MessageSquareText, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, Search, UserPlus } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { Braces, Compass, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
 import { cn } from "cn"
 import { Logo } from "@/components/brand/logo"
+import { useTheme, type Theme } from "@/components/spark/appearance"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { useDemo } from "@/components/spark/demo-provider"
 import { NAV_MAX, NAV_MIN, NAV_RAIL, useShell } from "@/components/spark/shell"
@@ -16,6 +17,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -23,7 +26,6 @@ import { ResizeHandle } from "@/components/ui/resize-handle"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { getPlan } from "@/lib/plans"
-import { modes, type SparkMode } from "@/lib/spark-modes"
 import { pinned, projects, recent } from "@/lib/workspace"
 
 type Icon = React.ComponentType<{ className?: string; strokeWidth?: number }>
@@ -37,8 +39,8 @@ function RailItem({ href, icon: Icon, label, active, onClick }: {
   onClick?: () => void
 }) {
   const cls = cn(
-    "inline-flex size-10 cursor-pointer items-center justify-center border-l-2 border-transparent hover:bg-accent",
-    active && "border-foreground bg-accent"
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground",
+    active && "bg-accent text-foreground"
   )
   const icon = <Icon className="size-4" strokeWidth={1.5} />
   return (
@@ -72,42 +74,14 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-9 items-center gap-3 border-l-2 border-transparent px-3 type-ui hover:bg-accent",
-        active && "border-foreground bg-accent"
+        "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium hover:bg-accent",
+        active && "bg-accent"
       )}
     >
       {Icon && <Icon className="size-4 shrink-0" strokeWidth={1.5} />}
       <span className="flex-1 truncate leading-normal">{children}</span>
     </Link>
   )
-}
-
-const modeIcon: Record<SparkMode, Icon> = {
-  ask: MessageSquareText,
-  search: Search,
-  research: FileText,
-}
-
-/** The kinds of question, each a link to the home in that mode. Reads ?mode for the current one. */
-function ModeLinks({ onNavigate, rail }: { onNavigate?: () => void; rail?: boolean }) {
-  const path = usePathname()
-  const params = useSearchParams()
-  const current = path === "/spark" ? (params.get("mode") ?? "ask") : null
-  if (rail)
-    return modes.map((m) => (
-      <RailItem key={m.id} href={m.id === "ask" ? "/spark" : `/spark?mode=${m.id}`} icon={modeIcon[m.id]} label={m.label} active={current === m.id} />
-    ))
-  return modes.map((m) => (
-    <NavItem
-      key={m.id}
-      href={m.id === "ask" ? "/spark" : `/spark?mode=${m.id}`}
-      icon={modeIcon[m.id]}
-      active={current === m.id}
-      onNavigate={onNavigate}
-    >
-      {m.label}
-    </NavItem>
-  ))
 }
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
@@ -121,9 +95,10 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 function AccountMenu() {
   const { planId } = useDemo()
+  const [theme, setTheme] = useTheme()
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left hover:bg-accent">
+      <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2.5 py-2 text-left hover:bg-accent">
         <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-medium text-background">
           MO
         </span>
@@ -141,6 +116,13 @@ function AccountMenu() {
           <Link href="/spark/feedback">Give feedback</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
+        <DropdownMenuLabel className="type-key">Appearance</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
+          <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="system">Match system</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href="/emails/inbox">See the emails</Link>
         </DropdownMenuItem>
@@ -151,8 +133,9 @@ function AccountMenu() {
 
 /**
  * Everything in the side nav; the same list fills the phone drawer. Like ChatGPT and Claude, the nav
- * is for your work: a new Spark, the kinds of question, the community, where your data comes from
- * (data sources, connections, API), then projects, pinned and recent Sparks. Plan, pricing and credits
+ * is for your work: a new Spark, the community, projects, pinned and recent Sparks, then where your
+ * data comes from (data sources, connections, API). The kind of question (Ask, Search, Research) is
+ * picked in the composer, not here. Plan, pricing and credits
  * live in the top bar; the account sits at the foot. Everything under New Spark scrolls as one.
  */
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -163,7 +146,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const drawer = !!onNavigate
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-foreground pr-2 pl-4">
+      <div className="flex h-14 shrink-0 items-center gap-3 border-b pr-2 pl-4">
         <Link href="/spark" aria-label="Spark home" onClick={onNavigate} className="flex min-w-0 items-center gap-3">
           <Logo />
           <Badge variant="outline">Spark</Badge>
@@ -193,25 +176,10 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
       <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-6 overflow-x-hidden overflow-y-auto px-3 pb-4">
         <div className="grid grid-cols-1 gap-0.5">
-          <React.Suspense fallback={modes.map((m) => <NavItem key={m.id} href="/spark" icon={modeIcon[m.id]}>{m.label}</NavItem>)}>
-            <ModeLinks onNavigate={onNavigate} />
-          </React.Suspense>
           <NavItem href="/spark/explore" icon={Compass} active={path.startsWith("/spark/explore")} onNavigate={onNavigate}>
             Explore
           </NavItem>
         </div>
-
-        <Group title="Workspace">
-          <NavItem href="/spark/data" icon={Database} active={path.startsWith("/spark/data")} onNavigate={onNavigate}>
-            Data sources
-          </NavItem>
-          <NavItem href="/spark/connections" icon={Plug} active={path.startsWith("/spark/connections")} onNavigate={onNavigate}>
-            Connections
-          </NavItem>
-          <NavItem href="/spark/api" icon={Braces} active={path.startsWith("/spark/api")} onNavigate={onNavigate}>
-            API
-          </NavItem>
-        </Group>
 
         {visitor ? (
           <Group title="Projects and chats">
@@ -244,9 +212,21 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
             </Group>
           </>
         )}
+
+        <Group title="Workspace">
+          <NavItem href="/spark/data" icon={Database} active={path.startsWith("/spark/data")} onNavigate={onNavigate}>
+            Data sources
+          </NavItem>
+          <NavItem href="/spark/connections" icon={Plug} active={path.startsWith("/spark/connections")} onNavigate={onNavigate}>
+            Connections
+          </NavItem>
+          <NavItem href="/spark/api" icon={Braces} active={path.startsWith("/spark/api")} onNavigate={onNavigate}>
+            API
+          </NavItem>
+        </Group>
       </nav>
 
-      <div className="grid shrink-0 gap-3 border-t border-foreground px-3 pt-3 pb-4">
+      <div className="grid shrink-0 gap-3 border-t px-3 pt-3 pb-4">
         {visitor ? (
           <div className="grid gap-2 px-1">
             <p className="type-body-sm text-muted-foreground">Save examples, keep your Sparks and bring your own files.</p>
@@ -271,28 +251,26 @@ function NavRail() {
   const visitor = preset.mode === "anonymous"
   return (
     <div className="flex h-full flex-col items-center">
-      <div className="flex h-14 w-full shrink-0 items-center justify-center border-b border-foreground">
+      <div className="flex h-14 w-full shrink-0 items-center justify-center border-b">
         <RailItem icon={PanelLeftOpen} label="Open side nav" onClick={toggleCollapsed} />
       </div>
       <div className="grid justify-items-center gap-1 overflow-y-auto pt-4 pb-4">
         <Tooltip>
           <TooltipTrigger asChild>
-            <Link href="/spark" aria-label="New Spark" className="mb-3 inline-flex size-10 items-center justify-center border border-foreground hover:bg-accent">
+            <Link href="/spark" aria-label="New Spark" className="mb-3 inline-flex size-9 items-center justify-center rounded-md border border-edge hover:bg-accent">
               <Plus className="size-4" strokeWidth={1.5} />
             </Link>
           </TooltipTrigger>
           <TooltipContent side="right">New Spark</TooltipContent>
         </Tooltip>
-        <React.Suspense fallback={null}>
-          <ModeLinks rail />
-        </React.Suspense>
         <RailItem href="/spark/explore" icon={Compass} label="Explore" active={path.startsWith("/spark/explore")} />
+        {!visitor && <RailItem icon={History} label="Projects and recent Sparks" onClick={toggleCollapsed} />}
         <span aria-hidden className="my-2 h-px w-6 bg-border" />
         <RailItem href="/spark/data" icon={Database} label="Data sources" active={path.startsWith("/spark/data")} />
         <RailItem href="/spark/connections" icon={Plug} label="Connections" active={path.startsWith("/spark/connections")} />
         <RailItem href="/spark/api" icon={Braces} label="API" active={path.startsWith("/spark/api")} />
       </div>
-      <div className="mt-auto flex w-full shrink-0 justify-center border-t border-foreground py-3">
+      <div className="mt-auto flex w-full shrink-0 justify-center border-t py-3">
         {visitor ? (
           <RailItem href="/signup?plan=free" icon={UserPlus} label="Sign up free" />
         ) : (
@@ -330,7 +308,7 @@ export function SideNav() {
       <aside
         aria-label="Side nav"
         className={cn(
-          "absolute inset-y-0 left-0 border-r border-foreground bg-background",
+          "absolute inset-y-0 left-0 border-r bg-sidebar",
           !s.dragging && "transition-[width,box-shadow] duration-200 ease-out",
           s.shownWidth > s.flowWidth && "shadow-float"
         )}
@@ -362,7 +340,7 @@ export function TopBar() {
   const { preset } = useDemo()
   const visitor = preset.mode === "anonymous"
   return (
-    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b border-foreground bg-background px-3 sm:px-5 lg:static lg:px-6">
+    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-5 lg:static lg:px-6">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent lg:hidden">
           <Menu className="size-5" strokeWidth={1.5} />

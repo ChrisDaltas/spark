@@ -8,7 +8,7 @@ import { cn } from "cn"
 // Page banner: a full-width strip under the app bar. One line on wide screens, the action
 // wraps under the text on phones. Same 4px status bar on the left as the boxed Alert.
 const bannerVariants = cva(
-  "relative border-b border-foreground bg-background before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-['']",
+  "relative border-b border-edge bg-background before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-['']",
   {
     variants: {
       variant: {

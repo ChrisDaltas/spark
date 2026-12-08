@@ -4,7 +4,7 @@ import { cn } from "cn"
 
 // Banner: paper, ink edge, and a 4px bar on the left that carries the status color.
 const alertVariants = cva(
-  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 border border-foreground bg-background py-3.5 pr-4 pl-5 text-sm text-foreground before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-[''] has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5",
+  "relative grid w-full overflow-hidden rounded-md grid-cols-[0_1fr] items-start gap-y-1 border border-edge bg-background py-3.5 pr-4 pl-5 text-sm text-foreground before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-[''] has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5",
   {
     variants: {
       variant: {

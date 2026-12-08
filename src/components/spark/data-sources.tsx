@@ -123,7 +123,7 @@ export function DataSources() {
       )}
 
       <PageSection title="From Graphon" description="Public data Graphon curates and keeps indexed. Ask it like your own; it uses none of your storage.">
-        <ul className="border-t border-foreground">
+        <ul className="border-t border-edge">
           {curated.map((c) => (
             <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b py-3">
               <span className="type-heading-sm">{c.name}</span>

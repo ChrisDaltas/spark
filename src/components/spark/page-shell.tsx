@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 
 /**
  * The frame for the app's own pages (Billing, Data sources, Connections, API): a label line, a
- * `type-heading-xl` title, an optional lede and actions, then settings sections. Max 1040 wide.
+ * `type-heading-lg` title (tool density), an optional lede and actions, then settings sections. Max 1040 wide.
  */
 export function PageShell({ title, lede, actions, children }: {
   title: string
@@ -22,7 +22,7 @@ export function PageShell({ title, lede, actions, children }: {
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pb-10">
         <div className="grid max-w-[640px] gap-2">
           <p className="type-label">{visitor ? "Spark · no account yet" : "Maya Ortiz’s workspace"}</p>
-          <h1 className="type-heading-xl">{title}</h1>
+          <h1 className="type-heading-lg">{title}</h1>
           {lede && <p className="type-body text-muted-foreground">{lede}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -40,7 +40,7 @@ export function PageSection({ title, description, children, id }: {
   id?: string
 }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="grid gap-5 border-t border-foreground pt-6 pb-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="grid gap-5 border-t pt-6 pb-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
       <div className="grid content-start gap-1.5">
         <h2 id={id ? `${id}-title` : undefined} className="type-heading-md">
           {title}
@@ -55,7 +55,7 @@ export function PageSection({ title, description, children, id }: {
 /** Key / value rows under an ink rule. */
 export function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <dl className="border-t border-foreground">
+    <dl className="border-t border-edge">
       {rows.map(([k, v]) => (
         <div key={k} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-2.5 sm:grid-cols-[160px_minmax(0,1fr)]">
           <dt className="type-key pt-0.5">{k}</dt>

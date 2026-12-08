@@ -41,7 +41,7 @@ export function ExampleCard({ example, compact = false, className }: { example: 
     <Link
       href={`/spark/${example.slug}`}
       data-slot="example-card"
-      className={cn("group flex flex-col border bg-card hover:border-foreground", className)}
+      className={cn("group flex flex-col overflow-hidden rounded-lg border bg-card hover:border-edge", className)}
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b bg-muted">
         <Image
