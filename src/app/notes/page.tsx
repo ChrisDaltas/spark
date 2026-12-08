@@ -74,8 +74,28 @@ const sparkDecisions = [
     why: "The right pane is where results land, so the conversation never has to scroll away to show them.",
   },
   {
-    change: "The side nav is only for asking: New question, the kinds of question (Ask, Search, Research), Explore, Saved and Recent, with the account at the foot. Pricing, the credit bar and sign-up sit in a top bar.",
+    change: "The side nav is for your work: New Spark, the kinds of question (Ask, Search, Research), Explore, then Workspace (Data sources, Connections, API), Projects, Pinned and Recent, with the account at the foot. Pricing, the credit bar and sign-up sit in a top bar.",
     why: "It's how ChatGPT and Claude split it, so it reads at once: the left is your work, the top is your plan. Ask, Search and Research are Graphon's Answer, Search and Research APIs, so the nav also explains what the product does.",
+  },
+  {
+    change: "A chat is a Spark: the button is \"New Spark\", and pinned and recent chats are pinned and recent Sparks.",
+    why: "One name for the product and the thing you make with it, the way a Notion page or a Figma file works. It also gives the internal name a job in the UI.",
+  },
+  {
+    change: "Data sources, Connections and API get their own pages. Connections lists what the docs describe today (Amazon S3 with the CLI, upload, the S3-compatible API) and marks Drive, Dropbox, OneDrive, Box, Zoom, a YouTube channel and a website as Concept.",
+    why: "Perplexity, Mistral and Dropbox Dash all keep connectors in a grid of cards with a status and one button. Marking the ones Graphon doesn't have keeps the page honest while showing where they'd go.",
+  },
+  {
+    change: "The API page shows keys masked (\"•••• 3f9a\"), the plugin, the MCP server and the CLI with copy lines, the four endpoints, and the same credit meter as Billing.",
+    why: "WorkOS, Cohere and Firecrawl all show keys masked with role and last used. Putting the credit meter here says plainly that the API and the app spend one pool.",
+  },
+  {
+    change: "The side nav collapses to a 56px icon rail and can be dragged from 200 to 520 wide. Right panes (Sources, Community) can be dragged too. Widths are kept between visits.",
+    why: "Long Spark titles need room some days and the conversation needs it on others. Contra and Spellbook use the same rail: the toggle at the top, New first, names in tooltips.",
+  },
+  {
+    change: "The conversation never gets narrower than 480. Drag the nav past that and it goes over the conversation; click into the conversation and the nav steps back; click the nav and it comes back out.",
+    why: "A wide nav is for scanning your Sparks, not for reading answers beside it. Stepping back on its own means nobody has to drag it back to get on with the chat.",
   },
   {
     change: "On the home, community examples fill the right pane with tag chips (All, Operations, Finance…), not a grid under the fold.",
@@ -400,6 +420,56 @@ const shellReferences = [
     href: mobbin("screens", "e3c8f50f-2ee3-4140-9331-937d4ccb77d4"),
     took: "Kinds of work in the side nav (Chat, Workflows, Files, Data), Upgrade alone in the top bar.",
   },
+  {
+    name: "Claude · starred and recents",
+    href: mobbin("screens", "1861f7d1-789d-44ad-aa42-2a17b7d03482"),
+    took: "Starred chats above Recents, text-only rows. Pinned Sparks above Recent.",
+  },
+  {
+    name: "Grok · projects",
+    href: mobbin("screens", "bf46cdb7-b7b4-4ad7-a339-9114880a8a36"),
+    took: "Projects as their own group in the nav, each a folder of files and chats.",
+  },
+  {
+    name: "Perplexity · connectors",
+    href: mobbin("screens", "0ec58242-0f9f-4c7a-b341-16eda9d63d67"),
+    took: "A grid of connector cards, each with a mark, one line and Connect, filtered by kind.",
+  },
+  {
+    name: "Dropbox Dash · apps",
+    href: mobbin("screens", "2ca689bd-d8c2-4c92-bd18-3b992649a41a"),
+    took: "Connected and not-yet-connected apps on one page, with the state on each card.",
+  },
+  {
+    name: "Mistral · connectors",
+    href: mobbin("screens", "a8b50735-28c5-4a33-aa1e-f695053421e2"),
+    took: "Connectors grouped by kind, with what each one feeds.",
+  },
+  {
+    name: "WorkOS · API keys",
+    href: mobbin("screens", "b940f15e-51bd-487e-832e-4adf74259f1b"),
+    took: "Keys in a table, masked, with created and last used.",
+  },
+  {
+    name: "Cohere · API keys",
+    href: mobbin("screens", "d0694742-a0b4-4b72-8b47-e44229a29c87"),
+    took: "Keys beside usage, so the cost of a key is on the same page.",
+  },
+  {
+    name: "Firecrawl · API keys",
+    href: mobbin("screens", "96f421cd-a631-493e-b0fe-d319c64cf4ec"),
+    took: "A copyable line for setup next to the keys; one Create button.",
+  },
+  {
+    name: "Contra · collapsed side nav",
+    href: mobbin("screens", "32c3f657-131f-4ea3-9e23-7e8426f25041"),
+    took: "An icon rail with the toggle at the top and New as the first, filled icon.",
+  },
+  {
+    name: "Spellbook · rail and a files pane",
+    href: mobbin("screens", "299e3ed0-fdce-4841-a365-694ada3f3405"),
+    took: "A narrow icon rail on the left and a files pane on the right that can be closed, with the conversation between them.",
+  },
 ]
 
 const creditReferences = [
@@ -487,6 +557,9 @@ const questions = [
   "Usage banners: should the 50% / 80% / 100% thresholds be the same for every plan, and can a workspace change them (as OpenAI and Intercom let you)? The same thresholds would drive the emails.",
   "Billing: is Stripe's customer portal the plan for cards, addresses, tax IDs and invoice PDFs? This concept links out to it and builds none of them.",
   "Usage history needs monthly credit totals per workspace, split into plan credits and top-up credits. Is that kept, and for how long?",
+  "Connectors: the docs describe upload, the S3-compatible API and copying a bucket with the CLI (S3, R2, GCS, MinIO). Google Drive, Dropbox, OneDrive, Box, Zoom, YouTube and websites are marked Concept. Which, if any, are planned, and would they sync or copy once?",
+  "API keys: what do keys look like (prefix, length), are they shown only once, and do roles (Editor, Viewer) exist for keys on Personal, or only with Team's RBAC?",
+  "The MCP server: the pricing page lists it from Personal, the docs offer it to any workspace with an API key. Which is right? The API page here says Personal and up.",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -504,6 +577,8 @@ const buildLog = [
   { date: "Dec 7", what: "Rebuilt Spark's layout after Mindtrip and Luma: a side nav (New question, Explore, recent examples, credits, account), community examples with tag chips in a right pane that narrows to matches as you type, and a Sources pane in each example that shows files being read and opens each citation at its page, row or timestamp. Phones get a menu drawer and a Chat / Sources switch. Added tag chips to the system and an Explore page." },
   { date: "Dec 8", what: "Dropped DM Mono everywhere: labels and keys are now Instrument Sans 12 (keys in caps), in the app, the site and the emails. Painted a cover for each of the nine community examples with Higgsfield (GPT Image 2.6) and put them on the cards and in the emails, with a file-mix bar under each in place of the mosaic." },
   { date: "Dec 8", what: "Split the shell the way ChatGPT and Claude do: the side nav is only for asking (New question; Ask, Search and Research, one per Graphon API; Explore; Saved; Recent; the account), and a top bar holds Pricing, the credit bar and sign-up. The home's heading, placeholder and cost hint follow the kind of question. Reviewed eight AI app shells on Mobbin first." },
+  { date: "Dec 8", what: "Added Workspace pages: Data sources (storage, sources table, Graphon's curated datasets), Connections (real storage ways, app and web connectors marked Concept) and API (masked keys, the plugin, MCP server and CLI, endpoints, the shared credit meter). The side nav gained Workspace, Projects and Pinned; \"New question\" became \"New Spark\". Reviewed connector and API-key pages on Mobbin first." },
+  { date: "Dec 8", what: "Made the side nav collapsible to an icon rail and resizable (200–520), and the Sources and Community panes resizable, with a new resize handle in the system. The conversation keeps 480: a wider nav goes over it and steps back when you click into the chat." },
 ]
 
 export default function NotesPage() {

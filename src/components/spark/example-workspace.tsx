@@ -4,6 +4,8 @@ import * as React from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUp, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
 import { cn } from "cn"
+import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
+import { ResizeHandle } from "@/components/ui/resize-handle"
 import { useDemo } from "@/components/spark/demo-provider"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -277,6 +279,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   const [focus, setFocus] = React.useState<Focus | null>(example.primary.cites[0] ?? null)
   const [reading, setReading] = React.useState<string[]>([])
   const [paneOpen, setPaneOpen] = React.useState(true)
+  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.sources", 480, paneOpen)
   const [view, setView] = React.useState<"chat" | "sources">("chat")
   const [draft, setDraft] = React.useState("")
   const endRef = React.useRef<HTMLDivElement>(null)
@@ -328,7 +331,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+    <div ref={paneRowRef} className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
       <div className={cn("flex min-w-0 flex-1 flex-col lg:overflow-y-auto", view === "sources" && "hidden lg:flex")}>
         <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-background px-5 py-2 sm:px-6 lg:top-0">
           <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
@@ -469,11 +472,17 @@ export function ExampleWorkspace({ example }: { example: Example }) {
         </div>
       </div>
 
+      {paneOpen && (
+        <div className="relative hidden w-0 shrink-0 lg:block">
+          <ResizeHandle edge="left" value={paneWidth} min={PANE_MIN} max={paneMax} label="Resize sources pane" onResize={resizePane} onReset={resetPane} />
+        </div>
+      )}
       {(paneOpen || view === "sources") && (
         <aside
           aria-label="Sources"
+          style={{ "--pane-w": `${paneWidth}px` } as React.CSSProperties}
           className={cn(
-            "bg-card lg:w-[42%] lg:max-w-[600px] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-foreground",
+            "bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-foreground",
             view === "chat" && "hidden lg:block",
             !paneOpen && "lg:hidden"
           )}

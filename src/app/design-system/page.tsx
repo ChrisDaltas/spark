@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/logo"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { DemoProvider } from "@/components/spark/demo-provider"
 import { ExampleCard } from "@/components/spark/example-card"
+import { ResizeDemo } from "@/components/spark/resize-demo"
 import { CreditPackCard, PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -658,7 +659,10 @@ export default function DesignSystemPage() {
         </Card>
       </Section>
 
-      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for asking (new question, Ask / Search / Research, Explore, saved, recent), a top bar for plan things (Pricing, credits, sign-up), the conversation, and a right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
+      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for your work (New Spark, Ask / Search / Research, Explore, workspace, projects, pinned, recent), collapsible to a rail and resizable; a top bar for plan things (Pricing, credits, sign-up); the conversation (never under 480); and a resizable right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
+        <Group title="Resize handle · on the side nav and each right pane" className="grid gap-3">
+          <ResizeDemo />
+        </Group>
         <Group title="Credit bar (in the top bar) · visitor, 20%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
           {(["anonymous", "p20", "p80", "p100", "topped"] as const).map((id) => (
             <DemoProvider key={id} initial={id}>

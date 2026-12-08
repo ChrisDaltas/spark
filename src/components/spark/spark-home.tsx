@@ -5,6 +5,8 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowRight, ArrowUp, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen, Search } from "lucide-react"
 import { cn } from "cn"
+import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
+import { ResizeHandle } from "@/components/ui/resize-handle"
 import { ExampleCard } from "@/components/spark/example-card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -170,6 +172,7 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
   const router = useRouter()
   const [draft, setDraft] = React.useState("")
   const [paneOpen, setPaneOpen] = React.useState(true)
+  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.community", 560, paneOpen)
   const [notice, setNotice] = React.useState(false)
   const input = React.useRef<HTMLTextAreaElement>(null)
   const typing = draft.trim().length >= 2
@@ -188,7 +191,7 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+    <div ref={paneRowRef} className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
       {/* Middle: the question */}
       <div className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
         {!paneOpen && (
@@ -293,9 +296,15 @@ export function SparkHome({ mode: modeId = "ask" }: { mode?: SparkMode }) {
 
       {/* Right: the community, or what matches what you're typing */}
       {paneOpen && (
+        <div className="relative hidden w-0 shrink-0 lg:block">
+          <ResizeHandle edge="left" value={paneWidth} min={PANE_MIN} max={paneMax} label="Resize community pane" onResize={resizePane} onReset={resetPane} />
+        </div>
+      )}
+      {paneOpen && (
         <aside
           aria-label={typing ? "Matching examples" : "Community"}
-          className="border-t border-foreground bg-card lg:w-[46%] lg:max-w-[720px] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
+          style={{ "--pane-w": `${paneWidth}px` } as React.CSSProperties}
+          className="border-t border-foreground bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
           <div className="grid gap-10 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
             <button

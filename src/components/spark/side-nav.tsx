@@ -3,11 +3,12 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
-import { Bookmark, Compass, FileText, Menu, MessageSquareText, Plus, Search } from "lucide-react"
+import { Braces, Compass, Database, FileText, Folder, Menu, MessageSquareText, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, Search, UserPlus } from "lucide-react"
 import { cn } from "cn"
 import { Logo } from "@/components/brand/logo"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { useDemo } from "@/components/spark/demo-provider"
+import { NAV_MAX, NAV_MIN, NAV_RAIL, useShell } from "@/components/spark/shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -18,25 +19,49 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ResizeHandle } from "@/components/ui/resize-handle"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { getPlan } from "@/lib/plans"
-import { getExample } from "@/lib/spark-examples"
 import { modes, type SparkMode } from "@/lib/spark-modes"
+import { pinned, projects, recent } from "@/lib/workspace"
 
-/** A member's recent questions (scripted): the question, and the example it was asked of. */
-const recent: { slug: string; q: string }[] = [
-  { slug: "bakery-line", q: "Why is the bread coming out dry?" },
-  { slug: "deal-room", q: "Does management’s margin guidance match our model?" },
-  { slug: "wind-farm", q: "Which turbines showed gearbox vibration before failing?" },
-  { slug: "customer-calls", q: "What do customers say about onboarding, and does the survey agree?" },
-]
+type Icon = React.ComponentType<{ className?: string; strokeWidth?: number }>
 
-/** Datasets a member saved (scripted). */
-const saved = ["bakery-line", "deal-room"]
+/** An icon-only square for the collapsed rail, its name in a tooltip. */
+function RailItem({ href, icon: Icon, label, active, onClick }: {
+  href?: string
+  icon: Icon
+  label: string
+  active?: boolean
+  onClick?: () => void
+}) {
+  const cls = cn(
+    "inline-flex size-10 cursor-pointer items-center justify-center border-l-2 border-transparent hover:bg-accent",
+    active && "border-foreground bg-accent"
+  )
+  const icon = <Icon className="size-4" strokeWidth={1.5} />
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        {href ? (
+          <Link href={href} aria-label={label} aria-current={active ? "page" : undefined} className={cls}>
+            {icon}
+          </Link>
+        ) : (
+          <button type="button" aria-label={label} onClick={onClick} className={cls}>
+            {icon}
+          </button>
+        )}
+      </TooltipTrigger>
+      <TooltipContent side="right">{label}</TooltipContent>
+    </Tooltip>
+  )
+}
 
 function NavItem({ href, icon: Icon, children, active, onNavigate }: {
   href: string
-  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
+  icon?: Icon
   children: React.ReactNode
   active?: boolean
   onNavigate?: () => void
@@ -57,17 +82,21 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
   )
 }
 
-const modeIcon: Record<SparkMode, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+const modeIcon: Record<SparkMode, Icon> = {
   ask: MessageSquareText,
   search: Search,
   research: FileText,
 }
 
 /** The kinds of question, each a link to the home in that mode. Reads ?mode for the current one. */
-function ModeLinks({ onNavigate }: { onNavigate?: () => void }) {
+function ModeLinks({ onNavigate, rail }: { onNavigate?: () => void; rail?: boolean }) {
   const path = usePathname()
   const params = useSearchParams()
   const current = path === "/spark" ? (params.get("mode") ?? "ask") : null
+  if (rail)
+    return modes.map((m) => (
+      <RailItem key={m.id} href={m.id === "ask" ? "/spark" : `/spark?mode=${m.id}`} icon={modeIcon[m.id]} label={m.label} active={current === m.id} />
+    ))
   return modes.map((m) => (
     <NavItem
       key={m.id}
@@ -122,68 +151,105 @@ function AccountMenu() {
 
 /**
  * Everything in the side nav; the same list fills the phone drawer. Like ChatGPT and Claude, the nav
- * is only for asking: a new question, the kinds of question, the community, what you saved, what you
- * asked. Plan, pricing and credits live in the top bar; the account sits at the foot.
+ * is for your work: a new Spark, the kinds of question, the community, where your data comes from
+ * (data sources, connections, API), then projects, pinned and recent Sparks. Plan, pricing and credits
+ * live in the top bar; the account sits at the foot. Everything under New Spark scrolls as one.
  */
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const { preset } = useDemo()
+  const { toggleCollapsed } = useShell()
   const path = usePathname()
   const visitor = preset.mode === "anonymous"
+  const drawer = !!onNavigate
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-foreground px-4">
-        <Link href="/spark" aria-label="Spark home" onClick={onNavigate} className="flex items-center gap-3">
+      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-foreground pr-2 pl-4">
+        <Link href="/spark" aria-label="Spark home" onClick={onNavigate} className="flex min-w-0 items-center gap-3">
           <Logo />
           <Badge variant="outline">Spark</Badge>
         </Link>
+        {!drawer && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                onClick={toggleCollapsed}
+                aria-label="Collapse side nav"
+                className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent"
+              >
+                <PanelLeftClose className="size-4" strokeWidth={1.5} />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right">Collapse</TooltipContent>
+          </Tooltip>
+        )}
       </div>
       <div className="px-3 pt-4 pb-3">
         <Button asChild variant="outline" className="w-full justify-start">
           <Link href="/spark" onClick={onNavigate}>
-            <Plus strokeWidth={1.5} /> New question
+            <Plus strokeWidth={1.5} /> New Spark
           </Link>
         </Button>
       </div>
-      <nav aria-label="Spark" className="grid grid-cols-1 gap-0.5 px-3">
-        <React.Suspense fallback={modes.map((m) => <NavItem key={m.id} href="/spark" icon={modeIcon[m.id]}>{m.label}</NavItem>)}>
-          <ModeLinks onNavigate={onNavigate} />
-        </React.Suspense>
-        <NavItem href="/spark/explore" icon={Compass} active={path.startsWith("/spark/explore")} onNavigate={onNavigate}>
-          Explore
-        </NavItem>
-      </nav>
+      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-6 overflow-x-hidden overflow-y-auto px-3 pb-4">
+        <div className="grid grid-cols-1 gap-0.5">
+          <React.Suspense fallback={modes.map((m) => <NavItem key={m.id} href="/spark" icon={modeIcon[m.id]}>{m.label}</NavItem>)}>
+            <ModeLinks onNavigate={onNavigate} />
+          </React.Suspense>
+          <NavItem href="/spark/explore" icon={Compass} active={path.startsWith("/spark/explore")} onNavigate={onNavigate}>
+            Explore
+          </NavItem>
+        </div>
 
-      <div className="mt-6 grid min-h-0 flex-1 grid-cols-1 content-start gap-6 overflow-x-hidden overflow-y-auto px-3 pb-4">
+        <Group title="Workspace">
+          <NavItem href="/spark/data" icon={Database} active={path.startsWith("/spark/data")} onNavigate={onNavigate}>
+            Data sources
+          </NavItem>
+          <NavItem href="/spark/connections" icon={Plug} active={path.startsWith("/spark/connections")} onNavigate={onNavigate}>
+            Connections
+          </NavItem>
+          <NavItem href="/spark/api" icon={Braces} active={path.startsWith("/spark/api")} onNavigate={onNavigate}>
+            API
+          </NavItem>
+        </Group>
+
         {visitor ? (
-          <Group title="Saved and recent">
+          <Group title="Projects and chats">
             <p className="px-3 type-body-sm text-muted-foreground">
-              Examples you save and questions you ask show up here once you have an account.
+              Your projects, pinned Sparks and recent Sparks show up here once you have an account.
             </p>
           </Group>
         ) : (
           <>
-            <Group title="Saved">
-              {saved.map((slug) => (
-                <NavItem key={slug} href={`/spark/${slug}`} icon={Bookmark} active={path === `/spark/${slug}`} onNavigate={onNavigate}>
-                  {getExample(slug)!.title}
+            <Group title="Projects">
+              {projects.map((p) => (
+                <NavItem key={p.id} href={`/spark/${p.slug}`} icon={Folder} active={path === `/spark/${p.slug}`} onNavigate={onNavigate}>
+                  {p.name}
+                </NavItem>
+              ))}
+            </Group>
+            <Group title="Pinned">
+              {pinned.map((c) => (
+                <NavItem key={c.q} href={`/spark/${c.slug}`} icon={Pin} onNavigate={onNavigate}>
+                  {c.q}
                 </NavItem>
               ))}
             </Group>
             <Group title="Recent">
-              {recent.map((r) => (
-                <NavItem key={r.q} href={`/spark/${r.slug}`} onNavigate={onNavigate}>
-                  {r.q}
+              {recent.map((c) => (
+                <NavItem key={c.q} href={`/spark/${c.slug}`} onNavigate={onNavigate}>
+                  {c.q}
                 </NavItem>
               ))}
             </Group>
           </>
         )}
-      </div>
+      </nav>
 
       <div className="grid shrink-0 gap-3 border-t border-foreground px-3 pt-3 pb-4">
         {visitor ? (
           <div className="grid gap-2 px-1">
-            <p className="type-body-sm text-muted-foreground">Save examples, keep your questions and bring your own files.</p>
+            <p className="type-body-sm text-muted-foreground">Save examples, keep your Sparks and bring your own files.</p>
             <Button asChild variant="outline">
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
@@ -197,12 +263,92 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-/** Wide screens: the nav sits on the left, full height. */
-export function SideNav() {
+/** The collapsed nav: an icon rail with the same destinations, names in tooltips. */
+function NavRail() {
+  const { preset, planId } = useDemo()
+  const { toggleCollapsed } = useShell()
+  const path = usePathname()
+  const visitor = preset.mode === "anonymous"
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 border-r border-foreground bg-background lg:block">
-      <NavContent />
-    </aside>
+    <div className="flex h-full flex-col items-center">
+      <div className="flex h-14 w-full shrink-0 items-center justify-center border-b border-foreground">
+        <RailItem icon={PanelLeftOpen} label="Open side nav" onClick={toggleCollapsed} />
+      </div>
+      <div className="grid justify-items-center gap-1 overflow-y-auto pt-4 pb-4">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Link href="/spark" aria-label="New Spark" className="mb-3 inline-flex size-10 items-center justify-center border border-foreground hover:bg-accent">
+              <Plus className="size-4" strokeWidth={1.5} />
+            </Link>
+          </TooltipTrigger>
+          <TooltipContent side="right">New Spark</TooltipContent>
+        </Tooltip>
+        <React.Suspense fallback={null}>
+          <ModeLinks rail />
+        </React.Suspense>
+        <RailItem href="/spark/explore" icon={Compass} label="Explore" active={path.startsWith("/spark/explore")} />
+        <span aria-hidden className="my-2 h-px w-6 bg-border" />
+        <RailItem href="/spark/data" icon={Database} label="Data sources" active={path.startsWith("/spark/data")} />
+        <RailItem href="/spark/connections" icon={Plug} label="Connections" active={path.startsWith("/spark/connections")} />
+        <RailItem href="/spark/api" icon={Braces} label="API" active={path.startsWith("/spark/api")} />
+      </div>
+      <div className="mt-auto flex w-full shrink-0 justify-center border-t border-foreground py-3">
+        {visitor ? (
+          <RailItem href="/signup?plan=free" icon={UserPlus} label="Sign up free" />
+        ) : (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                href="/spark/billing"
+                aria-label={`Maya Ortiz, ${getPlan(planId).name} plan`}
+                className="inline-flex size-8 items-center justify-center rounded-full bg-foreground text-xs font-medium text-background"
+              >
+                MO
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent side="right">Maya Ortiz · {getPlan(planId).name} plan</TooltipContent>
+          </Tooltip>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Wide screens: the nav on the left, full height. Collapse it to a 56px rail, or drag its edge
+ * between 200 and 520 (drag it most of the way in and it collapses; double-click the edge to reset).
+ * It pushes the page until the conversation reaches its minimum, then goes over it; see ShellProvider.
+ */
+export function SideNav() {
+  const s = useShell()
+  return (
+    <div
+      data-shell-nav
+      className={cn("sticky top-0 z-50 hidden h-dvh shrink-0 lg:block", !s.dragging && "transition-[width] duration-200 ease-out")}
+      style={{ width: s.flowWidth }}
+    >
+      <aside
+        aria-label="Side nav"
+        className={cn(
+          "absolute inset-y-0 left-0 border-r border-foreground bg-background",
+          !s.dragging && "transition-[width,box-shadow] duration-200 ease-out",
+          s.shownWidth > s.flowWidth && "shadow-float"
+        )}
+        style={{ width: s.shownWidth }}
+      >
+        <div className="h-full overflow-hidden">{s.collapsed ? <NavRail /> : <NavContent />}</div>
+        <ResizeHandle
+          edge="right"
+          value={s.collapsed ? NAV_RAIL : s.navWidth}
+          min={NAV_MIN}
+          max={NAV_MAX}
+          label="Resize side nav"
+          onResize={s.resizeNav}
+          onDragChange={s.setDragging}
+          onReset={s.resetNav}
+        />
+      </aside>
+    </div>
   )
 }
 
