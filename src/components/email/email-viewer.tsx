@@ -56,7 +56,7 @@ export function EmailViewer({ id, subject }: { id: string; subject: string }) {
           <SegmentedItem value="desktop">Desktop</SegmentedItem>
           <SegmentedItem value="phone">Phone</SegmentedItem>
         </Segmented>
-        <span className="label-mono">{widths[width]}px wide</span>
+        <span className="type-label">{widths[width]}px wide</span>
       </div>
       <div className="overflow-x-auto border border-input bg-muted py-6">
         <iframe

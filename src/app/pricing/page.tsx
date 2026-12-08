@@ -121,7 +121,7 @@ export default function PricingPage() {
           <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-3">
             {topUpFacts.map((f) => (
               <div key={f.key} className="border-t border-foreground pt-3">
-                <dt className="key-mono">{f.key}</dt>
+                <dt className="type-key">{f.key}</dt>
                 <dd className="mt-2 type-body-sm">{f.text}</dd>
               </div>
             ))}
@@ -137,7 +137,7 @@ export default function PricingPage() {
               </p>
             </AlertDescription>
           </Alert>
-          <p className="mt-4 label-mono">
+          <p className="mt-4 type-label">
             Packs shown are for Free and Personal. Larger packs for Team and Business are still to be priced.
           </p>
         </SiteSection>

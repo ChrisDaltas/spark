@@ -56,7 +56,7 @@ function Chip({ className, count, children, ...props }: React.ComponentProps<typ
       {...props}
     >
       {children}
-      {count !== undefined && <span className="font-mono text-[length:var(--text-label)] opacity-60">{count}</span>}
+      {count !== undefined && <span className="text-[length:var(--text-label)] opacity-60">{count}</span>}
     </ToggleGroupPrimitive.Item>
   )
 }

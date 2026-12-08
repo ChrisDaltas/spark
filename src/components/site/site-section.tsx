@@ -25,7 +25,7 @@ export function SiteSection({
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 border-t border-foreground">
       <div className={cn("wrap grid gap-8 pt-8 pb-24", !wide && "md:grid-cols-[240px_1fr]", className)}>
         <div className="grid content-start justify-items-start gap-3">
-          <p className="label-mono">{label}</p>
+          <p className="type-label">{label}</p>
           {aside}
         </div>
         <div className="min-w-0">{children}</div>

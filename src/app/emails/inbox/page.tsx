@@ -15,7 +15,7 @@ export default function InboxPage() {
           <Link href="/" aria-label="Concept index" className="shrink-0">
             <Logo />
           </Link>
-          <span className="label-mono hidden sm:inline">Spark emails · concept</span>
+          <span className="type-label hidden sm:inline">Spark emails · concept</span>
           <nav className="ml-auto flex items-center gap-5">
             <Link href="/emails" className="text-sm underline-offset-[3px] hover:underline">
               Each email

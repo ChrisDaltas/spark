@@ -5,8 +5,7 @@
 
 import * as React from "react"
 import { ef, et } from "@/lib/email-tokens"
-import { mosaicCells } from "@/lib/mosaic"
-import type { Example } from "@/lib/spark-examples"
+import { coverSrc, type Example } from "@/lib/spark-examples"
 
 type Children = { children?: React.ReactNode }
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -95,7 +94,7 @@ export function Header({ base, tag }: { base: string; tag: string }) {
               <img src={`${base}/brand/graphon-lockup-black.svg`} alt="Graphon" height={26} style={{ display: "block", height: 26, border: 0 }} />
             </a>
           </td>
-          <td align="right" style={{ fontFamily: ef.mono, fontSize: 11, letterSpacing: "0.02em", color: et.muted }}>
+          <td align="right" style={{ fontFamily: ef.sans, fontSize: 12, color: et.muted }}>
             {tag}
           </td>
         </tr>
@@ -112,13 +111,13 @@ const text = (size = 16, color: string = et.ink): React.CSSProperties => ({
   color,
 })
 
-export const Mono = ({ children, color = et.muted, size = 11 }: Children & { color?: string; size?: number }) => (
-  <span style={{ fontFamily: ef.mono, fontSize: size, letterSpacing: "0.02em", color }}>{children}</span>
+export const Small = ({ children, color = et.muted, size = 12 }: Children & { color?: string; size?: number }) => (
+  <span style={{ fontFamily: ef.sans, fontSize: size, color }}>{children}</span>
 )
 
 export function Key({ children }: Children) {
   return (
-    <p style={{ margin: 0, fontFamily: ef.mono, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: et.muted }}>{children}</p>
+    <p style={{ margin: 0, fontFamily: ef.sans, fontSize: 12, fontWeight: 500, letterSpacing: "0.06em", textTransform: "uppercase", color: et.muted }}>{children}</p>
   )
 }
 
@@ -213,23 +212,23 @@ export function Usage({
                   <Key>{label}</Key>
                 </td>
                 <td align="right">
-                  <Mono>{reset}</Mono>
+                  <Small>{reset}</Small>
                 </td>
               </tr>
             </T>
             <T style={{ marginTop: 6 }}>
               <tr>
                 <td width="50%" style={{ verticalAlign: "top" }}>
-                  <Mono>Used</Mono>
+                  <Small>Used</Small>
                   {stat(fmt(used), statusText(used, total))}
                 </td>
                 <td width="50%" style={{ verticalAlign: "top" }}>
-                  <Mono>Left</Mono>
+                  <Small>Left</Small>
                   {stat(fmt(left), left === 0 ? et.destructive : et.ink)}
                 </td>
               </tr>
             </T>
-            <p style={{ margin: "2px 0 12px", fontFamily: ef.mono, fontSize: 11, color: et.muted }}>
+            <p style={{ margin: "2px 0 12px", fontFamily: ef.sans, fontSize: 12, color: et.muted }}>
               {fmt(used)} of {fmt(total)} {unit}
               {added > 0 ? ` · includes ${fmt(added)} top-up` : ""}
             </p>
@@ -319,7 +318,7 @@ export function Rows({ rows, top = 20 }: { rows: [string, React.ReactNode][]; to
       {rows.map(([k, v]) => (
         <tr key={k}>
           <td width={140} style={{ padding: "10px 12px 10px 0", borderBottom: `1px solid ${et.rule}`, verticalAlign: "top" }}>
-            <Mono>{k}</Mono>
+            <Small>{k}</Small>
           </td>
           <td style={{ padding: "9px 0", borderBottom: `1px solid ${et.rule}`, ...text(14), fontVariantNumeric: "tabular-nums" }}>{v}</td>
         </tr>
@@ -365,9 +364,9 @@ export function Bars({ rows, top = 20, max }: { rows: { label: string; note?: st
             <T>
               <tr>
                 <td style={text(14)}>
-                  {r.label} {r.note && <Mono>{r.note}</Mono>}
+                  {r.label} {r.note && <Small>{r.note}</Small>}
                 </td>
-                <td align="right" style={{ fontFamily: ef.mono, fontSize: 13, color: et.ink }}>
+                <td align="right" style={{ fontFamily: ef.sans, fontSize: 13, color: et.ink }}>
                   {fmt(r.count)}
                 </td>
               </tr>
@@ -385,26 +384,34 @@ export function Bars({ rows, top = 20, max }: { rows: { label: string; note?: st
   )
 }
 
-/** A community example as an email card: mosaic, category, title, first question, what it cost to make. */
+/** A community example as an email card: cover, file-mix bar, category, title, first question, what it cost to make. */
 function ExampleCard({ example, href }: { example: Example; href: string }) {
-  const cols = 12
-  const rows = 4
-  const cells = mosaicCells(example.mix, example.slug, cols, rows)
+  const kinds = (["video", "audio", "pdf", "text", "data"] as const).filter((k) => example.mix[k])
+  const total = kinds.reduce((n, k) => n + (example.mix[k] ?? 0), 0) || 1
   return (
     <a href={href} target="_blank" rel="noreferrer" style={{ textDecoration: "none", color: et.ink, display: "block", height: "100%" }}>
       <T style={{ height: "100%", border: `1px solid ${et.rule}`, background: et.card }}>
         <tr>
-          <td style={{ padding: 0, borderBottom: `1px solid ${et.rule}` }}>
+          <td style={{ padding: 0, fontSize: 0, lineHeight: 0 }}>
+            {/* Relative in the concept's preview; a sent email would use the absolute URL. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={coverSrc(example.slug)} alt="" width={176} style={{ display: "block", width: "100%", height: "auto", border: 0 }} />
+          </td>
+        </tr>
+        <tr>
+          <td style={{ padding: 0, borderTop: `1px solid ${et.rule}`, borderBottom: `1px solid ${et.rule}` }}>
             <T>
-              {Array.from({ length: rows }, (_, r) => (
-                <tr key={r}>
-                  {cells.slice(r * cols, r * cols + cols).map((k, c) => (
-                    <td key={c} style={{ height: 11, fontSize: 0, lineHeight: "11px", background: et.tone[k], borderRight: c < cols - 1 ? `1px solid ${et.card}` : undefined, borderBottom: r < rows - 1 ? `1px solid ${et.card}` : undefined }}>
-                      &nbsp;
-                    </td>
-                  ))}
-                </tr>
-              ))}
+              <tr>
+                {kinds.map((k, i) => (
+                  <td
+                    key={k}
+                    width={`${Math.round(((example.mix[k] ?? 0) / total) * 100)}%`}
+                    style={{ height: 6, fontSize: 0, lineHeight: "6px", background: et.tone[k], borderRight: i < kinds.length - 1 ? `1px solid ${et.card}` : undefined }}
+                  >
+                    &nbsp;
+                  </td>
+                ))}
+              </tr>
             </T>
           </td>
         </tr>
@@ -417,7 +424,7 @@ function ExampleCard({ example, href }: { example: Example; href: string }) {
         </tr>
         <tr>
           <td style={{ padding: "10px 14px 12px" }}>
-            <p style={{ margin: 0, paddingTop: 8, borderTop: `1px solid ${et.rule}`, fontFamily: ef.mono, fontSize: 11, color: et.muted }}>
+            <p style={{ margin: 0, paddingTop: 8, borderTop: `1px solid ${et.rule}`, fontFamily: ef.sans, fontSize: 12, color: et.muted }}>
               <span style={{ color: et.ink }}>Made with {example.credits} credits</span>
             </p>
           </td>
@@ -446,7 +453,7 @@ export function Community({ examples, hrefFor, reference, title = "From the comm
         </tr>
       </T>
       <p style={{ margin: "12px 0 0" }}>
-        <Mono>Credits each author used to make it. 1 credit = 1 question. Opening one is free: it starts with a saved answer.</Mono>
+        <Small>Credits each author used to make it. 1 credit = 1 question. Opening one is free: it starts with a saved answer.</Small>
       </p>
     </Row>
   )
@@ -474,8 +481,8 @@ export function Feedback({ href }: { href: string }) {
 export function Footer({ why, manage }: { why: React.ReactNode; manage: { label: string; href: string }[] }) {
   return (
     <Row top={20} bottom={24} rule>
-      <p style={{ margin: 0, fontFamily: ef.mono, fontSize: 11, lineHeight: "18px", color: et.muted }}>{why}</p>
-      <p style={{ margin: "8px 0 0", fontFamily: ef.mono, fontSize: 11, lineHeight: "18px" }}>
+      <p style={{ margin: 0, fontFamily: ef.sans, fontSize: 12, lineHeight: "18px", color: et.muted }}>{why}</p>
+      <p style={{ margin: "8px 0 0", fontFamily: ef.sans, fontSize: 12, lineHeight: "18px" }}>
         {manage.map((m, i) => (
           <React.Fragment key={m.label}>
             {i > 0 && <span style={{ color: et.muted }}> · </span>}
@@ -485,7 +492,7 @@ export function Footer({ why, manage }: { why: React.ReactNode; manage: { label:
           </React.Fragment>
         ))}
       </p>
-      <p style={{ margin: "16px 0 0", fontFamily: ef.mono, fontSize: 11, lineHeight: "18px", color: et.muted }}>
+      <p style={{ margin: "16px 0 0", fontFamily: ef.sans, fontSize: 12, lineHeight: "18px", color: et.muted }}>
         Graphon Labs, San Francisco · nothing here is ever lost (except our keys).
         <br />
         Concept for Graphon&apos;s review. Not an official email.

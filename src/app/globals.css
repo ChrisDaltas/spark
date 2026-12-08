@@ -82,19 +82,19 @@
   --radius-stage-pill: 999px;
   --shadow-stage: 0 1px 2px rgb(60 64 67 / 0.3), 0 8px 28px rgb(60 64 67 / 0.18);
 
-  /* Three voices */
+  /* Two voices: Instrument Sans for everything, Fraunces for marketing headlines. No mono font.
+     font-mono is pointed at the sans so a stray class can't bring a monospace back. */
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-mono: var(--font-instrument-sans), system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-display--font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
 
-  /* The only loose size token: the 11px DM Mono label. Everything else is set through the
+  /* The only loose size token: the 12px label. Everything else is set through the
      type-* utilities below, so a size can't be paired with the wrong font. */
-  --text-label: 0.6875rem;
-  --text-label--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.5;
 
-  --tracking-mono: 0.02em;
-  --tracking-caps: 0.08em;
+  --tracking-caps: 0.06em;
 
   /* Everything is square: every radius step resolves to 0 */
   --radius-xs: var(--radius);
@@ -294,24 +294,24 @@
   color: #111111;
 }
 
-/* DM Mono label: captions, units, metadata. */
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
+/* Label: captions, units, metadata. Instrument Sans 12, muted. */
+@utility type-label {
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0;
   font-weight: 400;
   color: var(--muted-foreground);
 }
 
-/* DM Mono key: uppercase column heads and footer keys. */
-@utility key-mono {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.6;
-  letter-spacing: 0.08em;
+/* Key: uppercase column heads, meter keys, footer keys. Instrument Sans 12 medium, caps. */
+@utility type-key {
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 

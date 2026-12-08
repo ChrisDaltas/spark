@@ -272,7 +272,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
             {a.name}
           </button>
         ))}
-        <span className="label-mono pl-2">{account.role}</span>
+        <span className="type-label pl-2">{account.role}</span>
       </div>
 
       {/* The browser window */}
@@ -417,7 +417,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
           )}
         </div>
       </div>
-      <p className="label-mono">Gmail-style preview. Not a real account: nothing is sent, and the buttons don&apos;t do anything. Gmail and its logo are trademarks of Google, shown only to picture where the emails land.</p>
+      <p className="type-label">Gmail-style preview. Not a real account: nothing is sent, and the buttons don&apos;t do anything. Gmail and its logo are trademarks of Google, shown only to picture where the emails land.</p>
     </div>
   )
 }

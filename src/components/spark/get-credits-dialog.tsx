@@ -42,13 +42,13 @@ const proration = (o: Order, day: number) =>
 
 const orderToday = (o: Order, day: number) => listPrice(o) - proration(o, day)
 
-/** Review and receipt rows: mono key on the left, value on the right, hairline between. */
+/** Review and receipt rows: small key on the left, value on the right, hairline between. */
 function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <dl className="border-t border-foreground">
       {rows.map(([k, v]) => (
         <div key={k} className="grid grid-cols-[120px_1fr] gap-4 border-b py-2.5 sm:grid-cols-[150px_1fr]">
-          <dt className="key-mono pt-0.5">{k}</dt>
+          <dt className="type-key pt-0.5">{k}</dt>
           <dd className="type-body-sm">{v}</dd>
         </div>
       ))}
@@ -124,7 +124,7 @@ export function GetCreditsDialog() {
         {step === "choose" && (
           <>
             <DialogHeader>
-              <p className="label-mono">
+              <p className="type-label">
                 {plan.name} plan · resets {RESET_LABEL}
               </p>
               <DialogTitle>Get more credits</DialogTitle>
@@ -162,7 +162,7 @@ export function GetCreditsDialog() {
                   <label htmlFor="auto-topup" className="cursor-pointer type-body-sm">
                     Top up automatically when I run out
                   </label>
-                  <span className="label-mono col-start-2">
+                  <span className="type-label col-start-2">
                     Same pack, up to {usd(AUTO_CAP)} a month. Change it any time in Billing.
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export function GetCreditsDialog() {
             </ChoiceGroup>
 
             <DialogFooter className={cn(pinned, "sm:items-center sm:justify-between")}>
-              <p className="label-mono">Top-up prices are placeholders.</p>
+              <p className="type-label">Top-up prices are placeholders.</p>
               <Button onClick={confirm}>
                 Continue ·{" "}
                 {pick === "topup"
@@ -203,7 +203,7 @@ export function GetCreditsDialog() {
         {step === "review" && order && (
           <>
             <DialogHeader>
-              <p className="label-mono">Get more credits · review</p>
+              <p className="type-label">Get more credits · review</p>
               <DialogTitle>Review your order</DialogTitle>
               <DialogDescription>
                 You pay on Stripe&apos;s checkout page. Nothing is charged until you confirm there.
@@ -242,7 +242,7 @@ export function GetCreditsDialog() {
             />
 
             <div className="grid gap-1 bg-muted px-5 py-4">
-              <p className="key-mono">Stripe Checkout</p>
+              <p className="type-key">Stripe Checkout</p>
               <p className="type-body-sm text-muted-foreground">
                 In the product this opens Stripe&apos;s page with the saved card. This concept stops here: no card is
                 collected.
@@ -263,7 +263,7 @@ export function GetCreditsDialog() {
         {step === "done" && order && (
           <>
             <DialogHeader>
-              <p className="label-mono flex items-center gap-1.5">
+              <p className="type-label flex items-center gap-1.5">
                 <Check className="size-3.5 text-success" strokeWidth={2} />
                 Payment confirmed
               </p>
@@ -303,7 +303,7 @@ export function GetCreditsDialog() {
             />
 
             <DialogFooter className={cn(pinned, "sm:items-center sm:justify-between")}>
-              <Link href="/pricing#faq" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+              <Link href="/pricing#faq" className="type-label underline underline-offset-[3px] hover:text-foreground">
                 How credits work
               </Link>
               <Button onClick={closeCredits}>Back to work</Button>

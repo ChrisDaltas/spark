@@ -46,7 +46,7 @@ function NavItem({ href, icon: Icon, children, count, onNavigate }: {
     >
       <Icon className="size-4 shrink-0" strokeWidth={1.5} />
       <span className="flex-1 truncate">{children}</span>
-      {count !== undefined && <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">{count}</span>}
+      {count !== undefined && <span className="text-[length:var(--text-label)] text-muted-foreground">{count}</span>}
     </Link>
   )
 }
@@ -61,7 +61,7 @@ function AccountMenu() {
         </span>
         <span className="grid min-w-0 flex-1">
           <span className="truncate type-ui">Maya Ortiz</span>
-          <span className="truncate label-mono">{getPlan(planId).name} plan</span>
+          <span className="truncate type-label">{getPlan(planId).name} plan</span>
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" side="top" className="min-w-[220px]">
@@ -108,7 +108,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="mt-6 min-h-0 flex-1 overflow-y-auto px-3">
-        <p className="px-3 pb-2 key-mono">Recent</p>
+        <p className="px-3 pb-2 type-key">Recent</p>
         {visitor ? (
           <p className="px-3 type-body-sm text-muted-foreground">
             Your questions show up here once you have an account.
@@ -136,7 +136,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
             <Button asChild>
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
-            <p className="label-mono">
+            <p className="type-label">
               No card needed ·{" "}
               <Link href="/signup" className="underline underline-offset-[3px] hover:text-foreground">
                 Sign in
@@ -146,7 +146,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         ) : (
           <AccountMenu />
         )}
-        <p className="px-1 label-mono">Concept · not an official Graphon page</p>
+        <p className="px-1 type-label">Concept · not an official Graphon page</p>
       </div>
     </div>
   )

@@ -38,7 +38,7 @@ function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
     <dl className="border-t border-foreground">
       {rows.map(([k, v]) => (
         <div key={k} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-2.5 sm:grid-cols-[160px_minmax(0,1fr)]">
-          <dt className="key-mono pt-0.5">{k}</dt>
+          <dt className="type-key pt-0.5">{k}</dt>
           <dd className="type-body-sm">{v}</dd>
         </div>
       ))}
@@ -67,7 +67,7 @@ function UsageChart({ months, current, projected, monthly, planName }: {
     <figure className="grid gap-3">
       <div className="relative h-48 border-b border-foreground" role="img" aria-label={`Credits used per month, July to December. ${planName} includes ${fmt(monthly)} a month. This month: ${fmt(current)} so far, about ${fmt(projected)} at this pace.`}>
         <div className="absolute inset-x-0 z-10 border-t border-dashed border-foreground" style={{ bottom: h(monthly) }}>
-          <span className="label-mono absolute left-0 -top-5 bg-background pr-2">{fmt(monthly)} a month on {planName}</span>
+          <span className="type-label absolute left-0 -top-5 bg-background pr-2">{fmt(monthly)} a month on {planName}</span>
         </div>
         <div className="absolute inset-0 grid grid-cols-6 items-end gap-2 px-1 sm:gap-4 sm:px-2">
           {bars.map((b) => (
@@ -82,12 +82,12 @@ function UsageChart({ months, current, projected, monthly, planName }: {
       <div className="grid grid-cols-6 gap-2 px-1 sm:gap-4 sm:px-2">
         {bars.map((b) => (
           <div key={b.month} className="grid gap-0.5 text-center">
-            <span className={cn("key-mono", b.now && "text-foreground")}>{b.month}</span>
-            <span className="font-mono text-[13px] tabular-nums">{fmt(b.used)}</span>
+            <span className={cn("type-key", b.now && "text-foreground")}>{b.month}</span>
+            <span className="text-[13px] tabular-nums">{fmt(b.used)}</span>
           </div>
         ))}
       </div>
-      <figcaption className="flex flex-wrap gap-x-5 gap-y-1.5 label-mono">
+      <figcaption className="flex flex-wrap gap-x-5 gap-y-1.5 type-label">
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-foreground" />Plan credits</span>
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-(image:--brand-paint)" />Top-up credits</span>
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 border border-dashed border-muted-foreground" />Rest of December at this pace</span>
@@ -205,7 +205,7 @@ export function Billing() {
           <Button variant="outline" onClick={() => openCredits("topup")}>
             Top up
           </Button>
-          <span className="label-mono">From {usd(topUps[0].price)} for {fmt(topUps[0].credits)} credits. Prices are placeholders.</span>
+          <span className="type-label">From {usd(topUps[0].price)} for {fmt(topUps[0].credits)} credits. Prices are placeholders.</span>
         </div>
       </Section>
 
@@ -244,7 +244,7 @@ export function Billing() {
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-2">
-                <label htmlFor="auto-pack" className="label-mono">Pack</label>
+                <label htmlFor="auto-pack" className="type-label">Pack</label>
                 <Select value={pack.id} onValueChange={(v) => setAutoTopUp({ packId: v, cap: Math.max(cap, topUps.find((t) => t.id === v)!.price) })}>
                   <SelectTrigger id="auto-pack" className="w-full">
                     <SelectValue />
@@ -259,7 +259,7 @@ export function Billing() {
                 </Select>
               </div>
               <div className="grid gap-2">
-                <label htmlFor="auto-cap" className="label-mono">Monthly limit</label>
+                <label htmlFor="auto-cap" className="type-label">Monthly limit</label>
                 <Select value={String(cap)} onValueChange={(v) => setAutoTopUp({ packId: pack.id, cap: Number(v) })}>
                   <SelectTrigger id="auto-cap" className="w-full">
                     <SelectValue />
@@ -301,7 +301,7 @@ export function Billing() {
           <Button variant="outline" disabled>
             Manage in Stripe
           </Button>
-          <span className="label-mono">Opens Stripe&apos;s billing portal in production. Concept: no card details anywhere.</span>
+          <span className="type-label">Opens Stripe&apos;s billing portal in production. Concept: no card details anywhere.</span>
         </div>
       </Section>
 
@@ -319,9 +319,9 @@ export function Billing() {
           <TableBody>
             {invoices.map((inv) => (
               <TableRow key={inv.id}>
-                <TableCell className="pl-0 font-mono text-[13px] tabular-nums">{inv.date}</TableCell>
+                <TableCell className="pl-0 text-[13px] tabular-nums">{inv.date}</TableCell>
                 <TableCell className="type-body-sm">{inv.description}</TableCell>
-                <TableCell className="pr-0 text-right font-mono text-[13px] tabular-nums sm:pr-3.5">{money(inv.amount)}</TableCell>
+                <TableCell className="pr-0 text-right text-[13px] tabular-nums sm:pr-3.5">{money(inv.amount)}</TableCell>
                 <TableCell className="hidden pr-0 text-right sm:table-cell">
                   <Badge variant="success">{inv.status}</Badge>
                 </TableCell>
@@ -338,7 +338,7 @@ function Shell({ children, visitor = false }: { children: React.ReactNode; visit
   return (
     <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
       <header className="grid gap-2 pb-10">
-        <p className="label-mono">{visitor ? "Spark · no account yet" : "Maya Ortiz\u2019s workspace"}</p>
+        <p className="type-label">{visitor ? "Spark · no account yet" : "Maya Ortiz\u2019s workspace"}</p>
         <h1 className="type-heading-xl">Billing and plan</h1>
       </header>
       {children}

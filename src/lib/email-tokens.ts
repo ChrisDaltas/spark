@@ -29,10 +29,9 @@ export const et = {
     "repeating-linear-gradient(176deg, rgba(255,255,255,.13) 0 1px, transparent 1px 3px, rgba(0,60,66,.07) 3px 4px, transparent 4px 6px), linear-gradient(100deg, #00ECF0 0%, #0BD3D8 38%, #10B4BB 72%, #16A0A8 100%)",
 } as const
 
-/** The three voices, with fallbacks for clients that don't load web fonts. */
+/** The two voices, with fallbacks for clients that don't load web fonts. */
 export const ef = {
   sans: "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
-  mono: "'DM Mono', SFMono-Regular, Menlo, Consolas, monospace",
   display: "Fraunces, Georgia, 'Times New Roman', serif",
-  href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Sans:wght@400;500;600&display=swap",
+  href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Instrument+Sans:wght@400;500;600&display=swap",
 } as const

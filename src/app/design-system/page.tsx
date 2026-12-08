@@ -104,10 +104,10 @@ const sansScale = [
   { name: "caption", spec: "13 / 1.45 · 400", use: "Help text, errors, fine print", cls: "type-caption text-muted-foreground", text: "Top-up credits are used after your monthly credits." },
 ]
 
-// Not a scale: DM Mono only labels.
-const monoLabels = [
-  { name: "label-mono", spec: "DM Mono 11 / 1.6 · 0.02em", use: "Captions, units, metadata", cls: "label-mono", text: "Resets Dec 31 · 1 credit = 1 query" },
-  { name: "key-mono", spec: "DM Mono 11 / 1.6 · 0.08em · caps", use: "Column heads, meter keys", cls: "key-mono", text: "Credits used" },
+// Not a scale: two label styles in Instrument Sans.
+const labelStyles = [
+  { name: "type-label", spec: "Instrument Sans 12 / 1.5 · 400", use: "Captions, units, metadata", cls: "type-label", text: "Resets Dec 31 · 1 credit = 1 query" },
+  { name: "type-key", spec: "Instrument Sans 12 / 1.5 · 500 · 0.06em · caps", use: "Column heads, meter keys", cls: "type-key", text: "Credits used" },
 ]
 
 const members = [
@@ -136,7 +136,7 @@ function Section({
     <section id={id} className="scroll-mt-20 border-t border-foreground">
       <div className={`wrap grid gap-8 pt-8 pb-20 ${wide ? "" : "md:grid-cols-[240px_1fr]"}`}>
         <div>
-          <p className="label-mono">{label}</p>
+          <p className="type-label">{label}</p>
           {note && <p className={`mt-3 text-sm text-muted-foreground ${wide ? "max-w-[420px]" : "max-w-[200px]"}`}>{note}</p>}
         </div>
         <div className="min-w-0">
@@ -151,7 +151,7 @@ function Section({
 function Group({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <div>
-      <p className="key-mono mb-4 border-b pb-2">{title}</p>
+      <p className="type-key mb-4 border-b pb-2">{title}</p>
       <div className={className ?? "flex flex-wrap items-center gap-3"}>{children}</div>
     </div>
   )
@@ -177,10 +177,10 @@ function ScaleTable({
           <p className={`${t.cls} min-w-0 truncate`}>{t.text}</p>
           <div>
             <p className="type-ui leading-normal">
-              <span className="font-mono text-[13px] font-normal tracking-mono">.{t.name.endsWith("-mono") ? t.name : `type-${t.name}`}</span>
+              <span className="text-[13px] font-normal">.{t.name.startsWith("type-") ? t.name : `type-${t.name}`}</span>
             </p>
-            <p className="label-mono">{t.spec}</p>
-            <p className="label-mono">{t.use}</p>
+            <p className="type-label">{t.spec}</p>
+            <p className="type-label">{t.use}</p>
           </div>
         </div>
       ))}
@@ -194,10 +194,10 @@ function Swatch({ name, token, hex, cls, use }: { name: string; token: string; h
       <div className={`h-20 border border-foreground/15 ${cls}`} />
       <div>
         <p className="text-sm font-medium">{name}</p>
-        <p className="label-mono">
+        <p className="type-label">
           {token} · {hex}
         </p>
-        {use && <p className="label-mono">{use}</p>}
+        {use && <p className="type-label">{use}</p>}
       </div>
     </div>
   )
@@ -236,7 +236,7 @@ export default function DesignSystemPage() {
       </header>
 
       <div className="wrap pt-20 pb-16">
-        <p className="label-mono mb-5">Graphon · product design system · concept, Dec 2026</p>
+        <p className="type-label mb-5">Graphon · product design system · concept, Dec 2026</p>
         <h1 className="type-display-2xl">Paper &amp; ink.</h1>
         <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
           graphon.ai&apos;s brand, translated into a shadcn/ui theme for the product. Every screen in this concept is built from
@@ -255,7 +255,7 @@ export default function DesignSystemPage() {
             <div className="h-20 border border-(--brand-edge) bg-paint" />
             <div>
               <p className="text-sm font-medium">Cyan paint</p>
-              <p className="label-mono">.bg-paint · gradient + ink edge</p>
+              <p className="type-label">.bg-paint · gradient + ink edge</p>
             </div>
           </div>
           <Swatch name="Cyan" token="--brand" hex="#08C6CA" cls="bg-brand" />
@@ -297,7 +297,7 @@ export default function DesignSystemPage() {
           rule="The system font. Every heading, number, control and sentence in the product, plus body copy on marketing pages."
           rows={sansScale}
         />
-        <ScaleTable title="Labels · DM Mono" rule="Not a scale. Two label styles, used at one size." rows={monoLabels} />
+        <ScaleTable title="Labels · Instrument Sans" rule="Not a scale. Two label styles, used at one size." rows={labelStyles} />
       </Section>
 
       <Section id="shape" label="03 · Space & shape" title="Square, ruled." note="Radius is 0. Structure comes from 1px rules. Two shadows exist.">
@@ -305,7 +305,7 @@ export default function DesignSystemPage() {
           {[4, 8, 12, 16, 24, 32, 56, 96].map((s) => (
             <div key={s} className="grid justify-items-start gap-2">
               <div className="bg-foreground" style={{ width: s, height: s }} />
-              <span className="label-mono">{s}</span>
+              <span className="type-label">{s}</span>
             </div>
           ))}
         </Group>
@@ -320,7 +320,7 @@ export default function DesignSystemPage() {
               <div className={`h-24 ${cls}`} />
               <div>
                 <p className="text-sm font-medium">{name}</p>
-                <p className="label-mono">{spec}</p>
+                <p className="type-label">{spec}</p>
               </div>
             </div>
           ))}
@@ -389,7 +389,7 @@ export default function DesignSystemPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="min-w-56">
-              <DropdownMenuLabel className="label-mono">Workspace</DropdownMenuLabel>
+              <DropdownMenuLabel className="type-label">Workspace</DropdownMenuLabel>
               <DropdownMenuItem>Usage</DropdownMenuItem>
               <DropdownMenuItem>Billing &amp; plan</DropdownMenuItem>
               <DropdownMenuItem>Members</DropdownMenuItem>
@@ -400,7 +400,7 @@ export default function DesignSystemPage() {
         </Group>
       </Section>
 
-      <Section id="forms" label="05 · Forms" title="Forms." note="Mono labels above. Focus is an ink edge, never a glow.">
+      <Section id="forms" label="05 · Forms" title="Forms." note="Small labels above. Focus is an ink edge, never a glow.">
         <div className="grid max-w-[720px] gap-x-6 gap-y-5 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <Label htmlFor="ds-email">Work email</Label>
@@ -484,21 +484,21 @@ export default function DesignSystemPage() {
               <CardTitle>Default</CardTitle>
               <CardDescription>Card fill, hairline border.</CardDescription>
             </CardHeader>
-            <CardContent className="label-mono">variant=&quot;default&quot;</CardContent>
+            <CardContent className="type-label">variant=&quot;default&quot;</CardContent>
           </Card>
           <Card variant="featured">
             <CardHeader>
               <CardTitle>Featured</CardTitle>
               <CardDescription>The recommendation. One per view.</CardDescription>
             </CardHeader>
-            <CardContent className="label-mono">variant=&quot;featured&quot;</CardContent>
+            <CardContent className="type-label">variant=&quot;featured&quot;</CardContent>
           </Card>
           <Card variant="dashed">
             <CardHeader>
               <CardTitle>Dashed</CardTitle>
               <CardDescription>The lesser or optional choice.</CardDescription>
             </CardHeader>
-            <CardContent className="label-mono">variant=&quot;dashed&quot;</CardContent>
+            <CardContent className="type-label">variant=&quot;dashed&quot;</CardContent>
           </Card>
         </Group>
         <Group title="Boxed banners (inside a panel or a conversation)" className="grid max-w-[760px] gap-4">
@@ -644,7 +644,7 @@ export default function DesignSystemPage() {
         <Card variant="plain" className="max-w-[760px] gap-5 px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="key-mono">Personal · monthly</p>
+              <p className="type-key">Personal · monthly</p>
               <p className="mt-2 type-stat">
                 480 <span className="type-heading-md font-normal text-muted-foreground">of 500 credits</span>
               </p>
@@ -673,7 +673,7 @@ export default function DesignSystemPage() {
             </DemoProvider>
           ))}
         </Group>
-        <Group title="Example card with file mosaic · full, and compact for the right pane" className="grid gap-4 sm:grid-cols-3">
+        <Group title="Example card with cover and file-mix bar · full, and compact for the right pane" className="grid gap-4 sm:grid-cols-3">
           {examples.slice(0, 2).map((e) => (
             <ExampleCard key={e.slug} example={e} />
           ))}
@@ -681,12 +681,12 @@ export default function DesignSystemPage() {
         </Group>
         <Group title="Email" className="grid max-w-[760px] gap-3">
           <p className="type-body-sm text-muted-foreground">
-            Emails use the same tokens as literal values (<code className="key-mono">src/lib/email-tokens.ts</code>), tables and
+            Emails use the same tokens as literal values (<code className="type-key">src/lib/email-tokens.ts</code>), tables and
             inline styles. Every one opens with thanks, shows used and left, offers one thing to try, three community examples
             with what they cost, and a feedback line.
           </p>
           <iframe src="/emails/usage-80/html" title="80% used email" className="h-[1150px] w-full max-w-[680px] border border-input" />
-          <Link href="/emails" className="w-fit label-mono underline underline-offset-[3px] hover:text-foreground">
+          <Link href="/emails" className="w-fit type-label underline underline-offset-[3px] hover:text-foreground">
             All nine emails at /emails
           </Link>
         </Group>
@@ -710,8 +710,8 @@ export default function DesignSystemPage() {
                 <TableCell>
                   <Badge variant="outline">{m.role}</Badge>
                 </TableCell>
-                <TableCell className="text-right font-mono text-[13px] tabular-nums">{m.used}</TableCell>
-                <TableCell className="text-right font-mono text-[13px] tabular-nums">{m.share}</TableCell>
+                <TableCell className="text-right text-[13px] tabular-nums">{m.used}</TableCell>
+                <TableCell className="text-right text-[13px] tabular-nums">{m.share}</TableCell>
                 <TableCell className="text-right text-muted-foreground">{m.last}</TableCell>
               </TableRow>
             ))}
@@ -720,7 +720,7 @@ export default function DesignSystemPage() {
       </Section>
 
       <footer className="border-t border-foreground">
-        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 font-mono text-[13px] tracking-mono">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-[13px]">
           <span>graphon · persistent intelligence</span>
           <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>
         </div>

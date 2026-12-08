@@ -134,8 +134,8 @@ const sparkDecisions = [
     why: "Someone who just paid shouldn't be told they're half way through.",
   },
   {
-    change: "Example thumbnails are a mosaic of the dataset's file types, not images.",
-    why: "It says what makes Graphon different (mixed file types in one place) and avoids borrowing artwork.",
+    change: "Example cards open with a painted cover (made with Higgsfield, GPT Image 2.6, in the site's illustration pastels) over a thin bar of the dataset's file types.",
+    why: "A picture says what the dataset is about at a glance, as the galleries on Luma and Mindtrip do; the bar keeps what makes Graphon different (mixed file types in one place). Covers are original, with no real logos or footage.",
   },
 ]
 
@@ -482,6 +482,7 @@ const buildLog = [
   { date: "Dec 7", what: "Built Billing and plan (plan with usage-based advice, this period, six months of usage, auto top-up with a limit, payment via Stripe, invoices) after reviewing eight billing pages and six auto top-up settings on Mobbin. Added an account menu to the app bar." },
   { date: "Dec 7", what: "Built an inbox preview: the Spark emails among ordinary mail in a Gmail-style inbox inside a browser window, for an owner and a team member, on desktop and phone. Added neutral stage tokens to the system for software that isn't Graphon's." },
   { date: "Dec 7", what: "Rebuilt Spark's layout after Mindtrip and Luma: a side nav (New question, Explore, recent examples, credits, account), community examples with tag chips in a right pane that narrows to matches as you type, and a Sources pane in each example that shows files being read and opens each citation at its page, row or timestamp. Phones get a menu drawer and a Chat / Sources switch. Added tag chips to the system and an Explore page." },
+  { date: "Dec 8", what: "Dropped DM Mono everywhere: labels and keys are now Instrument Sans 12 (keys in caps), in the app, the site and the emails. Painted a cover for each of the nine community examples with Higgsfield (GPT Image 2.6) and put them on the cards and in the emails, with a file-mix bar under each in place of the mosaic." },
 ]
 
 export default function NotesPage() {
@@ -494,7 +495,7 @@ export default function NotesPage() {
       </header>
       <main className="flex-1">
         <div className="wrap pt-16 pb-20">
-          <p className="mb-5 label-mono">Spark · self-serve concept · rationale</p>
+          <p className="mb-5 type-label">Spark · self-serve concept · rationale</p>
           <h1 className="type-display-xl">Notes.</h1>
           <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
             Why each screen is the way it is, what it borrows from, and what needs an answer from engineering before it
@@ -769,7 +770,7 @@ export default function NotesPage() {
           <ol className="mt-8 border-t border-foreground">
             {questions.map((q, i) => (
               <li key={q} className="grid grid-cols-[40px_1fr] gap-x-4 border-b py-4">
-                <span className="label-mono pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                <span className="type-label pt-0.5">{String(i + 1).padStart(2, "0")}</span>
                 <span className="max-w-[720px] type-body-sm">{q}</span>
               </li>
             ))}
@@ -783,7 +784,7 @@ export default function NotesPage() {
           <ul className="mt-8 border-t border-foreground">
             {buildLog.map((b) => (
               <li key={b.what} className="grid grid-cols-[72px_1fr] gap-x-4 border-b py-4">
-                <span className="label-mono pt-0.5">{b.date}</span>
+                <span className="type-label pt-0.5">{b.date}</span>
                 <span className="max-w-[720px] type-body-sm">{b.what}</span>
               </li>
             ))}

@@ -34,7 +34,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
           <Link href="/" aria-label="Concept index" className="shrink-0">
             <Logo />
           </Link>
-          <span className="label-mono">Spark emails · concept</span>
+          <span className="type-label">Spark emails · concept</span>
           <nav className="ml-auto flex items-center gap-5">
             <Link href="/emails/inbox" className="text-sm underline-offset-[3px] hover:underline">
               In an inbox
@@ -51,7 +51,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
           <div className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
             {groups.map((g) => (
               <div key={g} className="border-b px-5 pt-4 pb-3">
-                <h2 className="key-mono">{g}</h2>
+                <h2 className="type-key">{g}</h2>
                 <ul className="mt-2">
                   {emailMeta
                     .filter((e) => e.group === g)
@@ -66,7 +66,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
                           )}
                         >
                           <span className="type-body-sm font-medium">{e.name}</span>
-                          <span className="truncate label-mono">{e.subject}</span>
+                          <span className="truncate type-label">{e.subject}</span>
                         </Link>
                       </li>
                     ))}
@@ -74,11 +74,11 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
               </div>
             ))}
             <div className="px-5 pt-4 pb-6">
-              <h2 className="key-mono">Every email</h2>
+              <h2 className="type-key">Every email</h2>
               <ol className="mt-2 grid gap-2">
                 {rules.map((r, i) => (
                   <li key={r} className="grid grid-cols-[20px_1fr] type-body-sm text-muted-foreground">
-                    <span className="label-mono">{i + 1}</span>
+                    <span className="type-label">{i + 1}</span>
                     {r}
                   </li>
                 ))}
@@ -90,15 +90,15 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
         <main className="order-1 min-w-0 px-4 pt-6 pb-16 sm:px-8 lg:order-2">
           <div className="mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-6">
             <dl className="grid grid-cols-[72px_1fr] gap-x-4 gap-y-1.5 border-t border-foreground pt-4">
-              <dt className="label-mono pt-0.5">From</dt>
+              <dt className="type-label pt-0.5">From</dt>
               <dd className="type-body-sm">{FROM}</dd>
-              <dt className="label-mono pt-0.5">To</dt>
+              <dt className="type-label pt-0.5">To</dt>
               <dd className="type-body-sm">{email.to}</dd>
-              <dt className="label-mono pt-1.5">Subject</dt>
+              <dt className="type-label pt-1.5">Subject</dt>
               <dd className="type-heading-md">{email.subject}</dd>
-              <dt className="label-mono pt-0.5">Preview</dt>
+              <dt className="type-label pt-0.5">Preview</dt>
               <dd className="type-body-sm text-muted-foreground">{email.preheader}</dd>
-              <dt className="label-mono pt-0.5">Sent</dt>
+              <dt className="type-label pt-0.5">Sent</dt>
               <dd className="type-body-sm text-muted-foreground">{email.when}</dd>
             </dl>
             <div className="flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
                   <thead>
                     <tr className="border-b border-foreground">
                       {["Email", "Personal", "Team admins", "Team members"].map((h) => (
-                        <th key={h} className="py-2 pr-4 font-mono text-[length:var(--text-label)] font-normal tracking-[0.08em] uppercase">
+                        <th key={h} className="py-2 pr-4 text-[length:var(--text-label)] font-normal tracking-[0.08em] uppercase">
                           {h}
                         </th>
                       ))}

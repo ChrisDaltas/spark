@@ -51,7 +51,7 @@ export default function SignupPlaceholder({ searchParams }: { searchParams: Sear
         </p>
 
         <Card variant="plain" className="mt-12 min-h-[132px] max-w-[520px] gap-0 px-6 py-6">
-          <p className="key-mono">You picked</p>
+          <p className="type-key">You picked</p>
           <Suspense fallback={<p className="mt-3 type-body-sm text-muted-foreground">Reading your choice…</p>}>
             <Picked searchParams={searchParams} />
           </Suspense>

@@ -50,7 +50,7 @@ function GetStarted({ onLink }: { onLink: () => void }) {
           <LayoutGrid className={icon} strokeWidth={1.5} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Open a community example</span>
-            <span className="label-mono">Nine datasets · no account · first answer free</span>
+            <span className="type-label">Nine datasets · no account · first answer free</span>
           </span>
           <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
         </Link>
@@ -58,7 +58,7 @@ function GetStarted({ onLink }: { onLink: () => void }) {
           <Link2 className={icon} strokeWidth={1.5} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Build from a link</span>
-            <span className="label-mono">A YouTube channel, a ticker, a website · concept</span>
+            <span className="type-label">A YouTube channel, a ticker, a website · concept</span>
           </span>
           <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
         </button>
@@ -66,7 +66,7 @@ function GetStarted({ onLink }: { onLink: () => void }) {
           <FolderUp className={icon} strokeWidth={1.5} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Bring your own files</span>
-            <span className="label-mono">Video, audio, PDFs, spreadsheets · free account</span>
+            <span className="type-label">Video, audio, PDFs, spreadsheets · free account</span>
           </span>
           <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
         </Link>
@@ -88,7 +88,7 @@ export function CommunityGallery({ query = "", wide = false, title = "From the c
           {title}
         </h2>
         {!wide && (
-          <Link href="/spark/explore" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+          <Link href="/spark/explore" className="type-label underline underline-offset-[3px] hover:text-foreground">
             See all
           </Link>
         )}
@@ -123,7 +123,7 @@ function Matches({ query, onClear }: { query: string; onClear: () => void }) {
           {found.length > 0 ? `${found.length} ${found.length === 1 ? "example matches" : "examples match"}` : "No example matches yet"}
           <span className="text-muted-foreground"> “{query.trim()}”</span>
         </p>
-        <button type="button" onClick={onClear} className="shrink-0 cursor-pointer label-mono underline underline-offset-[3px] hover:text-foreground">
+        <button type="button" onClick={onClear} className="shrink-0 cursor-pointer type-label underline underline-offset-[3px] hover:text-foreground">
           Clear
         </button>
       </div>
@@ -203,13 +203,13 @@ export function SparkHome() {
         </div>
         <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
           <div className="mx-auto w-full max-w-[640px]">
-            <p className="label-mono">Spark · no sign-up needed</p>
+            <p className="type-label">Spark · no sign-up needed</p>
             <h1 className="mt-3 type-heading-xl">What do you want Graphon to remember?</h1>
             <p className="mt-3 max-w-[540px] type-body text-muted-foreground">
               Ask across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from.
             </p>
             <div className="mt-6 grid gap-2">
-              <p className="key-mono">Try one</p>
+              <p className="type-key">Try one</p>
               <div className="flex flex-wrap gap-2">
                 {starters.map((slug) => {
                   const e = examples.find((x) => x.slug === slug)!
@@ -256,7 +256,7 @@ export function SparkHome() {
               className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
             />
             <div className="flex items-center gap-3 px-3 pb-3">
-              <span className="min-w-0 flex-1 truncate label-mono" aria-live="polite">
+              <span className="min-w-0 flex-1 truncate type-label" aria-live="polite">
                 {best ? (
                   <>
                     Enter opens <span className="text-foreground">{best.title}</span>

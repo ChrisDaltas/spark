@@ -11,7 +11,7 @@ const toneVar: Record<FileKind, string> = {
   data: "var(--tone-data)",
 }
 
-/** Citation / file chip: mono label with a square in the file type's tone. */
+/** Citation / file chip: small label with a square in the file type's tone. */
 function FileChip({
   kind,
   children,
@@ -23,7 +23,7 @@ function FileChip({
       data-slot="file-chip"
       data-kind={kind}
       className={cn(
-        "inline-flex items-center gap-2 border border-border bg-transparent px-2 py-1 font-mono text-[length:var(--text-label)] leading-none tracking-mono text-foreground",
+        "inline-flex items-center gap-2 border border-border bg-transparent px-2 py-1 text-[length:var(--text-label)] leading-none text-foreground",
         className
       )}
       {...props}

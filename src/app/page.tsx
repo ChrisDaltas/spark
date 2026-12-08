@@ -21,7 +21,7 @@ export default function Home() {
         <Logo />
       </header>
       <main className="wrap flex-1 pt-16 pb-24">
-        <p className="label-mono mb-5">Spark · self-serve concept · Dec 2026</p>
+        <p className="type-label mb-5">Spark · self-serve concept · Dec 2026</p>
         <h1 className="max-w-[900px] type-display-2xl">Spark.</h1>
         <p className="mt-6 max-w-[560px] type-body-lg opacity-85">
           A working concept for Graphon&apos;s self-serve experience: try it, pay for it, and never wonder what happens when the
@@ -33,7 +33,7 @@ export default function Home() {
               <>
                 <span className="type-heading-md">{r.name}</span>
                 <span className="text-sm text-muted-foreground">{r.note}</span>
-                <span className="label-mono flex items-center gap-2 justify-self-end">
+                <span className="type-label flex items-center gap-2 justify-self-end">
                   {r.ready ? (
                     <>
                       {r.href} <ArrowRight className="size-3.5" />
@@ -60,7 +60,7 @@ export default function Home() {
         </ul>
       </main>
       <footer className="border-t border-foreground">
-        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 font-mono text-[13px] tracking-mono">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-[13px]">
           <span>graphon · persistent intelligence</span>
           <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>
         </div>

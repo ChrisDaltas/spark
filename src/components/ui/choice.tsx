@@ -78,12 +78,12 @@ function ChoiceItem({
   )
 }
 
-/** Price in the aside: amount on top, mono note under it. */
+/** Price in the aside: amount on top, small label under it. */
 function ChoicePrice({ amount, note }: { amount: React.ReactNode; note?: React.ReactNode }) {
   return (
     <>
       <span className="type-heading-sm tabular-nums">{amount}</span>
-      {note && <span className="label-mono">{note}</span>}
+      {note && <span className="type-label">{note}</span>}
     </>
   )
 }

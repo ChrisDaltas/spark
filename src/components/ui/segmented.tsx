@@ -57,13 +57,13 @@ function SegmentedItem({
   )
 }
 
-// Mono note inside a segment, e.g. "2 months free".
+// Small note inside a segment, e.g. "2 months free".
 function SegmentedNote({ className, ...props }: React.ComponentProps<"small">) {
   return (
     <small
       data-slot="segmented-note"
       className={cn(
-        "bg-(image:--brand-paint) px-1.5 py-[3px] font-mono text-[length:var(--text-label)] leading-none font-normal tracking-mono text-[#111111]",
+        "bg-(image:--brand-paint) px-1.5 py-[3px] text-[length:var(--text-label)] leading-none font-normal text-[#111111]",
         className
       )}
       {...props}

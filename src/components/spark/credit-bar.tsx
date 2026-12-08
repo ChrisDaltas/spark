@@ -26,7 +26,7 @@ const fillByStatus = { ok: "bg-foreground", warning: "bg-warning", exhausted: "b
 const countByStatus = { ok: "", warning: "text-warning-strong", exhausted: "text-destructive" } as const
 
 function PanelHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="key-mono border-b pb-2">{children}</h3>
+  return <h3 className="type-key border-b pb-2">{children}</h3>
 }
 
 /** What a signed-in workspace sees: where the credits stand, where they went, and what to do. */
@@ -100,7 +100,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
                 <span className="h-1.5 bg-muted">
                   <i className="block h-full bg-foreground" style={{ width: `${(s.count / max) * 100}%` }} />
                 </span>
-                <span className="text-right font-mono text-[13px] tabular-nums">{fmt(s.count)}</span>
+                <span className="text-right text-[13px] tabular-nums">{fmt(s.count)}</span>
               </li>
             ))}
           </ul>
@@ -112,8 +112,8 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             {recentActivity.map((r) => (
               <li key={r.title} className="grid grid-cols-[1fr_auto] gap-x-4 border-b py-2.5">
                 <span className="truncate type-body-sm">{r.title}</span>
-                <span className="font-mono text-[13px] tabular-nums">−1</span>
-                <span className="label-mono col-span-2">
+                <span className="text-[13px] tabular-nums">−1</span>
+                <span className="type-label col-span-2">
                   {r.type} · {r.when}
                 </span>
               </li>
@@ -132,7 +132,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             Upgrade plan
           </Button>
         </div>
-        <Link href="/pricing#faq" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+        <Link href="/pricing#faq" className="type-label underline underline-offset-[3px] hover:text-foreground">
           How credits work
         </Link>
       </SheetFooter>
@@ -175,7 +175,7 @@ function VisitorPanel() {
         <Button asChild variant={remaining === 0 ? "brand" : "default"}>
           <Link href="/signup?plan=free">Sign up free</Link>
         </Button>
-        <p className="label-mono">
+        <p className="type-label">
           No card needed.{" "}
           <Link href="/pricing" className="underline underline-offset-[3px] hover:text-foreground">
             See plans
@@ -213,14 +213,14 @@ export function CreditBar({ className, layout = "bar" }: { className?: string; l
       >
         {layout === "bar" ? (
           <>
-            <span className="key-mono hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
+            <span className="type-key hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
             <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
               {added > 0 && (
                 <i className="absolute inset-y-0 right-0 bg-(image:--brand-paint)" style={{ width: `${addedPct}%` }} />
               )}
               <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
             </span>
-            <span className="font-mono text-[13px] leading-none whitespace-nowrap tabular-nums tracking-mono">
+            <span className="text-[13px] leading-none whitespace-nowrap tabular-nums">
               <span className={countByStatus[status]}>{fmt(used)}</span>
               <span className="text-muted-foreground"> / {fmt(total)}</span>
             </span>
@@ -228,8 +228,8 @@ export function CreditBar({ className, layout = "bar" }: { className?: string; l
         ) : (
           <>
             <span className="flex items-baseline justify-between gap-3">
-              <span className="key-mono">{visitor ? "Free questions" : "Credits"}</span>
-              <span className="font-mono text-[13px] leading-none whitespace-nowrap tabular-nums tracking-mono">
+              <span className="type-key">{visitor ? "Free questions" : "Credits"}</span>
+              <span className="text-[13px] leading-none whitespace-nowrap tabular-nums">
                 <span className={countByStatus[status]}>{fmt(used)}</span>
                 <span className="text-muted-foreground"> / {fmt(total)}</span>
               </span>

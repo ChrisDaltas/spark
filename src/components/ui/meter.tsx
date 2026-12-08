@@ -48,8 +48,8 @@ function Meter({
   return (
     <div data-slot="meter" data-status={status} className={cn("grid gap-2", className)}>
       <div className="flex items-baseline justify-between gap-4">
-        <span className="key-mono">{label}</span>
-        <span className="font-mono text-[13px] tabular-nums tracking-mono">
+        <span className="type-key">{label}</span>
+        <span className="text-[13px] tabular-nums">
           <span className={cn(status === "exhausted" && "text-destructive", status === "warning" && "text-warning-strong")}>
             {fmt(used)}
           </span>
@@ -88,7 +88,7 @@ function Meter({
             />
           ))}
       </div>
-      {hint && <p className="label-mono">{hint}</p>}
+      {hint && <p className="type-label">{hint}</p>}
     </div>
   )
 }

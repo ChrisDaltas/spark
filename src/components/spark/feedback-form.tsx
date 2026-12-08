@@ -16,7 +16,7 @@ export function FeedbackForm() {
   if (sent)
     return (
       <div className="grid justify-items-start gap-3">
-        <p className="flex items-center gap-2 label-mono text-success">
+        <p className="flex items-center gap-2 type-label text-success">
           <Check className="size-3.5" strokeWidth={2} /> Sent
         </p>
         <h1 className="type-heading-lg">Thank you. We read every one.</h1>
@@ -38,7 +38,7 @@ export function FeedbackForm() {
       }}
     >
       <div>
-        <p className="label-mono">Feedback</p>
+        <p className="type-label">Feedback</p>
         <h1 className="mt-2 type-heading-lg">How is Spark so far?</h1>
         <p className="mt-2 type-body text-muted-foreground">Two questions, under a minute. It goes straight to the people building it.</p>
       </div>
@@ -60,7 +60,7 @@ export function FeedbackForm() {
         <Button type="submit" disabled={!rating}>
           Send feedback
         </Button>
-        <span className="label-mono">Concept: nothing is sent.</span>
+        <span className="type-label">Concept: nothing is sent.</span>
       </div>
     </form>
   )

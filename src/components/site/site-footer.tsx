@@ -38,15 +38,15 @@ const columns: { key: string; links: FootLink[] }[] = [
   },
 ]
 
-/** Marketing footer: mono link columns, the site's closing line, and the concept label. */
+/** Marketing footer: link columns, the site's closing line, and the concept label. */
 export function SiteFooter() {
   return (
     <footer className="border-t border-foreground">
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 pt-12 pb-14 md:grid-cols-4">
         {columns.map((col) => (
           <div key={col.key}>
-            <p className="key-mono opacity-60">{col.key}</p>
-            <ul className="mt-4 grid gap-2.5 font-mono text-[13px] tracking-mono">
+            <p className="type-key opacity-60">{col.key}</p>
+            <ul className="mt-4 grid gap-2.5 text-[13px]">
               {col.links.map((l) => (
                 <li key={l.label}>
                   {l.href.startsWith("/") ? (
@@ -65,7 +65,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 font-mono text-[13px] tracking-mono">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-[13px]">
           <span>graphon · persistent intelligence</span>
           <span className="text-muted-foreground">nothing here is ever lost (except our keys)</span>
           <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>

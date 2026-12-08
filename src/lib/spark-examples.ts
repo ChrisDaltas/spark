@@ -25,7 +25,7 @@ export type Example = {
   credits: number
   fileCount: number
   size: string
-  /** Files by type across the whole dataset; drives the chips and the mosaic. */
+  /** Files by type across the whole dataset; drives the chips and the file-mix bar. */
   mix: Partial<Record<FileKind, number>>
   /** The handful of files shown in the sources panel. */
   files: SourceFile[]
@@ -514,6 +514,9 @@ export const examples: Example[] = [
 ]
 
 export const getExample = (slug: string) => examples.find((e) => e.slug === slug)
+
+/** Cover illustration for an example card (public/examples). Painted for the concept with Higgsfield (GPT Image 2.6). */
+export const coverSrc = (slug: string) => `/examples/${slug}.jpg`
 
 export const kindLabel: Record<FileKind, string> = {
   video: "video",

@@ -35,7 +35,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
                 type="button"
                 onClick={() => cite && onCite(cite)}
                 aria-label={`Source ${m[1]}`}
-                className="mx-0.5 inline-flex size-[18px] -translate-y-px cursor-pointer items-center justify-center border border-input align-middle font-mono text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
+                className="mx-0.5 inline-flex size-[18px] -translate-y-px cursor-pointer items-center justify-center border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
               >
                 {m[1]}
               </button>
@@ -126,12 +126,12 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
           ) : (
             <AudioLines className="size-12" strokeWidth={1} />
           )}
-          <span className="absolute bottom-3 left-3 bg-foreground px-2 py-1 font-mono text-[length:var(--text-label)] text-background tabular-nums">
+          <span className="absolute bottom-3 left-3 bg-foreground px-2 py-1 text-[length:var(--text-label)] text-background tabular-nums">
             {at}
           </span>
         </div>
       ) : file.kind === "data" ? (
-        <div className="grid gap-px bg-border p-px font-mono text-[length:var(--text-label)]" aria-hidden>
+        <div className="grid gap-px bg-border p-px text-[length:var(--text-label)]" aria-hidden>
           {Array.from({ length: 6 }, (_, r) => (
             <div key={r} className={cn("grid grid-cols-4 gap-px", r === 3 && "outline-2 outline-foreground")}>
               {Array.from({ length: 4 }, (_, c) => (
@@ -151,7 +151,7 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
       )}
       <figcaption className="flex items-center justify-between gap-3 border-t border-foreground px-3 py-2">
         <span className="min-w-0 truncate type-body-sm font-medium">{file.name}</span>
-        <span className="shrink-0 label-mono">{at}</span>
+        <span className="shrink-0 type-label">{at}</span>
       </figcaption>
     </figure>
   )
@@ -182,7 +182,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
     <div className="grid gap-8 px-5 pt-6 pb-16 sm:px-8 lg:px-6">
       <div className="grid gap-1">
         <h2 className="type-heading-md">Sources</h2>
-        <p className="label-mono" aria-live="polite">
+        <p className="type-label" aria-live="polite">
           {reading.length > 0
             ? `Reading ${reading.length} of ${example.fileCount} files…`
             : cited.size > 0
@@ -217,10 +217,10 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
                 <span className="truncate type-body-sm font-medium">{f.name}</span>
                 <span className="flex gap-1">
                   {isReading ? (
-                    <span className="label-mono animate-pulse">reading</span>
+                    <span className="type-label animate-pulse">reading</span>
                   ) : (
                     marks.map((m) => (
-                      <span key={m.n} className="inline-flex size-[18px] items-center justify-center border border-foreground font-mono text-[length:var(--text-label)] leading-none">
+                      <span key={m.n} className="inline-flex size-[18px] items-center justify-center border border-foreground text-[length:var(--text-label)] leading-none">
                         {m.n}
                       </span>
                     ))
@@ -228,7 +228,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
                 </span>
                 <span className="col-span-2 flex items-center gap-2">
                   <FileChip kind={f.kind}>{f.kind}</FileChip>
-                  <span className="label-mono">{f.meta}</span>
+                  <span className="type-label">{f.meta}</span>
                 </span>
               </button>
             </li>
@@ -236,14 +236,14 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
         })}
       </ul>
       <div className="-mt-5 grid gap-4">
-        <p className="label-mono">and {example.fileCount - example.files.length} more in this dataset</p>
+        <p className="type-label">and {example.fileCount - example.files.length} more in this dataset</p>
         <div className="grid gap-2">
           <Button asChild variant="outline" size="sm" className="w-full">
             <Link href={member ? "/spark" : "/signup?plan=free"}>
               <Plus strokeWidth={1.5} /> Use your own files
             </Link>
           </Button>
-          <p className="label-mono">
+          <p className="type-label">
             {member
               ? `Ask the same of your files · ${plan.storage} on ${plan.name}`
               : "Needs a free account, so your files are saved."}
@@ -254,7 +254,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
       <section aria-labelledby="related-title" className="grid gap-3">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="related-title" className="type-heading-md">More from the community</h2>
-          <Link href="/spark/explore" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+          <Link href="/spark/explore" className="type-label underline underline-offset-[3px] hover:text-foreground">
             See all
           </Link>
         </div>
@@ -336,7 +336,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           </Link>
           <div className="grid min-w-0 flex-1">
             <h1 className="truncate type-heading-sm">{example.title}</h1>
-            <p className="truncate label-mono">
+            <p className="truncate type-label">
               {example.category} · shared by {example.by}
             </p>
           </div>
@@ -367,7 +367,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             {turns.map((t, i) => (
               <li key={i} className="grid gap-4">
                 <div>
-                  <p className="key-mono">You asked</p>
+                  <p className="type-key">You asked</p>
                   <p className="mt-1.5 type-heading-md">{"qa" in t ? t.qa.q : t.q}</p>
                 </div>
                 {"qa" in t && t.pending ? (
@@ -375,7 +375,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                     <p className="type-body-sm">Reading {reading.length} files…</p>
                     <ul className="grid gap-1">
                       {reading.map((id) => (
-                        <li key={id} className="flex items-center gap-2 label-mono animate-pulse">
+                        <li key={id} className="flex items-center gap-2 type-label animate-pulse">
                           <FileChip kind={fileById(id)?.kind ?? "text"}>{fileById(id)?.kind}</FileChip>
                           {fileById(id)?.name}
                         </li>
@@ -404,7 +404,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                         )
                       })}
                     </ul>
-                    <p className="label-mono">
+                    <p className="type-label">
                       {t.cost === "saved"
                         ? "Saved answer · free"
                         : visitor
@@ -426,7 +426,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               <OutOfCredits />
             ) : suggestions.length > 0 ? (
               <>
-                <p className="key-mono">Ask next</p>
+                <p className="type-key">Ask next</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map((s) => (
                     <Button key={s.q} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => askSuggested(s)}>
@@ -436,7 +436,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                 </div>
               </>
             ) : (
-              <p className="label-mono">
+              <p className="type-label">
                 That&apos;s every prepared question for this example.{" "}
                 <Link href="/spark/explore" className="underline underline-offset-[3px] hover:text-foreground">
                   Open another
@@ -484,7 +484,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             </Link>
             <div className="grid min-w-0 flex-1">
               <p className="truncate type-heading-sm">{example.title}</p>
-              <p className="truncate label-mono">
+              <p className="truncate type-label">
                 {example.category} · shared by {example.by}
               </p>
             </div>
