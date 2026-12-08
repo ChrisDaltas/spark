@@ -62,6 +62,7 @@
   --color-tone-pdf: var(--tone-pdf);
   --color-tone-text: var(--tone-text);
   --color-tone-data: var(--tone-data);
+  --color-tone-photo: var(--tone-photo);
 
   /* Stage: neutral software around Graphon (a mail client, browser chrome). Only for showing
      Graphon's emails or app inside someone else's product, never for Graphon's own UI. */
@@ -189,6 +190,7 @@
   --tone-pdf: #9db8c9;
   --tone-text: #9fb096;
   --tone-data: #b3a5c4;
+  --tone-photo: #cfa0ac;
 
   --chart-1: var(--tone-video);
   --chart-2: var(--tone-audio);
@@ -263,6 +265,7 @@
   --tone-pdf: #7f9db0;
   --tone-text: #889b80;
   --tone-data: #988aae;
+  --tone-photo: #b38591;
 
   --sidebar: #0d0d0c;
   --sidebar-foreground: #eeece6;

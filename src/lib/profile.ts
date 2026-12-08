@@ -51,6 +51,7 @@ export function saveProfile(p: Profile) {
 
 /** Q1: fields. `category` ties an answer to the sample data shown first on Home. */
 export const fieldOptions: { id: string; label: string; category?: ExampleCategory }[] = [
+  { id: "personal", label: "My own photos and videos", category: "Personal" },
   { id: "operations", label: "Operations and manufacturing", category: "Operations" },
   { id: "finance", label: "Finance and investing", category: "Finance" },
   { id: "research", label: "Research and science", category: "Research" },

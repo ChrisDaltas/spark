@@ -114,7 +114,7 @@ export const connections: Connection[] = [
  * kind usually lives. Names only, no borrowed logos; all concept apart from uploading.
  */
 export type ConnectKind = {
-  id: "photos" | "videos" | "sheets" | "docs" | "assets"
+  id: "photos" | "videos" | "health" | "sheets" | "docs" | "assets"
   label: string
   /** Menu title: "Connect a video library". */
   title: string
@@ -125,6 +125,7 @@ export type ConnectKind = {
 export const connectKinds: ConnectKind[] = [
   { id: "photos", label: "Photo library", title: "Connect a photo library", sources: ["Google Photos", "iCloud Photos", "Adobe Lightroom"], upload: "Upload photos" },
   { id: "videos", label: "Video library", title: "Connect a video library", sources: ["YouTube channel", "Vimeo", "Frame.io", "Zoom recordings"], upload: "Upload videos" },
+  { id: "health", label: "Health and fitness", title: "Connect health and fitness data", sources: ["Apple Health", "Garmin Connect", "Strava", "Golf shot tracker (CSV export)"], upload: "Upload CSV exports" },
   { id: "sheets", label: "Spreadsheets", title: "Connect spreadsheets", sources: ["Google Sheets", "Excel on OneDrive", "Airtable"], upload: "Upload spreadsheets" },
   { id: "docs", label: "Documents", title: "Connect documents", sources: ["Google Drive", "Dropbox", "SharePoint", "Notion"], upload: "Upload PDFs and docs" },
   { id: "assets", label: "Asset library", title: "Connect an asset library", sources: ["Bynder", "Adobe Experience Manager", "Box"], upload: "Upload assets" },

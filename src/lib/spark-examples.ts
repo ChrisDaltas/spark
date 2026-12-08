@@ -4,11 +4,17 @@
 
 import type { FileKind } from "@/components/ui/file-chip"
 
-export type SourceFile = { id: string; kind: FileKind; name: string; meta: string }
-export type Citation = { file: string; at: string }
-export type QA = { q: string; a: string[]; cites: Citation[] }
+/** `thumb`: a still from the file (public/examples/moments), for moment tiles and the preview. */
+export type SourceFile = { id: string; kind: FileKind; name: string; meta: string; thumb?: string }
+/** `label`: what happens at that moment, for moment tiles ("Nora turns 4"). */
+export type Citation = { file: string; at: string; label?: string }
+/**
+ * `moments`: the result is the moments themselves, a grid of stills cued to each citation, with a
+ * one-line summary above, instead of a paragraph. For searches inside photos and video.
+ */
+export type QA = { q: string; a: string[]; cites: Citation[]; moments?: boolean }
 
-export const exampleCategories = ["Operations", "Finance", "Research", "Media", "Sports", "Learning"] as const
+export const exampleCategories = ["Personal", "Operations", "Finance", "Research", "Media", "Sports", "Learning"] as const
 export type ExampleCategory = (typeof exampleCategories)[number]
 
 export type Example = {
@@ -34,6 +40,64 @@ export type Example = {
 }
 
 export const examples: Example[] = [
+  {
+    slug: "family-library",
+    title: "Family Library",
+    category: "Personal",
+    by: "Graphon",
+    opens: 6240,
+    credits: 24,
+    fileCount: 8412,
+    size: "96 GB",
+    mix: { photo: 7224, video: 1188 },
+    files: [
+      { id: "v2019", kind: "video", name: "IMG_2041.MOV", meta: "Jun 14, 2019 · 48 sec", thumb: "/examples/moments/candles-1.jpg" },
+      { id: "v2022a", kind: "video", name: "IMG_5310.MOV", meta: "Feb 3, 2022 · 1 min 12 sec", thumb: "/examples/moments/candles-3.jpg" },
+      { id: "v2022b", kind: "video", name: "IMG_5877.MOV", meta: "Jun 18, 2022 · 2 min 30 sec", thumb: "/examples/moments/candles-2.jpg" },
+      { id: "v2025", kind: "video", name: "IMG_8102.MOV", meta: "Mar 9, 2025 · 41 sec", thumb: "/examples/moments/candles-4.jpg" },
+      { id: "v2026a", kind: "video", name: "IMG_0418.MOV", meta: "Feb 3, 2026 · 27 sec", thumb: "/examples/moments/candles-6.jpg" },
+      { id: "v2026b", kind: "video", name: "IMG_1377.MOV", meta: "Jun 13, 2026 · 1 min 5 sec", thumb: "/examples/moments/candles-5.jpg" },
+    ],
+    primary: {
+      q: "Every video of the kids blowing out their birthday candles",
+      a: [
+        "6 videos from 2019 to 2026, each cued to the moment the candles go out. None of them is in an album, captioned or named for a birthday, so a search in Photos won't find them.",
+      ],
+      cites: [
+        { file: "v2019", at: "0:12", label: "Nora turns 1" },
+        { file: "v2022a", at: "0:31", label: "Theo turns 6, lights off" },
+        { file: "v2022b", at: "1:04", label: "Nora turns 4, backyard" },
+        { file: "v2025", at: "0:22", label: "One cake for both" },
+        { file: "v2026a", at: "0:09", label: "Theo turns 10" },
+        { file: "v2026b", at: "0:47", label: "Nora turns 8, at the park" },
+      ],
+      moments: true,
+    },
+    followUps: [
+      {
+        q: "Just the ones with Grandma and Grandpa",
+        a: ["2 of the 6. They're at Nora's first birthday, off to the side, and clapping at the park this summer."],
+        cites: [
+          { file: "v2019", at: "0:05", label: "Nora turns 1" },
+          { file: "v2026b", at: "0:44", label: "Nora turns 8, at the park" },
+        ],
+        moments: true,
+      },
+      {
+        q: "Put them in one video, oldest first",
+        a: ["A 58-second video: each clip trimmed from the countdown to the cheer, oldest first. Save it to your library or share a link."],
+        cites: [
+          { file: "v2019", at: "0:08 to 0:17", label: "Nora turns 1" },
+          { file: "v2022a", at: "0:26 to 0:36", label: "Theo turns 6, lights off" },
+          { file: "v2022b", at: "0:58 to 1:08", label: "Nora turns 4, backyard" },
+          { file: "v2025", at: "0:17 to 0:27", label: "One cake for both" },
+          { file: "v2026a", at: "0:04 to 0:13", label: "Theo turns 10" },
+          { file: "v2026b", at: "0:41 to 0:52", label: "Nora turns 8, at the park" },
+        ],
+        moments: true,
+      },
+    ],
+  },
   {
     slug: "bakery-line",
     title: "Bakery Line",
@@ -515,11 +579,12 @@ export const examples: Example[] = [
 
 export const getExample = (slug: string) => examples.find((e) => e.slug === slug)
 
-/** Cover illustration for an example card (public/examples). Painted for the concept with Higgsfield (GPT Image 2.6). */
+/** Cover photo for an example card (public/examples). Made for the concept with Higgsfield (GPT Image 2.6); no real footage. */
 export const coverSrc = (slug: string) => `/examples/${slug}.jpg`
 
 export const kindLabel: Record<FileKind, string> = {
   video: "video",
+  photo: "photo",
   audio: "audio",
   pdf: "pdf",
   text: "text",

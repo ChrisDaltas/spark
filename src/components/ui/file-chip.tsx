@@ -1,10 +1,11 @@
 import * as React from "react"
 import { cn } from "cn"
 
-export type FileKind = "video" | "audio" | "pdf" | "text" | "data"
+export type FileKind = "video" | "photo" | "audio" | "pdf" | "text" | "data"
 
 const toneVar: Record<FileKind, string> = {
   video: "var(--tone-video)",
+  photo: "var(--tone-photo)",
   audio: "var(--tone-audio)",
   pdf: "var(--tone-pdf)",
   text: "var(--tone-text)",

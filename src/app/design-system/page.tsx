@@ -56,6 +56,7 @@ const core = [
 
 const tones = [
   { name: "Video", token: "--tone-video", hex: "#D98C78", cls: "bg-tone-video" },
+  { name: "Photo", token: "--tone-photo", hex: "#CFA0AC", cls: "bg-tone-photo" },
   { name: "Audio", token: "--tone-audio", hex: "#D4B160", cls: "bg-tone-audio" },
   { name: "PDF", token: "--tone-pdf", hex: "#9DB8C9", cls: "bg-tone-pdf" },
   { name: "Text", token: "--tone-text", hex: "#9FB096", cls: "bg-tone-text" },

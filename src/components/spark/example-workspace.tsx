@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { SparkMark } from "@/components/brand/spark-logo"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
 import { cn } from "cn"
@@ -48,6 +49,50 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
         </p>
       ))}
     </div>
+  )
+}
+
+/**
+ * A result shown as the moments themselves: a still per citation, cued to the time it was found
+ * at, with what happens there. Clicking one opens it in the sources pane at that moment.
+ */
+function Moments({ qa, files, onOpen }: { qa: QA; files: SourceFile[]; onOpen: (f: Focus) => void }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3" aria-label="Moments">
+      {qa.cites.map((c, n) => {
+        const f = files.find((x) => x.id === c.file)
+        if (!f) return null
+        const clip = f.kind === "video"
+        return (
+          <li key={n}>
+            <button type="button" onClick={() => onOpen(c)} className="group grid w-full cursor-pointer gap-2 text-left">
+              <span className="relative block aspect-video overflow-hidden rounded-md border border-edge bg-muted">
+                {f.thumb && (
+                  <Image src={f.thumb} alt="" fill sizes="(min-width: 640px) 220px, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                )}
+                <span className="absolute top-2 left-2 inline-flex size-[18px] items-center justify-center rounded-xs bg-background text-[length:var(--text-label)] leading-none">
+                  {n + 1}
+                </span>
+                {clip && (
+                  <>
+                    <span aria-hidden className="absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <Play className="size-4 translate-x-px fill-foreground" />
+                    </span>
+                    <span className="absolute bottom-2 left-2 bg-foreground px-1.5 py-0.5 text-[length:var(--text-label)] leading-none text-background tabular-nums">
+                      {c.at}
+                    </span>
+                  </>
+                )}
+              </span>
+              <span className="grid gap-0.5">
+                <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{c.label ?? f.name}</span>
+                <span className="type-label">{f.meta.split(" · ")[0]}</span>
+              </span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -100,6 +145,7 @@ function OutOfCredits() {
 
 const toneBg: Record<FileKind, string> = {
   video: "bg-tone-video",
+  photo: "bg-tone-photo",
   audio: "bg-tone-audio",
   pdf: "bg-tone-pdf",
   text: "bg-tone-text",
@@ -123,9 +169,23 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
   const tone = toneBg[file.kind]
   return (
     <figure className="overflow-hidden rounded-md border border-edge bg-background">
-      {file.kind === "video" || file.kind === "audio" ? (
+      {file.thumb ? (
+        <div className="relative flex aspect-video items-center justify-center bg-muted">
+          <Image src={file.thumb} alt="" fill sizes="480px" className="object-cover" />
+          {file.kind === "video" && (
+            <>
+              <span className="relative flex size-12 items-center justify-center rounded-full bg-background">
+                <Play className="size-5 translate-x-px fill-foreground" />
+              </span>
+              <span className="absolute bottom-3 left-3 bg-foreground px-2 py-1 text-[length:var(--text-label)] text-background tabular-nums">
+                {at}
+              </span>
+            </>
+          )}
+        </div>
+      ) : file.kind === "video" || file.kind === "audio" || file.kind === "photo" ? (
         <div className={cn("relative flex aspect-video items-center justify-center", tone)}>
-          {file.kind === "video" ? (
+          {file.kind !== "audio" ? (
             <Play className="size-10 fill-foreground" strokeWidth={1} />
           ) : (
             <AudioLines className="size-12" strokeWidth={1} />
@@ -188,10 +248,10 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
         <h2 className="type-heading-md">Sources</h2>
         <p className="type-label" aria-live="polite">
           {reading.length > 0
-            ? `Reading ${reading.length} of ${example.fileCount} files…`
+            ? `Reading ${reading.length} of ${fmt(example.fileCount)} files…`
             : cited.size > 0
-              ? `${example.fileCount} files · the last answer cites ${cited.size}`
-              : `${example.fileCount} files · ${example.size}`}
+              ? `${fmt(example.fileCount)} files · the last result cites ${cited.size}`
+              : `${fmt(example.fileCount)} files · ${example.size}`}
         </p>
       </div>
 
@@ -240,7 +300,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
         })}
       </ul>
       <div className="-mt-5 grid gap-4">
-        <p className="type-label">and {example.fileCount - example.files.length} more in this dataset</p>
+        <p className="type-label">and {fmt(example.fileCount - example.files.length)} more in this dataset</p>
         <div className="grid gap-2">
           <Button asChild variant="outline" size="sm" className="w-full">
             <Link href={member ? "/spark" : "/signup?plan=free"}>
@@ -325,7 +385,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
     if (!q) return
     setTurns((t) => [
       ...t,
-      { q, note: "This example answers its prepared questions in the concept. Pick one below; it won't cost you for this." },
+      { q, note: "In the concept, this example only runs its prepared prompts. Pick one below; it won't cost you for this." },
     ])
     setDraft("")
     scrollDown()
@@ -370,10 +430,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           <ol className="grid gap-10">
             {turns.map((t, i) => (
               <li key={i} className="grid gap-4">
-                <div>
-                  <p className="type-key">Your question</p>
-                  <p className="mt-1.5 type-heading-md">{"qa" in t ? t.qa.q : t.q}</p>
-                </div>
+                <p className="type-heading-md">{"qa" in t ? t.qa.q : t.q}</p>
                 {"qa" in t && t.pending ? (
                   <div className="grid gap-2 border-l-2 border-border pl-5" aria-live="polite">
                     <p className="flex items-center gap-2 type-body-sm">
@@ -390,8 +447,11 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                     </ul>
                   </div>
                 ) : "qa" in t ? (
-                  <div className="grid gap-4 border-l-2 border-edge pl-5">
+                  <div className={cn("grid gap-4", !t.qa.moments && "border-l-2 border-edge pl-5")}>
                     <AnswerText qa={t.qa} onCite={showSource} />
+                    {t.qa.moments ? (
+                      <Moments qa={t.qa} files={example.files} onOpen={showSource} />
+                    ) : (
                     <ul className="flex flex-wrap gap-1.5" aria-label="Sources for this answer">
                       {t.qa.cites.map((c, n) => {
                         const f = fileById(c.file)
@@ -411,17 +471,20 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                         )
                       })}
                     </ul>
+                    )}
                     <p className="flex flex-wrap items-center gap-x-2 type-label">
                       {/* As in Claude: the mark rests under the latest answer. */}
                       {t === latest && <SparkMark className="size-4 text-foreground" />}
                       <span>
                       {t.cost === "saved"
-                        ? "Saved answer · free"
+                        ? "Saved result · free"
                         : visitor
-                          ? "1 free question"
+                          ? "1 free try"
                           : "1 credit"}{" "}
-                      · {t.qa.cites.length} sources across{" "}
-                      {[...new Set(t.qa.cites.map((c) => fileById(c.file)?.kind).filter(Boolean))].join(", ")}
+                      ·{" "}
+                      {t.qa.moments
+                        ? `${t.qa.cites.length} moments in ${new Set(t.qa.cites.map((c) => c.file)).size} of ${fmt(example.fileCount)} files`
+                        : `${t.qa.cites.length} sources across ${[...new Set(t.qa.cites.map((c) => fileById(c.file)?.kind).filter(Boolean))].join(", ")}`}
                       </span>
                     </p>
                   </div>
@@ -437,7 +500,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               <OutOfCredits />
             ) : suggestions.length > 0 ? (
               <>
-                <p className="type-key">Follow up</p>
+                <p className="type-key">Keep going</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map((s) => (
                     <Button key={s.q} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => askSuggested(s)}>
@@ -448,7 +511,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               </>
             ) : (
               <p className="type-label">
-                That&apos;s every prepared question for this example.{" "}
+                That&apos;s every prepared prompt for this example.{" "}
                 <Link href="/spark" className="underline underline-offset-[3px] hover:text-foreground">
                   Try another
                 </Link>

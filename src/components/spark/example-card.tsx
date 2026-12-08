@@ -5,9 +5,10 @@ import { FileChip, type FileKind } from "@/components/ui/file-chip"
 import Image from "next/image"
 import { coverSrc, type Example } from "@/lib/spark-examples"
 
-const kinds: FileKind[] = ["video", "audio", "pdf", "text", "data"]
+const kinds: FileKind[] = ["video", "photo", "audio", "pdf", "text", "data"]
 const toneVar: Record<FileKind, string> = {
   video: "var(--tone-video)",
+  photo: "var(--tone-photo)",
   audio: "var(--tone-audio)",
   pdf: "var(--tone-pdf)",
   text: "var(--tone-text)",
@@ -56,7 +57,7 @@ export function ExampleCard({ example, compact = false, className }: { example: 
       <div className="flex flex-1 flex-col px-5 pt-4 pb-4">
         <p className="flex items-baseline justify-between gap-3">
           <span className="shrink-0 type-key">{example.category}</span>
-          <span className="min-w-0 truncate type-label">{example.fileCount} files</span>
+          <span className="min-w-0 truncate type-label">{example.fileCount.toLocaleString("en-US")} files</span>
         </p>
         <h3 className="mt-2 type-heading-md">{example.title}</h3>
         <p className="mt-1.5 type-body-sm text-muted-foreground">“{example.primary.q}”</p>

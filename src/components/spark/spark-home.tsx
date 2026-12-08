@@ -171,7 +171,7 @@ function Matches({ query, onClear }: { query: string; onClear: () => void }) {
       ) : (
         !source && (
           <p className="type-body-sm text-muted-foreground">
-            Try a word from a field you work in: bread, margins, turbines, onboarding.
+            Try a word like birthdays, bread, margins or turbines.
           </p>
         )
       )}

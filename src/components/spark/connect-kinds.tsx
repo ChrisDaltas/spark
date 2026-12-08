@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Clapperboard, FileText, Images, Library, Sheet, Upload } from "lucide-react"
+import { Activity, Clapperboard, FileText, Images, Library, Sheet, Upload } from "lucide-react"
 import { useDemo } from "@/components/spark/demo-provider"
 import { Button } from "@/components/ui/button"
 import {
@@ -18,6 +18,7 @@ import { connectKinds, type ConnectKind } from "@/lib/workspace"
 const icons: Record<ConnectKind["id"], React.ComponentType<{ className?: string }>> = {
   photos: Images,
   videos: Clapperboard,
+  health: Activity,
   sheets: Sheet,
   docs: FileText,
   assets: Library,
@@ -25,7 +26,7 @@ const icons: Record<ConnectKind["id"], React.ComponentType<{ className?: string 
 
 /**
  * A row of buttons over the home's prompt box, one per kind of data: photo library, video library,
- * spreadsheets, documents, asset library. Each opens where that kind usually lives, plus Upload.
+ * health and fitness (watch, workout and golf-shot exports), spreadsheets, documents, asset library. Each opens where that kind usually lives, plus Upload.
  * A member goes on to Connections; a visitor to sign-up, since connecting needs an account.
  */
 export function ConnectKinds() {

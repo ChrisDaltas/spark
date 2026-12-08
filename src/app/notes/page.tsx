@@ -54,6 +54,10 @@ const pricingChanges = [
 // The Spark home, the example chat and the credit bar: what each choice is for.
 const sparkDecisions = [
   {
+    change: "Spark is the consumer product: connect your photo library, your videos or your watch, then describe what you're looking for. Results inside photos and video come back as the moments themselves, cued to the second. The first sample is a family camera roll: \"Every video of the kids blowing out their birthday candles\" returns 6 clips from 8,412 files.",
+    why: "That search is impossible in the Photos app: none of those videos is named, captioned or in an album. It's the clearest way to show what Graphon's indexing does for a person, not a developer. Today's Spark opens on a developer checklist (install the plugin, sign in your coding agent, add data); here, the first screen is the search box and your data is one click away.",
+  },
+  {
     change: "Sign-up is the first screen of the product, Perplexity-style: account, a welcome that shows what Spark does, three quick questions (your work, what you want it to do, where your files live), then a plan.",
     why: "Every answer is used right away: your field puts its sample data and starter questions first, \"share with my team\" or \"build on it\" suggests Team or Personal with a one-line reason, and your file sources go first on Connections. A plan picked on /pricing arrives preselected.",
   },
@@ -650,6 +654,8 @@ const questions = [
   "The MCP server: the pricing page lists it from Personal, the docs offer it to any workspace with an API key. Which is right? The API page here says Personal and up.",
   "Sign-up: which sign-in providers (Google, Microsoft, email link, password)? Does app.graphon.ai already have accounts this would reuse, and can a visitor's free questions carry into the new account?",
   "Onboarding answers (field, uses, file sources) are kept in the browser here. Should they live on the account, and can they feed the sample data, the plan suggestion and later emails?",
+  "Moments: can Graphon find an event inside a video (candles blown out) and return the second it happens, and read a phone's photo library (iCloud Photos, Google Photos) without the person exporting it first?",
+  "Health and fitness: Apple Health has no web API (an app on the phone, or the export.zip), Garmin's Health API needs a partner agreement, Strava's API is open. Golf shot trackers mostly export CSV. Which would launch first, and does CSV upload cover the rest?",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -689,6 +695,7 @@ const buildLog = [
   { date: "Dec 8", what: "A real prompt box, shared by the home and the examples (Composer): a raised, rounded box with an add-files button, the cost and a round send button that wakes up when you type, like ChatGPT's, Claude's and Perplexity's. On the home it sits right under the greeting. Removed the \"Try one\" starter questions and the \"A question about bread, margins…\" placeholder; the home now says what Spark does (remembers your files and how they connect) rather than \"ask a question, get answers\"." },
   { date: "Dec 8", what: "Swapped the prompt box's generic + for a row of connect buttons over it, one per kind of data: photo library, video library, spreadsheets, documents, asset library. Each opens where that kind lives (YouTube, Frame.io, Google Sheets, Bynder…) plus Upload; connectors beyond upload are a concept." },
   { date: "Dec 8", what: "Spark speaks for itself in the product: the visitor home asks \"What are you working on?\" (was \"What do you want Graphon to remember?\"), with no pitch line under it: Spark isn't about remembering things, and it isn't question-and-answer, and Data sources, Connections and the link notice say Spark, not Graphon. Graphon stays where it's the company: its docs, its plugin, its curated datasets." },
+  { date: "Dec 8", what: "Spark as the consumer product. New first sample, Family Library (a fictional camera roll of 8,412 photos and videos), whose search returns the moments themselves: six stills cued to when the candles go out, each opening the clip at that second. Added a Health and fitness connect button (Apple Health, Garmin Connect, Strava, golf-shot CSV exports), a photo file type with its own tone, and photographic covers for every sample in place of the paintings (all made with Higgsfield). Results drop the question-and-answer labels: no \"Your question\", \"Saved result\", \"Keep going\"." },
 ]
 
 export default function NotesPage() {
