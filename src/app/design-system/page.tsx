@@ -63,11 +63,8 @@ const tones = [
 
 const status = [
   { name: "Go · green", token: "--success", hex: "#16A34A", cls: "bg-success", use: "Plenty left, paid, connected: bars, icons" },
-  { name: "Go · strong", token: "--success-strong", hex: "#166534", cls: "bg-success-strong", use: "Small icons that need contrast. Never text" },
   { name: "Slow down · yellow", token: "--warning", hex: "#EAB308", cls: "bg-warning", use: "80% used, getting close: bars, icons" },
-  { name: "Slow down · strong", token: "--warning-strong", hex: "#854D0E", cls: "bg-warning-strong", use: "Small icons that need contrast. Never text" },
   { name: "Stop · red", token: "--destructive", hex: "#DC2626", cls: "bg-destructive", use: "Out of credits, errors: bars, icons" },
-  { name: "Stop · strong", token: "--destructive-strong", hex: "#B91C1C", cls: "bg-destructive-strong", use: "Small icons that need contrast. Never text" },
   { name: "Info · pen blue", token: "--info = --pen", hex: "#2A3FB8", cls: "bg-info", use: "Neutral notes, tips. The only blue in the system" },
 ]
 
@@ -415,7 +412,7 @@ export default function DesignSystemPage() {
           <div className="grid gap-1.5">
             <Label htmlFor="ds-cap">Monthly top-up cap</Label>
             <Input id="ds-cap" aria-invalid defaultValue="-50" />
-            <p className="flex items-center gap-1.5 type-caption text-foreground"><CircleAlert aria-hidden className="size-3.5 shrink-0 text-destructive-strong" strokeWidth={2} />Enter an amount of $10 or more.</p>
+            <p className="flex items-center gap-1.5 type-caption text-foreground"><CircleAlert aria-hidden className="size-3.5 shrink-0 text-destructive" strokeWidth={2} />Enter an amount of $10 or more.</p>
           </div>
           <div className="grid gap-1.5">
             <Label>Credit pack</Label>

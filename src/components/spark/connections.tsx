@@ -37,7 +37,7 @@ function ConnectionCard({ c, visitor, onConnect }: { c: Connection; visitor: boo
       <div className="mt-auto flex items-center justify-between gap-3 border-t pt-3">
         {connected ? (
           <span className="inline-flex items-center gap-1.5 type-label">
-            <Check className="size-3.5 text-success-strong" strokeWidth={2} />
+            <Check className="size-3.5 text-success" strokeWidth={2} />
             <span className="text-foreground">Connected</span> · feeds {c.connected}
           </span>
         ) : (

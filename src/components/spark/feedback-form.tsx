@@ -17,7 +17,7 @@ export function FeedbackForm() {
     return (
       <div className="grid justify-items-start gap-3">
         <p className="flex items-center gap-2 type-label text-foreground">
-          <Check className="size-3.5 text-success-strong" strokeWidth={2} /> Sent
+          <Check className="size-3.5 text-success" strokeWidth={2} /> Sent
         </p>
         <h1 className="type-heading-lg">Thank you. We read every one.</h1>
         <p className="type-body text-muted-foreground">

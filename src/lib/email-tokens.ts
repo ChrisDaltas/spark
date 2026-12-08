@@ -13,15 +13,11 @@ export const et = {
   brand: "#08C6CA", // --brand (flat fallback for the paint)
   brandStrong: "#0E9AA0", // --brand-strong
   pen: "#2A3FB8", // --pen
-  // Functional status: green go, yellow slow down, red stop, blue info. Fill + strong (text).
+  // Functional status: green go, yellow slow down, red stop, blue info. One color each, never text.
   success: "#16A34A", // --success
-  successStrong: "#166534", // --success-strong
   warning: "#EAB308", // --warning
-  warningStrong: "#854D0E", // --warning-strong
   destructive: "#DC2626", // --destructive
-  destructiveStrong: "#B91C1C", // --destructive-strong
   info: "#2A3FB8", // --info (= --pen: one blue)
-  infoStrong: "#2A3FB8", // --info-strong (= --pen)
   tone: {
     video: "#D98C78",
     audio: "#D4B160",

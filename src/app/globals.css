@@ -54,12 +54,8 @@
   /* Functional status: green go, yellow slow down, red stop, blue for information. Each has a
      fill (bars, dots, edges, icons) and a -strong shade for text that reads on the ground. */
   --color-success: var(--success);
-  --color-success-strong: var(--success-strong);
   --color-warning: var(--warning);
-  --color-warning-strong: var(--warning-strong);
-  --color-destructive-strong: var(--destructive-strong);
   --color-info: var(--info);
-  --color-info-strong: var(--info-strong);
   --color-dark: var(--dark);
   --color-tone-video: var(--tone-video);
   --color-tone-audio: var(--tone-audio);
@@ -184,16 +180,12 @@
   --pen: #2a3fb8;
 
   /* Functional status. Plain traffic-light meanings, not the site's chalky tones.
-     Fill = bars, dots, edges, icons. Strong = text (all 4.5:1 or better on paper). */
+     One color each, for bars, dots, edges and icons. Never text: text stays ink or gray. */
   --success: #16a34a; /* green: good to go */
-  --success-strong: #166534;
   --warning: #eab308; /* yellow: slow down, getting close */
-  --warning-strong: #854d0e;
   --destructive: #dc2626; /* red: stop, out, can't */
-  --destructive-strong: #b91c1c;
-  /* Info is the one blue in the system: pen. No second, almost-the-same blue for alerts. */
+  /* Info is the one blue in the system: pen. */
   --info: var(--pen); /* blue: for your information */
-  --info-strong: var(--pen);
 
   /* file-type tones */
   --tone-video: #d98c78;
@@ -269,13 +261,9 @@
   --pen: #9aaeff;
 
   --success: #22c55e;
-  --success-strong: #4ade80;
   --warning: #eab308;
-  --warning-strong: #facc15;
   --destructive: #ef4444;
-  --destructive-strong: #f87171;
   --info: var(--pen);
-  --info-strong: var(--pen);
 
   --tone-video: #c27a67;
   --tone-audio: #be9e52;

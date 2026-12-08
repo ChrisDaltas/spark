@@ -156,8 +156,6 @@ export function Headline({ children, kicker }: Children & { kicker?: string }) {
 
 const statusColor = (used: number, total: number) =>
   total > 0 && used >= total ? et.destructive : total > 0 && used / total >= 0.8 ? et.warning : et.success
-const statusText = (used: number, total: number) =>
-  total > 0 && used >= total ? et.destructiveStrong : total > 0 && used / total >= 0.8 ? et.warningStrong : et.ink
 
 /** The bar: ink until 80%, mustard from 80%, red at the limit; unused top-up credits in cyan on the right. */
 export function Bar({ used, total, added = 0 }: { used: number; total: number; added?: number }) {
@@ -220,11 +218,11 @@ export function Usage({
               <tr>
                 <td width="50%" style={{ verticalAlign: "top" }}>
                   <Small>Used</Small>
-                  {stat(fmt(used), statusText(used, total))}
+                  {stat(fmt(used), et.ink) /* ink at every level: status shows in the bar */}
                 </td>
                 <td width="50%" style={{ verticalAlign: "top" }}>
                   <Small>Left</Small>
-                  {stat(fmt(left), left === 0 ? et.destructiveStrong : et.ink)}
+                  {stat(fmt(left), et.ink)}
                 </td>
               </tr>
             </T>
@@ -344,10 +342,10 @@ export function TwoLists({ left, right }: { left: { title: string; items: string
     <T style={{ marginTop: 20, borderTop: `1px solid ${et.ink}` }}>
       <tr>
         <td className="col" width="50%" style={{ padding: "14px 16px 0 0", verticalAlign: "top" }}>
-          {list(left, "✓", et.successStrong)}
+          {list(left, "✓", et.success)}
         </td>
         <td className="col" width="50%" style={{ padding: "14px 0 0", verticalAlign: "top" }}>
-          {list(right, "‖", et.destructiveStrong)}
+          {list(right, "‖", et.destructive)}
         </td>
       </tr>
     </T>
