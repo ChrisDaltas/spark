@@ -180,7 +180,9 @@ function ScaleTable({
       </div>
       {rows.map((t) => (
         <div key={t.name} className="grid items-baseline gap-x-8 gap-y-2 border-b py-5 md:grid-cols-[1fr_260px]">
-          <p className={`${t.cls} min-w-0 truncate`}>{t.text}</p>
+          {/* truncate hides overflow; display lines are shorter than the glyphs, so pad the clip box
+              (and pull it back with a negative margin) to keep descenders and accents whole. */}
+          <p className={`${t.cls} -my-[0.2em] min-w-0 truncate py-[0.2em]`}>{t.text}</p>
           <div>
             <p className="type-ui leading-normal">
               <span className="text-[13px] font-normal">.{t.name.startsWith("type-") ? t.name : `type-${t.name}`}</span>
