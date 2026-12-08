@@ -11,7 +11,7 @@ import { ExampleCard } from "@/components/spark/example-card"
 import { FileChip, type FileKind } from "@/components/ui/file-chip"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { creditAdvice, RESET_LABEL } from "@/lib/demo"
-import { usd } from "@/lib/plans"
+import { getPlan, usd } from "@/lib/plans"
 import { examples, type Example, type QA, type SourceFile } from "@/lib/spark-examples"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -172,6 +172,12 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
 }) {
   const focused = focus ? example.files.find((f) => f.id === focus.file) : undefined
   const related = examples.filter((e) => e.slug !== example.slug && e.category === example.category).concat(examples.filter((e) => e.slug !== example.slug && e.category !== example.category)).slice(0, 2)
+  const { preset, planId } = useDemo()
+  const member = preset.mode !== "anonymous"
+  const plan = getPlan(planId)
+  // Cited files first, in citation order; the rest keep the dataset's order.
+  const first = (id: string) => cited.get(id)?.[0]?.n ?? Infinity
+  const ordered = [...example.files].sort((a, b) => first(a.id) - first(b.id))
   return (
     <div className="grid gap-8 px-5 pt-6 pb-16 sm:px-8 lg:px-6">
       <div className="grid gap-1">
@@ -188,8 +194,9 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
       {focused && focus && reading.length === 0 && <SourcePreview file={focused} at={focus.at} />}
 
       <ul className="border-t border-foreground">
-        {example.files.map((f) => {
-          const marks = cited.get(f.id) ?? []
+        {ordered.map((f) => {
+          // While a new answer is being worked out, the last answer's numbers no longer apply.
+          const marks = reading.length > 0 ? [] : (cited.get(f.id) ?? [])
           const isReading = reading.includes(f.id)
           const active = focus?.file === f.id && reading.length === 0
           return (
@@ -232,11 +239,15 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
         <p className="label-mono">and {example.fileCount - example.files.length} more in this dataset</p>
         <div className="grid gap-2">
           <Button asChild variant="outline" size="sm" className="w-full">
-            <Link href="/signup?plan=free">
+            <Link href={member ? "/spark" : "/signup?plan=free"}>
               <Plus strokeWidth={1.5} /> Use your own files
             </Link>
           </Button>
-          <p className="label-mono">Needs a free account, so your files are saved.</p>
+          <p className="label-mono">
+            {member
+              ? `Ask the same of your files · ${plan.storage} on ${plan.name}`
+              : "Needs a free account, so your files are saved."}
+          </p>
         </div>
       </div>
 
@@ -317,8 +328,8 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col lg:flex-row">
-      <div className={cn("flex min-w-0 flex-1 flex-col", view === "sources" && "hidden lg:flex")}>
+    <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+      <div className={cn("flex min-w-0 flex-1 flex-col lg:overflow-y-auto", view === "sources" && "hidden lg:flex")}>
         <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-background px-5 py-2 sm:px-6 lg:top-0">
           <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
             <ArrowLeft className="size-4" strokeWidth={1.5} />
@@ -329,7 +340,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               {example.category} · shared by {example.by}
             </p>
           </div>
-          <span className="hidden shrink-0 items-center gap-1.5 xl:flex">
+          <span className="hidden shrink-0 items-center gap-1.5 2xl:flex">
             {(Object.keys(example.mix) as FileKind[]).map((k) => (
               <FileChip key={k} kind={k}>
                 {example.mix[k]} {k}
@@ -462,7 +473,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
         <aside
           aria-label="Sources"
           className={cn(
-            "bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-[42%] lg:max-w-[600px] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-foreground",
+            "bg-card lg:w-[42%] lg:max-w-[600px] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-foreground",
             view === "chat" && "hidden lg:block",
             !paneOpen && "lg:hidden"
           )}

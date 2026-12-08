@@ -44,8 +44,8 @@ export function ExampleCard({ example, compact = false, className }: { example: 
       <FileMosaic mix={example.mix} seed={example.slug} className="border-b" />
       <div className="flex flex-1 flex-col px-5 pt-4 pb-4">
         <p className="flex items-baseline justify-between gap-3">
-          <span className="key-mono">{example.category}</span>
-          <span className="label-mono">{example.by}</span>
+          <span className="shrink-0 key-mono">{example.category}</span>
+          <span className="min-w-0 truncate label-mono">{example.by}</span>
         </p>
         <h3 className="mt-2 type-heading-md">{example.title}</h3>
         <p className="mt-1.5 type-body-sm text-muted-foreground">“{example.primary.q}”</p>

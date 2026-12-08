@@ -186,9 +186,9 @@ export function SparkHome() {
   }
 
   return (
-    <div className="flex flex-1 flex-col lg:flex-row">
+    <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
       {/* Middle: the question */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
         <div className="hidden h-14 shrink-0 items-center justify-between border-b px-6 lg:flex">
           <span className="type-ui">New question</span>
           <button
@@ -295,7 +295,7 @@ export function SparkHome() {
       {paneOpen && (
         <aside
           aria-label={typing ? "Matching examples" : "Community"}
-          className="border-t border-foreground bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-[46%] lg:max-w-[720px] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
+          className="border-t border-foreground bg-card lg:w-[46%] lg:max-w-[720px] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
           <div className="grid gap-10 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
             {typing ? (
