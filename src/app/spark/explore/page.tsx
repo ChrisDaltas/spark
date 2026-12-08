@@ -1,23 +1,6 @@
-import type { Metadata } from "next"
-import { CommunityGallery } from "@/components/spark/spark-home"
+import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Explore" }
-
+// Explore was folded into Home: the sample data lives on /spark. Kept so old links still land.
 export default function ExplorePage() {
-  return (
-    <main className="flex-1 px-5 pt-10 pb-20 sm:px-8">
-      <div className="mx-auto grid w-full max-w-[1400px] gap-8">
-        <header className="grid gap-2">
-          <p className="type-label">Community · no account needed</p>
-          <h1 className="type-heading-xl">Explore</h1>
-          <p className="max-w-[560px] type-body text-muted-foreground">
-            Datasets people have shared, each with a first answer you can open for free. The credit count is what the author
-            spent making it.
-          </p>
-        </header>
-        <CommunityGallery wide />
-        <p className="type-label">Concept. Examples, community names and answers are scripted.</p>
-      </div>
-    </main>
-  )
+  redirect("/spark")
 }

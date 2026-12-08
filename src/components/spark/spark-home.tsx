@@ -15,7 +15,7 @@ import { Chip, ChipGroup } from "@/components/ui/chip"
 import { exampleCategories, examples, type Example } from "@/lib/spark-examples"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
-// What the right pane does with what you type: score each community example on its title,
+// What the right pane does with what you type: score each sample dataset on its title,
 // field, questions and file names, so "bread" brings up Bakery Line before you press Enter.
 
 const STOP = new Set(["the", "a", "an", "and", "or", "of", "to", "in", "on", "is", "are", "what", "why", "how", "when", "does", "do", "our", "my", "with", "for", "this", "that", "it"])
@@ -49,14 +49,14 @@ function GetStarted({ onLink }: { onLink: () => void }) {
     <section aria-labelledby="start-title" className="grid gap-3">
       <h2 id="start-title" className="type-heading-md">Get started</h2>
       <div className="grid gap-2">
-        <Link href="/spark/explore" className={row}>
+        <a href="#samples-title" className={row}>
           <LayoutGrid className={icon} strokeWidth={1.5} />
           <span className="grid flex-1">
-            <span className="type-heading-sm">Open a community example</span>
-            <span className="type-label">Nine datasets · no account · first answer free</span>
+            <span className="type-heading-sm">Try a sample dataset</span>
+            <span className="type-label">Nine sandboxes of real files · no account · first answer free</span>
           </span>
           <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
-        </Link>
+        </a>
         <button type="button" onClick={onLink} className={row}>
           <Link2 className={icon} strokeWidth={1.5} />
           <span className="grid flex-1">
@@ -78,22 +78,25 @@ function GetStarted({ onLink }: { onLink: () => void }) {
   )
 }
 
-/** The community gallery with its tag chips. `wide` is the Explore page; otherwise it sits in the right pane. */
-export function CommunityGallery({ query = "", wide = false, title = "From the community" }: { query?: string; wide?: boolean; title?: string }) {
+/**
+ * The sample data: sandboxes of real files to try Spark on, and ideas for what to do with your own.
+ * Lives on Home (the right pane on wide screens, under the composer on phones), filtered by field.
+ */
+export function SampleGallery({ query = "", wide = false, title = "Try it on sample data" }: { query?: string; wide?: boolean; title?: string }) {
   const [tag, setTag] = React.useState("All")
   const pool = query.trim() ? matchExamples(query) : examples
   const shown = tag === "All" ? pool : pool.filter((e) => e.category === tag)
   const count = (c: string) => pool.filter((e) => e.category === c).length
   return (
-    <section aria-labelledby="community-title" className="grid grid-cols-1 gap-4">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 id="community-title" className={wide ? "sr-only" : "type-heading-md"}>
+    <section aria-labelledby="samples-title" className="grid grid-cols-1 gap-4">
+      <div className="grid gap-1">
+        <h2 id="samples-title" className={wide ? "sr-only" : "type-heading-md"}>
           {title}
         </h2>
         {!wide && (
-          <Link href="/spark/explore" className="type-label underline underline-offset-[3px] hover:text-foreground">
-            See all
-          </Link>
+          <p className="type-body-sm text-muted-foreground">
+            Real files to play with, and ideas for your own. Free, no account.
+          </p>
         )}
       </div>
       <ChipGroup value={tag} onValueChange={setTag} aria-label="Filter by field">
@@ -164,7 +167,7 @@ const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
 
 /**
  * The Spark home, Mindtrip-style: the question and the composer in the middle, and a right pane
- * that starts as the community gallery and turns into matches as you type. Enter opens the
+ * that starts as the sample data and turns into matches as you type. Enter opens the
  * closest example. On phones the pane's content follows the composer.
  */
 export function SparkHome() {
@@ -196,7 +199,7 @@ export function SparkHome() {
         {!paneOpen && (
           <div className="hidden justify-end px-6 pt-4 lg:flex">
             <Button type="button" variant="outline" size="sm" onClick={() => setPaneOpen(true)}>
-              <PanelRightOpen strokeWidth={1.5} /> Show community
+              <PanelRightOpen strokeWidth={1.5} /> Show sample data
             </Button>
           </div>
         )}
@@ -287,7 +290,7 @@ export function SparkHome() {
                 <p>
                   {looksLikeSource(draft)
                     ? "It isn't wired up in this demo. Open an example to see a real answer, with its sources."
-                    : "Spark answers from a dataset. Open a community example, or sign up free to bring your own files."}
+                    : "Spark answers from a dataset. Try a sample dataset, or sign up free to bring your own files."}
                 </p>
               </AlertDescription>
             </Alert>
@@ -295,15 +298,15 @@ export function SparkHome() {
         </div>
       </div>
 
-      {/* Right: the community, or what matches what you're typing */}
+      {/* Right: the sample data, or what matches what you're typing */}
       {paneOpen && (
         <div className="relative hidden w-0 shrink-0 lg:block">
-          <ResizeHandle edge="left" value={paneWidth} min={PANE_MIN} max={paneMax} label="Resize community pane" onResize={resizePane} onReset={resetPane} />
+          <ResizeHandle edge="left" value={paneWidth} min={PANE_MIN} max={paneMax} label="Resize sample data pane" onResize={resizePane} onReset={resetPane} />
         </div>
       )}
       {paneOpen && (
         <aside
-          aria-label={typing ? "Matching examples" : "Community"}
+          aria-label={typing ? "Matching sample data" : "Sample data"}
           style={{ "--pane-w": `${paneWidth}px` } as React.CSSProperties}
           className="border-t bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
         >
@@ -320,7 +323,7 @@ export function SparkHome() {
               <Matches query={draft} onClear={() => setDraft("")} />
             ) : (
               <>
-                <CommunityGallery />
+                <SampleGallery />
                 <GetStarted onLink={focusForLink} />
               </>
             )}

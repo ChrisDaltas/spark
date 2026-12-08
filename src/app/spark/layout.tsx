@@ -9,7 +9,7 @@ import { UsageBanner } from "@/components/spark/usage-banner";
 export const metadata: Metadata = {
   title: { default: "Spark", template: "%s · Spark concept" },
   description:
-    "Try Graphon without signing up: open a community example and ask it something.",
+    "Try Spark without signing up: pick a sample dataset and see what it can do.",
 };
 
 // The app shell: the side nav on the left (a new Spark, kinds of question, workspace, projects,

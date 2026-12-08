@@ -174,6 +174,10 @@ const sparkDecisions = [
     why: "No card fields in a concept. The receipt says what changed, and the credit bar updates straight away, top-up credits in cyan.",
   },
   {
+    change: "There is no Explore page: Home is where the sample data lives. The gallery is \"Try it on sample data\": real files to play with and ideas for your own, not a community feed. Cards drop the author, open counts and credits spent, and always show \"Try it →\".",
+    why: "The datasets are a sandbox and a source of ideas, not other people's work to browse. One place to start (Home) beats two, and a visible \"Try it\" says what the card does.",
+  },
+  {
     change: "Text is never colored. Status lives in fills: the bar, a tag's border, a banner's edge, a small icon.",
     why: "Colored text is harder to read (yellow-brown on paper especially) and competes with the one thing the color is for: the bar that says where you stand.",
   },
@@ -622,6 +626,7 @@ const buildLog = [
   { date: "Dec 8", what: "Credits show in one place: the credit bar in the top bar now shows the percentage used (\"50%\"), and the exact count lives in the panel it opens. Dropped the 50% banner, which only repeated the bar; the 80% and 100% banners now lead with what happens next (\"Running low on credits.\") instead of the number." },
   { date: "Dec 8", what: "Stopped coloring text: counts, percentages, tags and the credit panel are ink or gray, and status shows in the bar, the tag border or a small icon (the panel's yellow-brown count is gone). Gave Spark's buttons depth so they're easy to find: a raised near-white fill with a soft shadow, a sheen on the ink button, a 1px press; Pricing, Sign in and other real actions moved from ghost to outline. graphon.ai's square, flat buttons are unchanged." },
   { date: "Dec 8", what: "Swapped in the updated Spark mark. The top-left corner now shows the wordmark alone, centered on its capitals; the mark moved to where Claude puts its own: beside the home heading, under the latest answer, turning while Spark reads, at the top of the collapsed rail, and as the tab icon. Fixed the \"2 months free\" note, which had gone dark-on-dark on the selected Yearly segment." },
+  { date: "Dec 8", what: "Folded Explore into Home (the nav item is now Home; /spark/explore redirects) and reframed the gallery as sample data to try: \"Try it on sample data\", cards with file count, \"Free to try · no account\" and an always-visible \"Try it →\" instead of author handles, open counts and credits spent." },
 ]
 
 export default function NotesPage() {

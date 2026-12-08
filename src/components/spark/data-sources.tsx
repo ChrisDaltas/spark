@@ -65,8 +65,8 @@ export function DataSources() {
 
       {visitor ? (
         <NeedsAccount title="Bring your own files">
-          Sign up free to keep 100 GB of your own video, audio, PDFs and spreadsheets, and get answers across them the way the community
-          examples do. No card needed.
+          Sign up free to keep 100 GB of your own video, audio, PDFs and spreadsheets, and get answers across them the way the sample
+          datasets do. No card needed.
         </NeedsAccount>
       ) : (
         <>

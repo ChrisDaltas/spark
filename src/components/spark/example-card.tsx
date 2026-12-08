@@ -32,9 +32,9 @@ export function FileMixBar({ mix, className }: { mix: Example["mix"]; className?
 }
 
 /**
- * A community example: the dataset, its first question, and who shared it.
- * `compact` (in the right pane) drops the file-type chips (the file-mix bar already shows the mix) and
- * shortens the footer so it stays on one line in the narrow pane.
+ * A sample dataset: a sandbox of real files to try Spark on, and an idea of what to do with your own.
+ * Cover, file mix, field, title and a first question to try. `compact` (in the right pane) drops the
+ * file-type chips (the file-mix bar already shows the mix).
  */
 export function ExampleCard({ example, compact = false, className }: { example: Example; compact?: boolean; className?: string }) {
   return (
@@ -56,7 +56,7 @@ export function ExampleCard({ example, compact = false, className }: { example: 
       <div className="flex flex-1 flex-col px-5 pt-4 pb-4">
         <p className="flex items-baseline justify-between gap-3">
           <span className="shrink-0 type-key">{example.category}</span>
-          <span className="min-w-0 truncate type-label">{example.by}</span>
+          <span className="min-w-0 truncate type-label">{example.fileCount} files</span>
         </p>
         <h3 className="mt-2 type-heading-md">{example.title}</h3>
         <p className="mt-1.5 type-body-sm text-muted-foreground">“{example.primary.q}”</p>
@@ -71,17 +71,9 @@ export function ExampleCard({ example, compact = false, className }: { example: 
         </div>
         <div className="mt-auto pt-4">
         <p className="flex items-center justify-between gap-3 border-t pt-3">
-          <span className="type-label">
-            <span className="text-foreground">{compact ? `${example.credits} credits` : `Made with ${example.credits} credits`}</span>
-            {!compact && ` · ${example.fileCount} files`}
-          </span>
-          <span className="grid justify-items-end">
-            <span className="type-label whitespace-nowrap [grid-area:1/1] group-hover:opacity-0 group-focus-visible:opacity-0">
-              {example.opens.toLocaleString("en-US")} opens
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-sm font-medium opacity-0 [grid-area:1/1] group-hover:opacity-100 group-focus-visible:opacity-100">
-              Open <ArrowRight className="size-3.5" strokeWidth={1.5} />
-            </span>
+          <span className="type-label">Free to try · no account</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium">
+            Try it <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} />
           </span>
         </p>
         </div>

@@ -256,8 +256,8 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
 
       <section aria-labelledby="related-title" className="grid gap-3">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 id="related-title" className="type-heading-md">More from the community</h2>
-          <Link href="/spark/explore" className="type-label underline underline-offset-[3px] hover:text-foreground">
+          <h2 id="related-title" className="type-heading-md">More sample data to try</h2>
+          <Link href="/spark" className="type-label underline underline-offset-[3px] hover:text-foreground">
             See all
           </Link>
         </div>
@@ -341,7 +341,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           <div className="grid min-w-0 flex-1">
             <h1 className="truncate type-heading-sm">{example.title}</h1>
             <p className="truncate type-label">
-              {example.category} · shared by {example.by}
+              {example.category} · sample data, free to try
             </p>
           </div>
           <span className="hidden shrink-0 items-center gap-1.5 2xl:flex">
@@ -449,8 +449,8 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             ) : (
               <p className="type-label">
                 That&apos;s every prepared question for this example.{" "}
-                <Link href="/spark/explore" className="underline underline-offset-[3px] hover:text-foreground">
-                  Open another
+                <Link href="/spark" className="underline underline-offset-[3px] hover:text-foreground">
+                  Try another
                 </Link>
               </p>
             )}
@@ -502,7 +502,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             <div className="grid min-w-0 flex-1">
               <p className="truncate type-heading-sm">{example.title}</p>
               <p className="truncate type-label">
-                {example.category} · shared by {example.by}
+                {example.category} · sample data, free to try
               </p>
             </div>
             <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0">
