@@ -66,7 +66,7 @@ function UsageChart({ months, current, projected, monthly, planName }: {
   return (
     <figure className="grid gap-3">
       <div className="relative h-48 border-b border-foreground" role="img" aria-label={`Credits used per month, July to December. ${planName} includes ${fmt(monthly)} a month. This month: ${fmt(current)} so far, about ${fmt(projected)} at this pace.`}>
-        <div className="absolute inset-x-0 border-t border-dashed border-foreground" style={{ bottom: h(monthly) }}>
+        <div className="absolute inset-x-0 z-10 border-t border-dashed border-foreground" style={{ bottom: h(monthly) }}>
           <span className="label-mono absolute left-0 -top-5 bg-background pr-2">{fmt(monthly)} a month on {planName}</span>
         </div>
         <div className="absolute inset-0 grid grid-cols-6 items-end gap-2 px-1 sm:gap-4 sm:px-2">
@@ -122,7 +122,7 @@ export function Billing() {
   const { preset, planId, interval, used, total, added, remaining, purchases, autoTopUp, setAutoTopUp, openCredits } = demo
   if (preset.mode === "anonymous") {
     return (
-      <Shell>
+      <Shell visitor>
         <NoPlan />
       </Shell>
     )
@@ -334,11 +334,11 @@ export function Billing() {
   )
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, visitor = false }: { children: React.ReactNode; visitor?: boolean }) {
   return (
     <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
       <header className="grid gap-2 pb-10">
-        <p className="label-mono">Maya Ortiz&apos;s workspace</p>
+        <p className="label-mono">{visitor ? "Spark · no account yet" : "Maya Ortiz\u2019s workspace"}</p>
         <h1 className="type-heading-xl">Billing and plan</h1>
       </header>
       {children}

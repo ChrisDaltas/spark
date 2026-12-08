@@ -97,7 +97,6 @@ export const inboxMessages: InboxMessage[] = [
     tone: "pdf",
   },
   spark("maya", "usage-60", "Dec 15", "9:01 AM"),
-  spark("maya", "receipt-upgrade", "Dec 14", "3:18 PM"),
   spark("maya", "usage-40", "Dec 13", "9:00 AM"),
   {
     id: "maya-books",
