@@ -60,7 +60,7 @@ function OptionChip({
       )}
       {...props}
     >
-      {Icon && <Icon className="size-4 shrink-0" strokeWidth={1.5} />}
+      {Icon && <Icon className="size-4 shrink-0" />}
       {children}
     </ToggleGroupPrimitive.Item>
   )

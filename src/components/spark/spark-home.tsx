@@ -52,28 +52,28 @@ function GetStarted({ onLink, member }: { onLink: () => void; member: boolean })
       <h2 id="start-title" className="type-heading-md">Get started</h2>
       <div className="grid gap-2">
         <a href="#samples-title" className={row}>
-          <LayoutGrid className={icon} strokeWidth={1.5} />
+          <LayoutGrid className={icon} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Try a sample dataset</span>
             <span className="type-label">Nine sandboxes of real files · no account · first answer free</span>
           </span>
-          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
+          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" />
         </a>
         <button type="button" onClick={onLink} className={row}>
-          <Link2 className={icon} strokeWidth={1.5} />
+          <Link2 className={icon} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Build from a link</span>
             <span className="type-label">A YouTube channel, a ticker, a website · concept</span>
           </span>
-          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
+          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" />
         </button>
         <Link href={member ? "/spark/data" : "/signup?plan=free"} className={row}>
-          <FolderUp className={icon} strokeWidth={1.5} />
+          <FolderUp className={icon} />
           <span className="grid flex-1">
             <span className="type-heading-sm">Bring your own files</span>
             <span className="type-label">Video, audio, PDFs, spreadsheets{member ? " · upload or connect" : " · free account"}</span>
           </span>
-          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
+          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" />
         </Link>
       </div>
     </section>
@@ -232,7 +232,7 @@ export function SparkHome() {
         {!paneOpen && (
           <div className="hidden justify-end px-6 pt-4 lg:flex">
             <Button type="button" variant="outline" size="sm" onClick={() => setPaneOpen(true)}>
-              <PanelRightOpen strokeWidth={1.5} /> Show sample data
+              <PanelRightOpen /> Show sample data
             </Button>
           </div>
         )}
@@ -314,7 +314,7 @@ export function SparkHome() {
                 )}
               </span>
               <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : "Send"}>
-                <ArrowUp strokeWidth={1.5} />
+                <ArrowUp />
               </Button>
             </div>
           </form>
@@ -352,7 +352,7 @@ export function SparkHome() {
               aria-label="Hide this pane"
               className="-mb-8 hidden size-8 cursor-pointer items-center justify-center justify-self-end hover:bg-accent lg:inline-flex"
             >
-              <PanelRightClose className="size-4" strokeWidth={1.5} />
+              <PanelRightClose className="size-4" />
             </button>
             {typing ? (
               <Matches query={draft} onClear={() => setDraft("")} />

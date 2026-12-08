@@ -38,10 +38,10 @@ function RailItem({ href, icon: Icon, label, active, onClick }: {
   onClick?: () => void
 }) {
   const cls = cn(
-    "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground",
-    active && "bg-accent text-foreground"
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent",
+    active && "bg-accent"
   )
-  const icon = <Icon className="size-4" strokeWidth={1.5} />
+  const icon = <Icon className="size-4" />
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -77,7 +77,7 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
         active && "bg-accent"
       )}
     >
-      {Icon && <Icon className="size-4 shrink-0" strokeWidth={1.5} />}
+      {Icon && <Icon className="size-4 shrink-0" />}
       <span className="flex-1 truncate leading-normal">{children}</span>
     </Link>
   )
@@ -132,7 +132,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
         <ChevronDown
           aria-hidden
           className={cn("size-3.5 shrink-0 opacity-60 transition-transform group-hover/fold:opacity-100", folded && "-rotate-90")}
-          strokeWidth={1.5}
+         
         />
       </button>
       <div id={id} hidden={folded} className="grid grid-cols-1 gap-0.5">
@@ -209,7 +209,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
                 aria-label="Collapse side nav"
                 className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent"
               >
-                <PanelLeftClose className="size-4" strokeWidth={1.5} />
+                <PanelLeftClose className="size-4" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="right">Collapse</TooltipContent>
@@ -217,15 +217,13 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         )}
       </div>
       <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-x-hidden overflow-y-auto px-3 pt-4 pb-4">
-        {/* As in Claude: "New Spark" is home. It's where you start something new, and the sample data lives there. */}
+        {/* As in Claude: "New Spark" is home. It's where you start something new, and the sample data lives there.
+            Like Claude's "New chat" it's an action, so it never wears the selected fill. */}
         <Link
           href="/spark"
           onClick={onNavigate}
           aria-current={path === "/spark" ? "page" : undefined}
-          className={cn(
-            "group/new flex h-9 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent",
-            path === "/spark" && "bg-accent"
-          )}
+          className="group/new flex h-9 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent"
         >
           <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
             <Plus className="size-3.5" strokeWidth={2} />
@@ -314,9 +312,9 @@ function RailMenu({ icon: Icon, label, empty, items }: {
         <TooltipTrigger asChild>
           <DropdownMenuTrigger
             aria-label={label}
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent data-[state=open]:bg-accent"
           >
-            <Icon className="size-4" strokeWidth={1.5} />
+            <Icon className="size-4" />
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent side="right">{label}</TooltipContent>
@@ -329,7 +327,7 @@ function RailMenu({ icon: Icon, label, empty, items }: {
           items.map((it) => (
             <DropdownMenuItem key={it.href + it.label} asChild>
               <Link href={it.href}>
-                {it.icon && <it.icon className="size-4 shrink-0" strokeWidth={1.5} />}
+                {it.icon && <it.icon className="size-4 shrink-0" />}
                 <span className="truncate">{it.label}</span>
               </Link>
             </DropdownMenuItem>
@@ -366,7 +364,7 @@ function NavRail({ narrow }: { narrow?: boolean }) {
               className="group/open inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent"
             >
               <SparkMark className="size-5 group-hover/open:hidden group-focus-visible/open:hidden" />
-              <PanelLeftOpen className="hidden size-4 group-hover/open:block group-focus-visible/open:block" strokeWidth={1.5} />
+              <PanelLeftOpen className="hidden size-4 group-hover/open:block group-focus-visible/open:block" />
             </button>
           </TooltipTrigger>
           <TooltipContent side="right">Open side nav</TooltipContent>
@@ -379,7 +377,7 @@ function NavRail({ narrow }: { narrow?: boolean }) {
               href="/spark"
               aria-label="New Spark"
               aria-current={path === "/spark" ? "page" : undefined}
-              className={cn("group/new mb-3 inline-flex size-9 items-center justify-center rounded-md hover:bg-accent", path === "/spark" && "bg-accent")}
+              className="group/new mb-3 inline-flex size-9 items-center justify-center rounded-md hover:bg-accent"
             >
               <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
                 <Plus className="size-3.5" strokeWidth={2} />
@@ -491,7 +489,7 @@ export function TopBar() {
     <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-5 lg:static lg:px-6">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent sm:hidden">
-          <Menu className="size-5" strokeWidth={1.5} />
+          <Menu className="size-5" />
         </SheetTrigger>
         <SheetContent side="left" className="w-[280px] p-0 sm:max-w-[280px]">
           <SheetTitle className="sr-only">Menu</SheetTitle>

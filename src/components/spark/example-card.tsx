@@ -73,7 +73,7 @@ export function ExampleCard({ example, compact = false, className }: { example: 
         <p className="flex items-center justify-between gap-3 border-t pt-3">
           <span className="type-label">Free to try</span>
           <span className="inline-flex items-center gap-1.5 text-sm font-medium">
-            Try it <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} />
+            Try it <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </p>
         </div>

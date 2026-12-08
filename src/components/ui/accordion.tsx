@@ -49,7 +49,7 @@ function AccordionTrigger({
       >
         {children}
         <PlusIcon
-          strokeWidth={1.5}
+         
           className="pointer-events-none mt-1 size-4 shrink-0 transition-transform duration-200"
         />
       </AccordionPrimitive.Trigger>

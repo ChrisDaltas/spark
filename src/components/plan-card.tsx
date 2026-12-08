@@ -34,7 +34,7 @@ export function PlanLimits({ plan, className }: { plan: Plan; className?: string
     <ul className={cn("grid gap-2.5", className)} aria-label={`${plan.name} limits`}>
       {rows.map(({ icon: Icon, text }) => (
         <li key={text} className="flex gap-2.5 text-[15px] leading-[1.45] font-medium">
-          <Icon className="mt-[3px] size-4 shrink-0" strokeWidth={1.5} />
+          <Icon className="mt-[3px] size-4 shrink-0" />
           <span>{text}</span>
         </li>
       ))}
@@ -47,7 +47,7 @@ export function PlanFeatures({ plan, className }: { plan: Plan; className?: stri
     <ul className={cn("grid gap-2.5", className)} aria-label={`${plan.name} features`}>
       {plan.features.map((f) => (
         <li key={f} className="flex gap-2.5 text-[15px] leading-[1.45]">
-          <Check className="mt-[3px] size-4 shrink-0 text-brand-strong" strokeWidth={1.5} />
+          <Check className="mt-[3px] size-4 shrink-0 text-brand-strong" />
           <span>{f}</span>
         </li>
       ))}
@@ -59,7 +59,7 @@ export function PlanName({ plan }: { plan: Plan }) {
   const Icon = planIcon[plan.id]
   return (
     <h3 className="flex items-center gap-2.5 type-display-xs">
-      <Icon className="size-5 shrink-0" strokeWidth={1.5} />
+      <Icon className="size-5 shrink-0" />
       {plan.name}
     </h3>
   )

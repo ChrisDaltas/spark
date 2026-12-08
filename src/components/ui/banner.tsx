@@ -56,7 +56,7 @@ function Banner({
             aria-label="Dismiss"
             className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground"
           >
-            <X className="size-4" strokeWidth={1.5} />
+            <X className="size-4" />
           </button>
         )}
       </div>

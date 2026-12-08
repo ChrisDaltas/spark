@@ -162,7 +162,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
     <div className="mt-8 flex items-center justify-between gap-3">
       {back[step] ? (
         <Button variant="ghost" onClick={() => setStep(back[step]!)}>
-          <ArrowLeft strokeWidth={1.5} /> Back
+          <ArrowLeft /> Back
         </Button>
       ) : (
         <span />
@@ -186,7 +186,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
         </Link>
         <Button asChild variant="ghost" size="icon" aria-label="Close sign-up">
           <Link href="/spark">
-            <X strokeWidth={1.5} />
+            <X />
           </Link>
         </Button>
       </header>
@@ -218,7 +218,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               <div className="mt-8 grid w-full gap-2.5">
                 {["Continue with Google", "Continue with Microsoft", "Continue with email"].map((label, i) => (
                   <Button key={label} variant="outline" size="lg" onClick={signIn ? () => router.push("/spark?demo=p40") : () => setStep("welcome")}>
-                    {i === 2 && <Mail strokeWidth={1.5} />} {label}
+                    {i === 2 && <Mail />} {label}
                   </Button>
                 ))}
               </div>

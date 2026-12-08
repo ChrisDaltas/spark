@@ -31,18 +31,18 @@ export function DataSources() {
     <>
       <Button asChild variant="outline">
         <Link href="/spark/connections">
-          <Plug strokeWidth={1.5} /> Connect a source
+          <Plug /> Connect a source
         </Link>
       </Button>
       {visitor ? (
         <Button asChild>
           <Link href="/signup?plan=free">
-            <Upload strokeWidth={1.5} /> Upload files
+            <Upload /> Upload files
           </Link>
         </Button>
       ) : (
         <Button onClick={() => setNotice(true)}>
-          <Upload strokeWidth={1.5} /> Upload files
+          <Upload /> Upload files
         </Button>
       )}
     </>

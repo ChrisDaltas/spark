@@ -141,7 +141,7 @@ export function DemoMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="fixed right-4 bottom-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-2.5 py-1.5 text-[length:var(--text-label)] text-muted-foreground hover:border-foreground hover:text-foreground">
-        <SlidersHorizontal className="size-3" strokeWidth={1.5} />
+        <SlidersHorizontal className="size-3" />
         Demo: {preset.label}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" side="top" className="min-w-[260px]">

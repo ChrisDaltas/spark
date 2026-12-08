@@ -289,15 +289,16 @@
      fine on an editorial page but vanish in a dense tool, so the tool firms them up:
      border 1.5:1 (dividers, card edges) · edge 2.35:1 (buttons, menus, framed things) ·
      input 3.2:1 (form fields and check boxes, WCAG 1.4.11) · accent 1.2:1 (hover, selected rows) ·
-     muted text 6.1:1 · subtle text 4.3:1. Ratios against --background. */
+     muted text 8:1 · subtle text 5.9:1 (small 12–13px gray text needs more than the 4.5:1 floor to
+     read easily). Ratios against --background. */
   --border: #ccc8bf;
   --input: #8a867e;
   --edge: #a29e95;
   --accent: #e0dcd3;
   --muted: #e6e2da;
   --secondary: #e6e2da;
-  --muted-foreground: #5c5953;
-  --subtle-foreground: #74716a;
+  --muted-foreground: #4a4843;
+  --subtle-foreground: #5f5c56;
   --sidebar-border: var(--border);
   --sidebar-accent: var(--accent);
   --sidebar: var(--card);
@@ -314,15 +315,15 @@
   --glow: radial-gradient(60% 42% at 50% 100%, rgb(8 198 202 / 0.16), rgb(8 198 202 / 0) 100%);
 }
 [data-surface="tool"][data-theme="dark"] {
-  /* The same steps in dark: border 1.5:1 · edge 2.2:1 · input 3:1 · muted text 7:1 · subtle 4.5:1. */
+  /* The same steps in dark: border 1.5:1 · edge 2.2:1 · input 3:1 · muted text 9.5:1 · subtle 6.7:1. */
   --border: #33322f;
   --input: #5f5d58;
   --edge: #4d4b47;
   --accent: #2c2c29;
   --muted: #232321;
   --secondary: #232321;
-  --muted-foreground: #9e9b94;
-  --subtle-foreground: #7d7a73;
+  --muted-foreground: #b8b5ae;
+  --subtle-foreground: #9a978f;
   --float-shadow: 0 8px 24px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
   --control: #242421;
   --control-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5);

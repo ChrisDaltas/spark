@@ -243,7 +243,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
         <div className="grid gap-2">
           <Button asChild variant="outline" size="sm" className="w-full">
             <Link href={member ? "/spark" : "/signup?plan=free"}>
-              <Plus strokeWidth={1.5} /> Use your own files
+              <Plus /> Use your own files
             </Link>
           </Button>
           <p className="type-label">
@@ -336,7 +336,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
       <div className={cn("flex min-w-0 flex-1 flex-col lg:overflow-y-auto", view === "sources" && "hidden lg:flex")}>
         <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-background px-5 py-2 sm:px-6 lg:top-0">
           <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
-            <ArrowLeft className="size-4" strokeWidth={1.5} />
+            <ArrowLeft className="size-4" />
           </Link>
           <div className="grid min-w-0 flex-1">
             <h1 className="truncate type-heading-sm">{example.title}</h1>
@@ -362,7 +362,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             aria-pressed={paneOpen}
             className="hidden size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent lg:inline-flex"
           >
-            {paneOpen ? <PanelRightClose className="size-4" strokeWidth={1.5} /> : <PanelRightOpen className="size-4" strokeWidth={1.5} />}
+            {paneOpen ? <PanelRightClose className="size-4" /> : <PanelRightOpen className="size-4" />}
           </button>
         </div>
 
@@ -474,7 +474,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               )}
             />
             <Button type="submit" size="icon" disabled={out} aria-label="Send">
-              <ArrowUp strokeWidth={1.5} />
+              <ArrowUp />
             </Button>
           </form>
         </div>
@@ -497,7 +497,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
         >
           <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-card px-5 py-2 sm:px-8 lg:hidden">
             <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
-              <ArrowLeft className="size-4" strokeWidth={1.5} />
+              <ArrowLeft className="size-4" />
             </Link>
             <div className="grid min-w-0 flex-1">
               <p className="truncate type-heading-sm">{example.title}</p>
