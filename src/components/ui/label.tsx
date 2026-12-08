@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 import { Label as LabelPrimitive } from "radix-ui"
 
-// Field labels are DM Small captions, as on the site's forms.
+// Field labels are small sans captions (type-label), as on the site's forms.
 function Label({
   className,
   ...props
