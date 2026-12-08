@@ -73,38 +73,29 @@ function StepTitle({ children, lead, size = "lg" }: { children: React.ReactNode;
   )
 }
 
-/** The two welcome cards: what Spark does, drawn with real components instead of screenshots. */
+/** The two welcome cards: a title, one line, and one small piece of the product. No box inside a box. */
 function WelcomeCards() {
-  const card = "grid content-start gap-4 rounded-lg border bg-card p-4"
-  const plate = "grid gap-3 rounded-md border bg-background p-3.5"
+  const card = "grid content-start gap-5 rounded-lg border bg-card p-5"
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div className={card}>
-        <div aria-hidden className={plate}>
-          <p className="type-body-sm">Why is the bread coming out dry?</p>
-          <div className="flex flex-wrap gap-1.5">
-            <FileChip kind="video">Training video</FileChip>
-            <FileChip kind="pdf">Oven manual</FileChip>
-            <FileChip kind="data">Temp log</FileChip>
-          </div>
+        <div aria-hidden className="flex gap-1.5">
+          <FileChip kind="video">Video</FileChip>
+          <FileChip kind="pdf">PDF</FileChip>
+          <FileChip kind="data">Sheet</FileChip>
         </div>
         <div className="grid gap-1">
           <h2 className="type-heading-sm">Ask across every kind of file</h2>
-          <p className="type-body-sm text-muted-foreground">Video, audio, PDFs and spreadsheets answer together, in one reply.</p>
+          <p className="type-body-sm text-muted-foreground">One answer from all of them.</p>
         </div>
       </div>
       <div className={card}>
-        <div aria-hidden className={plate}>
-          <p className="type-body-sm">Zone 3 has been running hot since Nov 12.</p>
-          <div className="grid gap-1.5">
-            <FileChip kind="video" className="w-fit">Operator training · 31:20</FileChip>
-            <FileChip kind="pdf" className="w-fit">Oven manual · p. 87</FileChip>
-            <FileChip kind="data" className="w-fit">Temperature log · row 15,840</FileChip>
-          </div>
+        <div aria-hidden className="flex">
+          <FileChip kind="pdf">Oven manual · p. 87</FileChip>
         </div>
         <div className="grid gap-1">
           <h2 className="type-heading-sm">Every answer shows its sources</h2>
-          <p className="type-body-sm text-muted-foreground">Jump to the second, the page or the row it came from.</p>
+          <p className="type-body-sm text-muted-foreground">Jump to the page, second or row.</p>
         </div>
       </div>
     </div>
