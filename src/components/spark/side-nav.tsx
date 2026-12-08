@@ -3,13 +3,13 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Braces, ChevronDown, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
+import { Braces, ChevronDown, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus, X } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { useDemo } from "@/components/spark/demo-provider"
-import { NAV_MAX, NAV_MIN, NAV_RAIL, useShell } from "@/components/spark/shell"
+import { NAV_RAIL, NAV_WIDTH, useShell } from "@/components/spark/shell"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -21,8 +21,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ResizeHandle } from "@/components/ui/resize-handle"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { getPlan } from "@/lib/plans"
 import { pinned, projects, recent } from "@/lib/workspace"
@@ -200,7 +199,15 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         <Link href="/spark" aria-label="Spark, home" onClick={onNavigate} className="flex min-w-0 items-center">
           <SparkLogo />
         </Link>
-        {!drawer && (
+        {/* In the drawer, Close takes the collapse button's place, centred in the same row. */}
+        {drawer ? (
+          <SheetClose
+            aria-label="Close menu"
+            className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent"
+          >
+            <X className="size-4" />
+          </SheetClose>
+        ) : (
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -439,40 +446,22 @@ function NavRail({ narrow }: { narrow?: boolean }) {
  * It pushes the page until the conversation reaches its minimum, then goes over it; see ShellProvider.
  */
 export function SideNav() {
-  const s = useShell()
+  const { collapsed } = useShell()
   return (
-    <div
+    <aside
       data-shell-nav
-      className={cn("sticky top-0 z-50 hidden h-dvh shrink-0 max-lg:w-14! sm:block", !s.dragging && "transition-[width] duration-200 ease-out")}
-      style={{ width: s.flowWidth }}
+      aria-label="Side nav"
+      className="sticky top-0 z-50 hidden h-dvh shrink-0 overflow-hidden border-r bg-sidebar transition-[width] duration-200 ease-out max-lg:w-14! sm:block"
+      style={{ width: collapsed ? NAV_RAIL : NAV_WIDTH }}
     >
-      <aside
-        aria-label="Side nav"
-        className={cn(
-          "absolute inset-y-0 left-0 border-r bg-sidebar max-lg:w-14! max-lg:shadow-none!",
-          !s.dragging && "transition-[width,box-shadow] duration-200 ease-out",
-          s.shownWidth > s.flowWidth && "shadow-float"
-        )}
-        style={{ width: s.shownWidth }}
-      >
-        {/* CSS picks the rail below 1024, so the first paint is right before the width is known. */}
-        <div className="h-full overflow-hidden lg:hidden">
-          <NavRail narrow />
-        </div>
-        <div className="hidden h-full overflow-hidden lg:block">{s.collapsed ? <NavRail /> : <NavContent />}</div>
-        <ResizeHandle
-          className="max-lg:hidden"
-          edge="right"
-          value={s.collapsed ? NAV_RAIL : s.navWidth}
-          min={NAV_MIN}
-          max={NAV_MAX}
-          label="Resize side nav"
-          onResize={s.resizeNav}
-          onDragChange={s.setDragging}
-          onReset={s.resetNav}
-        />
-      </aside>
-    </div>
+      {/* CSS picks the rail below 1024, so the first paint is right before the width is known. */}
+      <div className="h-full lg:hidden">
+        <NavRail narrow />
+      </div>
+      <div className="hidden h-full lg:block" style={{ width: collapsed ? NAV_RAIL : NAV_WIDTH }}>
+        {collapsed ? <NavRail /> : <NavContent />}
+      </div>
+    </aside>
   )
 }
 
@@ -491,7 +480,7 @@ export function TopBar() {
         <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent sm:hidden">
           <Menu className="size-5" />
         </SheetTrigger>
-        <SheetContent side="left" className="w-[280px] p-0 sm:max-w-[280px]">
+        <SheetContent side="left" hideClose className="w-[280px] p-0 sm:max-w-[280px]">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <NavContent onNavigate={() => setOpen(false)} />
         </SheetContent>

@@ -341,7 +341,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   const [focus, setFocus] = React.useState<Focus | null>(example.primary.cites[0] ?? null)
   const [reading, setReading] = React.useState<string[]>([])
   const [paneOpen, setPaneOpen] = React.useState(true)
-  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.sources", 480, paneOpen)
+  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.sources", 480)
   const [view, setView] = React.useState<"chat" | "sources">("chat")
   const [draft, setDraft] = React.useState("")
   const endRef = React.useRef<HTMLDivElement>(null)

@@ -36,8 +36,13 @@ function SheetContent({
   className,
   children,
   side = "right",
+  hideClose = false,
   ...props
-}: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "right" | "left" }) {
+}: React.ComponentProps<typeof SheetPrimitive.Content> & {
+  side?: "right" | "left"
+  /** For content that puts its own SheetClose in its header row (the nav drawer). */
+  hideClose?: boolean
+}) {
   return (
     <SheetPrimitive.Portal>
       <SheetOverlay />
@@ -55,10 +60,12 @@ function SheetContent({
       >
         <div aria-hidden data-slot="sheet-stripe" className="h-1.5 shrink-0 border-y border-edge bg-(image:--brand-paint)" />
         {children}
-        <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center hover:bg-accent">
-          <XIcon className="size-4" />
-          <span className="sr-only">Close</span>
-        </SheetPrimitive.Close>
+        {!hideClose && (
+          <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center hover:bg-accent">
+            <XIcon className="size-4" />
+            <span className="sr-only">Close</span>
+          </SheetPrimitive.Close>
+        )}
       </SheetPrimitive.Content>
     </SheetPrimitive.Portal>
   )

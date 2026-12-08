@@ -202,7 +202,7 @@ export function SparkHome() {
   const greeting = React.useSyncExternalStore(noSubscribe, partOfDay, () => null)
   const [draft, setDraft] = React.useState("")
   const [paneOpen, setPaneOpen] = React.useState(true)
-  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.community", 560, paneOpen)
+  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.community", 560)
   const [notice, setNotice] = React.useState(false)
   const input = React.useRef<HTMLTextAreaElement>(null)
   const typing = draft.trim().length >= 2

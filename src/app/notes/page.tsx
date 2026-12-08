@@ -462,6 +462,11 @@ const shellReferences = [
     took: "Add files lives inside the prompt box's toolbar row, and a quiet line under the box explains what happens.",
   },
   {
+    name: "Perplexity · nav open and collapsed",
+    href: mobbin("screens", "e2f12dd6-645c-4903-86f8-f92d428acfc4"),
+    took: "One click between the full nav and the rail, the logo standing in for the open button, and no dragging. Spark's nav now works the same way (open: mobbin.com/screens/34fd3fc0).",
+  },
+  {
     name: "Pi · icon rail",
     href: mobbin("screens", "0970d9ad-472e-4ddc-a6b3-dbd3befaa19f"),
     took: "A thin rail of icons is the whole nav when the window is narrow, so the nav never just disappears; with Perplexity's rail (names on hover) it set the rule for Spark between 640 and 1023.",
@@ -696,6 +701,7 @@ const buildLog = [
   { date: "Dec 8", what: "Swapped the prompt box's generic + for a row of connect buttons over it, one per kind of data: photo library, video library, spreadsheets, documents, asset library. Each opens where that kind lives (YouTube, Frame.io, Google Sheets, Bynder…) plus Upload; connectors beyond upload are a concept." },
   { date: "Dec 8", what: "Spark speaks for itself in the product: the visitor home asks \"What are you working on?\" (was \"What do you want Graphon to remember?\"), with no pitch line under it: Spark isn't about remembering things, and it isn't question-and-answer, and Data sources, Connections and the link notice say Spark, not Graphon. Graphon stays where it's the company: its docs, its plugin, its curated datasets." },
   { date: "Dec 8", what: "Spark as the consumer product. New first sample, Family Library (a fictional camera roll of 8,412 photos and videos), whose search returns the moments themselves: six stills cued to when the candles go out, each opening the clip at that second. Added a Health and fitness connect button (Apple Health, Garmin Connect, Strava, golf-shot CSV exports), a photo file type with its own tone, and photographic covers for every sample in place of the paintings (all made with Higgsfield). Results drop the question-and-answer labels: no \"Your question\", \"Saved result\", \"Keep going\"." },
+  { date: "Dec 8", what: "The side nav opens and collapses the way Perplexity's does: one click either way between the full nav (240) and the icon rail, the Spark mark turning into the open button on hover. Dropped drag-to-resize and the nav sliding over the page. In the drawer (tablet and phone) the X now sits in the logo row, centred with the logo, instead of floating below it." },
 ]
 
 export default function NotesPage() {

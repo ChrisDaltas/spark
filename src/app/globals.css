@@ -207,9 +207,8 @@
   --sidebar-border: #dcd9d2;
   --sidebar-ring: #111111;
 
-  /* App shell layout (Spark): the conversation's minimum width. The side nav (200–520, or a 56px
-     rail) goes over the page rather than squeeze the conversation below this. Mirrors CHAT_MIN in
-     src/components/spark/shell.tsx. */
+  /* App shell layout (Spark): the conversation's minimum width. A right pane gives way before the
+     conversation goes below this. Mirrors CHAT_MIN in src/components/spark/shell.tsx. */
   --chat-min: 480px;
 
   /* stage: generic software chrome (see @theme). Always light. */
