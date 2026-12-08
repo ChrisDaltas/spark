@@ -448,6 +448,16 @@ const sparkReferences = [
 
 const shellReferences = [
   {
+    name: "n8n · AI assistant home",
+    href: mobbin("screens", "94c98e95-0fb9-49ce-9ecf-23656c917de0"),
+    took: "The prompt box as a raised, rounded box under a one-line heading: text on top, a round + on the left and a send button on the right that stays quiet until you type.",
+  },
+  {
+    name: "Spellbook · home",
+    href: mobbin("screens", "50cc3963-adb8-495d-bc70-f2b0d02cb501"),
+    took: "Add files lives inside the prompt box's toolbar row, and a quiet line under the box explains what happens.",
+  },
+  {
     name: "Pi · icon rail",
     href: mobbin("screens", "0970d9ad-472e-4ddc-a6b3-dbd3befaa19f"),
     took: "A thin rail of icons is the whole nav when the window is narrow, so the nav never just disappears; with Perplexity's rail (names on hover) it set the rule for Spark between 640 and 1023.",
@@ -675,6 +685,7 @@ const buildLog = [
   { date: "Dec 8", what: "Split the nav's \"Projects and chats\" into Projects and Recent (your recent Sparks), each with its own empty line. And the nav no longer vanishes on mid-size screens: from 640 to 1023 it's an icon rail with names on hover, like Perplexity's; Projects and Recent open their lists from the rail, and the mark at the top opens the full nav over the page. Phones keep the menu button." },
   { date: "Dec 8", what: "Easier to see: product icons went from a 1.5 to a 2px stroke and nav icons from gray to ink, gray text in the product got darker (8:1 and 5.9:1 in light, 9.5:1 and 6.7:1 in dark), and New Spark stopped looking selected on the home, since it's an action, as Claude's New chat is." },
   { date: "Dec 8", what: "The nav's fold arrows are full strength and 16px (they were 14px at 60% and hard to find)." },
+  { date: "Dec 8", what: "A real prompt box, shared by the home and the examples (Composer): a raised, rounded box with an add-files button, the cost and a round send button that wakes up when you type, like ChatGPT's, Claude's and Perplexity's. On the home it sits right under the greeting. Removed the \"Try one\" starter questions and the \"A question about bread, margins…\" placeholder; the home now says what Spark does (remembers your files and how they connect) rather than \"ask a question, get answers\"." },
 ]
 
 export default function NotesPage() {

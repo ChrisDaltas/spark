@@ -3,13 +3,14 @@
 import * as React from "react"
 import { SparkMark } from "@/components/brand/spark-logo"
 import Link from "next/link"
-import { ArrowLeft, ArrowUp, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
+import { ArrowLeft, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
 import { cn } from "cn"
 import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
 import { ResizeHandle } from "@/components/ui/resize-handle"
 import { useDemo } from "@/components/spark/demo-provider"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { Composer } from "@/components/ui/composer"
 import { ExampleCard } from "@/components/spark/example-card"
 import { FileChip, type FileKind } from "@/components/ui/file-chip"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
@@ -319,8 +320,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
     }, THINK_MS)
   }
 
-  const askFreeText = (e: React.FormEvent) => {
-    e.preventDefault()
+  const askFreeText = () => {
     const q = draft.trim()
     if (!q) return
     setTurns((t) => [
@@ -458,25 +458,18 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           <div ref={endRef} />
         </div>
 
-        <div className="sticky bottom-0 z-10 border-t bg-background">
-          <form onSubmit={askFreeText} className="mx-auto flex w-full max-w-[720px] items-center gap-2 px-5 py-3 sm:px-8">
-            <label htmlFor="followup" className="sr-only">
-              Your question about {example.title}
-            </label>
-            <input
-              id="followup"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              disabled={out}
-              placeholder={out ? demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits" : `What else do you want to know about ${example.title}?`}
-              className={cn(
-                "h-10 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-[15px] outline-none placeholder:text-subtle-foreground focus:border-foreground disabled:opacity-45"
-              )}
-            />
-            <Button type="submit" size="icon" disabled={out} aria-label="Send">
-              <ArrowUp />
-            </Button>
-          </form>
+        <div className="sticky bottom-0 z-10 bg-background">
+          <Composer
+            id="followup"
+            label={`Keep working with ${example.title}`}
+            value={draft}
+            onValueChange={setDraft}
+            onSubmit={askFreeText}
+            disabled={out}
+            placeholder={out ? (demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits") : `Keep working with ${example.title}`}
+            cost={out ? undefined : "1 credit"}
+            className="mx-auto w-full max-w-[720px] px-5 py-3 sm:px-8"
+          />
         </div>
       </div>
 

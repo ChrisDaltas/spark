@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, ArrowUp, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen } from "lucide-react"
+import { ArrowRight, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen } from "lucide-react"
 import { cn } from "cn"
 import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
 import { ResizeHandle } from "@/components/ui/resize-handle"
@@ -11,6 +11,7 @@ import { ExampleCard } from "@/components/spark/example-card"
 import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { Composer } from "@/components/ui/composer"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
 import { preferredCategories, useProfile } from "@/lib/profile"
@@ -179,15 +180,8 @@ function Matches({ query, onClear }: { query: string; onClear: () => void }) {
 
 // ── The home ─────────────────────────────────────────────────────────────────
 
-const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
-/** Three starter questions: one from each field the person picked at sign-up, then the defaults. */
-const startersFor = (prefer: ExampleCategory[]) => {
-  const picked = prefer.map((c) => examples.find((e) => e.category === c)?.slug).filter((x): x is string => !!x)
-  return [...new Set([...picked, ...starters])].slice(0, 3)
-}
-
 /**
- * The Spark home, Mindtrip-style: the question and the composer in the middle, and a right pane
+ * The Spark home, Mindtrip-style: the greeting and the prompt box in the middle, and a right pane
  * that starts as the sample data and turns into matches as you type. Enter opens the
  * closest example. On phones the pane's content follows the composer.
  */
@@ -236,100 +230,65 @@ export function SparkHome() {
             </Button>
           </div>
         )}
-        <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
-          <div className="mx-auto w-full max-w-[640px]">
+        <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-10 sm:px-8 lg:pb-16">
+          <div className="mx-auto w-full max-w-[680px]">
             <h1 className="flex items-center gap-3 type-heading-lg">
               <SparkMark className="size-6" />
               {member ? `${greeting ?? "Hello"}, Maya` : "What do you want Graphon to remember?"}
             </h1>
             <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
               {member && preset.used === 0
-                ? "Your workspace is ready. Bring your own files, or try a sample first: every answer shows where it came from."
-                : "Get answers across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from."}
+                ? "Your workspace is ready. Bring your own files, or start with sample data."
+                : "Spark remembers your videos, calls, PDFs and spreadsheets, and how they connect, so you can work across all of them at once."}
             </p>
-            <div className="mt-6 grid gap-2">
-              <p className="type-key">Try one</p>
-              <div className="flex flex-wrap gap-2">
-                {startersFor(prefer).map((slug) => {
-                  const e = examples.find((x) => x.slug === slug)!
-                  return (
-                    <Button key={slug} asChild variant="outline" size="sm" className="h-auto max-w-full shrink py-2 text-left whitespace-normal">
-                      <Link href={`/spark/${slug}`}>{e.primary.q}</Link>
-                    </Button>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* The composer: pinned to the bottom of the middle column on wide screens */}
-        <div className="z-10 bg-background px-5 pb-6 sm:px-8 lg:sticky lg:bottom-0 lg:pt-3">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              submit()
+            {/* The prompt box sits right under the greeting, as on Claude's and ChatGPT's home. */}
+            <div className="mt-8">
+          <Composer
+            id="spark-composer"
+            inputRef={input}
+            rows={2}
+            label="What you're working on"
+            placeholder="What are you working on?"
+            value={draft}
+            onValueChange={(v) => {
+              setDraft(v)
+              setNotice(false)
+              setPaneOpen(true)
             }}
-            className="mx-auto w-full max-w-[640px] rounded-lg border border-edge bg-card focus-within:shadow-featured"
-          >
-            <label htmlFor="spark-composer" className="sr-only">
-              Your question
-            </label>
-            <textarea
-              id="spark-composer"
-              ref={input}
-              rows={2}
-              value={draft}
-              onChange={(e) => {
-                setDraft(e.target.value)
-                setNotice(false)
-                setPaneOpen(true)
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault()
-                  submit()
-                }
-              }}
-              placeholder="A question about bread, margins, game film… or paste a link"
-              className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
-            />
-            <div className="flex items-center gap-3 px-3 pb-3">
-              <span className="min-w-0 flex-1 truncate type-label" aria-live="polite">
-                {best ? (
-                  <>
-                    Enter opens <span className="text-foreground">{best.title}</span>
-                    <span className="hidden sm:inline">, the closest example</span>
-                  </>
-                ) : typing ? (
-                  "No close example. Enter to try it anyway."
-                ) : (
-                  <span>
-                    1 credit
-                    <span className="hidden sm:inline">
-                      {" "}· matches show <span className="lg:hidden">below</span>
-                      <span className="hidden lg:inline">on the right</span>
-                    </span>
-                  </span>
-                )}
-              </span>
-              <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : "Send"}>
-                <ArrowUp />
-              </Button>
-            </div>
-          </form>
+            onSubmit={submit}
+            addHref={member ? "/spark/data" : "/signup?plan=free"}
+            cost="1 credit"
+            sendLabel={best ? `Open ${best.title}` : "Send"}
+            hint={
+              best ? (
+                <>
+                  Enter opens <span className="text-foreground">{best.title}</span>, the closest example
+                </>
+              ) : typing ? (
+                "No close example. Enter to try it anyway."
+              ) : (
+                <>
+                  Matching examples show <span className="lg:hidden">below</span>
+                  <span className="hidden lg:inline">on the right</span> as you type
+                </>
+              )
+            }
+            className="w-full"
+          />
           {notice && (
-            <Alert variant="info" className="mx-auto mt-3 max-w-[640px]">
-              <AlertTitle>{looksLikeSource(draft) ? "Building from a link is a concept" : "Nothing to answer from yet"}</AlertTitle>
+            <Alert variant="info" className="mt-3">
+              <AlertTitle>{looksLikeSource(draft) ? "Building from a link is a concept" : "Nothing to work from yet"}</AlertTitle>
               <AlertDescription>
                 <p>
                   {looksLikeSource(draft)
                     ? "It isn't wired up in this demo. Open an example to see a real answer, with its sources."
-                    : "Spark answers from a dataset. Try a sample dataset, or sign up free to bring your own files."}
+                    : "Spark works from your files. Start with sample data, or sign up free to bring your own."}
                 </p>
               </AlertDescription>
             </Alert>
           )}
+            </div>
+          </div>
         </div>
       </div>
 
