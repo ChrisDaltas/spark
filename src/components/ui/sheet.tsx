@@ -53,7 +53,7 @@ function SheetContent({
         )}
         {...props}
       >
-        <div aria-hidden className="h-1.5 shrink-0 border-y border-edge bg-(image:--brand-paint)" />
+        <div aria-hidden data-slot="sheet-stripe" className="h-1.5 shrink-0 border-y border-edge bg-(image:--brand-paint)" />
         {children}
         <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center hover:bg-accent">
           <XIcon className="size-4" strokeWidth={1.5} />

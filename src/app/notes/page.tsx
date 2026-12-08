@@ -78,12 +78,24 @@ const sparkDecisions = [
     why: "It's how ChatGPT and Claude split it, so it reads at once: the left is your work, the top is your plan. Your chats come first; the workspace pages are visited less.",
   },
   {
-    change: "Ask, Search and Research moved out of the side nav into a picker in the composer (\"Ask ▾\"), with one line and the cost for each.",
-    why: "In the nav they read as places, and \"Ask\" alone didn't say what it was. They're a setting on the question, which is where Mistral, Copilot, Devin and Grok put theirs. Switching keeps what you typed and puts ?mode= in the URL.",
+    change: "No modes. Spark has one composer: you type a question and get an answer with its sources. Ask, Search and Research are gone from the nav and the composer, and so is the word \"Ask\" as a label.",
+    why: "\"Ask\" as a label didn't mean anything to a person; it named an API, not something they'd want. Every answer already opens the clip, page or row it came from, which is what Search would give. Research can come back later as one option on the composer if it earns its place.",
   },
   {
     change: "Spark wears a tool surface: the same palette and type, with 6px corners, quiet gray edges instead of ink, hairline structure, no cyan stripe on menus and no hard offset shadow. Marketing pages keep paper and ink.",
     why: "Spark is software people work in for hours, not a page they read once, and the paper look made it feel like a brochure. It's one switch on <html> (data-surface=\"tool\"); components read --radius, --edge and the shadow variables, so feature code is the same on both surfaces. Cyan stays for what Graphon remembers: credit bars, citations, the one brand button.",
+  },
+  {
+    change: "No all-caps labels in Spark. Group titles, column heads and keys read in sentence case.",
+    why: "Caps labels are part of the printed, editorial look; in a tool they shout. The tool surface turns type-key to sentence case, so no copy changed.",
+  },
+  {
+    change: "The nav's groups (Projects, Pinned, Recent, Workspace) fold away with a small chevron, and stay the way you left them.",
+    why: "As the lists grow, people hide what they don't use. Claude, ChatGPT and Linear all let you fold sections.",
+  },
+  {
+    change: "Spark has its own logo: a cyan tile with an ink spark, \"Spark\", then \"by Graphon\". The Graphon Labs lockup is gone from the app.",
+    why: "The product is Spark by Graphon Labs, the way Claude is by Anthropic. The cyan tile carries the parent brand's one color. A concept: the real mark is a founder decision.",
   },
   {
     change: "Light, Dark or Match system, in the account menu. Match system is the default.",
@@ -482,31 +494,6 @@ const shellReferences = [
     href: mobbin("screens", "299e3ed0-fdce-4841-a365-694ada3f3405"),
     took: "A narrow icon rail on the left and a files pane on the right that can be closed, with the conversation between them.",
   },
-  {
-    name: "Mistral Le Chat · mode menu in the composer",
-    href: mobbin("screens", "2c1ab637-77a5-492e-b8a8-5401b222398c"),
-    took: "Fast / Think / Work / Research in a small \"Fast ▾\" button beside send, each with an icon and one line, and what's left of Research this month. The model for the mode picker and its cost line.",
-  },
-  {
-    name: "Microsoft Copilot · Smart ▾",
-    href: mobbin("screens", "2a00a52e-c1f2-48d6-8749-da6aa281aae0"),
-    took: "The mode as a quiet pill at the left of the composer's footer, next to attach.",
-  },
-  {
-    name: "Devin · Agent ▾",
-    href: mobbin("screens", "3563ed9d-b08f-4d5d-b8a4-9204bd55ff83"),
-    took: "A mode menu that opens upward from the composer, name plus one line on cost and speed per option.",
-  },
-  {
-    name: "Grok · Auto ▾",
-    href: mobbin("screens", "590ab081-32b2-42b8-92f5-f77179ffc8c9"),
-    took: "A check on the current mode; the side nav stays for places, not modes.",
-  },
-  {
-    name: "Notion AI · Ask mode in the composer",
-    href: mobbin("screens", "58188761-2d93-43a2-be51-df5fee96707a"),
-    took: "Even a tool with a deep side nav keeps \"Ask mode\" inside the composer.",
-  },
 ]
 
 const creditReferences = [
@@ -573,7 +560,7 @@ const bannerReferences = [
 const questions = [
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
-  "The composer offers Ask, Search and Research as kinds of question. Does the Search API return clips, pages and rows that can open at the spot without an answer, and how long does a research run take? Only Ask is scripted in this concept.",
+  "Spark has one composer and no modes: it never asks people to choose between the Answer, Search and Research APIs. Can one request decide which to run (or run Answer and return the cited spots, as Search would)? And how long does a research run take, if it comes back as an option?",
   "The API hard-stops at 200% of the plan limit today (403 plan_limit_reached). What is meant to happen between 100% and 200%? This concept pauses new queries at 100% and offers a top-up.",
   "Top-ups don't exist yet. Pack sizes, prices and the 12-month expiry are placeholders. Can a Free workspace buy a pack without subscribing?",
   "Personal works out to 5¢ a credit and Team to 0.4¢. Packs priced for Personal make no sense on Team, so Team and Business need their own packs.",
@@ -616,7 +603,8 @@ const buildLog = [
   { date: "Dec 8", what: "Split the shell the way ChatGPT and Claude do: the side nav is only for asking (New question; Ask, Search and Research, one per Graphon API; Explore; Saved; Recent; the account), and a top bar holds Pricing, the credit bar and sign-up. The home's heading, placeholder and cost hint follow the kind of question. Reviewed eight AI app shells on Mobbin first." },
   { date: "Dec 8", what: "Added Workspace pages: Data sources (storage, sources table, Graphon's curated datasets), Connections (real storage ways, app and web connectors marked Concept) and API (masked keys, the plugin, MCP server and CLI, endpoints, the shared credit meter). The side nav gained Workspace, Projects and Pinned; \"New question\" became \"New Spark\". Reviewed connector and API-key pages on Mobbin first." },
   { date: "Dec 8", what: "Made the side nav collapsible to an icon rail and resizable (200–520), and the Sources and Community panes resizable, with a new resize handle in the system. The conversation keeps 480: a wider nav goes over it and steps back when you click into the chat." },
-  { date: "Dec 8", what: "Moved Ask, Search and Research from the side nav into a mode picker in the composer, and put chats ahead of the workspace pages in the nav. Gave Spark a tool surface (6px corners, gray edges, hairlines, no cyan stripe or hard shadow) through a new --edge token and radius steps that scale from --radius, so marketing stays square and ink. Added Light / Dark / Match system to the account menu. Fixed the floating shadow, which ignored dark mode. Picker after Mistral, Copilot, Devin, Grok and Notion on Mobbin. Checked light and dark, the mode switch keeping the draft, the theme switch, phones at 375, and that /pricing still renders square and ink." },
+  { date: "Dec 8", what: "Moved Ask, Search and Research from the side nav into a mode picker in the composer, and put chats ahead of the workspace pages in the nav. Gave Spark a tool surface (6px corners, gray edges, hairlines, no cyan stripe or hard shadow) through a new --edge token and radius steps that scale from --radius, so marketing stays square and ink. Added Light / Dark / Match system to the account menu. Fixed the floating shadow, which ignored dark mode. Checked light and dark, the mode switch keeping the draft, the theme switch, phones at 375, and that /pricing still renders square and ink." },
+  { date: "Dec 8", what: "Took the modes out entirely: one composer, no \"Ask\" label anywhere (\"Follow up\", \"Your question\", \"Pick up where you left off\" instead). Removed all-caps labels in Spark, made the nav's groups fold with a chevron, and gave Spark its own logo (cyan spark tile, \"Spark\", \"by Graphon\") in place of the Graphon Labs lockup. Fixed two things the Paper sync caught: the out-of-credits alert shrinking inside the credit panel, and the cyan stripe still on sheets." },
 ]
 
 export default function NotesPage() {

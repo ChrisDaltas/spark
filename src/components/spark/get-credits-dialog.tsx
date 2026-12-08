@@ -272,8 +272,8 @@ export function GetCreditsDialog() {
               </DialogTitle>
               <DialogDescription>
                 {order.kind === "topup"
-                  ? "Ask your next question whenever you're ready."
-                  : `Your workspace has ${order.plan.name} limits from now on. Ask your next question whenever you're ready.`}
+                  ? "Pick up where you left off."
+                  : `Your workspace has ${order.plan.name} limits from now on. Pick up where you left off.`}
               </DialogDescription>
             </DialogHeader>
 

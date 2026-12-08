@@ -247,7 +247,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
           </Button>
           <p className="type-label">
             {member
-              ? `Ask the same of your files · ${plan.storage} on ${plan.name}`
+              ? `Try the same with your files · ${plan.storage} on ${plan.name}`
               : "Needs a free account, so your files are saved."}
           </p>
         </div>
@@ -429,7 +429,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
               <OutOfCredits />
             ) : suggestions.length > 0 ? (
               <>
-                <p className="type-key">Ask next</p>
+                <p className="type-key">Follow up</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map((s) => (
                     <Button key={s.q} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => askSuggested(s)}>
@@ -452,20 +452,20 @@ export function ExampleWorkspace({ example }: { example: Example }) {
 
         <div className="sticky bottom-0 z-10 border-t bg-background">
           <form onSubmit={askFreeText} className="mx-auto flex w-full max-w-[720px] items-center gap-2 px-5 py-3 sm:px-8">
-            <label htmlFor="ask" className="sr-only">
-              Ask about {example.title}
+            <label htmlFor="followup" className="sr-only">
+              Your question about {example.title}
             </label>
             <input
-              id="ask"
+              id="followup"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               disabled={out}
-              placeholder={out ? demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits" : `Ask about ${example.title}`}
+              placeholder={out ? demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits" : `What else do you want to know about ${example.title}?`}
               className={cn(
                 "h-10 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-[15px] outline-none placeholder:text-subtle-foreground focus:border-foreground disabled:opacity-45"
               )}
             />
-            <Button type="submit" size="icon" disabled={out} aria-label="Ask">
+            <Button type="submit" size="icon" disabled={out} aria-label="Send">
               <ArrowUp strokeWidth={1.5} />
             </Button>
           </form>

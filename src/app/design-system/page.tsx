@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, CircleAlert, Info, TriangleAlert } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
+import { SparkLogo } from "@/components/brand/spark-logo"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { DemoProvider } from "@/components/spark/demo-provider"
 import { ExampleCard } from "@/components/spark/example-card"
-import { ModePickerDemo } from "@/components/spark/mode-picker"
 import { ResizeDemo } from "@/components/spark/resize-demo"
 import { CreditPackCard, PlanCard, PlanFeatures, PlanLimits, PlanName, PlanPrice } from "@/components/plan-card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -660,7 +660,17 @@ export default function DesignSystemPage() {
         </Card>
       </Section>
 
-      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for your work (New Spark, Ask / Search / Research, Explore, workspace, projects, pinned, recent), collapsible to a rail and resizable; a top bar for plan things (Pricing, credits, sign-up); the conversation (never under 480); and a resizable right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
+      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav for your work (New Spark, Explore, projects, pinned, recent, workspace), collapsible to a rail and resizable; a top bar for plan things (Pricing, credits, sign-up); the conversation (never under 480); and a resizable right pane that follows it. Click a credit bar: the credit panel slides in from the right.">
+        <Group title="Spark logo · the product's own mark (concept)" className="grid gap-3">
+          <div data-surface="tool" className="flex flex-wrap items-center gap-8 border bg-background p-5">
+            <SparkLogo />
+            <SparkLogo by={false} />
+          </div>
+          <p className="type-caption text-muted-foreground">
+            Spark by Graphon Labs, the way Claude is by Anthropic. In the app it replaces the Graphon Labs lockup, which stays on the marketing site. The real mark is a founder decision.
+          </p>
+        </Group>
+
         <Group title="Surfaces · the same parts on paper (marketing) and in the tool (Spark)" className="grid gap-3">
           <div className="grid gap-4 md:grid-cols-2">
             {(["paper", "tool"] as const).map((surface) => (
@@ -681,13 +691,6 @@ export default function DesignSystemPage() {
           <p className="type-caption text-muted-foreground">
             Tool: 6px corners, --edge in gray, hairline structure, no cyan stripe on menus, a soft focus ring, buttons that darken on hover. Spark also follows Light / Dark / Match system from the account menu.
           </p>
-        </Group>
-
-        <Group title="Mode picker · in the Spark composer (Ask, Search, Research)" className="grid gap-3">
-          <div className="flex items-center gap-3">
-            <ModePickerDemo />
-            <span className="type-label">1 credit · matches show on the right</span>
-          </div>
         </Group>
 
         <Group title="Resize handle · on the side nav and each right pane" className="grid gap-3">

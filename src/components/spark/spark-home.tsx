@@ -12,8 +12,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { exampleCategories, examples, type Example } from "@/lib/spark-examples"
-import { ModePicker } from "@/components/spark/mode-picker"
-import { getMode, type SparkMode } from "@/lib/spark-modes"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
 // What the right pane does with what you type: score each community example on its title,
@@ -168,9 +166,7 @@ const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
  * that starts as the community gallery and turns into matches as you type. Enter opens the
  * closest example. On phones the pane's content follows the composer.
  */
-export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
-  const [modeId, setModeId] = React.useState<SparkMode>(initialMode)
-  const mode = getMode(modeId)
+export function SparkHome() {
   const router = useRouter()
   const [draft, setDraft] = React.useState("")
   const [paneOpen, setPaneOpen] = React.useState(true)
@@ -184,14 +180,6 @@ export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
     if (!draft.trim()) return
     if (best) router.push(`/spark/${best.slug}`)
     else setNotice(true)
-  }
-
-  /** Switch the kind of question in place, keeping the draft; the URL follows so it can be shared. */
-  function pickMode(next: SparkMode) {
-    setModeId(next)
-    const url = next === "ask" ? "/spark" : `/spark?mode=${next}`
-    window.history.replaceState(null, "", url)
-    input.current?.focus()
   }
 
   function focusForLink() {
@@ -213,8 +201,10 @@ export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
         )}
         <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
           <div className="mx-auto w-full max-w-[640px]">
-            <h1 className="type-heading-lg">{mode.heading}</h1>
-            <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">{mode.lede}</p>
+            <h1 className="type-heading-lg">What do you want Graphon to remember?</h1>
+            <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
+              Get answers across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from.
+            </p>
             <div className="mt-6 grid gap-2">
               <p className="type-key">Try one</p>
               <div className="flex flex-wrap gap-2">
@@ -241,7 +231,7 @@ export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
             className="mx-auto w-full max-w-[640px] rounded-lg border border-edge bg-card focus-within:shadow-featured"
           >
             <label htmlFor="spark-composer" className="sr-only">
-              {mode.label}: {mode.placeholder}
+              Your question
             </label>
             <textarea
               id="spark-composer"
@@ -259,11 +249,10 @@ export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
                   submit()
                 }
               }}
-              placeholder={mode.placeholder}
+              placeholder="A question about bread, margins, game film… or paste a link"
               className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
             />
             <div className="flex items-center gap-3 px-3 pb-3">
-              <ModePicker value={modeId} onChange={pickMode} />
               <span className="min-w-0 flex-1 truncate type-label" aria-live="polite">
                 {best ? (
                   <>
@@ -274,7 +263,7 @@ export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
                   "No close example. Enter to try it anyway."
                 ) : (
                   <span>
-                    {mode.cost}
+                    1 credit
                     <span className="hidden sm:inline">
                       {" "}· matches show <span className="lg:hidden">below</span>
                       <span className="hidden lg:inline">on the right</span>
@@ -282,7 +271,7 @@ export function SparkHome({ mode: initialMode = "ask" }: { mode?: SparkMode }) {
                   </span>
                 )}
               </span>
-              <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : mode.label}>
+              <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : "Send"}>
                 <ArrowUp strokeWidth={1.5} />
               </Button>
             </div>

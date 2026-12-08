@@ -154,7 +154,7 @@ function usageEmail(step: Step): Email {
                   afternoon on. One credit, like any other question.
                 </Callout>
                 <Actions>
-                  <Button variant="brand" href={href(app())}>Ask something new</Button>
+                  <Button variant="brand" href={href(app())}>Start a new Spark</Button>
                 </Actions>
               </>
             )}
@@ -165,7 +165,7 @@ function usageEmail(step: Step): Email {
                   {fmt(left)} credits left with {PERIOD_DAYS - p.day} days to go: about {Math.floor(left / (PERIOD_DAYS - p.day))} a
                   day, and you&apos;ve been using {Math.round(p.used / p.day)}.
                 </P>
-                <Callout tone="info" title="Ask across file types">
+                <Callout tone="info" title="One answer, every file type">
                   The best answers pull from a video, a PDF and a spreadsheet at once, with a source for every claim. It still
                   costs one credit.
                 </Callout>

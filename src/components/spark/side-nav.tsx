@@ -3,14 +3,13 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Braces, Compass, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
+import { Braces, ChevronDown, Compass, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
 import { cn } from "cn"
-import { Logo } from "@/components/brand/logo"
+import { SparkLogo } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { useDemo } from "@/components/spark/demo-provider"
 import { NAV_MAX, NAV_MIN, NAV_RAIL, useShell } from "@/components/spark/shell"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -84,11 +83,56 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
   )
 }
 
+// Which nav groups are folded, kept on the device so the nav stays the way you left it.
+const FOLD_EVENT = "spark-store"
+const foldKey = (title: string) => `spark.nav.fold.${title.toLowerCase().replace(/\W+/g, "-")}`
+
+function subscribeFold(onChange: () => void) {
+  window.addEventListener("storage", onChange)
+  window.addEventListener(FOLD_EVENT, onChange)
+  return () => {
+    window.removeEventListener("storage", onChange)
+    window.removeEventListener(FOLD_EVENT, onChange)
+  }
+}
+
+function useFolded(title: string): [boolean, () => void] {
+  const key = foldKey(title)
+  const folded = React.useSyncExternalStore(
+    subscribeFold,
+    () => localStorage.getItem(key) === "1",
+    () => false
+  )
+  const toggle = React.useCallback(() => {
+    localStorage.setItem(key, folded ? "0" : "1")
+    window.dispatchEvent(new Event(FOLD_EVENT))
+  }, [key, folded])
+  return [folded, toggle]
+}
+
+/** A titled group in the nav. The title is a button with a small arrow that folds the group away. */
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
+  const [folded, toggle] = useFolded(title)
+  const id = React.useId()
   return (
     <div className="grid grid-cols-1 gap-0.5">
-      <p className="px-3 pb-1.5 type-key">{title}</p>
-      {children}
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={!folded}
+        aria-controls={id}
+        className="group/fold flex h-7 cursor-pointer items-center gap-1 rounded-md px-2.5 text-left type-key hover:text-foreground"
+      >
+        <span className="flex-1">{title}</span>
+        <ChevronDown
+          aria-hidden
+          className={cn("size-3.5 shrink-0 opacity-60 transition-transform group-hover/fold:opacity-100", folded && "-rotate-90")}
+          strokeWidth={1.5}
+        />
+      </button>
+      <div id={id} hidden={folded} className="grid grid-cols-1 gap-0.5">
+        {children}
+      </div>
     </div>
   )
 }
@@ -134,8 +178,7 @@ function AccountMenu() {
 /**
  * Everything in the side nav; the same list fills the phone drawer. Like ChatGPT and Claude, the nav
  * is for your work: a new Spark, the community, projects, pinned and recent Sparks, then where your
- * data comes from (data sources, connections, API). The kind of question (Ask, Search, Research) is
- * picked in the composer, not here. Plan, pricing and credits
+ * data comes from (data sources, connections, API). Plan, pricing and credits
  * live in the top bar; the account sits at the foot. Everything under New Spark scrolls as one.
  */
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -147,9 +190,8 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-14 shrink-0 items-center gap-3 border-b pr-2 pl-4">
-        <Link href="/spark" aria-label="Spark home" onClick={onNavigate} className="flex min-w-0 items-center gap-3">
-          <Logo />
-          <Badge variant="outline">Spark</Badge>
+        <Link href="/spark" aria-label="Spark by Graphon, home" onClick={onNavigate} className="flex min-w-0 items-center">
+          <SparkLogo />
         </Link>
         {!drawer && (
           <Tooltip>
@@ -174,7 +216,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           </Link>
         </Button>
       </div>
-      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-6 overflow-x-hidden overflow-y-auto px-3 pb-4">
+      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-x-hidden overflow-y-auto px-3 pb-4">
         <div className="grid grid-cols-1 gap-0.5">
           <NavItem href="/spark/explore" icon={Compass} active={path.startsWith("/spark/explore")} onNavigate={onNavigate}>
             Explore
@@ -350,8 +392,9 @@ export function TopBar() {
           <NavContent onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
-      <Link href="/spark" aria-label="Spark home" className="shrink-0 lg:hidden">
-        <Logo className="[&_img]:h-7 sm:[&_img]:h-8" />
+      <Link href="/spark" aria-label="Spark by Graphon, home" className="shrink-0 lg:hidden">
+        <SparkLogo by={false} className="sm:hidden" />
+        <SparkLogo className="hidden sm:inline-flex" />
       </Link>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
         <Button asChild variant="ghost" size="sm" className="px-2 sm:px-3">

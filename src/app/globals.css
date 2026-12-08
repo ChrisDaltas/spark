@@ -283,10 +283,19 @@
   --float-shadow: 0 8px 24px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
 }
 /* Unlayered on purpose: these win over the component utilities without touching the components. */
+/* No all-caps in the tool: keys (column heads, group titles, meter keys) read in sentence case. */
+[data-surface="tool"] .type-key {
+  text-transform: none;
+  letter-spacing: 0;
+}
 [data-surface="tool"] .paint-top {
   border-top-width: 1px;
 }
 [data-surface="tool"] .paint-top::before {
+  display: none;
+}
+/* Sheets (credit panel, phone nav) carry their own stripe element. */
+[data-surface="tool"] [data-slot="sheet-stripe"] {
   display: none;
 }
 [data-surface="tool"] [data-slot="button"][data-variant="default"]:hover {
