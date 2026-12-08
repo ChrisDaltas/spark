@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Braces, ChevronDown, Database, House, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
+import { Braces, ChevronDown, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
@@ -177,7 +177,7 @@ function AccountMenu() {
 
 /**
  * Everything in the side nav; the same list fills the phone drawer. Like ChatGPT and Claude, the nav
- * is for your work: a new Spark, home (with the sample data), projects, pinned and recent Sparks, then where your
+ * is for your work: New Spark (home, where the sample data lives), projects, pinned and recent Sparks, then where your
  * data comes from (data sources, connections, API). Plan, pricing and credits
  * live in the top bar; the account sits at the foot. Everything under New Spark scrolls as one.
  */
@@ -209,19 +209,22 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           </Tooltip>
         )}
       </div>
-      <div className="px-3 pt-4 pb-3">
-        <Button asChild variant="outline" className="w-full justify-start">
-          <Link href="/spark" onClick={onNavigate}>
-            <Plus strokeWidth={1.5} /> New Spark
-          </Link>
-        </Button>
-      </div>
-      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-x-hidden overflow-y-auto px-3 pb-4">
-        <div className="grid grid-cols-1 gap-0.5">
-          <NavItem href="/spark" icon={House} active={path === "/spark"} onNavigate={onNavigate}>
-            Home
-          </NavItem>
-        </div>
+      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-x-hidden overflow-y-auto px-3 pt-4 pb-4">
+        {/* As in Claude: "New Spark" is home. It's where you start something new, and the sample data lives there. */}
+        <Link
+          href="/spark"
+          onClick={onNavigate}
+          aria-current={path === "/spark" ? "page" : undefined}
+          className={cn(
+            "group/new flex h-9 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent",
+            path === "/spark" && "bg-accent"
+          )}
+        >
+          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
+            <Plus className="size-3.5" strokeWidth={2} />
+          </span>
+          New Spark
+        </Link>
 
         {visitor ? (
           <Group title="Projects and chats">
@@ -313,13 +316,19 @@ function NavRail() {
       <div className="grid justify-items-center gap-1 overflow-y-auto pt-4 pb-4">
         <Tooltip>
           <TooltipTrigger asChild>
-            <Link href="/spark" aria-label="New Spark" className="mb-3 inline-flex size-9 items-center justify-center rounded-md border border-edge hover:bg-accent">
-              <Plus className="size-4" strokeWidth={1.5} />
+            <Link
+              href="/spark"
+              aria-label="New Spark"
+              aria-current={path === "/spark" ? "page" : undefined}
+              className={cn("group/new mb-3 inline-flex size-9 items-center justify-center rounded-md hover:bg-accent", path === "/spark" && "bg-accent")}
+            >
+              <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
+                <Plus className="size-3.5" strokeWidth={2} />
+              </span>
             </Link>
           </TooltipTrigger>
           <TooltipContent side="right">New Spark</TooltipContent>
         </Tooltip>
-        <RailItem href="/spark" icon={House} label="Home" active={path === "/spark"} />
         {!visitor && <RailItem icon={History} label="Projects and recent Sparks" onClick={toggleCollapsed} />}
         <span aria-hidden className="my-2 h-px w-6 bg-border" />
         <RailItem href="/spark/data" icon={Database} label="Data sources" active={path.startsWith("/spark/data")} />
