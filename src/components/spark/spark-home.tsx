@@ -41,7 +41,7 @@ export function matchExamples(query: string): Example[] {
   return scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score).map((s) => s.e)
 }
 
-/** A link, a ticker or a channel: something Graphon could build a dataset from (a concept). */
+/** A link, a ticker or a channel: something Spark could build a dataset from (a concept). */
 const looksLikeSource = (s: string) => /https?:\/\/|www\.|\.com|\.org|youtube|@\w|^\$?[A-Z]{1,5}$/.test(s.trim())
 
 // ── Pieces ───────────────────────────────────────────────────────────────────
@@ -156,7 +156,7 @@ function Matches({ query, onClear }: { query: string; onClear: () => void }) {
           <AlertTitle>Build a dataset from this</AlertTitle>
           <AlertDescription>
             <p>
-              Graphon would pull in the videos, filings or pages behind it and answer across all of them. A concept: not wired up
+              Spark would pull in the videos, filings or pages behind it so you can work across all of them. A concept: not wired up
               in this demo.
             </p>
           </AlertDescription>
@@ -235,7 +235,7 @@ export function SparkHome() {
           <div className="mx-auto w-full max-w-[680px]">
             <h1 className="flex items-center gap-3 type-heading-lg">
               <SparkMark className="size-6" />
-              {member ? `${greeting ?? "Hello"}, Maya` : "What do you want Graphon to remember?"}
+              {member ? `${greeting ?? "Hello"}, Maya` : "What should Spark remember?"}
             </h1>
             <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
               {member && preset.used === 0

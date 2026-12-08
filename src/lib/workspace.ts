@@ -105,8 +105,8 @@ export const connections: Connection[] = [
   { id: "onedrive", name: "OneDrive and SharePoint", blurb: "Sites, libraries and folders.", mark: "OD", group: "apps", concept: true },
   { id: "box", name: "Box", blurb: "Folders you choose, with their permissions.", mark: "BX", group: "apps", concept: true },
   { id: "zoom", name: "Zoom recordings", blurb: "Meetings and their transcripts, as they finish.", mark: "ZM", group: "apps", concept: true },
-  { id: "youtube", name: "YouTube channel", blurb: "Paste a channel. Graphon builds a dataset from its videos.", mark: "YT", group: "web", concept: true },
-  { id: "website", name: "Website", blurb: "Paste a site. Graphon reads its pages and PDFs.", mark: "WW", group: "web", concept: true },
+  { id: "youtube", name: "YouTube channel", blurb: "Paste a channel. Spark builds a dataset from its videos.", mark: "YT", group: "web", concept: true },
+  { id: "website", name: "Website", blurb: "Paste a site. Spark reads its pages and PDFs.", mark: "WW", group: "web", concept: true },
 ]
 
 /**

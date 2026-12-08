@@ -688,6 +688,7 @@ const buildLog = [
   { date: "Dec 8", what: "The nav's fold arrows are full strength and 16px (they were 14px at 60% and hard to find)." },
   { date: "Dec 8", what: "A real prompt box, shared by the home and the examples (Composer): a raised, rounded box with an add-files button, the cost and a round send button that wakes up when you type, like ChatGPT's, Claude's and Perplexity's. On the home it sits right under the greeting. Removed the \"Try one\" starter questions and the \"A question about bread, margins…\" placeholder; the home now says what Spark does (remembers your files and how they connect) rather than \"ask a question, get answers\"." },
   { date: "Dec 8", what: "Swapped the prompt box's generic + for a row of connect buttons over it, one per kind of data: photo library, video library, spreadsheets, documents, asset library. Each opens where that kind lives (YouTube, Frame.io, Google Sheets, Bynder…) plus Upload; connectors beyond upload are a concept." },
+  { date: "Dec 8", what: "Spark speaks for itself in the product: the visitor home asks \"What should Spark remember?\" (was \"What do you want Graphon to remember?\"), and Data sources, Connections and the link notice say Spark, not Graphon. Graphon stays where it's the company: its docs, its plugin, its curated datasets." },
 ]
 
 export default function NotesPage() {

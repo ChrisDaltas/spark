@@ -12,7 +12,7 @@ import { Chip, ChipGroup } from "@/components/ui/chip"
 import { connections, type Connection } from "@/lib/workspace"
 
 const groups: { id: Connection["group"]; title: string; description: string }[] = [
-  { id: "storage", title: "Files and storage", description: "How files get into Graphon today: upload, the S3 API, or a copy with the CLI." },
+  { id: "storage", title: "Files and storage", description: "How files get into Spark today: upload, the S3 API, or a copy with the CLI." },
   { id: "apps", title: "Apps", description: "Keep folders in sync from the tools your files already live in." },
   { id: "web", title: "Public web", description: "Build a source from something public: a channel or a site." },
 ]

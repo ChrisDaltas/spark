@@ -51,7 +51,7 @@ export function DataSources() {
   return (
     <PageShell
       title="Data sources"
-      lede="Everything Graphon remembers for you. Each source is a set of files, indexed so one question can read all of them at once."
+      lede="Everything Spark remembers for you. Each source is a set of files, indexed so one question can read all of them at once."
       actions={actions}
     >
       {notice && (
