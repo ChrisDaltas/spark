@@ -22,6 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Chip, ChipGroup } from "@/components/ui/chip"
 import { FileChip } from "@/components/ui/file-chip"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -364,6 +365,15 @@ export default function DesignSystemPage() {
           <Badge variant="warning">80% used</Badge>
           <Badge variant="destructive">Out of credits</Badge>
         </Group>
+        <Group title="Tag chips">
+          <ChipGroup defaultValue="All" aria-label="Filter by field (sample)" className="max-w-full">
+            <Chip value="All" count={9}>All</Chip>
+            <Chip value="Operations" count={2}>Operations</Chip>
+            <Chip value="Finance" count={1}>Finance</Chip>
+            <Chip value="Research" count={2}>Research</Chip>
+            <Chip value="Media" count={1}>Media</Chip>
+          </ChipGroup>
+        </Group>
         <Group title="Citation chips">
           <FileChip kind="video">eva-23-helmet-cam.mp4 · 01:42:10</FileChip>
           <FileChip kind="pdf">oven-manual.pdf · p. 14</FileChip>
@@ -648,7 +658,7 @@ export default function DesignSystemPage() {
         </Card>
       </Section>
 
-      <Section id="spark" label="09 · Spark" title="Credit bar, examples." note="The credit bar lives in the app's top bar. Click one: the credit panel slides in from the right.">
+      <Section id="spark" label="09 · Spark" title="Shell, credit bar, examples." note="The app is a side nav, the conversation, and a right pane that follows it. The credit bar sits at the foot of the side nav (block) and in the phone top bar (bar). Click one: the credit panel slides in from the right.">
         <Group title="Credit bar · visitor, 20%, 80%, out, topped up" className="flex flex-wrap items-center gap-3">
           {(["anonymous", "p20", "p80", "p100", "topped"] as const).map((id) => (
             <DemoProvider key={id} initial={id}>
@@ -656,10 +666,18 @@ export default function DesignSystemPage() {
             </DemoProvider>
           ))}
         </Group>
-        <Group title="Example card with file mosaic" className="grid gap-4 sm:grid-cols-2">
+        <Group title="Credit bar · block, at the foot of the side nav" className="grid max-w-[240px] gap-3">
+          {(["anonymous", "p80"] as const).map((id) => (
+            <DemoProvider key={id} initial={id}>
+              <CreditBar layout="block" />
+            </DemoProvider>
+          ))}
+        </Group>
+        <Group title="Example card with file mosaic · full, and compact for the right pane" className="grid gap-4 sm:grid-cols-3">
           {examples.slice(0, 2).map((e) => (
             <ExampleCard key={e.slug} example={e} />
           ))}
+          <ExampleCard example={examples[2]} compact />
         </Group>
         <Group title="Email" className="grid max-w-[760px] gap-3">
           <p className="type-body-sm text-muted-foreground">

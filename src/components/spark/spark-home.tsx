@@ -2,104 +2,313 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ArrowUp, Link2, Paperclip } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { ArrowRight, ArrowUp, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen, Search } from "lucide-react"
+import { cn } from "cn"
 import { ExampleCard } from "@/components/spark/example-card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { exampleCategories, examples } from "@/lib/spark-examples"
+import { Chip, ChipGroup } from "@/components/ui/chip"
+import { exampleCategories, examples, type Example } from "@/lib/spark-examples"
 
-/**
- * The composer on the Spark home. Two ways to bring data, both honest about their state:
- * a link (a concept, not wired up) and your own files (needs a free account, because they are saved).
- */
-export function HomeComposer() {
-  const [value, setValue] = React.useState("")
-  const [notice, setNotice] = React.useState(false)
+// ── Matching ─────────────────────────────────────────────────────────────────
+// What the right pane does with what you type: score each community example on its title,
+// field, questions and file names, so "bread" brings up Bakery Line before you press Enter.
+
+const STOP = new Set(["the", "a", "an", "and", "or", "of", "to", "in", "on", "is", "are", "what", "why", "how", "when", "does", "do", "our", "my", "with", "for", "this", "that", "it"])
+const words = (s: string) => s.toLowerCase().split(/[^a-z0-9#$]+/).filter((w) => w.length > 1 && !STOP.has(w))
+
+export function matchExamples(query: string): Example[] {
+  const q = words(query)
+  if (q.length === 0) return []
+  const scored = examples.map((e) => {
+    const strong = words(`${e.title} ${e.category}`)
+    const weak = words([e.primary.q, ...e.followUps.map((f) => f.q), ...e.files.map((f) => f.name)].join(" "))
+    let score = 0
+    for (const w of q) {
+      if (strong.some((s) => s.startsWith(w))) score += 3
+      if (weak.some((s) => s.startsWith(w))) score += 1
+    }
+    return { e, score }
+  })
+  return scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score).map((s) => s.e)
+}
+
+/** A link, a ticker or a channel: something Graphon could build a dataset from (a concept). */
+const looksLikeSource = (s: string) => /https?:\/\/|www\.|\.com|\.org|youtube|@\w|^\$?[A-Z]{1,5}$/.test(s.trim())
+
+// ── Pieces ───────────────────────────────────────────────────────────────────
+
+function GetStarted({ onLink }: { onLink: () => void }) {
+  const row = "group flex w-full cursor-pointer items-center gap-4 border bg-card px-4 py-3.5 text-left hover:border-foreground"
+  const icon = "size-5 shrink-0"
   return (
-    <div className="grid gap-3">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (value.trim()) setNotice(true)
-        }}
-        className="border border-foreground bg-card focus-within:shadow-featured"
-      >
-        <label htmlFor="spark-composer" className="sr-only">
-          What do you want Graphon to remember?
-        </label>
-        <textarea
-          id="spark-composer"
-          rows={2}
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault()
-              if (value.trim()) setNotice(true)
-            }
-          }}
-          placeholder="Paste a YouTube channel, a ticker or a website. Or open an example below."
-          className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
-        />
-        <div className="flex items-center gap-2 px-3 pb-3">
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/signup?plan=free">
-              <Paperclip strokeWidth={1.5} /> Add your files
-            </Link>
-          </Button>
-          <span className="inline-flex items-center gap-2 px-1 label-mono">
-            <Link2 className="size-3.5" strokeWidth={1.5} /> or paste a link
+    <section aria-labelledby="start-title" className="grid gap-3">
+      <h2 id="start-title" className="type-heading-md">Get started</h2>
+      <div className="grid gap-2">
+        <Link href="/spark/explore" className={row}>
+          <LayoutGrid className={icon} strokeWidth={1.5} />
+          <span className="grid flex-1">
+            <span className="type-heading-sm">Open a community example</span>
+            <span className="label-mono">Nine datasets · no account · first answer free</span>
           </span>
-          <Button type="submit" size="icon-sm" className="ml-auto" aria-label="Build a dataset from this link">
-            <ArrowUp strokeWidth={1.5} />
-          </Button>
-        </div>
-      </form>
-      {notice && (
+          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
+        </Link>
+        <button type="button" onClick={onLink} className={row}>
+          <Link2 className={icon} strokeWidth={1.5} />
+          <span className="grid flex-1">
+            <span className="type-heading-sm">Build from a link</span>
+            <span className="label-mono">A YouTube channel, a ticker, a website · concept</span>
+          </span>
+          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
+        </button>
+        <Link href="/signup?plan=free" className={row}>
+          <FolderUp className={icon} strokeWidth={1.5} />
+          <span className="grid flex-1">
+            <span className="type-heading-sm">Bring your own files</span>
+            <span className="label-mono">Video, audio, PDFs, spreadsheets · free account</span>
+          </span>
+          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" strokeWidth={1.5} />
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+/** The community gallery with its tag chips. `wide` is the Explore page; otherwise it sits in the right pane. */
+export function CommunityGallery({ query = "", wide = false, title = "From the community" }: { query?: string; wide?: boolean; title?: string }) {
+  const [tag, setTag] = React.useState("All")
+  const pool = query.trim() ? matchExamples(query) : examples
+  const shown = tag === "All" ? pool : pool.filter((e) => e.category === tag)
+  const count = (c: string) => pool.filter((e) => e.category === c).length
+  return (
+    <section aria-labelledby="community-title" className="grid grid-cols-1 gap-4">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="community-title" className={wide ? "sr-only" : "type-heading-md"}>
+          {title}
+        </h2>
+        {!wide && (
+          <Link href="/spark/explore" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+            See all
+          </Link>
+        )}
+      </div>
+      <ChipGroup value={tag} onValueChange={setTag} aria-label="Filter by field">
+        <Chip value="All" count={pool.length}>All</Chip>
+        {exampleCategories
+          .filter((c) => count(c) > 0)
+          .map((c) => (
+            <Chip key={c} value={c} count={count(c)}>
+              {c}
+            </Chip>
+          ))}
+      </ChipGroup>
+      <div className={cn("grid grid-cols-1 gap-3", wide ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2")}>
+        {shown.map((e) => (
+          <ExampleCard key={e.slug} example={e} compact={!wide} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** What the right pane shows while you type: the closest examples, or the link idea. */
+function Matches({ query, onClear }: { query: string; onClear: () => void }) {
+  const found = matchExamples(query)
+  const source = looksLikeSource(query)
+  return (
+    <div className="grid grid-cols-1 gap-6">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="min-w-0 truncate type-heading-md">
+          {found.length > 0 ? `${found.length} ${found.length === 1 ? "example matches" : "examples match"}` : "No example matches yet"}
+          <span className="text-muted-foreground"> “{query.trim()}”</span>
+        </p>
+        <button type="button" onClick={onClear} className="shrink-0 cursor-pointer label-mono underline underline-offset-[3px] hover:text-foreground">
+          Clear
+        </button>
+      </div>
+      {source && (
         <Alert variant="info">
-          <AlertTitle>Building from a link is a concept</AlertTitle>
+          <AlertTitle>Build a dataset from this</AlertTitle>
           <AlertDescription>
             <p>
-              It isn&apos;t wired up in this demo. Open an example below to see a real answer, with its sources.
+              Graphon would pull in the videos, filings or pages behind it and answer across all of them. A concept: not wired up
+              in this demo.
             </p>
           </AlertDescription>
         </Alert>
+      )}
+      {found.length > 0 ? (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          {found.map((e) => (
+            <ExampleCard key={e.slug} example={e} compact />
+          ))}
+        </div>
+      ) : (
+        !source && (
+          <p className="type-body-sm text-muted-foreground">
+            Try a word from a field you work in: bread, margins, turbines, onboarding.
+          </p>
+        )
       )}
     </div>
   )
 }
 
-/** The community gallery: filter by field, open any example without an account. */
-export function ExampleGallery() {
-  const [category, setCategory] = React.useState("All")
-  const shown = category === "All" ? examples : examples.filter((e) => e.category === category)
+// ── The home ─────────────────────────────────────────────────────────────────
+
+const starters = ["bakery-line", "nasa-spacewalk", "deal-room"]
+
+/**
+ * The Spark home, Mindtrip-style: the question and the composer in the middle, and a right pane
+ * that starts as the community gallery and turns into matches as you type. Enter opens the
+ * closest example. On phones the pane's content follows the composer.
+ */
+export function SparkHome() {
+  const router = useRouter()
+  const [draft, setDraft] = React.useState("")
+  const [paneOpen, setPaneOpen] = React.useState(true)
+  const [notice, setNotice] = React.useState(false)
+  const input = React.useRef<HTMLTextAreaElement>(null)
+  const typing = draft.trim().length >= 2
+  const best = typing ? matchExamples(draft)[0] : undefined
+
+  function submit() {
+    if (!draft.trim()) return
+    if (best) router.push(`/spark/${best.slug}`)
+    else setNotice(true)
+  }
+
+  function focusForLink() {
+    setPaneOpen(true)
+    input.current?.focus()
+    if (!draft) setDraft("youtube.com/@")
+  }
+
   return (
-    <section aria-labelledby="community-title">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-        <div>
-          <h2 id="community-title" className="type-heading-lg">
-            From the community
-          </h2>
-          <p className="mt-1 type-body-sm text-muted-foreground">
-            Open one and ask it something. No account needed.
-          </p>
+    <div className="flex flex-1 flex-col lg:flex-row">
+      {/* Middle: the question */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="hidden h-14 shrink-0 items-center justify-between border-b px-6 lg:flex">
+          <span className="type-ui">New question</span>
+          <button
+            type="button"
+            onClick={() => setPaneOpen((o) => !o)}
+            aria-label={paneOpen ? "Hide the community pane" : "Show the community pane"}
+            aria-pressed={paneOpen}
+            className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent"
+          >
+            {paneOpen ? <PanelRightClose className="size-4" strokeWidth={1.5} /> : <PanelRightOpen className="size-4" strokeWidth={1.5} />}
+          </button>
+        </div>
+        <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-8 sm:px-8 lg:pt-6">
+          <div className="mx-auto w-full max-w-[640px]">
+            <p className="label-mono">Spark · no sign-up needed</p>
+            <h1 className="mt-3 type-heading-xl">What do you want Graphon to remember?</h1>
+            <p className="mt-3 max-w-[540px] type-body text-muted-foreground">
+              Ask across video, audio, PDFs and spreadsheets at once. Every answer shows where it came from.
+            </p>
+            <div className="mt-6 grid gap-2">
+              <p className="key-mono">Try one</p>
+              <div className="flex flex-wrap gap-2">
+                {starters.map((slug) => {
+                  const e = examples.find((x) => x.slug === slug)!
+                  return (
+                    <Button key={slug} asChild variant="outline" size="sm" className="h-auto max-w-full shrink py-2 text-left whitespace-normal">
+                      <Link href={`/spark/${slug}`}>{e.primary.q}</Link>
+                    </Button>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* The composer: pinned to the bottom of the middle column on wide screens */}
+        <div className="z-10 bg-background px-5 pb-6 sm:px-8 lg:sticky lg:bottom-0 lg:pt-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              submit()
+            }}
+            className="mx-auto w-full max-w-[640px] border border-foreground bg-card focus-within:shadow-featured"
+          >
+            <label htmlFor="spark-composer" className="sr-only">
+              Ask a question, or paste a link
+            </label>
+            <textarea
+              id="spark-composer"
+              ref={input}
+              rows={2}
+              value={draft}
+              onChange={(e) => {
+                setDraft(e.target.value)
+                setNotice(false)
+                setPaneOpen(true)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault()
+                  submit()
+                }
+              }}
+              placeholder="Ask about bread, margins, game film… or paste a link"
+              className="block w-full resize-none bg-transparent px-4 pt-4 pb-2 type-body outline-none placeholder:text-subtle-foreground"
+            />
+            <div className="flex items-center gap-3 px-3 pb-3">
+              <span className="min-w-0 flex-1 truncate label-mono" aria-live="polite">
+                {best ? (
+                  <>
+                    Enter opens <span className="text-foreground">{best.title}</span>
+                    <span className="hidden sm:inline">, the closest example</span>
+                  </>
+                ) : typing ? (
+                  "No close example. Enter to try it anyway."
+                ) : (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Search className="size-3" strokeWidth={1.5} /> Matches show <span className="lg:hidden">below</span>
+                    <span className="hidden lg:inline">on the right</span> as you type
+                  </span>
+                )}
+              </span>
+              <Button type="submit" size="icon-sm" aria-label={best ? `Open ${best.title}` : "Ask"}>
+                <ArrowUp strokeWidth={1.5} />
+              </Button>
+            </div>
+          </form>
+          {notice && (
+            <Alert variant="info" className="mx-auto mt-3 max-w-[640px]">
+              <AlertTitle>{looksLikeSource(draft) ? "Building from a link is a concept" : "Nothing to answer from yet"}</AlertTitle>
+              <AlertDescription>
+                <p>
+                  {looksLikeSource(draft)
+                    ? "It isn't wired up in this demo. Open an example to see a real answer, with its sources."
+                    : "Spark answers from a dataset. Open a community example, or sign up free to bring your own files."}
+                </p>
+              </AlertDescription>
+            </Alert>
+          )}
         </div>
       </div>
-      <Tabs value={category} onValueChange={setCategory} className="mt-6">
-        <TabsList className="overflow-x-auto">
-          {["All", ...exampleCategories].map((c) => (
-            <TabsTrigger key={c} value={c}>
-              {c}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((e) => (
-          <ExampleCard key={e.slug} example={e} />
-        ))}
-      </div>
-    </section>
+
+      {/* Right: the community, or what matches what you're typing */}
+      {paneOpen && (
+        <aside
+          aria-label={typing ? "Matching examples" : "Community"}
+          className="border-t border-foreground bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-[46%] lg:max-w-[720px] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
+        >
+          <div className="grid gap-10 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
+            {typing ? (
+              <Matches query={draft} onClear={() => setDraft("")} />
+            ) : (
+              <>
+                <CommunityGallery />
+                <GetStarted onLink={focusForLink} />
+              </>
+            )}
+          </div>
+        </aside>
+      )}
+    </div>
   )
 }

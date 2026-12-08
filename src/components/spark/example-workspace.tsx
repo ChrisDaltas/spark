@@ -2,22 +2,25 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowUp, Plus } from "lucide-react"
+import { ArrowLeft, ArrowUp, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
 import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { FileChip } from "@/components/ui/file-chip"
+import { ExampleCard } from "@/components/spark/example-card"
+import { FileChip, type FileKind } from "@/components/ui/file-chip"
+import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { creditAdvice, RESET_LABEL } from "@/lib/demo"
 import { usd } from "@/lib/plans"
-import type { Example, QA } from "@/lib/spark-examples"
+import { examples, type Example, type QA, type SourceFile } from "@/lib/spark-examples"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 
-type Turn = { qa: QA; cost: "saved" | "credit" } | { note: string; q: string }
+type Turn = { qa: QA; cost: "saved" | "credit"; pending?: boolean } | { note: string; q: string }
+type Focus = { file: string; at: string }
 
 /** Answer text with its [n] markers turned into small numbered squares. */
-function AnswerText({ qa, onCite }: { qa: QA; onCite: (file: string) => void }) {
+function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
   return (
     <div className="grid gap-3 type-body">
       {qa.a.map((para, i) => (
@@ -30,7 +33,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (file: string) => void }) 
               <button
                 key={j}
                 type="button"
-                onClick={() => cite && onCite(cite.file)}
+                onClick={() => cite && onCite(cite)}
                 aria-label={`Source ${m[1]}`}
                 className="mx-0.5 inline-flex size-[18px] -translate-y-px cursor-pointer items-center justify-center border border-input align-middle font-mono text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
               >
@@ -91,11 +94,179 @@ function OutOfCredits() {
   )
 }
 
-/** One example, open: its sources on the left, a cited conversation in the middle. */
+const toneBg: Record<FileKind, string> = {
+  video: "bg-tone-video",
+  audio: "bg-tone-audio",
+  pdf: "bg-tone-pdf",
+  text: "bg-tone-text",
+  data: "bg-tone-data",
+}
+
+/**
+ * The cited moment, drawn as a plate: a frame at the timestamp for video and audio, the page with
+ * the passage marked for documents, the rows for a spreadsheet. Stand-ins for the real viewers.
+ */
+/** Neutral stand-in rows for any data file's preview; the outlined row is the cited one. */
+const previewRows = [
+  ["41", "0.82", "226.0", "118"],
+  ["42", "0.84", "229.5", "121"],
+  ["43", "0.91", "241.2", "126"],
+  ["44", "0.93", "243.8", "131"],
+  ["45", "0.88", "238.1", "124"],
+]
+
+function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
+  const tone = toneBg[file.kind]
+  return (
+    <figure className="border border-foreground bg-background">
+      {file.kind === "video" || file.kind === "audio" ? (
+        <div className={cn("relative flex aspect-video items-center justify-center", tone)}>
+          {file.kind === "video" ? (
+            <Play className="size-10 fill-foreground" strokeWidth={1} />
+          ) : (
+            <AudioLines className="size-12" strokeWidth={1} />
+          )}
+          <span className="absolute bottom-3 left-3 bg-foreground px-2 py-1 font-mono text-[length:var(--text-label)] text-background tabular-nums">
+            {at}
+          </span>
+        </div>
+      ) : file.kind === "data" ? (
+        <div className="grid gap-px bg-border p-px font-mono text-[length:var(--text-label)]" aria-hidden>
+          {Array.from({ length: 6 }, (_, r) => (
+            <div key={r} className={cn("grid grid-cols-4 gap-px", r === 3 && "outline-2 outline-foreground")}>
+              {Array.from({ length: 4 }, (_, c) => (
+                <span key={c} className={cn("h-7 px-2 leading-7", r === 0 ? "bg-muted" : r === 3 ? cn(tone) : "bg-background")}>
+                  {r === 0 ? ["row", "A", "B", "C"][c] : previewRows[r - 1][c]}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-2 bg-card px-6 py-5" aria-hidden>
+          {[92, 100, 84, 96, 70, 100, 88, 60].map((w, k) => (
+            <i key={k} className={cn("block h-2", k === 3 || k === 4 ? tone : "bg-muted")} style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      )}
+      <figcaption className="flex items-center justify-between gap-3 border-t border-foreground px-3 py-2">
+        <span className="min-w-0 truncate type-body-sm font-medium">{file.name}</span>
+        <span className="shrink-0 label-mono">{at}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+/**
+ * The right pane in an example: the dataset's files. It follows the conversation: while an
+ * answer is being worked out it shows which files are being read; when the answer lands, the
+ * cited files get their numbers and the first one opens at the cited moment. Clicking a citation
+ * in the answer brings that file here.
+ */
+function SourcesPane({ example, focus, cited, reading, onFocus }: {
+  example: Example
+  focus: Focus | null
+  cited: Map<string, { n: number; at: string }[]>
+  reading: string[]
+  onFocus: (f: Focus) => void
+}) {
+  const focused = focus ? example.files.find((f) => f.id === focus.file) : undefined
+  const related = examples.filter((e) => e.slug !== example.slug && e.category === example.category).concat(examples.filter((e) => e.slug !== example.slug && e.category !== example.category)).slice(0, 2)
+  return (
+    <div className="grid gap-8 px-5 pt-6 pb-16 sm:px-8 lg:px-6">
+      <div className="grid gap-1">
+        <h2 className="type-heading-md">Sources</h2>
+        <p className="label-mono" aria-live="polite">
+          {reading.length > 0
+            ? `Reading ${reading.length} of ${example.fileCount} files…`
+            : cited.size > 0
+              ? `${example.fileCount} files · the last answer cites ${cited.size}`
+              : `${example.fileCount} files · ${example.size}`}
+        </p>
+      </div>
+
+      {focused && focus && reading.length === 0 && <SourcePreview file={focused} at={focus.at} />}
+
+      <ul className="border-t border-foreground">
+        {example.files.map((f) => {
+          const marks = cited.get(f.id) ?? []
+          const isReading = reading.includes(f.id)
+          const active = focus?.file === f.id && reading.length === 0
+          return (
+            <li key={f.id}>
+              <button
+                type="button"
+                disabled={marks.length === 0}
+                onClick={() => marks[0] && onFocus({ file: f.id, at: marks[0].at })}
+                aria-current={active ? "true" : undefined}
+                className={cn(
+                  "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-l-2 border-l-transparent px-3 py-2.5 text-left",
+                  marks.length > 0 && "cursor-pointer hover:bg-accent",
+                  active && "border-l-foreground bg-accent",
+                  isReading && "bg-accent/60",
+                  reading.length > 0 && !isReading && "opacity-45"
+                )}
+              >
+                <span className="truncate type-body-sm font-medium">{f.name}</span>
+                <span className="flex gap-1">
+                  {isReading ? (
+                    <span className="label-mono animate-pulse">reading</span>
+                  ) : (
+                    marks.map((m) => (
+                      <span key={m.n} className="inline-flex size-[18px] items-center justify-center border border-foreground font-mono text-[length:var(--text-label)] leading-none">
+                        {m.n}
+                      </span>
+                    ))
+                  )}
+                </span>
+                <span className="col-span-2 flex items-center gap-2">
+                  <FileChip kind={f.kind}>{f.kind}</FileChip>
+                  <span className="label-mono">{f.meta}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="-mt-5 grid gap-4">
+        <p className="label-mono">and {example.fileCount - example.files.length} more in this dataset</p>
+        <div className="grid gap-2">
+          <Button asChild variant="outline" size="sm" className="w-full">
+            <Link href="/signup?plan=free">
+              <Plus strokeWidth={1.5} /> Use your own files
+            </Link>
+          </Button>
+          <p className="label-mono">Needs a free account, so your files are saved.</p>
+        </div>
+      </div>
+
+      <section aria-labelledby="related-title" className="grid gap-3">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="related-title" className="type-heading-md">More from the community</h2>
+          <Link href="/spark/explore" className="label-mono underline underline-offset-[3px] hover:text-foreground">
+            See all
+          </Link>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          {related.map((e) => (
+            <ExampleCard key={e.slug} example={e} compact />
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+const THINK_MS = 1400
+
+/** One example, open: the conversation in the middle, its sources in the right pane. */
 export function ExampleWorkspace({ example }: { example: Example }) {
   const demo = useDemo()
   const [turns, setTurns] = React.useState<Turn[]>([{ qa: example.primary, cost: "saved" }])
-  const [activeFile, setActiveFile] = React.useState<string | null>(null)
+  const [focus, setFocus] = React.useState<Focus | null>(example.primary.cites[0] ?? null)
+  const [reading, setReading] = React.useState<string[]>([])
+  const [paneOpen, setPaneOpen] = React.useState(true)
+  const [view, setView] = React.useState<"chat" | "sources">("chat")
   const [draft, setDraft] = React.useState("")
   const endRef = React.useRef<HTMLDivElement>(null)
 
@@ -103,14 +274,34 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   const suggestions = example.followUps.filter((f) => !asked.has(f.q))
   const out = demo.remaining <= 0
   const visitor = demo.preset.mode === "anonymous"
+  const busy = reading.length > 0
   const fileById = (id: string) => example.files.find((f) => f.id === id)
+
+  // Which files the latest finished answer cites, with their numbers: the pane's "pins".
+  const latest = [...turns].reverse().find((t): t is Extract<Turn, { qa: QA }> => "qa" in t && !t.pending)
+  const cited = new Map<string, { n: number; at: string }[]>()
+  latest?.qa.cites.forEach((c, i) => cited.set(c.file, [...(cited.get(c.file) ?? []), { n: i + 1, at: c.at }]))
 
   const scrollDown = () => requestAnimationFrame(() => endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }))
 
+  const showSource = (f: Focus) => {
+    setFocus(f)
+    setPaneOpen(true)
+    setView("sources")
+  }
+
   const askSuggested = (qa: QA) => {
-    if (!demo.ask()) return
-    setTurns((t) => [...t, { qa, cost: "credit" }])
+    if (busy || !demo.ask()) return
+    setTurns((t) => [...t, { qa, cost: "credit", pending: true }])
+    setReading([...new Set(qa.cites.map((c) => c.file))])
+    setPaneOpen(true)
     scrollDown()
+    window.setTimeout(() => {
+      setTurns((t) => t.map((x) => ("qa" in x && x.qa === qa ? { ...x, pending: false } : x)))
+      setReading([])
+      setFocus(qa.cites[0] ?? null)
+      scrollDown()
+    }, THINK_MS)
   }
 
   const askFreeText = (e: React.FormEvent) => {
@@ -126,51 +317,41 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   }
 
   return (
-    <div className="grid flex-1 lg:grid-cols-[320px_minmax(0,1fr)]">
-      <aside aria-label="Sources" className="border-b border-foreground lg:border-r lg:border-b-0">
-        <div className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
-          <div className="px-5 pt-4 pb-5 lg:border-b">
-            <Link href="/spark" className="flex w-fit items-center gap-1.5 label-mono hover:text-foreground">
-              <ArrowLeft className="size-3" strokeWidth={1.5} /> All examples
-            </Link>
-            <h1 className="mt-3 type-heading-lg">{example.title}</h1>
-            <p className="mt-1 label-mono">
+    <div className="flex flex-1 flex-col lg:flex-row">
+      <div className={cn("flex min-w-0 flex-1 flex-col", view === "sources" && "hidden lg:flex")}>
+        <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-background px-5 py-2 sm:px-6 lg:top-0">
+          <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
+            <ArrowLeft className="size-4" strokeWidth={1.5} />
+          </Link>
+          <div className="grid min-w-0 flex-1">
+            <h1 className="truncate type-heading-sm">{example.title}</h1>
+            <p className="truncate label-mono">
               {example.category} · shared by {example.by}
             </p>
-            <p className="mt-0.5 label-mono">
-              {example.fileCount} files · {example.size}
-            </p>
           </div>
-          <div className="hidden px-5 pt-4 pb-5 lg:block">
-            <h2 className="key-mono">Sources</h2>
-            <ul className="mt-2">
-              {example.files.map((f) => (
-                <li
-                  key={f.id}
-                  data-active={activeFile === f.id}
-                  className="-mx-2 grid gap-1 border-b px-2 py-2.5 data-[active=true]:bg-accent"
-                >
-                  <span className="type-body-sm font-medium">{f.name}</span>
-                  <span className="flex items-center gap-2">
-                    <FileChip kind={f.kind}>{f.kind}</FileChip>
-                    <span className="label-mono">{f.meta}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 label-mono">and {example.fileCount - example.files.length} more</p>
-            <Button asChild variant="outline" size="sm" className="mt-5 w-full">
-              <Link href="/signup?plan=free">
-                <Plus strokeWidth={1.5} /> Use your own files
-              </Link>
-            </Button>
-            <p className="mt-2 label-mono">Needs a free account, so your files are saved.</p>
-          </div>
+          <span className="hidden shrink-0 items-center gap-1.5 xl:flex">
+            {(Object.keys(example.mix) as FileKind[]).map((k) => (
+              <FileChip key={k} kind={k}>
+                {example.mix[k]} {k}
+              </FileChip>
+            ))}
+          </span>
+          <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0 lg:hidden">
+            <SegmentedItem value="chat" className="h-8 px-3">Chat</SegmentedItem>
+            <SegmentedItem value="sources" className="h-8 px-3">Sources</SegmentedItem>
+          </Segmented>
+          <button
+            type="button"
+            onClick={() => setPaneOpen((o) => !o)}
+            aria-label={paneOpen ? "Hide sources" : "Show sources"}
+            aria-pressed={paneOpen}
+            className="hidden size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent lg:inline-flex"
+          >
+            {paneOpen ? <PanelRightClose className="size-4" strokeWidth={1.5} /> : <PanelRightOpen className="size-4" strokeWidth={1.5} />}
+          </button>
         </div>
-      </aside>
 
-      <div className="flex min-w-0 flex-col">
-        <div className="mx-auto w-full max-w-[760px] flex-1 px-5 pt-8 pb-6 sm:px-8">
+        <div className="mx-auto w-full max-w-[720px] flex-1 px-5 pt-8 pb-6 sm:px-8">
           <ol className="grid gap-10">
             {turns.map((t, i) => (
               <li key={i} className="grid gap-4">
@@ -178,9 +359,21 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                   <p className="key-mono">You asked</p>
                   <p className="mt-1.5 type-heading-md">{"qa" in t ? t.qa.q : t.q}</p>
                 </div>
-                {"qa" in t ? (
+                {"qa" in t && t.pending ? (
+                  <div className="grid gap-2 border-l-2 border-border pl-5" aria-live="polite">
+                    <p className="type-body-sm">Reading {reading.length} files…</p>
+                    <ul className="grid gap-1">
+                      {reading.map((id) => (
+                        <li key={id} className="flex items-center gap-2 label-mono animate-pulse">
+                          <FileChip kind={fileById(id)?.kind ?? "text"}>{fileById(id)?.kind}</FileChip>
+                          {fileById(id)?.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : "qa" in t ? (
                   <div className="grid gap-4 border-l-2 border-foreground pl-5">
-                    <AnswerText qa={t.qa} onCite={setActiveFile} />
+                    <AnswerText qa={t.qa} onCite={showSource} />
                     <ul className="flex flex-wrap gap-1.5" aria-label="Sources for this answer">
                       {t.qa.cites.map((c, n) => {
                         const f = fileById(c.file)
@@ -189,8 +382,8 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                           <li key={n}>
                             <button
                               type="button"
-                              onClick={() => setActiveFile(f.id)}
-                              className="flex cursor-pointer hover:[&>span]:border-foreground"
+                              onClick={() => showSource(c)}
+                              className="flex cursor-pointer text-left hover:[&>span]:border-foreground"
                             >
                               <FileChip kind={f.kind}>
                                 {n + 1} · {f.name.replace(/\.[a-z0-9]+$/i, "")} · {c.at}
@@ -225,7 +418,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                 <p className="key-mono">Ask next</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map((s) => (
-                    <Button key={s.q} variant="outline" size="sm" className="h-auto py-2 text-left whitespace-normal" onClick={() => askSuggested(s)}>
+                    <Button key={s.q} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => askSuggested(s)}>
                       {s.q}
                     </Button>
                   ))}
@@ -234,7 +427,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             ) : (
               <p className="label-mono">
                 That&apos;s every prepared question for this example.{" "}
-                <Link href="/spark" className="underline underline-offset-[3px] hover:text-foreground">
+                <Link href="/spark/explore" className="underline underline-offset-[3px] hover:text-foreground">
                   Open another
                 </Link>
               </p>
@@ -243,8 +436,8 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           <div ref={endRef} />
         </div>
 
-        <div className="sticky bottom-0 border-t bg-background">
-          <form onSubmit={askFreeText} className="mx-auto flex w-full max-w-[760px] items-center gap-2 px-5 py-3 sm:px-8">
+        <div className="sticky bottom-0 z-10 border-t bg-background">
+          <form onSubmit={askFreeText} className="mx-auto flex w-full max-w-[720px] items-center gap-2 px-5 py-3 sm:px-8">
             <label htmlFor="ask" className="sr-only">
               Ask about {example.title}
             </label>
@@ -264,6 +457,34 @@ export function ExampleWorkspace({ example }: { example: Example }) {
           </form>
         </div>
       </div>
+
+      {(paneOpen || view === "sources") && (
+        <aside
+          aria-label="Sources"
+          className={cn(
+            "bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-[42%] lg:max-w-[600px] lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-foreground",
+            view === "chat" && "hidden lg:block",
+            !paneOpen && "lg:hidden"
+          )}
+        >
+          <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-card px-5 py-2 sm:px-8 lg:hidden">
+            <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
+              <ArrowLeft className="size-4" strokeWidth={1.5} />
+            </Link>
+            <div className="grid min-w-0 flex-1">
+              <p className="truncate type-heading-sm">{example.title}</p>
+              <p className="truncate label-mono">
+                {example.category} · shared by {example.by}
+              </p>
+            </div>
+            <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0">
+              <SegmentedItem value="chat" className="h-8 px-3">Chat</SegmentedItem>
+              <SegmentedItem value="sources" className="h-8 px-3">Sources</SegmentedItem>
+            </Segmented>
+          </div>
+          <SourcesPane example={example} focus={focus} cited={cited} reading={reading} onFocus={showSource} />
+        </aside>
+      )}
     </div>
   )
 }

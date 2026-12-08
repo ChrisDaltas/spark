@@ -29,8 +29,12 @@ export function FileMosaic({ mix, seed, className }: { mix: Example["mix"]; seed
   )
 }
 
-/** A community example on the Spark home: the dataset, its first question, and who shared it. */
-export function ExampleCard({ example, className }: { example: Example; className?: string }) {
+/**
+ * A community example: the dataset, its first question, and who shared it.
+ * `compact` (in the right pane) drops the file-type chips (the mosaic already shows the mix) and
+ * shortens the footer so it stays on one line in the narrow pane.
+ */
+export function ExampleCard({ example, compact = false, className }: { example: Example; compact?: boolean; className?: string }) {
   return (
     <Link
       href={`/spark/${example.slug}`}
@@ -45,7 +49,7 @@ export function ExampleCard({ example, className }: { example: Example; classNam
         </p>
         <h3 className="mt-2 type-heading-md">{example.title}</h3>
         <p className="mt-1.5 type-body-sm text-muted-foreground">“{example.primary.q}”</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className={cn("mt-4 flex flex-wrap gap-1.5", compact && "hidden")}>
           {kinds
             .filter((k) => example.mix[k])
             .map((k) => (
@@ -57,10 +61,11 @@ export function ExampleCard({ example, className }: { example: Example; classNam
         <div className="mt-auto pt-4">
         <p className="flex items-center justify-between gap-3 border-t pt-3">
           <span className="label-mono">
-            <span className="text-foreground">Made with {example.credits} credits</span> · {example.fileCount} files
+            <span className="text-foreground">{compact ? `${example.credits} credits` : `Made with ${example.credits} credits`}</span>
+            {!compact && ` · ${example.fileCount} files`}
           </span>
           <span className="grid justify-items-end">
-            <span className="label-mono [grid-area:1/1] group-hover:opacity-0 group-focus-visible:opacity-0">
+            <span className="label-mono whitespace-nowrap [grid-area:1/1] group-hover:opacity-0 group-focus-visible:opacity-0">
               {example.opens.toLocaleString("en-US")} opens
             </span>
             <span className="inline-flex items-center gap-1.5 text-sm font-medium opacity-0 [grid-area:1/1] group-hover:opacity-100 group-focus-visible:opacity-100">

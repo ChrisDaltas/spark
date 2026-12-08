@@ -190,7 +190,7 @@ function VisitorPanel() {
  * The credit bar: always in the app's top bar, always showing the exact count.
  * Click it and the credit panel slides in from the right.
  */
-export function CreditBar({ className }: { className?: string }) {
+export function CreditBar({ className, layout = "bar" }: { className?: string; layout?: "bar" | "block" }) {
   const { preset, used, total, added, status, openCredits } = useDemo()
   const [open, setOpen] = React.useState(false)
   const visitor = preset.mode === "anonymous"
@@ -204,21 +204,44 @@ export function CreditBar({ className }: { className?: string }) {
         data-status={status}
         aria-label={`${visitor ? "Free questions" : "Credits"}: ${fmt(used)} of ${fmt(total)} used. Open details.`}
         className={cn(
-          "inline-flex h-9 cursor-pointer items-center gap-2 border border-input px-2.5 hover:border-foreground sm:gap-3 sm:px-3",
+          "cursor-pointer border border-input hover:border-foreground",
+          layout === "bar"
+            ? "inline-flex h-9 items-center gap-2 px-2.5 sm:gap-3 sm:px-3"
+            : "grid w-full gap-2 px-3 py-2.5 text-left",
           className
         )}
       >
-        <span className="key-mono hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
-        <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
-          {added > 0 && (
-            <i className="absolute inset-y-0 right-0 bg-(image:--brand-paint)" style={{ width: `${addedPct}%` }} />
-          )}
-          <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
-        </span>
-        <span className="font-mono text-[13px] leading-none whitespace-nowrap tabular-nums tracking-mono">
-          <span className={countByStatus[status]}>{fmt(used)}</span>
-          <span className="text-muted-foreground"> / {fmt(total)}</span>
-        </span>
+        {layout === "bar" ? (
+          <>
+            <span className="key-mono hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
+            <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
+              {added > 0 && (
+                <i className="absolute inset-y-0 right-0 bg-(image:--brand-paint)" style={{ width: `${addedPct}%` }} />
+              )}
+              <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
+            </span>
+            <span className="font-mono text-[13px] leading-none whitespace-nowrap tabular-nums tracking-mono">
+              <span className={countByStatus[status]}>{fmt(used)}</span>
+              <span className="text-muted-foreground"> / {fmt(total)}</span>
+            </span>
+          </>
+        ) : (
+          <>
+            <span className="flex items-baseline justify-between gap-3">
+              <span className="key-mono">{visitor ? "Free questions" : "Credits"}</span>
+              <span className="font-mono text-[13px] leading-none whitespace-nowrap tabular-nums tracking-mono">
+                <span className={countByStatus[status]}>{fmt(used)}</span>
+                <span className="text-muted-foreground"> / {fmt(total)}</span>
+              </span>
+            </span>
+            <span aria-hidden className="relative h-1.5 w-full bg-muted">
+              {added > 0 && (
+                <i className="absolute inset-y-0 right-0 bg-(image:--brand-paint)" style={{ width: `${addedPct}%` }} />
+              )}
+              <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
+            </span>
+          </>
+        )}
       </SheetTrigger>
       <SheetContent>
         {visitor ? (

@@ -70,7 +70,27 @@ const sparkDecisions = [
     why: "Both are moments where an account gives something back (saved files, 100 credits), so the ask makes sense.",
   },
   {
-    change: "A credit bar sits in the app's top bar at all times, with the exact count.",
+    change: "The app is three columns: a side nav on the left, the conversation in the middle, and a right pane that follows what you type (the Mindtrip and Luma pattern).",
+    why: "The side nav keeps New question, Explore, your recent examples and credits in one fixed place. The right pane is where results land, so the conversation never has to scroll away to show them.",
+  },
+  {
+    change: "On the home, community examples fill the right pane with tag chips (All, Operations, Finance…), not a grid under the fold.",
+    why: "Examples are how a visitor learns what Spark is for, so they sit at the same level as the prompt. The chips give the gallery a way in by field, with counts so empty ones never show.",
+  },
+  {
+    change: "The pane answers the composer: from two letters it narrows to matching examples, and Enter opens the closest one. A pasted link shows the build-from-a-link concept there.",
+    why: "Typing gets an immediate, useful response even with no account and no data. Most first questions are close to an example that already has a cited answer.",
+  },
+  {
+    change: "Inside an example the pane becomes Sources: \"Reading 2 files…\" while an answer is worked out, then the cited files numbered, with the first one open at the cited page, row or timestamp. Any citation in the chat jumps the pane to its file.",
+    why: "The difference from a chatbot is the sources. Showing them being read, then opened at the exact spot, makes \"one answer from video, a PDF and a spreadsheet\" visible instead of claimed.",
+  },
+  {
+    change: "Both panes can be hidden. On phones the pane's content follows the composer on the home, and an example gets a Chat / Sources switch.",
+    why: "A narrow screen can't hold three columns; the order of reading (question, then results) stays the same.",
+  },
+  {
+    change: "A credit bar sits at the foot of the side nav at all times, with the exact count (in the top bar on phones).",
     why: "The named pain is running out without warning. If the number is always visible, there is no surprise to manage.",
   },
   {
@@ -98,7 +118,7 @@ const sparkDecisions = [
     why: "No card fields in a concept. The receipt says what changed, and the credit bar updates straight away, top-up credits in cyan.",
   },
   {
-    change: "A usage banner runs under the app bar from 50%: blue and closable at 50%, mustard at 80%, red at 100%. The last two stay.",
+    change: "A usage banner runs across the top of the page from 50%: blue and closable at 50%, mustard at 80%, red at 100%. The last two stay.",
     why: "The \"you're almost out\" moment, inside the app rather than only by email. Each one says what happens next (\"At this pace you'll run out around Dec 22, in about 4 days\") and offers one action.",
   },
   {
@@ -182,7 +202,7 @@ const billingDecisions = [
     why: "The page is the record of what the other screens did, so the story holds together when you click through it.",
   },
   {
-    change: "The avatar in the app bar opens an account menu: Billing and plan, Give feedback.",
+    change: "The account row at the foot of the side nav opens an account menu: Billing and plan, Give feedback.",
     why: "Billing needed a way in that isn't an email link. The receipts' \"Billing and invoices\" links now land here too.",
   },
 ]
@@ -335,6 +355,34 @@ const sparkReferences = [
   },
 ]
 
+const shellReferences = [
+  {
+    name: "Mindtrip · chat with a place open",
+    href: mobbin("screens", "e73ce98c-b94e-428d-babb-bbd4bcaea188"),
+    took: "Side nav (Chats, Trips, Explore, Saved, New chat, account at the foot), the conversation in the middle with the composer pinned, and a right pane that opens what the answer mentions, with tabs.",
+  },
+  {
+    name: "Mindtrip · place details beside the chat",
+    href: mobbin("screens", "b6b201be-35c4-4d1d-8123-3825b1196983"),
+    took: "Clicking a linked name in the answer swaps the right pane to that thing, without leaving the conversation. The model for citations opening their file.",
+  },
+  {
+    name: "Mindtrip · trip calendar beside the chat",
+    href: mobbin("screens", "c62286b7-eaf8-4818-af0f-fe76c59e4375"),
+    took: "The right pane holds the working result the conversation builds; the pane can be collapsed with one button on its edge.",
+  },
+  {
+    name: "Mindtrip · explore",
+    href: mobbin("screens", "fcbb9c94-6246-4c32-a4c1-55784f78426a"),
+    took: "A row of single-choice category chips over a card grid (For you, Locations, Stays…), with a social line on each card (\"Mentioned by 39 people\").",
+  },
+  {
+    name: "Luma · home",
+    href: mobbin("screens", "e9a65087-a722-4dae-a645-5fe9d8ec32bb"),
+    took: "A side nav with search, recents and the team's pages, credits remaining pinned at its foot; the main area opens on one question and a prompt.",
+  },
+]
+
 const creditReferences = [
   {
     name: "Replit · add credits",
@@ -433,6 +481,7 @@ const buildLog = [
   { date: "Dec 7", what: "Built nine emails from one set of parts (usage at every 20%, receipts, team admin and member), each with thanks, used and left, something to try, costed community examples and a feedback line. Previews at /emails; raw HTML per email. Added \"Made with N credits\" to the example cards." },
   { date: "Dec 7", what: "Built Billing and plan (plan with usage-based advice, this period, six months of usage, auto top-up with a limit, payment via Stripe, invoices) after reviewing eight billing pages and six auto top-up settings on Mobbin. Added an account menu to the app bar." },
   { date: "Dec 7", what: "Built an inbox preview: the Spark emails among ordinary mail in a Gmail-style inbox inside a browser window, for an owner and a team member, on desktop and phone. Added neutral stage tokens to the system for software that isn't Graphon's." },
+  { date: "Dec 7", what: "Rebuilt Spark's layout after Mindtrip and Luma: a side nav (New question, Explore, recent examples, credits, account), community examples with tag chips in a right pane that narrows to matches as you type, and a Sources pane in each example that shows files being read and opens each citation at its page, row or timestamp. Phones get a menu drawer and a Chat / Sources switch. Added tag chips to the system and an Explore page." },
 ]
 
 export default function NotesPage() {
@@ -597,6 +646,27 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {sparkReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">The app shell: side nav and right pane</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            What they share: navigation and credits live in a fixed column on the left, the conversation stays in the middle,
+            and whatever the conversation is about opens on the right. Layout and behaviour come from these; colours, type
+            and buttons stay Graphon&apos;s.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {shellReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

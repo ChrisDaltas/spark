@@ -149,11 +149,11 @@ export function DemoMenu() {
   const { preset, setPreset } = useDemo()
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="fixed bottom-4 left-16 z-40 inline-flex cursor-pointer items-center gap-2 border border-input bg-background px-2.5 py-1.5 font-mono text-[length:var(--text-label)] tracking-mono text-muted-foreground hover:border-foreground hover:text-foreground">
+      <DropdownMenuTrigger className="fixed right-4 bottom-4 z-40 inline-flex cursor-pointer items-center gap-2 border border-input bg-background px-2.5 py-1.5 font-mono text-[length:var(--text-label)] tracking-mono text-muted-foreground hover:border-foreground hover:text-foreground">
         <SlidersHorizontal className="size-3" strokeWidth={1.5} />
         Demo: {preset.label}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" side="top" className="min-w-[260px]">
+      <DropdownMenuContent align="end" side="top" className="min-w-[260px]">
         <DropdownMenuLabel>Show the app as</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={preset.id} onValueChange={(v) => setPreset(v as DemoPresetId)}>
           {demoPresets.map((p) => (

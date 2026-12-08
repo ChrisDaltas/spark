@@ -5,7 +5,8 @@ import { Logo } from "@/components/brand/logo"
 // Placeholder index while the challenge prompt is pending. Routes fill in as they are built.
 const routes = [
   { href: "/design-system", name: "Design system", note: "Tokens and components every screen is built from", ready: true },
-  { href: "/spark", name: "Spark · try without signing up", note: "Community examples, cited answers, and the credit bar with its side panel", ready: true },
+  { href: "/spark", name: "Spark · try without signing up", note: "Side nav, community examples that narrow as you type, cited answers with a Sources pane, and the credit bar", ready: true },
+  { href: "/spark/explore", name: "Explore", note: "Every community example, filtered by field", ready: true },
   { href: "/pricing", name: "Pricing", note: "Plans, credits, top-ups and what happens when you run out", ready: true },
   { href: "/spark/billing?demo=heavy", name: "Billing and plan", note: "Plan with usage-based advice, usage history, auto top-up, payment and invoices", ready: true },
   { href: "/emails", name: "Emails", note: "Every 20% of usage, receipts, team admin and member, each with community examples", ready: true },
