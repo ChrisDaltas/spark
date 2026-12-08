@@ -52,7 +52,7 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
       )}
     >
       {Icon && <Icon className="size-4 shrink-0" strokeWidth={1.5} />}
-      <span className="flex-1 truncate">{children}</span>
+      <span className="flex-1 truncate leading-normal">{children}</span>
     </Link>
   )
 }
@@ -99,7 +99,7 @@ function AccountMenu() {
           MO
         </span>
         <span className="grid min-w-0 flex-1">
-          <span className="truncate type-ui">Maya Ortiz</span>
+          <span className="truncate type-ui leading-normal">Maya Ortiz</span>
           <span className="truncate type-label">{getPlan(planId).name} plan</span>
         </span>
       </DropdownMenuTrigger>
