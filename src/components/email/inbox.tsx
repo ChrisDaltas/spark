@@ -64,7 +64,7 @@ function IconButton({ label, children, className }: { label: string; children: R
       role="button"
       aria-label={label}
       title={label}
-      className={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-stage-pill text-stage-muted hover:bg-stage-hover", className)}
+      className={cn("inline-flex size-10 shrink-0 items-center justify-center rounded-stage-pill text-stage-muted hover:bg-stage-field", className)}
     >
       {children}
     </span>
@@ -164,7 +164,7 @@ function MessageView({ m, meta, account, onBack }: { m: InboxMessage; meta: Spar
   return (
     <div className="font-stage text-stage-text">
       <div className="flex h-12 items-center gap-1 px-2 md:px-3">
-        <button type="button" onClick={onBack} aria-label="Back to Inbox" title="Back to Inbox" className="inline-flex size-10 cursor-pointer items-center justify-center rounded-stage-pill text-stage-muted hover:bg-stage-hover">
+        <button type="button" onClick={onBack} aria-label="Back to Inbox" title="Back to Inbox" className="inline-flex size-10 cursor-pointer items-center justify-center rounded-stage-pill text-stage-muted hover:bg-stage-field">
           <ArrowLeft className="size-5" strokeWidth={1.75} />
         </button>
         <IconButton label="Archive"><Archive className="size-[18px]" strokeWidth={1.75} /></IconButton>
@@ -176,7 +176,7 @@ function MessageView({ m, meta, account, onBack }: { m: InboxMessage; meta: Spar
       <div className="px-4 pb-10 md:pr-6 md:pl-[72px]">
         <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-[22px] leading-7 font-normal">
           {subject}
-          <span className="inline-flex items-center gap-1 rounded-stage bg-stage-hover px-1.5 py-0.5 text-xs text-stage-muted">Inbox</span>
+          <span className="inline-flex items-center gap-1 rounded-stage bg-stage-field px-1.5 py-0.5 text-xs text-stage-muted">Inbox</span>
         </h2>
         <div className="mt-5 flex items-start gap-3 md:-ml-[56px]">
           <Avatar m={m} size="lg" />
@@ -317,7 +317,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
               <img src="/third-party/gmail-logo.svg" alt="" className="h-6 w-8 shrink-0" />
               <span className="text-[22px] leading-none text-stage-muted">Gmail</span>
             </span>
-            <span className="flex h-12 max-w-[720px] flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1 md:bg-stage-selected/45">
+            <span className="flex h-12 max-w-[720px] flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1 md:bg-stage-chrome/45">
               <IconButton label="Search" className="md:inline-flex"><Search className="size-5" strokeWidth={1.75} /></IconButton>
               <span className="flex-1 truncate text-base text-stage-muted">Search mail</span>
               <IconButton label="Search options" className="hidden md:inline-flex"><SlidersHorizontal className="size-5" strokeWidth={1.75} /></IconButton>
@@ -345,7 +345,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
           <div className="flex min-h-0 flex-1">
             {/* Folders */}
             <nav aria-label="Folders" className="hidden w-64 shrink-0 pr-4 md:block">
-              <span className="mb-4 ml-2 inline-flex h-14 items-center gap-3 rounded-stage-window bg-stage-compose pr-6 pl-4 text-sm font-medium shadow-[0_1px_2px_rgb(60_64_67/0.15)]">
+              <span className="mb-4 ml-2 inline-flex h-14 items-center gap-3 rounded-stage-window bg-stage-chrome pr-6 pl-4 text-sm font-medium shadow-[0_1px_2px_rgb(60_64_67/0.15)]">
                 <Pencil className="size-5" strokeWidth={1.75} /> Compose
               </span>
               <ul>
@@ -354,7 +354,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
                     <span
                       className={cn(
                         "flex h-8 items-center gap-4 rounded-r-stage-pill pr-3 pl-6 text-sm",
-                        i === 0 ? "bg-stage-selected font-bold" : "hover:bg-stage-hover"
+                        i === 0 ? "bg-stage-chrome font-bold" : "hover:bg-stage-field"
                       )}
                     >
                       <f.icon className="size-5" strokeWidth={i === 0 ? 2 : 1.75} />
@@ -364,7 +364,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
                   </li>
                 ))}
                 <li>
-                  <span className="flex h-8 items-center gap-4 rounded-r-stage-pill pr-3 pl-6 text-sm hover:bg-stage-hover">
+                  <span className="flex h-8 items-center gap-4 rounded-r-stage-pill pr-3 pl-6 text-sm hover:bg-stage-field">
                     <ChevronDown className="size-5" strokeWidth={1.75} /> More
                   </span>
                 </li>
@@ -397,7 +397,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
                         aria-selected={i === 0}
                         className={cn(
                           "flex h-14 w-60 items-center gap-4 border-b-[3px] px-4 text-sm",
-                          i === 0 ? "border-stage-accent font-medium text-stage-accent" : "border-transparent text-stage-muted"
+                          i === 0 ? "border-stage-text font-medium text-stage-text" : "border-transparent text-stage-muted"
                         )}
                       >
                         <t.icon className="size-5" strokeWidth={1.75} /> {t.label}
@@ -411,7 +411,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
             </div>
           </div>
           {!open && (
-            <span className="absolute right-4 bottom-4 inline-flex h-14 items-center gap-3 rounded-stage-window bg-stage-compose pr-5 pl-4 text-sm font-medium shadow-stage md:hidden">
+            <span className="absolute right-4 bottom-4 inline-flex h-14 items-center gap-3 rounded-stage-window bg-stage-chrome pr-5 pl-4 text-sm font-medium shadow-stage md:hidden">
               <Pencil className="size-5" strokeWidth={1.75} /> Compose
             </span>
           )}

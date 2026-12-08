@@ -629,7 +629,7 @@ const buildLog = [
   { date: "Dec 8", what: "Folded Explore into Home (the nav item is now Home; /spark/explore redirects) and reframed the gallery as sample data to try: \"Try it on sample data\", cards with file count, \"Free to try · no account\" and an always-visible \"Try it →\" instead of author handles, open counts and credits spent." },
   { date: "Dec 8", what: "Made the nav work like Claude's: \"New Spark\" is home (a nav row with an ink plus circle, highlighted when you're on it), and the separate Home item is gone, on the rail too." },
   { date: "Dec 8", what: "Firmed up contrast in the product only. graphon.ai's hairline grays read fine on a page but vanished in Spark, so the tool surface now has its own steps: dividers 1.5:1, button and menu edges 2.35:1, form fields 3.2:1, a visible hover fill, darker gray text. Marketing pages keep the paper look." },
-  { date: "Dec 8", what: "One blue. Pen (#2A3FB8) and three near-identical status and stage blues were doing overlapping jobs; info alerts and banners now use pen, and the email preview's mail-client stage went neutral gray." },
+  { date: "Dec 8", what: "One blue. Pen (#2A3FB8) and three near-identical status and stage blues were doing overlapping jobs; info alerts and banners now use pen, and the email preview's mail-client stage went neutral gray. Then cut the stage to one gray per job: selected folder and compose share the tab-strip gray, hover shares the search field's." },
   { date: "Dec 8", what: "One color per status: green, yellow, red, blue. Dropped the \"strong\" shades (dark brown for warning, dark green, dark red): they only existed for colored text, which the system no longer uses, and the brown never read as a warning. Email numbers are ink too." },
 ]
 

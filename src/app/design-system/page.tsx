@@ -70,14 +70,12 @@ const status = [
 
 // Stage: other people's software around Graphon (the inbox preview). Never Graphon's own UI.
 const stage = [
-  { name: "Chrome", token: "--stage-chrome", hex: "#DEE1E6", cls: "bg-stage-chrome", use: "Browser tab strip" },
+  { name: "Chrome", token: "--stage-chrome", hex: "#DEE1E6", cls: "bg-stage-chrome", use: "Tab strip, selected folder, compose button" },
+  { name: "Field", token: "--stage-field", hex: "#EEF1F5", cls: "bg-stage-field", use: "Search, address bar, hover" },
   { name: "Canvas", token: "--stage-canvas", hex: "#F6F8FC", cls: "bg-stage-canvas", use: "Mail app, read rows" },
   { name: "Surface", token: "--stage-surface", hex: "#FFFFFF", cls: "bg-stage-surface", use: "List, unread rows" },
-  { name: "Selected", token: "--stage-selected", hex: "#E1E3E6", cls: "bg-stage-selected", use: "Selected folder" },
-  { name: "Compose", token: "--stage-compose", hex: "#E8EAED", cls: "bg-stage-compose", use: "Compose button" },
-  { name: "Text", token: "--stage-text", hex: "#1F1F1F", cls: "bg-stage-text", use: "Text" },
+  { name: "Text", token: "--stage-text", hex: "#1F1F1F", cls: "bg-stage-text", use: "Text, active tab" },
   { name: "Muted", token: "--stage-muted", hex: "#5F6368", cls: "bg-stage-muted", use: "Secondary text, icons" },
-  { name: "Accent", token: "--stage-accent", hex: "#1F1F1F", cls: "bg-stage-accent", use: "Active tab" },
 ]
 
 // Scale 1 of 2. Fraunces: marketing page headlines only.

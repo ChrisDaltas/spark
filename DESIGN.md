@@ -98,18 +98,14 @@ Neutral software around Graphon: browser chrome and a Gmail-style mail client, u
 
 | Token | Value | Use |
 |---|---|---|
-| `--stage-chrome` | `#DEE1E6` | Browser tab strip |
-| `--stage-field` | `#EEF1F5` | Address bar, phone search field |
+| `--stage-chrome` | `#DEE1E6` | Tab strip, selected folder, compose button |
+| `--stage-field` | `#EEF1F5` | Search, address bar, icon-button hover, label chip |
 | `--stage-canvas` | `#F6F8FC` | Mail app background, read rows |
 | `--stage-surface` | `#FFFFFF` | Message list and message panel, unread rows |
-| `--stage-hover` | `#F2F4F7` | Icon button hover, label chip |
-| `--stage-selected` | `#E1E3E6` | Selected folder, search pill (45%) |
-| `--stage-compose` | `#E8EAED` | Compose button |
-| `--stage-text` / `--stage-muted` / `--stage-rule` | `#1F1F1F` / `#5F6368` / `#E3E6EA` | Text, secondary text, row rules |
-| `--stage-accent` | `#1F1F1F` | Active category tab |
+| `--stage-text` / `--stage-muted` / `--stage-rule` | `#1F1F1F` / `#5F6368` / `#E3E6EA` | Text and the active tab, secondary text, row rules |
 | `--stage-close` / `-minimize` / `-zoom` | `#FF5F57` / `#FEBC2E` / `#28C840` | Window buttons |
 
-Plus `font-stage` (the system UI stack, nothing loaded), `rounded-stage` 8px, `rounded-stage-window` 12px, `rounded-stage-pill`, and `shadow-stage` for the window. Letter avatars reuse the file-type tones; the Spark sender's avatar is ink.
+One gray per job (decided Dec 8, 2026): selected and compose share chrome, hover shares field, the active tab is text. Plus `font-stage` (the system UI stack, nothing loaded), `rounded-stage` 8px, `rounded-stage-window` 12px, `rounded-stage-pill`, and `shadow-stage` for the window. Letter avatars reuse the file-type tones; the Spark sender's avatar is ink.
 
 ### Status: the functional palette (decided Dec 8, 2026)
 Plain traffic-light meanings, the same everywhere (app, pricing, emails). **One color per meaning** (decided Dec 8, 2026): bars, dots, edges, icons, alert and banner edges. There are no "strong" shades: they existed for colored text, and text is never colored (the dark-brown "strong warning" didn't read as a warning anyway).

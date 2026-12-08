@@ -69,13 +69,9 @@
   --color-stage-field: var(--stage-field);
   --color-stage-canvas: var(--stage-canvas);
   --color-stage-surface: var(--stage-surface);
-  --color-stage-hover: var(--stage-hover);
-  --color-stage-selected: var(--stage-selected);
-  --color-stage-compose: var(--stage-compose);
   --color-stage-text: var(--stage-text);
   --color-stage-muted: var(--stage-muted);
   --color-stage-rule: var(--stage-rule);
-  --color-stage-accent: var(--stage-accent);
   --color-stage-close: var(--stage-close);
   --color-stage-minimize: var(--stage-minimize);
   --color-stage-zoom: var(--stage-zoom);
@@ -215,18 +211,15 @@
   --chat-min: 480px;
 
   /* stage: generic software chrome (see @theme). Always light. */
+  /* Neutral on purpose (anyone's software; pen is the only blue), and each gray does a different job:
+     chrome = tab strip, selected folder, compose · field = search, hover · canvas = read rows. */
   --stage-chrome: #dee1e6;
   --stage-field: #eef1f5;
   --stage-canvas: #f6f8fc;
   --stage-surface: #ffffff;
-  --stage-hover: #f2f4f7;
-  /* Neutral on purpose: the stage is anyone's software, and Graphon's pen is the only blue. */
-  --stage-selected: #e1e3e6;
-  --stage-compose: #e8eaed;
   --stage-text: #1f1f1f;
   --stage-muted: #5f6368;
   --stage-rule: #e3e6ea;
-  --stage-accent: #1f1f1f;
   --stage-close: #ff5f57;
   --stage-minimize: #febc2e;
   --stage-zoom: #28c840;
