@@ -448,6 +448,16 @@ const sparkReferences = [
 
 const shellReferences = [
   {
+    name: "Pi · icon rail",
+    href: mobbin("screens", "0970d9ad-472e-4ddc-a6b3-dbd3befaa19f"),
+    took: "A thin rail of icons is the whole nav when the window is narrow, so the nav never just disappears; with Perplexity's rail (names on hover) it set the rule for Spark between 640 and 1023.",
+  },
+  {
+    name: "Productboard · rail with recent chats",
+    href: mobbin("screens", "5358d8e6-5ae8-462a-8ef3-08da69024e2d"),
+    took: "Projects-like places and recent chats as separate groups, with the recents reachable from the rail without opening everything.",
+  },
+  {
     name: "Mindtrip · chat with a place open",
     href: mobbin("screens", "e73ce98c-b94e-428d-babb-bbd4bcaea188"),
     took: "Side nav (Chats, Trips, Explore, Saved, New chat, account at the foot), the conversation in the middle with the composer pinned, and a right pane that opens what the answer mentions, with tabs.",
@@ -661,6 +671,7 @@ const buildLog = [
   { date: "Dec 8", what: "One blue. Pen (#2A3FB8) and three near-identical status and stage blues were doing overlapping jobs; info alerts and banners now use pen, and the email preview's mail-client stage went neutral gray. Then cut the stage to one gray per job: selected folder and compose share the tab-strip gray, hover shares the search field's." },
   { date: "Dec 8", what: "One color per status: green, yellow, red, blue. Dropped the \"strong\" shades (dark brown for warning, dark green, dark red): they only existed for colored text, which the system no longer uses, and the brown never read as a warning. Email numbers are ink too." },
   { date: "Dec 8", what: "Built sign-up like Perplexity's (/signup): a placeholder account step, a welcome with two quiet cards (a row of file chips, a title, one line), three one-at-a-time questions with earlier answers stacked faded above, and a plan step that suggests a plan from the answers. Paid plans stop at a Stripe placeholder. New accounts land on a Claude-style home (\"Good afternoon, Maya\") with their field's sample data first and an empty nav. Added Options (multi-select chips and cards) and the sign-up glow to the system." },
+  { date: "Dec 8", what: "Split the nav's \"Projects and chats\" into Projects and Recent (your recent Sparks), each with its own empty line. And the nav no longer vanishes on mid-size screens: from 640 to 1023 it's an icon rail with names on hover, like Perplexity's; Projects and Recent open their lists from the rail, and the mark at the top opens the full nav over the page. Phones keep the menu button." },
   { date: "Dec 8", what: "Swapped in the final Spark mark everywhere (the app, the tab icon, the mark and lockup files): nine strokes turning around a center, drawn in the text color so it works in light and dark, and still the mark that turns while Spark reads. Sign-up now carries the Spark tab icon too." },
 ]
 

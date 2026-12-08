@@ -2,7 +2,9 @@
 
 import * as React from "react"
 
-// Layout limits for the app shell (from 1024 up; phones use the drawer and a Chat / Sources switch).
+// Layout limits for the app shell. From 1024 up the nav opens to full width (or collapses to the
+// rail); from 640 to 1023 it is always the rail, and opens over the page as a drawer; phones get the
+// drawer from the menu button and a Chat / Sources switch.
 export const NAV_DEFAULT = 240
 export const NAV_MIN = 200
 export const NAV_MAX = 520
@@ -30,6 +32,9 @@ type Shell = {
   resetNav: () => void
   /** Pages with a right pane tell the shell how wide it is, so the nav knows when to go over. */
   setReserve: (px: number) => void
+  /** The nav as a drawer over the page: the menu button on phones, the rail's top button below 1024. */
+  drawerOpen: boolean
+  setDrawerOpen: (open: boolean) => void
 }
 
 const ShellContext = React.createContext<Shell | null>(null)
@@ -82,6 +87,7 @@ export function ShellProvider({ children }: { children: React.ReactNode }) {
   const [vw, setVw] = React.useState(Infinity)
   const [yielded, setYielded] = React.useState(false)
   const [dragging, setDragging] = React.useState(false)
+  const [drawerOpen, setDrawerOpen] = React.useState(false)
 
   React.useEffect(() => {
     const read = () => setVw(window.innerWidth)
@@ -139,6 +145,8 @@ export function ShellProvider({ children }: { children: React.ReactNode }) {
       setNavWidth(NAV_DEFAULT)
     },
     setReserve,
+    drawerOpen,
+    setDrawerOpen,
   }
 
   return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>

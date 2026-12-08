@@ -110,6 +110,11 @@ function useFolded(title: string): [boolean, () => void] {
   return [folded, toggle]
 }
 
+/** What an empty group says. */
+function Empty({ children }: { children: React.ReactNode }) {
+  return <p className="px-2.5 py-1 type-body-sm text-muted-foreground">{children}</p>
+}
+
 /** A titled group in the nav. The title is a button with a small arrow that folds the group away. */
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   const [folded, toggle] = useFolded(title)
@@ -228,39 +233,40 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           New Spark
         </Link>
 
-        {visitor || fresh ? (
-          <Group title="Projects and chats">
-            <p className="px-3 type-body-sm text-muted-foreground">
-              {visitor
-                ? "Your projects, pinned Sparks and recent Sparks show up here once you have an account."
-                : "Your projects, pinned Sparks and recent Sparks show up here as you work."}
-            </p>
+        {/* Projects are their own group; Recent is your recent Sparks (pinned ones sit above it). */}
+        <Group title="Projects">
+          {visitor || fresh ? (
+            <Empty>
+              {visitor ? "Projects keep related Sparks and files together, once you have an account." : "Projects keep related Sparks and files together."}
+            </Empty>
+          ) : (
+            projects.map((p) => (
+              <NavItem key={p.id} href={`/spark/${p.slug}`} icon={Folder} active={path === `/spark/${p.slug}`} onNavigate={onNavigate}>
+                {p.name}
+              </NavItem>
+            ))
+          )}
+        </Group>
+        {!visitor && !fresh && (
+          <Group title="Pinned">
+            {pinned.map((c) => (
+              <NavItem key={c.q} href={`/spark/${c.slug}`} icon={Pin} onNavigate={onNavigate}>
+                {c.q}
+              </NavItem>
+            ))}
           </Group>
-        ) : (
-          <>
-            <Group title="Projects">
-              {projects.map((p) => (
-                <NavItem key={p.id} href={`/spark/${p.slug}`} icon={Folder} active={path === `/spark/${p.slug}`} onNavigate={onNavigate}>
-                  {p.name}
-                </NavItem>
-              ))}
-            </Group>
-            <Group title="Pinned">
-              {pinned.map((c) => (
-                <NavItem key={c.q} href={`/spark/${c.slug}`} icon={Pin} onNavigate={onNavigate}>
-                  {c.q}
-                </NavItem>
-              ))}
-            </Group>
-            <Group title="Recent">
-              {recent.map((c) => (
-                <NavItem key={c.q} href={`/spark/${c.slug}`} onNavigate={onNavigate}>
-                  {c.q}
-                </NavItem>
-              ))}
-            </Group>
-          </>
         )}
+        <Group title="Recent">
+          {visitor || fresh ? (
+            <Empty>{visitor ? "Your Sparks show up here once you have an account." : "Your Sparks show up here as you ask."}</Empty>
+          ) : (
+            recent.map((c) => (
+              <NavItem key={c.q} href={`/spark/${c.slug}`} onNavigate={onNavigate}>
+                {c.q}
+              </NavItem>
+            ))
+          )}
+        </Group>
 
         <Group title="Workspace">
           <NavItem href="/spark/data" icon={Database} active={path.startsWith("/spark/data")} onNavigate={onNavigate}>
@@ -292,12 +298,61 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-/** The collapsed nav: an icon rail with the same destinations, names in tooltips. */
-function NavRail() {
+/**
+ * A rail button that opens its list to the right, like Perplexity's Library: the name on hover, the
+ * items on click. Keeps Projects and Recent reachable without opening the whole nav.
+ */
+function RailMenu({ icon: Icon, label, empty, items }: {
+  icon: Icon
+  label: string
+  empty: string
+  items: { href: string; label: string; icon?: Icon }[]
+}) {
+  return (
+    <DropdownMenu>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger
+            aria-label={label}
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground"
+          >
+            <Icon className="size-4" strokeWidth={1.5} />
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="right">{label}</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent side="right" align="start" sideOffset={8} className="w-[280px]">
+        <DropdownMenuLabel className="type-key">{label}</DropdownMenuLabel>
+        {items.length === 0 ? (
+          <p className="px-2 pt-0.5 pb-2 type-body-sm text-muted-foreground">{empty}</p>
+        ) : (
+          items.map((it) => (
+            <DropdownMenuItem key={it.href + it.label} asChild>
+              <Link href={it.href}>
+                {it.icon && <it.icon className="size-4 shrink-0" strokeWidth={1.5} />}
+                <span className="truncate">{it.label}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+/**
+ * The nav as an icon rail, with the same destinations and their names on hover. It's what you get
+ * when you collapse the nav, and all you get from 640 to 1023, where there isn't room for the full
+ * nav (there the top button opens the full nav over the page instead of pushing it).
+ */
+function NavRail({ narrow }: { narrow?: boolean }) {
   const { preset, planId } = useDemo()
-  const { toggleCollapsed } = useShell()
+  const { toggleCollapsed, setDrawerOpen } = useShell()
   const path = usePathname()
   const visitor = preset.mode === "anonymous"
+  const fresh = preset.id.startsWith("new-")
+  const open = narrow ? () => setDrawerOpen(true) : toggleCollapsed
+  const signedUp = !visitor && !fresh
   return (
     <div className="flex h-full flex-col items-center">
       <div className="flex h-14 w-full shrink-0 items-center justify-center border-b">
@@ -307,7 +362,7 @@ function NavRail() {
             <button
               type="button"
               aria-label="Open side nav"
-              onClick={toggleCollapsed}
+              onClick={open}
               className="group/open inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent"
             >
               <SparkMark className="size-5 group-hover/open:hidden group-focus-visible/open:hidden" />
@@ -333,7 +388,25 @@ function NavRail() {
           </TooltipTrigger>
           <TooltipContent side="right">New Spark</TooltipContent>
         </Tooltip>
-        {!visitor && <RailItem icon={History} label="Projects and recent Sparks" onClick={toggleCollapsed} />}
+        <RailMenu
+          icon={Folder}
+          label="Projects"
+          empty={visitor ? "Projects keep related Sparks and files together, once you have an account." : "Projects keep related Sparks and files together."}
+          items={signedUp ? projects.map((p) => ({ href: `/spark/${p.slug}`, label: p.name, icon: Folder })) : []}
+        />
+        <RailMenu
+          icon={History}
+          label="Recent Sparks"
+          empty={visitor ? "Your Sparks show up here once you have an account." : "Your Sparks show up here as you ask."}
+          items={
+            signedUp
+              ? [
+                  ...pinned.map((c) => ({ href: `/spark/${c.slug}`, label: c.q, icon: Pin })),
+                  ...recent.map((c) => ({ href: `/spark/${c.slug}`, label: c.q })),
+                ]
+              : []
+          }
+        />
         <span aria-hidden className="my-2 h-px w-6 bg-border" />
         <RailItem href="/spark/data" icon={Database} label="Data sources" active={path.startsWith("/spark/data")} />
         <RailItem href="/spark/connections" icon={Plug} label="Connections" active={path.startsWith("/spark/connections")} />
@@ -362,7 +435,8 @@ function NavRail() {
 }
 
 /**
- * Wide screens: the nav on the left, full height. Collapse it to a 56px rail, or drag its edge
+ * From 640 to 1023 the nav is always the 56px rail (its top button opens the full nav as a drawer).
+ * From 1024 up it's the full nav, on the left, full height. Collapse it to the rail, or drag its edge
  * between 200 and 520 (drag it most of the way in and it collapses; double-click the edge to reset).
  * It pushes the page until the conversation reaches its minimum, then goes over it; see ShellProvider.
  */
@@ -371,20 +445,25 @@ export function SideNav() {
   return (
     <div
       data-shell-nav
-      className={cn("sticky top-0 z-50 hidden h-dvh shrink-0 lg:block", !s.dragging && "transition-[width] duration-200 ease-out")}
+      className={cn("sticky top-0 z-50 hidden h-dvh shrink-0 max-lg:w-14! sm:block", !s.dragging && "transition-[width] duration-200 ease-out")}
       style={{ width: s.flowWidth }}
     >
       <aside
         aria-label="Side nav"
         className={cn(
-          "absolute inset-y-0 left-0 border-r bg-sidebar",
+          "absolute inset-y-0 left-0 border-r bg-sidebar max-lg:w-14! max-lg:shadow-none!",
           !s.dragging && "transition-[width,box-shadow] duration-200 ease-out",
           s.shownWidth > s.flowWidth && "shadow-float"
         )}
         style={{ width: s.shownWidth }}
       >
-        <div className="h-full overflow-hidden">{s.collapsed ? <NavRail /> : <NavContent />}</div>
+        {/* CSS picks the rail below 1024, so the first paint is right before the width is known. */}
+        <div className="h-full overflow-hidden lg:hidden">
+          <NavRail narrow />
+        </div>
+        <div className="hidden h-full overflow-hidden lg:block">{s.collapsed ? <NavRail /> : <NavContent />}</div>
         <ResizeHandle
+          className="max-lg:hidden"
           edge="right"
           value={s.collapsed ? NAV_RAIL : s.navWidth}
           min={NAV_MIN}
@@ -401,17 +480,17 @@ export function SideNav() {
 
 /**
  * The top bar over the page: plan and account things, not asking. Pricing, the credit bar and,
- * for a visitor, Sign in and Sign up free on the right. Below 1024 it also carries the menu (the side
- * nav in a drawer) and the logo on the left. Its bottom rule lines up with the side nav's logo row.
+ * for a visitor, Sign in and Sign up free on the right. On phones (under 640) it also carries the menu
+ * (the side nav in a drawer) and the logo on the left; wider than that the rail is always there. Its bottom rule lines up with the side nav's logo row.
  */
 export function TopBar() {
-  const [open, setOpen] = React.useState(false)
+  const { drawerOpen: open, setDrawerOpen: setOpen } = useShell()
   const { preset } = useDemo()
   const visitor = preset.mode === "anonymous"
   return (
     <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-5 lg:static lg:px-6">
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent lg:hidden">
+        <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent sm:hidden">
           <Menu className="size-5" strokeWidth={1.5} />
         </SheetTrigger>
         <SheetContent side="left" className="w-[280px] p-0 sm:max-w-[280px]">
@@ -419,7 +498,7 @@ export function TopBar() {
           <NavContent onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
-      <Link href="/spark" aria-label="Spark, home" className="shrink-0 lg:hidden">
+      <Link href="/spark" aria-label="Spark, home" className="shrink-0 sm:hidden">
         <SparkLogo />
       </Link>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">

@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     "Try Spark without signing up: pick a sample dataset and see what it can do.",
 };
 
-// The app shell: the side nav on the left (a new Spark, kinds of question, workspace, projects,
-// pinned, recent; collapsible to a rail and resizable, a drawer on phones), then the page column: the top bar (pricing, credits, sign-up), the usage
+// The app shell: the side nav on the left (New Spark, projects, pinned, recent Sparks, workspace;
+// collapsible to a rail and resizable from 1024, always the rail from 640, a drawer on phones), then the page column: the top bar (pricing, credits, sign-up), the usage
 // banner, the page. From 1024 up the page column is exactly one screen tall: bars on top, the page below
 // scrolling on its own. Pages with a conversation split that into two columns that each scroll (the
 // conversation, and the right pane), so the pane always fits under the banner.
