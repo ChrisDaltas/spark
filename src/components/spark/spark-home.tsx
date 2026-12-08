@@ -235,13 +235,14 @@ export function SparkHome() {
           <div className="mx-auto w-full max-w-[680px]">
             <h1 className="flex items-center gap-3 type-heading-lg">
               <SparkMark className="size-6" />
-              {member ? `${greeting ?? "Hello"}, Maya` : "What should Spark remember?"}
+              {member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}
             </h1>
-            <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
-              {member && preset.used === 0
-                ? "Your workspace is ready. Bring your own files, or start with sample data."
-                : "Spark remembers your videos, calls, PDFs and spreadsheets, and how they connect, so you can work across all of them at once."}
-            </p>
+            {/* Like Claude's and ChatGPT's home: no pitch under the greeting. Only a new account gets a line. */}
+            {member && preset.used === 0 && (
+              <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
+                Your workspace is ready. Connect your data, or start with sample data.
+              </p>
+            )}
             {/* The prompt box sits right under the greeting, as on Claude's and ChatGPT's home, with
                 a button for each kind of data you can connect over it. */}
             <div className="mt-8 grid gap-3">
@@ -251,7 +252,7 @@ export function SparkHome() {
             inputRef={input}
             rows={2}
             label="What you're working on"
-            placeholder="What are you working on?"
+            placeholder="Describe what you're looking for"
             value={draft}
             onValueChange={(v) => {
               setDraft(v)
