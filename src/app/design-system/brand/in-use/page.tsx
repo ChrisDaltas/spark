@@ -3,27 +3,11 @@ import Image from "next/image"
 import { SparkLockup, SparkMark } from "@/components/brand/spark-logo"
 import { DsPage, DsSection, Spec, Specimen } from "@/components/design-system/kit"
 import { hueSolid, type Hue } from "@/components/ui/icon-tile"
+import { FILMS, films } from "@/lib/films"
 
 export const metadata: Metadata = { title: "Brand in use" }
 
 const hues: Hue[] = ["red", "orange", "yellow", "green", "cyan", "blue", "violet", "pink"]
-
-// The brand films, served from public/brand/spark/films (copies of the files in /videos).
-const FILMS = "/brand/spark/films"
-const films = [
-  {
-    id: "birthday-candles",
-    title: "Birthday candles",
-    length: "0:40",
-    line: "“Show me every time Maya blew out her candles.” One question, typed on a phone, turns into every birthday in the camera roll.",
-  },
-  {
-    id: "cooking-with-carol",
-    title: "Cooking with Carol",
-    length: "0:35",
-    line: "“Which of Carol’s recipes use miso, and where does she add it?” Spark searches 214 episodes and opens each one at the moment.",
-  },
-]
 
 const kit = [
   { id: "tee", name: "Tee", spec: "Black heavyweight cotton. Lockup in paper ink, 80mm wide, left chest. Cyan woven neck label." },

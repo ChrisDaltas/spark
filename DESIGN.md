@@ -11,6 +11,7 @@ Three places hold the same system and must stay in sync:
 | `src/app/globals.css` | Code tokens. shadcn/ui variables mapped to Graphon values. |
 | Paper file "graphon spark" → page **Design System** | Design tokens + component reference. |
 | `/design-system` routes | Living reference rendered from the real components, with its own navigation: Brand, Foundations (colors, typography, space and shape), Components by group with every state, Page templates for web and mobile, and the Paper surface at `/design-system/paper`. |
+| `/` and `/prd` | The cover page (the way in to the demo, the design system, the PRD and the films) and the full PRD, read from `README.md`. Parts in `src/components/cover/*`. |
 
 **Rule: build from tokens and `src/components/ui/*` only.** No raw hex, no arbitrary radii, no new fonts in feature code.
 If a screen needs something missing, add it to the system first (here, in `globals.css`, in Paper), then use it.
@@ -292,6 +293,11 @@ Six layouts cover every page in Spark. Each is drawn to scale, and shown as the 
 | **Settings page** | A 1040 column; title 32/600; sections 56 apart, each owning its action. No save bar. | Sections 40 apart; tables keep two columns. |
 | **Full-screen flow** | No nav. A 56 bar (logo, step, close) and a 480 column: one question, one primary button. | The button is full width, 44 tall, at the end of the step. |
 | **Empty page** | The Empty component centred under the top bar. | The same, inside the 20px inset. |
+
+**Cover page and PRD (decided Dec 9, 2026).** `/` is the way in to the whole concept and `/prd` is the full product requirements. Both wear the tool surface and the sans scale (no display type: they are part of the product's world, not graphon.ai). Shared frame: a sticky 56 bar (`CoverNav`: the lockup, "A concept for Graphon Labs", three links) and a one-line footer (`CoverFooter`: made for, by, date, concept label). The name, client and date live in `src/lib/concept.ts`.
+- **Cover.** Sections sit in the 1280 wrap, each opened by a 1px rule and a `type-heading-lg` title. Order: what it is (a `type-stat` headline, one `type-body-lg` paragraph, three `lg` buttons, a made for / by / date row) beside the film player; three live previews (`LiveFrame`) of the demo, the design system and the PRD; the plan in short (objective, eight decision cards, the six-stage path, the one success measure, "Learn more"); a grid of link cards with an Icon tile each; six numbers on how it was made.
+- **Film player** (`src/components/cover/film-player.tsx`). One 16:9 screen with a still and a 64px round play button (paper fill, `--shadow-float`), and under it a list of the films (thumb 64, title, one line, length). Picking a row plays it; the playing row reads "Playing". Native controls appear once it starts.
+- **PRD.** A 220 sticky contents column (from 1024) and a 760 text column. The body is `README.md`, read when the site is built and drawn with the system: sections `type-heading-xl` over a rule, sub-heads `type-heading-md`, `type-body` text, tables in a bordered card with `type-label` headers.
 
 ## 5c. Showing states (for the reference and for tests)
 - `data-show="hover" | "focus" | "active" | "highlight"` on a control draws that state without a pointer (the Tailwind variants are overridden in `globals.css`).

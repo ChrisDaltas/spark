@@ -739,6 +739,44 @@ const colorReferences = [
   },
 ]
 
+const coverReferences = [
+  {
+    name: "TheyDo · hero",
+    href: mobbin("sites/sections", "df704d93-7bd9-4d34-9800-809a6b9b6a48"),
+    took: "A headline, one line, two buttons, then the product itself. Nothing else above the fold.",
+  },
+  {
+    name: "Mintlify · home",
+    href: mobbin("screens", "4cc8ee93-cf4e-4b9f-a905-8e11b2b9da9e"),
+    took: "The real interface as the picture beside the headline.",
+  },
+  {
+    name: "Headspace · video",
+    href: mobbin("sites/sections", "6a5ae0f0-dec3-4f45-bf71-fdd05a2c8c5d"),
+    took: "A still with one play button, and the length said up front (“take two minutes”).",
+  },
+  {
+    name: "Vanta · hero",
+    href: mobbin("sites/sections", "633e90b0-cbde-49f3-a0ed-6a155683e8b7"),
+    took: "Words on the left, a film on the right, watchable without leaving the page.",
+  },
+  {
+    name: "Dollar Shave Club · films",
+    href: mobbin("screens", "851150bb-29ae-4f1e-8ec6-abac4078d7bd"),
+    took: "Several short films side by side, each named, each with its own play button.",
+  },
+  {
+    name: "Canva · product overview",
+    href: mobbin("screens", "fabf5c85-9e74-425f-ac14-48054831aba3"),
+    took: "A cover that carries the project name and the date as small labels.",
+  },
+  {
+    name: "Wix · Symphony",
+    href: mobbin("screens", "221b7199-d283-424f-8d7b-c2eaabea801b"),
+    took: "A product named under its parent, with three short bold points instead of a paragraph.",
+  },
+]
+
 const buildLog = [
   { date: "Dec 4", what: "Read all 13 pages of graphon.ai and 222 docs pages into two research digests." },
   { date: "Dec 4", what: "Extracted the site's design tokens and delivered them as a shadcn/ui theme, with a living reference at /design-system and a matching Paper file." },
@@ -787,6 +825,7 @@ const buildLog = [
   { date: "Dec 9", what: "A design system you can build from. /design-system now has its own navigation: brand, colors, typography, space and shape, every component in every state (rest, hover, focus, pressed, on, disabled, working, error), and six page templates for web and mobile, each drawn to scale and shown as the real page. Building it turned up gaps, now fixed: several controls had no keyboard focus style, the switch was square, chips and options had no disabled style, and there was no spinner, skeleton, avatar, empty state or field wrapper." },
   { date: "Dec 9", what: "A wider palette. Eight accent hues (red, orange, yellow, green, cyan, blue, violet, pink), each with a solid, a soft tint and a strong step, checked for contrast in light and dark. In Spark each kind of source and file has its own hue, charts get eight series, and status rides the same hues. The interface itself stays paper and ink, and words are never colored. Reviewed eleven shipped products on Mobbin first." },
   { date: "Dec 9", what: "Spark off the screen. A brand kit (tee, mug, business cards, tote, cap, notebook, stickers) mocked up with an image model (Nano Banana 3) from the real logo artwork, with the flat print artwork beside it, and two short brand films, on /design-system/brand/in-use." },
+  { date: "Dec 9", what: "Wrote the product requirements as the README, and built a cover page at / (the films playable in place, live previews of the demo, the design system and the PRD, the plan in short) and the full PRD at /prd, read from the README. Reviewed seven hero, video and overview patterns on Mobbin first." },
 ]
 
 export default function NotesPage() {
@@ -1033,6 +1072,27 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {bannerReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Cover page</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            The page at / is a way in to everything else, not an announcement. What the references share: say what it
+            is in one line, put the ways in as buttons, and let the film play where it sits. The Spark cover adds who
+            made it, for whom and when, live previews of the three places to start, and the plan in short.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {coverReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}
