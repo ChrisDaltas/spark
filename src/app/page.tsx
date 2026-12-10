@@ -57,7 +57,7 @@ const more: { href: string; title: string; what: string; icon: typeof Mail; hue:
 
 const facts = [
   ["6", "days, Dec 4 to Dec 9"],
-  ["31", "pages of working code"],
+  ["32", "pages of working code"],
   ["38", "components, every state drawn"],
   ["13", "sample datasets with cited answers"],
   ["9", "emails: usage, receipts, team"],
