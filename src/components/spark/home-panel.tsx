@@ -34,7 +34,7 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
         {title}
         <ChevronDown className={cn("size-4 transition-transform", !open && "-rotate-90")} />
       </button>
-      {open && <ul className="mt-1 grid">{children}</ul>}
+      {open && <ul className="mt-1 grid grid-cols-1">{children}</ul>}
     </section>
   )
 }
@@ -161,11 +161,11 @@ function Developer({ open }: { open: (t: ConnectTarget) => void }) {
         {visitor ? (
           <Row {...tool({ title: "Create an API key", what: "Call Search, Answer and Research from your own code, and write files in over the S3-compatible API." })} lead={<KeyRound className="size-4" />} name="Create a key" action="Create" />
         ) : (
-          apiKeys.map((k) => <Row key={k.last4} href="/spark/api" lead={<KeyRound className="size-4" />} name={`${k.name} ···${k.last4}`} end={`Used ${k.lastUsed.toLowerCase()}`} />)
+          apiKeys.map((k) => <Row key={k.last4} href="/spark/api" lead={<KeyRound className="size-4" />} name={`${k.name} •••• ${k.last4}`} end={`Used ${k.lastUsed === "Today" ? "today" : k.lastUsed}`} />)
         )}
       </Section>
       <Section title="Agents and tools">
-        <Row {...tool({ title: "Install the plugin", what: "One install for Claude Code, Codex and Cursor: the MCP server, the CLI and Graphon skills." })} lead={<Bot className="size-4" />} name="Plugin for Claude Code, Codex" action="Install" />
+        <Row {...tool({ title: "Install the plugin", what: "One install for Claude Code, Codex and Cursor: the MCP server, the CLI and Graphon skills." })} lead={<Bot className="size-4" />} name="Coding agent plugin" action="Install" />
         {mcpLocked ? (
           <Row
             onClick={() => open({ title: "Connect the MCP server", what: "One remote server for any MCP client, so your coding agent can search your data.", locked: true, note: "The MCP server starts on Personal, $25 a month. The plugin and the CLI are on Free." })}

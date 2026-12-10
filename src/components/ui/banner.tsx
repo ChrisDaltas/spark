@@ -47,7 +47,7 @@ function Banner({
       className={cn(bannerVariants({ variant }), className)}
       {...props}
     >
-      <div className="flex items-start gap-3 py-2.5 pr-2 pl-5 sm:items-center sm:pr-4 sm:pl-6">
+      <div className="flex items-start gap-3 py-2.5 pr-2 pl-5 sm:items-center sm:pr-5 sm:pl-6 lg:pr-6">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">{children}</div>
         {closable && (
           <button

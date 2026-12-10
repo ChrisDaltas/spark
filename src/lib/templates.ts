@@ -162,8 +162,8 @@ export const templates: Template[] = [
     hue: "pink",
     slots: [photoSlot],
     tiles: [
-      { kind: "stat", title: "All four", subtitle: "Everyone in the frame", icon: "users", hue: "pink", value: "2", unit: "of 12", note: "Someone is behind the camera in the rest" },
-      { kind: "stat", title: "Keepers", subtitle: "Every face clear", icon: "check", hue: "green", value: "1", note: "The beach walk, at golden hour" },
+      { kind: "stat", title: "All four", subtitle: "Everyone in the frame", icon: "users", hue: "pink", value: "2", unit: "of 12", note: "One of you took the rest" },
+      { kind: "stat", title: "Keepers", subtitle: "Every face clear", icon: "check", hue: "green", value: "1", note: "The beach walk at dusk" },
       {
         kind: "bars",
         title: "How it narrows down",
@@ -452,7 +452,7 @@ export const templates: Template[] = [
     hue: "blue",
     slots: [{ feed: "doorbell", as: "Cameras", sample: "212 clips from three sample cameras" }],
     tiles: [
-      { kind: "stat", title: "Clips", subtitle: "Saved while you were away", icon: "cctv", hue: "blue", value: "212", note: "Three cameras, 7 days" },
+      { kind: "stat", title: "Clips", subtitle: "While you were away", icon: "cctv", hue: "blue", value: "212", note: "Three cameras, 7 days" },
       { kind: "stat", title: "Worth a look", subtitle: "After the noise is gone", icon: "eye", hue: "orange", value: "9", note: "About 4 minutes to watch" },
       {
         kind: "bars",
@@ -539,7 +539,7 @@ export const templates: Template[] = [
     slots: [{ feed: "home", as: "Thermostat and sensors", sample: "30 days from a sample home" }],
     tiles: [
       kit("smart-home/thermostat"),
-      { kind: "stat", title: "Coldest room", subtitle: "At 6 AM, on average", icon: "thermometer", hue: "cyan", value: "61°", note: "Back bedroom, 6° under the hall" },
+      { kind: "stat", title: "Coldest room", subtitle: "At 6 AM, on average", icon: "thermometer", hue: "cyan", value: "61°", note: "Back bedroom, 6° colder" },
       kit("smart-home/sensors"),
       {
         kind: "bars",

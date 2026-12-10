@@ -264,7 +264,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
             href="/spark"
             onClick={onNavigate}
             aria-current={path === "/spark" ? "page" : undefined}
-            className="group/new flex h-9 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent"
+            className="group/new flex h-9 items-center gap-1.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent"
           >
             <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
               <Plus className="size-3.5" strokeWidth={2} />

@@ -248,7 +248,7 @@ export function SparkHome() {
           <PanelRightOpen className="size-4" />
         </SheetTrigger>
         <SheetContent side="right" className="w-80 overflow-y-auto bg-sidebar p-0 sm:max-w-80">
-          <SheetTitle className="px-5 pt-5 type-heading-sm">Your data and tools</SheetTitle>
+          <SheetTitle className="px-6 pt-5 type-heading-sm">Your data and tools</SheetTitle>
           <HomePanel />
         </SheetContent>
       </Sheet>

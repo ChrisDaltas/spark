@@ -332,9 +332,15 @@ export function TwoLists({ left, right }: { left: { title: string; items: string
     <>
       <Key>{l.title}</Key>
       {l.items.map((it) => (
-        <p key={it} style={{ ...text(14), margin: "8px 0 0" }}>
-          <span style={{ color, fontWeight: 600 }}>{mark}</span>&nbsp; {it}
-        </p>
+        // Mark and label in two cells, so a label that wraps stays in its own column.
+        <T key={it} style={{ marginTop: 8 }}>
+          <tr>
+            <td width={18} style={{ ...text(14), color, fontWeight: 600, verticalAlign: "top" }}>
+              {mark}
+            </td>
+            <td style={{ ...text(14), verticalAlign: "top" }}>{it}</td>
+          </tr>
+        </T>
       ))}
     </>
   )

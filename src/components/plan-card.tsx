@@ -127,7 +127,7 @@ export function PlanCard({
   return (
     <Card variant={plan.featured ? "featured" : "default"} className={cn("gap-0 px-6 pt-7 pb-7.5", className)}>
       {plan.featured && (
-        <Badge variant="brand" className="absolute -top-3 left-5.5">
+        <Badge variant="brand" className="absolute -top-3 left-6">
           Most popular
         </Badge>
       )}
@@ -159,7 +159,7 @@ export function CreditPackCard({ pack, className }: { pack: TopUp; className?: s
   return (
     <Card className={cn("gap-0 px-6 pt-6 pb-5", className)}>
       {pack.tag && (
-        <Badge variant="default" className="absolute -top-3 left-5.5">
+        <Badge variant="default" className="absolute -top-3 left-6">
           {pack.tag}
         </Badge>
       )}

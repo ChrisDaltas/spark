@@ -12,7 +12,7 @@ export default function InboxPage() {
     <div className="flex min-h-screen flex-1 flex-col">
       <header className="sticky top-0 z-40 border-b border-foreground bg-background">
         <div className="flex h-14 items-center gap-4 px-4 sm:px-6">
-          <Link href="/" aria-label="Concept index" className="shrink-0">
+          <Link href="/" aria-label="Concept index" className="flex shrink-0 items-center">
             <Logo />
           </Link>
           <span className="type-label hidden sm:inline">Spark emails · concept</span>

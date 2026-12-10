@@ -189,7 +189,6 @@ export function Billing() {
             id="auto-switch"
             checked={autoTopUp !== null}
             onCheckedChange={(on) => setAutoTopUp(on ? { packId: pack.id, cap } : null)}
-            className="mt-0.5"
           />
           <label htmlFor="auto-switch" className="cursor-pointer type-body-sm font-medium">
             Top up automatically when credits run out
