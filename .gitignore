@@ -42,3 +42,8 @@ next-env.d.ts
 
 # research: raw downloads of graphon.ai and docs stay local; only the digests are tracked
 /research/raw/
+
+# kept on this machine only (interview notes, research, source videos)
+/CLAUDE.md
+/research/
+/videos/
