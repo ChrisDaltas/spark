@@ -13,7 +13,7 @@ const links = [
 /** The bar across the cover page and the PRD: the lockup, who it is for, and the four ways in. */
 export function CoverNav({ current }: { current?: string }) {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b bg-veil backdrop-blur-sm">
       <div className="wrap flex h-14 items-center gap-3">
         <Link href="/" aria-label="Spark concept, home" className="shrink-0">
           <SparkLockup className="text-[17px]" />

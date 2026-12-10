@@ -24,7 +24,7 @@ function FileChip({
       data-slot="file-chip"
       data-kind={kind}
       className={cn(
-        "inline-flex items-center gap-2 rounded-sm border border-border bg-transparent px-2 py-1 text-[length:var(--text-label)] leading-none text-foreground",
+        "inline-flex items-center gap-2 rounded-sm border border-border bg-background px-2 py-1 text-[length:var(--text-label)] leading-none text-foreground",
         className
       )}
       {...props}

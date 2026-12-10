@@ -13,7 +13,7 @@ export function OptionDemo() {
         <div
           key={theme}
           data-surface="tool"
-          data-theme={theme === "dark" ? "dark" : undefined}
+          data-theme={theme}
           className="glow grid content-start gap-5 rounded-lg border bg-background p-6 pb-16 text-foreground"
         >
           <p className="type-label">{theme === "dark" ? "Dark" : "Light"} · tool surface · .glow</p>

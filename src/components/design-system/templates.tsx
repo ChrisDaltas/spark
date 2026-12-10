@@ -64,7 +64,7 @@ function Box({ region, dir, frame }: { region: Region; dir: "row" | "col"; frame
         inner ? (dir === "row" ? "flex-col" : "flex-row") : "items-center justify-center border border-dashed",
         !inner && region.tone === "frame" && "border-edge bg-card",
         !inner && region.tone === "quiet" && "border-border",
-        !inner && (!region.tone || region.tone === "content") && "border-edge bg-accent/60"
+        !inner && (!region.tone || region.tone === "content") && "border-edge bg-muted"
       )}
       style={size ? (dir === "row" ? { width: size, flexShrink: 0 } : { height: size, flexShrink: 0 }) : undefined}
     >

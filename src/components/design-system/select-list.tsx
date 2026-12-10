@@ -18,7 +18,7 @@ export function SelectListOpen({ className }: { className?: string }) {
     <div aria-hidden className={cn("grid w-[260px] gap-1", className)}>
       <div className="flex h-10 items-center justify-between gap-2 rounded-md border border-foreground bg-background px-3 text-[15px] outline-1 outline-foreground">
         Personal · 500 credits
-        <ChevronDown className="size-4 opacity-50" />
+        <ChevronDown className="size-4 opacity-45" />
       </div>
       <div className="rounded-md border border-edge bg-popover p-1 text-popover-foreground shadow-float">
         <p className="px-2 py-1.5 type-label">Plan</p>
@@ -28,7 +28,7 @@ export function SelectListOpen({ className }: { className?: string }) {
             className={cn(
               "relative flex w-full items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm",
               item.state === "highlight" && "bg-accent text-accent-foreground",
-              item.state === "disabled" && "opacity-50"
+              item.state === "disabled" && "opacity-45"
             )}
           >
             {item.label}

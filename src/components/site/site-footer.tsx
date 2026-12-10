@@ -45,7 +45,7 @@ export function SiteFooter() {
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 pt-12 pb-14 md:grid-cols-4">
         {columns.map((col) => (
           <div key={col.key}>
-            <p className="type-key opacity-60">{col.key}</p>
+            <p className="type-key">{col.key}</p>
             <ul className="mt-4 grid gap-2.5 text-[13px]">
               {col.links.map((l) => (
                 <li key={l.label}>

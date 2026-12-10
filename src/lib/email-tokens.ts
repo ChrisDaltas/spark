@@ -1,33 +1,31 @@
 // Email clients don't read CSS variables or Tailwind, so emails take literal values.
-// These mirror the light theme in src/app/globals.css (:root). Change both together.
-// Emails are always light: paper and ink, whatever the reader's client does.
+// They come from the same ramps as the stylesheet (src/lib/ramps.ts), by step name, and follow
+// the paper surface's light theme. Emails are always light: paper and ink, whatever the reader's
+// client does.
+import { ramps } from "./ramps"
 
 export const et = {
-  paper: "#F2F0EB", // --background
-  card: "#F7F6F2", // --card
-  ink: "#111111", // --foreground
-  muted: "#6B6862", // --muted-foreground
-  subtle: "#8D8A83", // --subtle-foreground
-  rule: "#DCD9D2", // --border
-  track: "#EAE7E0", // --muted (meter track)
-  brand: "#08C6CA", // --brand (flat fallback for the paint)
-  brandStrong: "#0E9AA0", // --brand-strong
-  pen: "#2A3FB8", // --pen
+  paper: ramps["sand-100"], // --background
+  card: ramps["sand-50"], // --card
+  ink: ramps["sand-950"], // --foreground
+  muted: ramps["sand-600"], // --muted-foreground
+  rule: ramps["sand-200"], // --border
+  track: ramps["sand-150"], // --muted (meter track)
+  brand: ramps["cyan-500"], // --brand
   // Functional status: green go, yellow slow down, red stop, blue info. One color each, never text.
-  success: "#16A34A", // --success
-  warning: "#EAB308", // --warning
-  destructive: "#DC2626", // --destructive
-  info: "#2A3FB8", // --info (= --pen: one blue)
+  success: ramps["green-500"], // --success
+  warning: ramps["yellow-500"], // --warning
+  destructive: ramps["red-600"], // --destructive
+  info: ramps["blue-700"], // --info on paper: graphon.ai's pen blue
+  // File types on paper: graphon.ai's chalky tones.
   tone: {
-    video: "#D98C78",
-    audio: "#D4B160",
-    pdf: "#9DB8C9",
-    text: "#9FB096",
-    data: "#B3A5C4",
+    video: ramps["chalk-red"],
+    audio: ramps["chalk-yellow"],
+    pdf: ramps["chalk-blue"],
+    text: ramps["chalk-green"],
+    data: ramps["chalk-violet"],
+    photo: ramps["chalk-pink"],
   },
-  /** --brand-paint. Clients that drop gradients (Outlook) fall back to `brand`. */
-  paint:
-    "repeating-linear-gradient(176deg, rgba(255,255,255,.13) 0 1px, transparent 1px 3px, rgba(0,60,66,.07) 3px 4px, transparent 4px 6px), linear-gradient(100deg, #00ECF0 0%, #0BD3D8 38%, #10B4BB 72%, #16A0A8 100%)",
 } as const
 
 /** The two voices, with fallbacks for clients that don't load web fonts. */

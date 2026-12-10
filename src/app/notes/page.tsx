@@ -878,7 +878,7 @@ export default function NotesPage() {
         <div className="wrap pt-16 pb-20">
           <p className="mb-5 type-label">Spark · self-serve concept · rationale</p>
           <h1 className="type-display-xl">Notes.</h1>
-          <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
+          <p className="mt-6 max-w-[620px] type-body-lg">
             Why each screen is the way it is, what it borrows from, and what needs an answer from engineering before it
             could ship.
           </p>
@@ -891,7 +891,7 @@ export default function NotesPage() {
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             Same plans, same prices, same look. The changes are about a self-serve visitor understanding the unit, the
             limits and what happens at the edge of them.{" "}
-            <Link href="/pricing" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+            <Link href="/pricing" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
               Open /pricing
             </Link>
           </p>
@@ -922,7 +922,7 @@ export default function NotesPage() {
             makes sure nobody is surprised later. A switch in the bottom-left corner of Spark flips between a visitor
             and a Personal workspace at 20%, 40%, 50%, 60%, 80%, out of credits, topped up, and heavy use (where Team is the better
             deal). Top up or upgrade from the credit panel to walk through Get more credits.{" "}
-            <Link href="/spark" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+            <Link href="/spark" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
               Open /spark
             </Link>
           </p>
@@ -946,7 +946,7 @@ export default function NotesPage() {
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             Where a workspace sees its plan, its credits over time, auto top-up and invoices. Every number follows the demo
             state, so it agrees with the credit bar, the banners and the emails.{" "}
-            <Link href="/spark/billing?demo=heavy" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+            <Link href="/spark/billing?demo=heavy" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
               Open /spark/billing
             </Link>
           </p>
@@ -970,11 +970,11 @@ export default function NotesPage() {
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             Nine emails built from one set of parts: usage at every 20%, two receipts, and a Team admin and member pair. Each
             is real HTML (tables, inline styles) that a sending service could take as it is.{" "}
-            <Link href="/emails" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+            <Link href="/emails" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
               Open /emails
             </Link>
             , or{" "}
-            <Link href="/emails/inbox" className="text-foreground underline underline-offset-[3px] hover:text-brand-strong">
+            <Link href="/emails/inbox" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
               see them in an inbox
             </Link>
             .
@@ -1013,7 +1013,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1033,7 +1033,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1054,7 +1054,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1074,7 +1074,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1095,7 +1095,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1115,7 +1115,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1136,7 +1136,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1158,7 +1158,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1180,7 +1180,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1200,7 +1200,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1220,7 +1220,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
                 >
                   {r.name}
                 </a>

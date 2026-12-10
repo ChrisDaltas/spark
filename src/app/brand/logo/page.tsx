@@ -47,7 +47,7 @@ export default function LogoPage() {
           <Specimen title="Clear space" note="x = the wordmark's cap height" className="flex h-64 items-center justify-center">
             <div className="relative text-[32px]">
               <div className="rounded-xs border border-dashed border-muted-foreground p-[1em]">
-                <div className="bg-accent/60">
+                <div className="bg-muted">
                   <SparkLockup className="text-[32px]" />
                 </div>
               </div>

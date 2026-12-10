@@ -54,7 +54,7 @@ function Composer({
         }}
         className={cn(
           "rounded-xl border border-edge bg-control shadow-float transition-[border-color] focus-within:border-input",
-          disabled && "opacity-60"
+          disabled && "opacity-45"
         )}
       >
         <label htmlFor={id} className="sr-only">

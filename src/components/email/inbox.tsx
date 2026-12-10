@@ -118,7 +118,7 @@ function MessageList({ items, meta, read, onOpen }: { items: InboxMessage[]; met
               onClick={() => onOpen(m.id)}
               className={cn(
                 "group relative w-full cursor-pointer text-left font-stage text-stage-text md:border-b md:border-stage-rule",
-                "md:hover:z-10 md:hover:shadow-[inset_1px_0_0_var(--stage-rule),inset_-1px_0_0_var(--stage-rule),0_1px_2px_0_rgb(60_64_67/0.3)]",
+                "md:hover:z-10 md:hover:shadow-stage-row",
                 unread ? "bg-stage-surface" : "md:bg-stage-canvas"
               )}
             >
@@ -317,7 +317,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
               <img src="/third-party/gmail-logo.svg" alt="" className="h-6 w-8 shrink-0" />
               <span className="text-[22px] leading-none text-stage-muted">Gmail</span>
             </span>
-            <span className="flex h-12 max-w-[720px] flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1 md:bg-stage-chrome/45">
+            <span className="flex h-12 max-w-[720px] flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1">
               <IconButton label="Search" className="md:inline-flex"><Search className="size-5" strokeWidth={1.75} /></IconButton>
               <span className="flex-1 truncate text-base text-stage-muted">Search mail</span>
               <IconButton label="Search options" className="hidden md:inline-flex"><SlidersHorizontal className="size-5" strokeWidth={1.75} /></IconButton>
@@ -345,7 +345,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
           <div className="flex min-h-0 flex-1">
             {/* Folders */}
             <nav aria-label="Folders" className="hidden w-64 shrink-0 pr-4 md:block">
-              <span className="mb-4 ml-2 inline-flex h-14 items-center gap-3 rounded-stage-window bg-stage-chrome pr-6 pl-4 text-sm font-medium shadow-[0_1px_2px_rgb(60_64_67/0.15)]">
+              <span className="mb-4 ml-2 inline-flex h-14 items-center gap-3 rounded-stage-window bg-stage-chrome pr-6 pl-4 text-sm font-medium shadow-stage-raised">
                 <Pencil className="size-5" strokeWidth={1.75} /> Compose
               </span>
               <ul>

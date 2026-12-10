@@ -29,7 +29,7 @@ function Stage({ className, dim = false, children }: { className?: string; dim?:
   const [el, setEl] = React.useState<HTMLElement | null>(null)
   return (
     <div ref={setEl} className={cn("relative isolate overflow-hidden rounded-lg border bg-background [transform:translateZ(0)]", className)}>
-      {dim && <div aria-hidden className="absolute inset-0 bg-foreground/40" />}
+      {dim && <div aria-hidden className="absolute inset-0 bg-scrim" />}
       {el && children(el)}
     </div>
   )

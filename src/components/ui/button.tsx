@@ -13,15 +13,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-control-primary-edge bg-primary bg-(image:--control-sheen) text-primary-foreground shadow-control-primary hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))] active:shadow-none",
+          "border-control-primary-edge bg-primary bg-(image:--control-sheen) text-primary-foreground shadow-control-primary hover:border-transparent hover:bg-primary-hover active:shadow-none",
         outline:
           "border-edge bg-control text-foreground shadow-control hover:bg-accent active:shadow-none",
         brand:
-          "border-control-primary-edge bg-primary bg-(image:--control-sheen) text-primary-foreground shadow-control-primary hover:border-transparent hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--background))] active:shadow-none",
+          "border-control-primary-edge bg-primary bg-(image:--control-sheen) text-primary-foreground shadow-control-primary hover:border-transparent hover:bg-primary-hover active:shadow-none",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground shadow-control hover:bg-accent active:shadow-none",
         destructive:
-          "border-destructive bg-destructive text-white hover:opacity-90",
+          "border-destructive bg-destructive text-destructive-foreground hover:border-destructive-hover hover:bg-destructive-hover",
         ghost:
           "border-transparent bg-transparent text-foreground hover:bg-accent",
         link: "h-auto border-transparent bg-transparent p-0 text-foreground underline underline-offset-[3px] hover:decoration-2",

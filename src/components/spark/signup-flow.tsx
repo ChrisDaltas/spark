@@ -46,7 +46,7 @@ function Answered({ question, answer, onEdit }: { question: string; answer: stri
     <button
       type="button"
       onClick={onEdit}
-      className="group grid w-full cursor-pointer gap-2 text-left opacity-55 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+      className="group grid w-full cursor-pointer gap-2 text-left opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
     >
       <span className="type-body-sm">{question}</span>
       <span className="max-w-[85%] justify-self-end rounded-lg rounded-br-xs bg-accent px-3.5 py-2 type-body-sm">

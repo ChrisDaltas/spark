@@ -95,7 +95,7 @@ export default function PricingPage() {
       <main className="flex-1">
         <header className="wrap pt-16 pb-20">
           <h1 className="type-display-2xl">Pricing.</h1>
-          <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
+          <p className="mt-6 max-w-[620px] type-body-lg">
             Start free, then pay as your workspace grows. Monthly or yearly, with two months free on a yearly plan.
           </p>
         </header>
@@ -108,7 +108,7 @@ export default function PricingPage() {
           aside={<Badge variant="outline">Proposed · prices TBD</Badge>}
         >
           <SiteSectionTitle id="top-ups">Run short? Top up.</SiteSectionTitle>
-          <p className="mt-5 max-w-[560px] type-body-lg opacity-85">
+          <p className="mt-5 max-w-[560px] type-body-lg">
             A busy month shouldn&apos;t force a bigger plan. Add a pack of credits and carry on.
           </p>
 
@@ -173,7 +173,7 @@ export default function PricingPage() {
               <h2 id="start-title" className="type-display-xl">
                 Start with 100 free credits.
               </h2>
-              <p className="mt-4 type-body-lg opacity-85">No card needed. Your files stay yours.</p>
+              <p className="mt-4 type-body-lg">No card needed. Your files stay yours.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button asChild size="display">

@@ -340,7 +340,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
                   "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-l-2 border-l-transparent px-3 py-2.5 text-left",
                   marks.length > 0 && "cursor-pointer hover:bg-accent",
                   active && "border-l-foreground bg-accent",
-                  isReading && "bg-accent/60",
+                  isReading && "bg-muted",
                   reading.length > 0 && !isReading && "opacity-45"
                 )}
               >

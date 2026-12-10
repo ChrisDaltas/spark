@@ -4,6 +4,7 @@ import { SparkLockup, SparkMark } from "@/components/brand/spark-logo"
 import { DsPage, DsSection, Spec, Specimen } from "@/components/design-system/kit"
 import { hueSolid, type Hue } from "@/components/ui/icon-tile"
 import { FILMS, films } from "@/lib/films"
+import { ramps } from "@/lib/ramps"
 
 export const metadata: Metadata = { title: "Brand in use" }
 
@@ -60,7 +61,7 @@ export default function BrandInUsePage() {
                 playsInline
                 preload="none"
                 aria-label={`${f.title}, a Spark film, ${f.length}`}
-                className="aspect-video w-full rounded-lg border bg-foreground/5 object-cover"
+                className="aspect-video w-full rounded-lg border bg-muted object-cover"
               />
               <figcaption className="grid gap-1">
                 <span className="flex items-baseline justify-between gap-3">
@@ -81,7 +82,7 @@ export default function BrandInUsePage() {
               playsInline
               preload="none"
               aria-label="The Spark end slug, 6 seconds"
-              className="aspect-video w-full rounded-lg border bg-foreground/5 object-cover"
+              className="aspect-video w-full rounded-lg border bg-muted object-cover"
             />
             <figcaption className="grid gap-1">
               <span className="flex items-baseline justify-between gap-3">
@@ -146,16 +147,16 @@ export default function BrandInUsePage() {
             <div className="mx-auto grid max-w-[560px] gap-6">
               <div className="grid grid-cols-4 justify-items-center gap-6">
                 {hues.map((h) => (
-                  <span key={h} className={`flex size-24 items-center justify-center rounded-full border-4 border-white text-foreground shadow-float ${hueSolid[h]}`}>
+                  <span key={h} className={`flex size-24 items-center justify-center rounded-full border-4 border-card text-foreground shadow-float ${hueSolid[h]}`}>
                     <SparkMark className="size-14" />
                   </span>
                 ))}
               </div>
               <div className="grid grid-cols-2 justify-items-center gap-6">
-                <span className="flex h-16 w-44 items-center justify-center rounded-xl border-4 border-white bg-background text-foreground shadow-float">
+                <span className="flex h-16 w-44 items-center justify-center rounded-xl border-4 border-card bg-background text-foreground shadow-float">
                   <SparkLockup className="text-[17px]" />
                 </span>
-                <span className="flex h-16 w-44 items-center justify-center rounded-xl border-4 border-white bg-foreground shadow-float">
+                <span className="flex h-16 w-44 items-center justify-center rounded-xl border-4 border-card bg-foreground shadow-float">
                   <SparkLockup className="text-[17px] text-background" />
                 </span>
               </div>
@@ -164,9 +165,9 @@ export default function BrandInUsePage() {
         </div>
         <Spec
           rows={[
-            ["Paper", "#F2F0EB. Uncoated, warm white stock; undyed canvas; bone ceramic."],
-            ["Ink", "#111111. One-color print, embroidery and foil all use ink or paper."],
-            ["Cyan", "#08C6CA. Once per object, on an edge or an inside. Match to the nearest spot color at the printer (to be confirmed)."],
+            ["Paper", `${ramps["sand-100"]}. Uncoated, warm white stock; undyed canvas; bone ceramic.`],
+            ["Ink", `${ramps["sand-950"]}. One-color print, embroidery and foil all use ink or paper.`],
+            ["Cyan", `${ramps["cyan-500"]}. Once per object, on an edge or an inside. Match to the nearest spot color at the printer (to be confirmed).`],
             ["Accent hues", "Stickers, pins and event goods only: the mark in ink on a flat hue. Never on the tee, the mug or the cards."],
             ["Type", "Instrument Sans for every word that isn't the logo. Name 15/600, details 12/400."],
           ]}

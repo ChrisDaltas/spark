@@ -63,7 +63,7 @@ function SegmentedNote({ className, ...props }: React.ComponentProps<"small">) {
     <small
       data-slot="segmented-note"
       className={cn(
-        "rounded-xs bg-success/15 px-1.5 py-[3px] text-[length:var(--text-label)] leading-none font-medium text-current in-data-[state=on]:bg-success/30",
+        "rounded-xs bg-hue-green-soft px-1.5 py-[3px] text-[length:var(--text-label)] leading-none font-medium text-foreground",
         className
       )}
       {...props}

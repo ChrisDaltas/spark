@@ -47,7 +47,7 @@ export function PlanFeatures({ plan, className }: { plan: Plan; className?: stri
     <ul className={cn("grid gap-2.5", className)} aria-label={`${plan.name} features`}>
       {plan.features.map((f) => (
         <li key={f} className="flex gap-2.5 text-[15px] leading-[1.45]">
-          <Check className="mt-[3px] size-4 shrink-0 text-brand-strong" />
+          <Check className="mt-[3px] size-4 shrink-0 text-hue-cyan-strong" />
           <span>{f}</span>
         </li>
       ))}
