@@ -56,7 +56,7 @@ const more: { href: string; title: string; what: string; icon: typeof Mail; hue:
 ]
 
 const facts = [
-  ["6", "days, Dec 4 to Dec 9"],
+  ["3h 15m", "time spent, Dec 4 to Dec 9"],
   ["32", "pages of working code"],
   ["38", "components, every state drawn"],
   ["13", "sample datasets with cited answers"],
@@ -115,11 +115,12 @@ export default function CoverPage() {
                   </Link>
                 </Button>
               </div>
-              <dl className="flex flex-wrap gap-x-10 gap-y-3 border-t pt-4">
+              <dl className="flex flex-wrap gap-x-8 gap-y-3 border-t pt-4">
                 {[
                   ["Made for", concept.madeFor],
                   ["By", concept.author],
                   ["Date", concept.date],
+                  ["Time spent", concept.timeSpent],
                 ].map(([k, v]) => (
                   <div key={k} className="grid gap-0.5">
                     <dt className="type-label">{k}</dt>
