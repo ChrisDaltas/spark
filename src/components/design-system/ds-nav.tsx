@@ -3,36 +3,37 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUpRight, Menu } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo } from "@/components/brand/spark-logo"
 import { ToolSurface, useTheme, type Theme } from "@/components/spark/appearance"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { dsNav } from "./nav-data"
+import { sections, type SectionId } from "./nav-data"
 
 /**
- * Spark's design system wears the tool surface, like the product. The one page that documents
- * the marketing look (`/design-system/paper`) stays on paper.
+ * Spark's design system and brand sections wear the tool surface, like the product. The one page
+ * that documents the marketing look (`/design-system/paper`) stays on paper.
  */
 export function DsSurface() {
   const path = usePathname()
   return path.startsWith("/design-system/paper") ? null : <ToolSurface />
 }
 
-function Links({ onNavigate }: { onNavigate?: () => void }) {
+function Links({ section, onNavigate }: { section: SectionId; onNavigate?: () => void }) {
   const path = usePathname()
+  const here = sections[section]
   const [theme, setTheme] = useTheme()
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex h-14 shrink-0 items-center gap-2.5 px-[22px]">
-        <Link href="/design-system" onClick={onNavigate} aria-label="Spark design system, overview" className="shrink-0">
+        <Link href={here.home} onClick={onNavigate} aria-label={`Spark ${here.name.toLowerCase()}, first page`} className="shrink-0">
           <SparkLogo />
         </Link>
-        <span className="type-label leading-none">Design system</span>
+        <span className="type-label leading-none">{here.name}</span>
       </div>
-      <nav aria-label="Design system" className="grid gap-5 px-3 pt-2 pb-6">
-        {dsNav.map((group) => (
+      <nav aria-label={here.name} className="grid gap-5 px-3 pt-2 pb-6">
+        {here.nav.map((group) => (
           <div key={group.title} className="grid gap-0.5">
             <p className="px-2.5 pb-1 type-label">{group.title}</p>
             {group.items.map((item) => {
@@ -61,34 +62,45 @@ function Links({ onNavigate }: { onNavigate?: () => void }) {
           <SegmentedItem value="dark" className="h-[30px] px-0 text-[13px]">Dark</SegmentedItem>
           <SegmentedItem value="system" className="h-[30px] px-0 text-[13px]">Auto</SegmentedItem>
         </Segmented>
-        <Link href="/spark" className="flex items-center gap-1.5 type-label underline-offset-[3px] hover:text-foreground hover:underline">
-          Open Spark <ArrowUpRight className="size-3.5" />
-        </Link>
+        <div className="grid gap-2">
+          {[
+            { href: "/", label: "Cover page", icon: ArrowLeft, lead: true },
+            { href: here.other.href, label: here.other.label, icon: ArrowRight },
+            { href: "/spark", label: "Open Spark", icon: ArrowUpRight },
+          ].map(({ href, label, icon: Icon, lead }) => (
+            <Link key={href} href={href} onClick={onNavigate} className="flex items-center gap-1.5 type-label underline-offset-[3px] hover:text-foreground hover:underline">
+              {lead && <Icon className="size-3.5 translate-y-px" />}
+              {label}
+              {!lead && <Icon className="size-3.5 translate-y-px" />}
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   )
 }
 
-/** The design system's own navigation: a fixed column from 900px, a drawer under it. */
-export function DsNav() {
+/** The navigation for a reference section (design system or brand): a fixed column from 900px, a drawer under it. */
+export function DsNav({ section = "design-system" }: { section?: SectionId }) {
+  const here = sections[section]
   const [open, setOpen] = React.useState(false)
   return (
     <>
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto border-r bg-sidebar md:block">
-        <Links />
+        <Links section={section} />
       </aside>
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-background px-4 md:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger aria-label="Open the design system menu" className="-ml-1.5 inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent">
+          <SheetTrigger aria-label={`Open the ${here.name.toLowerCase()} menu`} className="-ml-1.5 inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent">
             <Menu className="size-5" />
           </SheetTrigger>
           <SheetContent side="left" className="w-[280px] overflow-y-auto bg-sidebar p-0 sm:max-w-[280px]">
-            <SheetTitle className="sr-only">Design system</SheetTitle>
-            <Links onNavigate={() => setOpen(false)} />
+            <SheetTitle className="sr-only">{here.name}</SheetTitle>
+            <Links section={section} onNavigate={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
         <SparkLogo />
-        <span className="type-label leading-none">Design system</span>
+        <span className="type-label leading-none">{here.name}</span>
       </header>
     </>
   )

@@ -57,7 +57,7 @@ export default function PrdPage() {
           <nav aria-label="Sections" className="hidden lg:block">
             <div className="sticky top-24 grid gap-4">
               <Link href="/" className="flex items-center gap-1.5 type-ui leading-normal text-muted-foreground hover:text-foreground">
-                <ArrowLeft className="size-4" /> Overview
+                <ArrowLeft className="size-4 translate-y-px" /> Overview
               </Link>
               <ol className="grid gap-0.5 border-l">
                 {sections.map((s, i) => (
@@ -158,7 +158,7 @@ export default function PrdPage() {
             <div className="mt-14 flex flex-wrap items-center gap-2 border-t pt-6">
               <Button asChild>
                 <Link href="/spark">
-                  Open the product demo <ArrowRight />
+                  Open the product demo <ArrowRight className="translate-y-px" />
                 </Link>
               </Button>
               <Button asChild variant="outline">
@@ -166,7 +166,7 @@ export default function PrdPage() {
               </Button>
               <Button asChild variant="ghost">
                 <Link href="/">
-                  <ArrowLeft /> Back to the overview
+                  <ArrowLeft className="translate-y-px" /> Back to the overview
                 </Link>
               </Button>
             </div>

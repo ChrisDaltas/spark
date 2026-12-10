@@ -317,10 +317,10 @@ export default function DesignSystemPage() {
           <Button size="sm">Top up</Button>
           <Button>Add 1,000 credits</Button>
           <Button size="lg">
-            Continue to checkout <ArrowRight />
+            Continue to checkout <ArrowRight className="translate-y-px" />
           </Button>
           <Button size="display">
-            Book a demo <ArrowRight />
+            Book a demo <ArrowRight className="translate-y-px" />
           </Button>
         </Group>
         <Group title="Segmented toggle">

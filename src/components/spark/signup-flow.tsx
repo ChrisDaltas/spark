@@ -162,7 +162,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
     <div className="mt-8 flex items-center justify-between gap-3">
       {back[step] ? (
         <Button variant="ghost" onClick={() => setStep(back[step]!)}>
-          <ArrowLeft /> Back
+          <ArrowLeft className="translate-y-px" /> Back
         </Button>
       ) : (
         <span />

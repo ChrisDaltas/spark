@@ -104,12 +104,12 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm">
                 <Link href={email.app}>
-                  Open the app in this state <ArrowUpRight strokeWidth={1.5} />
+                  Open the app in this state <ArrowUpRight strokeWidth={1.5} className="translate-y-px" />
                 </Link>
               </Button>
               <Button asChild variant="ghost" size="sm">
                 <a href={`/emails/${email.id}/html`} target="_blank" rel="noreferrer">
-                  Raw HTML <ArrowUpRight strokeWidth={1.5} />
+                  Raw HTML <ArrowUpRight strokeWidth={1.5} className="translate-y-px" />
                 </a>
               </Button>
             </div>

@@ -72,7 +72,7 @@ export default function ActionsPage() {
           <Specimen title="With an icon" note="16px icon, 10px from the label; leading for what it is, trailing for where it goes" className="flex flex-wrap items-center gap-3">
             <Button><Plus /> New Spark</Button>
             <Button variant="outline"><Images /> Connect Apple Photos</Button>
-            <Button variant="outline">See all plans <ArrowRight /></Button>
+            <Button variant="outline">See all plans <ArrowRight className="translate-y-px" /></Button>
             <Button variant="ghost"><Trash2 /> Remove</Button>
           </Specimen>
           <Specimen title="Pairs" note="primary on the right in dialogs, on the left in pages; 8px apart" className="grid gap-4">

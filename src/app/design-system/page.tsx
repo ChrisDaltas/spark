@@ -21,7 +21,7 @@ export default function OverviewPage() {
     <DsPage
       group="Spark"
       title="Design system"
-      lede="Everything Spark is built from: the brand, the colors and type, every component in every state, and the page layouts for web and mobile. Each page here is rendered from the real code, so what you see is what ships."
+      lede="Everything Spark is built from: the colors and type, every component in every state, and the page layouts for web and mobile. Each page here is rendered from the real code, so what you see is what ships."
     >
       <DsSection id="contents" title="Contents">
         <div className="grid gap-8">
@@ -37,7 +37,7 @@ export default function OverviewPage() {
                     >
                       <span className="flex items-center justify-between gap-3 type-heading-sm">
                         {item.label}
-                        <ArrowRight className="size-4 text-muted-foreground group-hover:text-foreground" />
+                        <ArrowRight className="size-4 shrink-0 translate-y-px text-muted-foreground group-hover:text-foreground" />
                       </span>
                       <span className="type-body-sm text-muted-foreground">{item.what}</span>
                     </Link>

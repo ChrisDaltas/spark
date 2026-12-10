@@ -5,11 +5,12 @@ import { concept } from "@/lib/concept"
 
 const links = [
   { href: "/spark", label: "Product demo" },
+  { href: "/brand", label: "Brand" },
   { href: "/design-system", label: "Design system" },
   { href: "/prd", label: "PRD" },
 ]
 
-/** The bar across the cover page and the PRD: the lockup, who it is for, and the three ways in. */
+/** The bar across the cover page and the PRD: the lockup, who it is for, and the four ways in. */
 export function CoverNav({ current }: { current?: string }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-sm">
