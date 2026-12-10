@@ -3,6 +3,7 @@ import { Copy, Download, Pin, RefreshCw } from "lucide-react"
 import { SparkMark } from "@/components/brand/spark-logo"
 import { DsPage, DsSection, Dual, Spec, Specimen } from "@/components/design-system/kit"
 import { DataWidgetSpecimens, ProjectIconSpecimens } from "@/components/design-system/project-specimens"
+import { TemplateIdeasSpecimen, TemplateTileSpecimens } from "@/components/design-system/template-specimens"
 import { WidgetSpecimens } from "@/components/design-system/widget-specimens"
 import { ConnectSources } from "@/components/spark/connect-sources"
 import { CreditBar } from "@/components/spark/credit-bar"
@@ -159,6 +160,26 @@ export default function SparkPartsPage() {
             ["Hue", "The hue says what the number measures and is the same on every dashboard: movement orange, heart red, sleep violet, water cyan, food green, weight and net calories blue. Hue is on the mark only; every number is ink."],
             ["Source", "On a combined dashboard the corner shows the small icon of each source behind the number."],
             ["Menu", "A corner ⋯ on hover or focus, always showing on touch: size, move earlier or later, set an alert, ask about this, remove (with Undo)."],
+          ]}
+        />
+      </DsSection>
+      <DsSection id="templates" title="Templates" note="Ideas under the home's prompt box: finished dashboards on sample data, grouped by what you can connect. Open one at /spark/templates/front-door.">
+        <Dual>
+          <Specimen title="Template ideas" note="four groups, two columns when there is room; a pill per template" className="max-w-chat">
+            <TemplateIdeasSpecimen />
+          </Specimen>
+        </Dual>
+        <Dual>
+          <TemplateTileSpecimens />
+        </Dual>
+        <Spec
+          rows={[
+            ["Groups", "Media, Health, Smart home, Money: named for the part of your life, each with an icon tile in its hue. A pill is a template's title, written as the question you would ask."],
+            ["Tiles", "For what the widget library has no widget for, in the same shell and on the same grid: a stat (small), bars, events and Spark noticed (wide), events (large), photos (large or extra-large)."],
+            ["Bars", "A 112px label in ink, an 8px round track on --muted filled with the hue's solid, the number right-aligned in type-label. Five rows at most."],
+            ["Photos", "object-cover on a sm corner, with one type-label line under each saying why it is here."],
+            ["Slot pill", "On the template page: h32, round, 1px --border on --card. A small round icon tile, the slot's name in ink 500, then the sample (or, once yours, where it comes from and a --success check)."],
+            ["Color", "Text is ink or muted. The hue is on the icon tile and the bar fill only."],
           ]}
         />
       </DsSection>

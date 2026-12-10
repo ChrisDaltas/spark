@@ -452,6 +452,31 @@ const sparkReferences = [
     href: mobbin("screens", "e5ced159-147b-4772-bb7b-78d83dba09ef"),
     took: "Sources on the left, conversation in the middle, numbered source markers inline, suggested next questions under the answer.",
   },
+  {
+    name: "Jasper · home with two labelled lists under the prompt box",
+    href: mobbin("screens", "118b4ded-ee5b-4f99-a5cd-20e19a610857"),
+    took: "Under the prompt box, ideas sit in named groups side by side, each a short list. Spark's templates follow it: Media, Health, Smart home and Money, each with its own list of pills.",
+  },
+  {
+    name: "Tines · suggestions named for the tool they read",
+    href: mobbin("screens", "91f1bbbf-30cc-487e-8afe-dd54f8d67242"),
+    took: "Every suggestion says which connected tool it draws on, so the ideas line up with what you can connect. Ours are grouped by the same things the connect buttons name.",
+  },
+  {
+    name: "Superhuman Docs · template preview",
+    href: mobbin("screens", "7d3aa4f5-41b3-46a1-babc-38389a4419ed"),
+    took: "A template opens as the finished thing, filled with sample data and saying so, with one button: Use template. Spark's template page is the working dashboard on sample data and one primary action.",
+  },
+  {
+    name: "Productboard · template with About and Best for",
+    href: mobbin("screens", "77c5f011-df2f-42fa-913c-9f6a9cc7e59e"),
+    took: "The preview first, then a few plain lines on what it is for. Ours adds the prompt behind the template and the three things Spark does, so you can see how it works before using it.",
+  },
+  {
+    name: "Searchable · setup as a list of sources to connect",
+    href: mobbin("screens", "f8a617d6-f0e4-4e2e-8dfc-d1169da5bf14"),
+    took: "Setup is a short list, each row a thing to connect with its state beside it. Make it yours is the same list: what the template reads, the sample standing in, and Connect in the row.",
+  },
 ]
 
 const shellReferences = [
@@ -649,6 +674,7 @@ const bannerReferences = [
 ]
 
 const questions = [
+  "Templates: which of their sources can Spark read first? Health ones use a ring, a watch, a food log and a water bottle. Media needs faces and light read from a photo library. Smart home needs doorbell and camera events and room sensors. Money needs read-only bank transactions, a credit report and utility bills, which also raises what Graphon is willing to hold.",
   "Which connectors are realistic first? The home offers photo libraries (Google Photos, iCloud, Lightroom), video libraries (YouTube, Vimeo, Frame.io, Zoom), spreadsheets (Sheets, Excel, Airtable), documents (Drive, Dropbox, SharePoint, Notion) and asset libraries (Bynder, AEM, Box). The docs describe S3-style storage and upload only.",
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
@@ -986,6 +1012,7 @@ const buildLog = [
   { date: "Dec 10", what: "Had a fresh agent try to prove the color work had not met its goal. It planted 20 violations and the check caught 3, so the check now also rejects color keywords, shades made from token variables, filters, Tailwind's default shadows, off-scale opacities and stray imports of the ramps: all 16 kinds of probe are caught. Transparencies went from 27 one-off strengths to nine. In dark, controls share the card's step as they do in light (a meter track inside a button was invisible), and \"stop\" is the red hue with an ink label, because the deeper red fell under 3:1 on dark rows." },
   { date: "Dec 10", what: "Spark Widgets: a library of 366 animated widgets (activity rings, thermostat, flight status, budgets and more) brought in from a widget kit and restyled to the system, at /spark/widgets. Corners went from 16–24px to the 9px card radius, the glow and squircle shells became a plain card with a hairline edge, colored text became ink with the hue on the icon, and the kit's own font and blue gave way to Instrument Sans and the system's tokens, in light and dark. They're grouped by where the data comes from (Health and fitness, Home, Car, Weather, Travel, Money, Work) so they can be wired to connections and placed on dashboards. Reviewed fourteen dashboards and widget pickers on Mobbin first." },
   { date: "Dec 10", what: "Projects. Connecting a source now makes something: a project named for it (Apple Health), with a dashboard as its landing page (an ask box, recent chats, widgets drawn from the data, alerts), a chat whose answers cite the numbers they used, an Alerts page with a history, and a Data page (a spreadsheet with filters, sorting, columns and CSV export). The project can be renamed and given an icon, an emoji or a picture. A new dashboard can combine sources from a prompt: tick a watch, a ring, a water bottle and a food log, ask for net calories through the day, and Spark builds it. Widgets and alerts can also be asked for in plain words. The side nav's Your data and Projects became one Projects list. Reviewed thirty dashboards, widget pickers, alert rules, data tables, icon pickers and prompt-built dashboards on Mobbin first." },
+  { date: "Dec 10", what: "Templates. The prompts under the home's box are now ideas grouped by what you can connect: Media, Health, Smart home and Money, seventeen in all (family photos that aren't backlit, how my sleep changes my runs, who came to the door this week, what moves my credit score). Each opens as a finished dashboard on sample data that says what it reads and how it works. Use this template asks for your own sources in place of the sample, then builds your dashboard from Spark Widgets; the health ones become projects. Reviewed eighteen template galleries, previews and connect-to-set-up flows on Mobbin first." },
 ]
 
 export default function NotesPage() {
