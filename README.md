@@ -220,7 +220,7 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 *Trade-off.* A tab is a choice the visitor has to make. Personal is the default, so nobody has to choose in order to start.
 
 ### 6. A new brand and product: Spark, by Graphon Labs
-**Built** (logo, design system, brand kit, two short films).
+**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "Everything you've kept, one sentence away."
 
 *Why.*
 - **Focus.** Graphon Labs can stay a research company, and Spark can stay a customer product. Each gets its own voice. Spark's messaging can be simple ("relive every moment") without diluting the research story.
@@ -527,7 +527,8 @@ A working build of the product described above. All data is local and scripted.
 | `/signup` | Sign-up and onboarding |
 | `/pricing` | Plans, credits and top-ups |
 | `/emails`, `/emails/inbox` | Every email, alone and in an inbox |
-| `/design-system` | Brand, color, type, components with every state, page templates for web and mobile |
+| `/brand` | The brand story, the logo, the films and the kit |
+| `/design-system` | Color, type, components with every state, page templates for web and mobile |
 | `/notes` | Rationale, references, questions for engineering, build log |
 
 A demo switch in the product jumps between states: visitor, last free try, new account on each plan, 20% to 100% used, topped up, and heavy use.

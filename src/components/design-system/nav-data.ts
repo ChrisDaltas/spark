@@ -1,18 +1,11 @@
-// The design system's table of contents: the side nav, the overview cards and the Paper file's
-// pages all follow this list, in this order.
+// The tables of contents for the two reference sections, Brand and Design system. The side nav,
+// the overview cards and the Paper file's pages all follow these lists, in this order.
 export type DsLink = { href: string; label: string; what: string }
 
 export const dsNav: { title: string; items: DsLink[] }[] = [
   {
     title: "Start",
     items: [{ href: "/design-system", label: "Overview", what: "What the system is, and where everything lives." }],
-  },
-  {
-    title: "Brand",
-    items: [
-      { href: "/design-system/brand", label: "Logo", what: "The mark, the wordmark, clear space, sizes and color." },
-      { href: "/design-system/brand/in-use", label: "Brand in use", what: "Two films, then the kit: tee, mug, cards, tote, cap, notebook, stickers." },
-    ],
   },
   {
     title: "Foundations",
@@ -45,3 +38,21 @@ export const dsNav: { title: string; items: DsLink[] }[] = [
     items: [{ href: "/design-system/paper", label: "Paper surface", what: "The same parts as graphon.ai wears them: pricing, emails." }],
   },
 ]
+
+/** Brand is its own section, beside the design system: what Spark means, then how it looks. */
+export const brandNav: { title: string; items: DsLink[] }[] = [
+  {
+    title: "Brand",
+    items: [
+      { href: "/brand", label: "Story", what: "The idea, the story, the name, the voice, and how Spark sits beside Graphon." },
+      { href: "/brand/logo", label: "Logo", what: "The mark, the wordmark, clear space, sizes and color." },
+      { href: "/brand/in-use", label: "Brand in use", what: "Two films, then the kit: tee, mug, cards, tote, cap, notebook, stickers." },
+    ],
+  },
+]
+
+export const sections = {
+  "design-system": { name: "Design system", home: "/design-system", nav: dsNav, other: { href: "/brand", label: "Brand" } },
+  brand: { name: "Brand", home: "/brand", nav: brandNav, other: { href: "/design-system", label: "Design system" } },
+} as const
+export type SectionId = keyof typeof sections

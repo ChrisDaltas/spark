@@ -739,6 +739,39 @@ const colorReferences = [
   },
 ]
 
+const brandReferences = [
+  {
+    name: "Frontify · our story",
+    href: mobbin("sites/sections", "2bae281e-1150-4542-b8f3-77c3bc236855"),
+    took: "One large statement under a small label. The idea comes before any explanation.",
+  },
+  {
+    name: "Varo Bank · our story",
+    href: mobbin("sites/sections", "9dd05db7-254f-4c67-b03c-813eace1e654"),
+    took: "The statement and one supporting sentence, side by side.",
+  },
+  {
+    name: "Wise · brand introduction",
+    href: mobbin("sites/sections", "333001f5-34c8-428d-8240-04d7909da6da"),
+    took: "The story as short, plain paragraphs with a heading each.",
+  },
+  {
+    name: "Discord · brand",
+    href: mobbin("sites/sections", "1de96797-32b5-473b-9900-f7e3e98cda42"),
+    took: "Brand is its own page with its own short menu, and it opens with the voice before the logo.",
+  },
+  {
+    name: "Canva · brand voice",
+    href: mobbin("screens", "c7d65231-6620-4465-ba86-10fc46b2f727"),
+    took: "Voice as do and don’t pairs, written as real lines.",
+  },
+  {
+    name: "Webflow · brand guidelines",
+    href: mobbin("screens", "de3bdb38-05a5-469f-87df-3c0c36db1021"),
+    took: "Description, point of view, promise and audience, in that order.",
+  },
+]
+
 const coverReferences = [
   {
     name: "TheyDo · hero",
@@ -824,8 +857,10 @@ const buildLog = [
   { date: "Dec 9", what: "Developer pages left the consumer nav. Data sources, Connections and API are now on the side panel's Developer tab, and in the account menu for a member, so the left nav is only your work and your data. Below 1280 the side panel opens as a sheet, so both tabs are reachable on any screen." },
   { date: "Dec 9", what: "A design system you can build from. /design-system now has its own navigation: brand, colors, typography, space and shape, every component in every state (rest, hover, focus, pressed, on, disabled, working, error), and six page templates for web and mobile, each drawn to scale and shown as the real page. Building it turned up gaps, now fixed: several controls had no keyboard focus style, the switch was square, chips and options had no disabled style, and there was no spinner, skeleton, avatar, empty state or field wrapper." },
   { date: "Dec 9", what: "A wider palette. Eight accent hues (red, orange, yellow, green, cyan, blue, violet, pink), each with a solid, a soft tint and a strong step, checked for contrast in light and dark. In Spark each kind of source and file has its own hue, charts get eight series, and status rides the same hues. The interface itself stays paper and ink, and words are never colored. Reviewed eleven shipped products on Mobbin first." },
-  { date: "Dec 9", what: "Spark off the screen. A brand kit (tee, mug, business cards, tote, cap, notebook, stickers) mocked up with an image model (Nano Banana 3) from the real logo artwork, with the flat print artwork beside it, and two short brand films, on /design-system/brand/in-use." },
+  { date: "Dec 9", what: "Spark off the screen. A brand kit (tee, mug, business cards, tote, cap, notebook, stickers) mocked up with an image model (Nano Banana 3) from the real logo artwork, with the flat print artwork beside it, and two short brand films, on /brand/in-use." },
   { date: "Dec 9", what: "Wrote the product requirements as the README, and built a cover page at / (the films playable in place, live previews of the demo, the design system and the PRD, the plan in short) and the full PRD at /prd, read from the README. Reviewed seven hero, video and overview patterns on Mobbin first." },
+  { date: "Dec 9", what: "Brand became its own section at /brand, apart from the design system, with a written brand story: the idea (everything you’ve kept, one sentence away), four story beats, the name and the mark, Spark beside Graphon (Graphon keeps, Spark finds), personality, voice, and the claims a writer may make. Reviewed six brand and story pages on Mobbin first." },
+  { date: "Dec 9", what: "The cover page gained a Brand way in, the brand in short, and Walk the demo: direct links to each part of the product in the order a person meets it, from the first visit to billing. Arrows beside text now sit 1px lower, on the middle of the lowercase letters." },
 ]
 
 export default function NotesPage() {
@@ -1089,10 +1124,32 @@ export default function NotesPage() {
           <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
             The page at / is a way in to everything else, not an announcement. What the references share: say what it
             is in one line, put the ways in as buttons, and let the film play where it sits. The Spark cover adds who
-            made it, for whom and when, live previews of the three places to start, and the plan in short.
+            made it, for whom and when, live previews of the four places to start, direct links into each part of the demo, and the plan and the brand in short.
           </p>
           <ul className="mt-8 border-t border-foreground">
             {coverReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Brand story</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            The page at /brand says what Spark means before it shows how it looks. What the references share: one
+            large statement under a small label, the story as a few short headed paragraphs, and the voice shown as
+            real lines to use and to avoid. Spark adds a table that sets it beside Graphon Labs, and the short list
+            of technology claims a writer may make.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {brandReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

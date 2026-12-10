@@ -71,7 +71,7 @@ const groups: { title: string; href: string; items: Item[] }[] = [
     title: "Spark parts",
     href: "/design-system/components/spark",
     items: [
-      { name: "Spark mark and logo", file: "brand/spark-logo", what: "The name, and the product's voice.", href: "/design-system/brand" },
+      { name: "Spark mark and logo", file: "brand/spark-logo", what: "The name, and the product's voice.", href: "/brand/logo" },
       { name: "Credit bar", file: "spark/credit-bar", what: "Credits or free tries, always in the top bar.", href: "#credit-bar" },
       { name: "Usage banner", file: "spark/usage-banner", what: "50, 80 and 100% notices.", href: "#usage-banner" },
       { name: "Connect sources", file: "spark/connect-sources", what: "Sources by name, one click each.", href: "#connect" },
