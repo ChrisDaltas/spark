@@ -70,12 +70,12 @@ const sparkDecisions = [
     why: "People judge this kind of tool by using it. The examples show what it is for before anyone has to bring data.",
   },
   {
-    change: "Every example opens with a saved, cited answer, free. A visitor then gets five free questions.",
+    change: "Every example opens with a saved, cited answer, free. A visitor then gets five free tries.",
     why: "The first answer is the moment it clicks: one answer drawn from video, a PDF and a spreadsheet. Saved answers cost nothing to serve.",
   },
   {
-    change: "Sign-up is asked for at two points only: bringing your own files, and running out of free questions.",
-    why: "Both are moments where an account gives something back (saved files, 100 credits), so the ask makes sense.",
+    change: "Connecting your own data is free and needs no account: one album of up to 100 photos, or a health export. Sign-up is asked for at one point only, when the five free tries run out.",
+    why: "The goal is for people to try it on their own data and see the value, not to collect sign-ups. By the time the ask comes, they have made something from their own photos, and an account gives something back (all of the library, 100 credits). Changed Dec 9: bringing your own files used to need an account.",
   },
   {
     change: "The app is three columns: a side nav on the left, the conversation in the middle, and a right pane that follows what you type (the Mindtrip and Luma pattern).",
@@ -472,6 +472,11 @@ const shellReferences = [
     took: "A small dialog when you connect something: its name, one paragraph on what you get, a quiet second button and one primary. Ours adds what the plan in hand allows.",
   },
   {
+    name: "GitHub Copilot · a space with its own prompt box",
+    href: mobbin("screens", "ac4e8aa1-7d2b-48f5-b966-77a220a1c8e8"),
+    took: "A place in the left nav that has its own prompt box and its own sources. Ours is one per connected source: your photo library, your health data.",
+  },
+  {
     name: "Perplexity · nav open and collapsed",
     href: mobbin("screens", "e2f12dd6-645c-4903-86f8-f92d428acfc4"),
     took: "One click between the full nav and the rail, the logo standing in for the open button, and no dragging. Spark's nav now works the same way (open: mobbin.com/screens/34fd3fc0).",
@@ -671,7 +676,8 @@ const questions = [
   "Onboarding answers (field, uses, file sources) are kept in the browser here. Should they live on the account, and can they feed the sample data, the plan suggestion and later emails?",
   "Moments: can Graphon find an event inside a video (candles blown out) and return the second it happens, and read a phone's photo library (iCloud Photos, Google Photos) without the person exporting it first?",
   "Health and fitness: Apple Health has no web API (an app on the phone, or the export.zip), Garmin's Health API needs a partner agreement, Strava's API is open. Golf shot trackers mostly export CSV. Which would launch first, and does CSV upload cover the rest?",
-  "Connecting on Free: the connect dialog only states the plan's limits (100 GB, 100 credits, 1 user). Are there limits per connection on Free, such as how many sources, how often they sync, or which connectors?",
+  "Connecting with no account: can a visitor connect a small slice of their own data (one album of 100 photos, a health export up to 5 GB) before signing up? It needs a temporary workspace, a cost limit (indexing 100 photos and 5 prompts per visitor) and a rule for how long it's kept and how it moves to an account. Are there limits per connection on Free (how many sources, how often they sync)?",
+  "Personal connectors: Apple Photos and Apple Health have no web API, so they need an app on the phone or an export. Google Photos' API only reaches photos the app itself added or the user picks. Which sources are realistic first?",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -718,6 +724,7 @@ const buildLog = [
   { date: "Dec 9", what: "Renamed the Family Library sample to Photo Library (now /spark/photo-library)." },
   { date: "Dec 9", what: "Samples named after where the data lives: Apple Health, Garmin (golf scorecards, shot tracking and a range video) and Strava, next to Photo Library. These samples now open on \"What do you want to make?\": three things a person might make from that data (a birthday video, a first-day-of-school album, the dog growing up; a sleep chart, a summary for the doctor; real club distances). Each is a saved result, so free; follow-ups cost a credit." },
   { date: "Dec 9", what: "Two kinds of user, each with the right tools. A consumer who doesn't know what to ask sees real output first: \"Made with Spark\" videos now sit under the prompt box. The side panel holds sample data to try and connections. A sample hands you a prompt and runs it: the card shows the prompt, and picking it reads the files and returns the result. Connect buttons say Connect, never Sign up: they open a dialog that says what the Free plan allows with that connection and what the next plan adds. Developers get the same on the Developer tab (Create, Install, Set up)." },
+  { date: "Dec 9", what: "Try before sign-up. Personal sources (Apple Photos, Apple Health, Garmin, Strava, Google Photos, Google Health) connect free with no account: the dialog says what you can bring (one album, up to 100 photos and videos) and that you get 5 free tries. A connected source gets its own item in the left nav and its own page, where you prompt it (\"Ask your photo library\"). The sources are named and one click away over the prompt box and first in the side panel, instead of sitting inside menus. \"Free questions\" is now \"Free tries\"." },
 ]
 
 export default function NotesPage() {
