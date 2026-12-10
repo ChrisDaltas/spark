@@ -8,17 +8,17 @@ export const metadata: Metadata = { title: "Brand in use" }
 
 const hues: Hue[] = ["red", "orange", "yellow", "green", "cyan", "blue", "violet", "pink"]
 
-// The two brand films. They play from where they were made for now (not yet copied into the repo).
-const FILMS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3MTNBesJ4eT07ciCxbsP8YdsDV0"
+// The brand films, served from public/brand/spark/films (copies of the files in /videos).
+const FILMS = "/brand/spark/films"
 const films = [
   {
-    src: `${FILMS}/2eae7182-d1dd-4f66-aa89-f5bf8ae44a1d.mp4`,
+    id: "birthday-candles",
     title: "Birthday candles",
     length: "0:40",
     line: "“Show me every time Maya blew out her candles.” One question, typed on a phone, turns into every birthday in the camera roll.",
   },
   {
-    src: `${FILMS}/105d3f63-a0a4-4e35-b637-2496c5423571.mp4`,
+    id: "cooking-with-carol",
     title: "Cooking with Carol",
     length: "0:35",
     line: "“Which of Carol’s recipes use miso, and where does she add it?” Spark searches 214 episodes and opens each one at the moment.",
@@ -64,16 +64,17 @@ export default function BrandInUsePage() {
       <DsSection
         id="films"
         title="Films"
-        note="Two short films show what Spark is for before anyone sees the product: a person asks for a moment, and gets it back. Both end the same way."
+        note="Two short films show what Spark is for before anyone sees the product: a person asks for a moment, and gets it back. Both end on the same six-second slug."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           {films.map((f) => (
-            <figure key={f.src} className="grid content-start gap-3">
+            <figure key={f.id} className="grid content-start gap-3">
               <video
-                src={f.src}
+                src={`${FILMS}/${f.id}.mp4`}
+                poster={`${FILMS}/${f.id}.jpg`}
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label={`${f.title}, a Spark film, ${f.length}`}
                 className="aspect-video w-full rounded-lg border bg-foreground/5 object-cover"
               />
@@ -87,14 +88,34 @@ export default function BrandInUsePage() {
             </figure>
           ))}
         </div>
-        <Spec
-          rows={[
-            ["Shape", "Open on a person and a real question. Show the question being typed. Let the footage answer. No voice-over about how it works."],
-            ["End card", "The lockup in paper on ink, centred, with one line under it in small spaced capitals: Relive every moment."],
-            ["In the film", "When the product appears, it is the real interface: the wordmark alone in the top-left corner, paper ground, ink type."],
-            ["Sound", "Plays muted by default anywhere it autoplays; the films here start on a press."],
-          ]}
-        />
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <figure className="grid content-start gap-3">
+            <video
+              src={`${FILMS}/end-slug.mp4`}
+              poster={`${FILMS}/end-slug.jpg`}
+              controls
+              playsInline
+              preload="none"
+              aria-label="The Spark end slug, 6 seconds"
+              className="aspect-video w-full rounded-lg border bg-foreground/5 object-cover"
+            />
+            <figcaption className="grid gap-1">
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="type-ui font-semibold">End slug</span>
+                <span className="type-label">0:06</span>
+              </span>
+              <span className="type-body-sm text-muted-foreground">The closing six seconds, as its own file, to put on the end of any film.</span>
+            </figcaption>
+          </figure>
+          <Spec
+            rows={[
+              ["Shape", "Open on a person and a real question. Show the question being typed. Let the footage answer. No voice-over about how it works."],
+              ["End slug", "The lockup in paper on ink, centred, with one line under it in small spaced capitals: Relive every moment."],
+              ["In the film", "When the product appears, it is the real interface: the wordmark alone in the top-left corner, paper ground, ink type."],
+              ["Sound", "Plays muted by default anywhere it autoplays; the films here start on a press."],
+            ]}
+          />
+        </div>
       </DsSection>
 
       <DsSection id="items" title="Each piece" note="Seven pieces, shot the same way: daylight from the left, a paper ground, the object centred.">
