@@ -99,7 +99,7 @@ export default function FeedbackPage() {
             <BannerText title="Your monthly credits reset on Dec 31.">Top-up credits carry over.</BannerText>
           </Banner>
           <Banner variant="info" dismissible>
-            <BannerText title="Apple Photos finished reading.">86 items are ready to search.</BannerText>
+            <BannerText title="Photo Library finished reading.">86 items are ready to search.</BannerText>
             <BannerActions>
               <Button size="sm" variant="outline">Open</Button>
             </BannerActions>
@@ -127,7 +127,7 @@ export default function FeedbackPage() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Specimen title="Kinds" note="held still for reference" className="grid justify-items-start gap-3 bg-card">
             <ToastStill title="Link copied" />
-            <ToastStill icon={<CircleCheck className="size-4 text-success" />} title="Apple Photos connected" description="86 items from Favorites." />
+            <ToastStill icon={<CircleCheck className="size-4 text-success" />} title="Photo Library connected" description="86 items from Favorites." />
             <ToastStill icon={<Info className="size-4 text-info" />} title="Credits reset on Dec 31" />
             <ToastStill icon={<TriangleAlert className="size-4 text-warning" />} title="5 credits left this month" action="Top up" />
             <ToastStill icon={<OctagonX className="size-4 text-destructive" />} title="Couldn't reach Garmin" description="Try again in a minute." action="Retry" />
@@ -141,7 +141,7 @@ export default function FeedbackPage() {
               first={120}
               rows={[
                 ["Anatomy", "356px wide at most, 16px padding, 9px radius, edge outline, float shadow. Title 14/500; one muted line under it."],
-                ["Wording", "Past tense, what happened: Link copied, Apple Photos disconnected. No full stop."],
+                ["Wording", "Past tense, what happened: Link copied, Photo Library disconnected. No full stop."],
                 ["Action", "At most one, and only to undo or retry."],
               ]}
             />

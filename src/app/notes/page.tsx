@@ -862,6 +862,7 @@ const buildLog = [
   { date: "Dec 9", what: "Brand became its own section at /brand, apart from the design system, with a written brand story: the idea (you already have the answer; the shorthand is Google plus ChatGPT for your own stuff), four story beats, the name and the mark, Spark beside Graphon (Graphon keeps, Spark finds), personality, voice, and the claims a writer may make. Reviewed six brand and story pages on Mobbin first." },
   { date: "Dec 9", what: "The cover page gained a Brand way in, the brand in short, and Walk the demo: direct links to each part of the product in the order a person meets it, from the first visit to billing. Arrows beside text now sit 1px lower, on the middle of the lowercase letters." },
   { date: "Dec 9", what: "Brand story rewritten to sell the outcome, not the mechanism. The idea is now \"You already have the answer\": it is somewhere in your photo library, your client list, your blueprints or your user data, and Spark gets it out in seconds. The shorthand is Google plus ChatGPT for your own stuff. Lines that described how it works (\"one sentence away\", \"find it by describing it\") are gone." },
+  { date: "Dec 10", what: "Sources renamed for the thing, not the app: Apple Photos is now Photo Library and Apple Health is now Health. The device or service (iPhone, Mac, Google Photos; Apple Health, Google Health) is picked inside the connect dialog, and a photo library starts on the device you're using. Gmail and Google Sheets became Email and Spreadsheets." },
 ]
 
 export default function NotesPage() {

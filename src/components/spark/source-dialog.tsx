@@ -8,13 +8,24 @@ import { useDemo } from "@/components/spark/demo-provider"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { connect } from "@/lib/connected"
 import { FREE_QUESTIONS } from "@/lib/demo"
 import { getPlan } from "@/lib/plans"
 import { Spinner } from "@/components/ui/spinner"
-import type { Source } from "@/lib/workspace"
+import { connectLabel, type Source } from "@/lib/workspace"
 
 const CONNECT_MS = 1100
+
+/** The device this is open on, as one of a photo library's `from` options, so it starts picked. */
+function thisDevice() {
+  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent
+  if (/iPhone|iPad/.test(ua)) return "iPhone or iPad"
+  if (/Android/.test(ua)) return "Android phone"
+  if (/Windows/.test(ua)) return "Windows PC"
+  if (/Mac/.test(ua)) return "Mac"
+  return undefined
+}
 
 function Body({ source, onClose }: { source: Source; onClose: () => void }) {
   const router = useRouter()
@@ -22,6 +33,8 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
   const visitor = preset.mode === "anonymous"
   const plan = getPlan(planId)
   const free = getPlan("free")
+  const here = React.useMemo(() => source.from?.find((f) => f === thisDevice()), [source])
+  const [from, setFrom] = React.useState(here ?? source.from?.[0])
   const [album, setAlbum] = React.useState("0")
   const [busy, setBusy] = React.useState(false)
   const picked = source.albums?.[Number(album)]
@@ -34,7 +47,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
   const go = () => {
     setBusy(true)
     window.setTimeout(() => {
-      connect({ id: source.id, album: picked?.name, items: picked?.items })
+      connect({ id: source.id, from, album: picked?.name, items: picked?.items })
       onClose()
       router.push(`/spark/my/${source.id}`)
     }, CONNECT_MS)
@@ -42,7 +55,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
   return (
     <DialogContent className="sm:max-w-[440px]">
       <DialogHeader>
-        <DialogTitle>Connect {source.name}</DialogTitle>
+        <DialogTitle>{connectLabel(source)}</DialogTitle>
         <DialogDescription>{source.what}</DialogDescription>
       </DialogHeader>
       <div className="grid gap-3 rounded-md border p-4">
@@ -56,6 +69,26 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
           ))}
         </ul>
       </div>
+      {source.from && (
+        <div className="grid gap-2">
+          <label htmlFor="source-from" className="type-key">
+            Connect from
+          </label>
+          <Select value={from} onValueChange={setFrom}>
+            <SelectTrigger id="source-from" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {source.from.map((f) => (
+                <SelectItem key={f} value={f}>
+                  {f}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {here && from === here && <p className="type-label">Picked for the device you&apos;re on.</p>}
+        </div>
+      )}
       {source.albums && (
         <fieldset className="grid gap-2">
           <legend className="mb-2 type-key">{visitor ? "Pick an album to start with" : "Start with"}</legend>
@@ -76,7 +109,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
           : `It shows up in the left menu as ${source.name}.`}
       </p>
       <DialogFooter className="sm:items-center">
-        <p className="type-label sm:mr-auto sm:max-w-[150px]">{source.name}&apos;s own permission step is skipped in this demo.</p>
+        <p className="type-label sm:mr-auto sm:max-w-[150px]">Its own permission step is skipped in this demo.</p>
         <Button asChild variant="outline">
           <Link href={visitor ? "/pricing" : "/spark/billing"}>See plans</Link>
         </Button>
@@ -91,7 +124,8 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
 
 /**
  * Connecting a personal source (decided Dec 9, 2026): free, and no account needed. Says what you
- * can bring in to try it, lets a photo library pick one album, then connects and opens the
+ * can bring in to try it, asks which device or service it comes from (a photo library starts on
+ * the device you're using), lets a photo library pick one album, then connects and opens the
  * source's own page. Sign-up is offered once there's something worth keeping, not before.
  */
 export function SourceDialog({ source, onClose }: { source: Source | null; onClose: () => void }) {

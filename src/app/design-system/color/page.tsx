@@ -206,12 +206,12 @@ export default function ColorPage() {
           <Specimen title="Sources" note="IconTile: soft ground, strong icon, the name in ink" className="grid gap-3">
             {(
               [
-                ["pink", Images, "Apple Photos", "86 items"],
-                ["red", Activity, "Apple Health", "4.2M records"],
+                ["pink", Images, "Photo Library", "86 items"],
+                ["red", Activity, "Health", "4.2M records"],
                 ["blue", Watch, "Garmin", "312 activities"],
                 ["orange", Bike, "Strava", "Soon"],
-                ["violet", Mail, "Gmail", "Soon"],
-                ["green", Sheet, "Google Sheets", "Soon"],
+                ["violet", Mail, "Email", "Soon"],
+                ["green", Sheet, "Spreadsheets", "Soon"],
               ] as const
             ).map(([hue, Icon, name, meta]) => (
               <div key={name} className="flex items-center gap-2.5">

@@ -5,7 +5,8 @@
 
 import * as React from "react"
 
-export type Connected = { id: string; album?: string; items?: number }
+/** `from` is the device or service picked while connecting ("Apple Health", "Mac"). */
+export type Connected = { id: string; from?: string; album?: string; items?: number }
 
 const KEY = "spark.connected"
 const EVENT = "spark-store"

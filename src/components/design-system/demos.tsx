@@ -44,7 +44,7 @@ export function DialogOpen() {
         <Dialog open modal={false}>
           <DialogContent container={el} className="sm:max-w-[440px]" {...stay}>
             <DialogHeader>
-              <DialogTitle>Disconnect Apple Photos?</DialogTitle>
+              <DialogTitle>Disconnect Photo Library?</DialogTitle>
               <DialogDescription>Spark forgets the 86 items it read from your Favorites album. Your photos stay where they are.</DialogDescription>
             </DialogHeader>
             <DialogFooter>
@@ -160,7 +160,7 @@ export function ToastDemo() {
       <Button variant="outline" size="sm" onClick={() => toast("Link copied")}>
         Plain
       </Button>
-      <Button variant="outline" size="sm" onClick={() => toast.success("Apple Photos connected", { description: "86 items from Favorites." })}>
+      <Button variant="outline" size="sm" onClick={() => toast.success("Photo Library connected", { description: "86 items from Favorites." })}>
         Success
       </Button>
       <Button variant="outline" size="sm" onClick={() => toast.info("Credits reset on Dec 31")}>

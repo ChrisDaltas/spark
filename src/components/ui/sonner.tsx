@@ -5,7 +5,7 @@ import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { useTheme } from "@/components/spark/appearance"
 
 /**
- * Toasts: a short confirmation that something happened ("Apple Photos disconnected"), bottom
+ * Toasts: a short confirmation that something happened ("Photo Library disconnected"), bottom
  * centre, gone after four seconds. Popover ground, `--edge` outline, the float shadow, ink text;
  * the icon carries the status color. Follows the person's Light / Dark setting. Use `toast()`
  * from "sonner". Anything the person must act on is an Alert or a Banner, not a toast.

@@ -107,7 +107,7 @@ export default function SurfacesPage() {
             ["Ground", "Popover ground, edge outline, float shadow, 9px radius. The page behind dims to 40% ink."],
             ["Closing", "Esc, the close button, or a click outside. Focus returns to what opened it."],
             ["Phone", "A dialog becomes full width with 16px margins. A sheet takes the full width under 400px."],
-            ["Destructive", "The dialog names the thing and says what is kept: Disconnect Apple Photos? Your photos stay where they are."],
+            ["Destructive", "The dialog names the thing and says what is kept: Disconnect Photo Library? Your photos stay where they are."],
           ]}
         />
       </DsSection>
@@ -238,8 +238,8 @@ export default function SurfacesPage() {
           </Specimen>
           <Specimen title="List row" note="40px; rest, hover, selected" className="grid content-start gap-0.5 p-3">
             {[
-              { name: "Apple Photos", meta: "86 items", show: undefined, on: false },
-              { name: "Apple Health", meta: "4.2M records", show: "hover", on: false },
+              { name: "Photo Library", meta: "86 items", show: undefined, on: false },
+              { name: "Health", meta: "4.2M records", show: "hover", on: false },
               { name: "Garmin", meta: "312 rides", show: undefined, on: true },
             ].map((r) => (
               <div

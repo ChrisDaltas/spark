@@ -183,7 +183,7 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 |---|---|---|
 | Who | Anyone with years of photos, videos, workouts or email | Engineers and technical teams building on the APIs |
 | Wants | "Find the thing I remember" and "show me what my data says" | Keys, an MCP server, a CLI, storage and predictable usage |
-| Brings | Apple or Google Photos, Apple or Google Health, Garmin, Strava, Gmail, Sheets | Files, buckets, their own apps and agents |
+| Brings | Their photo library (from whatever device they use), their health data (Apple Health, Google Health and others), Garmin, Strava, email, spreadsheets | Files, buckets, their own apps and agents |
 | Language | Photos, moments, rides, rounds | Endpoints, tokens, buckets, roles |
 | First win | One answer from their own library within a few minutes | First successful API call |
 | Pays for | More searches, all of their data kept in sync | Volume, seats, roles, support |
@@ -230,7 +230,7 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 *Assumed.* A brand name by itself does not limit legal liability; that depends on how the company is structured. Whether Spark should be a separate legal entity is a question for counsel, not a design decision. Naming and brand are also the founders' call. This is a proposal.
 
 ### 7. Connections are named up front
-**Built.** The home screen offers named sources (Apple Photos, Apple Health, Garmin, Strava, Google Photos, Google Health, Gmail, Google Sheets) instead of a generic "upload files" box. Each connected source gets its own item in the left navigation, and that is where you search it.
+**Built.** The home screen offers named sources (Photo Library, Health, Garmin, Strava, with Email and Spreadsheets to come) instead of a generic "upload files" box. A source is named for the thing in a person's life, not for one company's app: Photo Library connects from whatever device they are on, and Apple Health is one option under Health. Each connected source gets its own item in the left navigation, and that is where you search it.
 
 *Why.* See section 6. In short: people recognise where their stuff lives much faster than they understand an abstract capability, and which source they pick is the cleanest demand signal we can get.
 
@@ -310,7 +310,7 @@ The sandbox also doubles as a set of demos for each industry Graphon already tal
 
 Most products of this kind open with a blank box and "upload files". We lead with named sources for five reasons.
 
-1. **Recognition beats explanation.** "Apple Photos" needs no explaining. "Multimodal retrieval over your personal corpus" does.
+1. **Recognition beats explanation.** "Photo Library" needs no explaining. "Multimodal retrieval over your personal corpus" does.
 2. **The source sets the expectation.** If you connect Strava, you already know roughly what you can ask. A blank upload box leaves people wondering what to put in it.
 3. **It is the strongest demand signal we have.** Which sources people click, including the ones we have not built, tells engineering what to build next. Each connector is a cheap test.
 4. **It makes the product feel like yours.** Each connected source becomes a place in the navigation with its own search. People come back to "my photos", not to "a chat".
@@ -452,7 +452,7 @@ Each of these is a guess we needed in order to keep going. The full list, with d
 **Technology**
 - A visitor can query read-only sample data without an account. (Today every API route needs a workspace key.)
 - The first answer on each example can be saved and replayed at no cost.
-- Consumer connectors (photo libraries, health exports, Garmin, Strava, Gmail, Sheets) are feasible. The docs only describe upload and S3-style storage.
+- Consumer connectors (photo libraries, health exports, Garmin, Strava, email, spreadsheets) are feasible. The docs only describe upload and S3-style storage.
 - One request can decide between search, answer and research without asking the user.
 - Usage can be reported by type, by member and by month.
 

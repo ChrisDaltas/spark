@@ -71,7 +71,7 @@ export default function ActionsPage() {
           </Specimen>
           <Specimen title="With an icon" note="16px icon, 10px from the label; leading for what it is, trailing for where it goes" className="flex flex-wrap items-center gap-3">
             <Button><Plus /> New Spark</Button>
-            <Button variant="outline"><Images /> Connect Apple Photos</Button>
+            <Button variant="outline"><Images /> Connect your photo library</Button>
             <Button variant="outline">See all plans <ArrowRight className="translate-y-px" /></Button>
             <Button variant="ghost"><Trash2 /> Remove</Button>
           </Specimen>
@@ -261,7 +261,7 @@ export default function ActionsPage() {
           </div>
         </div>
         <Rules
-          yes={["Name the result: Connect Apple Photos, Add 250 credits.", "Keep one primary button in a view.", "Give every icon button a label and a tooltip."]}
+          yes={["Name the result: Connect your photo library, Add 250 credits.", "Keep one primary button in a view.", "Give every icon button a label and a tooltip."]}
           no={["Use cyan or a status color for a button.", "Put two primary buttons side by side.", "Disable a button without saying why nearby."]}
         />
       </DsSection>

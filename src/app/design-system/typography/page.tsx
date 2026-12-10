@@ -12,7 +12,7 @@ const scale = [
   { cls: "type-body-lg", size: "19 / 28.5", weight: "400", track: "0", use: "A lede under a page title", text: "Find the moment in ten years of photos." },
   { cls: "type-body", size: "16 / 25", weight: "400", track: "0", use: "Results, long text", text: "Three first days of school, from 2021 to 2025, found by sight." },
   { cls: "type-body-sm", size: "14 / 21", weight: "400", track: "0", use: "Secondary text, rows, table cells", text: "One album, up to 100 photos and videos." },
-  { cls: "type-ui", size: "14 / 14", weight: "500", track: "0", use: "Buttons, nav items, tabs, controls", text: "Connect Apple Photos" },
+  { cls: "type-ui", size: "14 / 14", weight: "500", track: "0", use: "Buttons, nav items, tabs, controls", text: "Connect your photo library" },
   { cls: "type-caption", size: "13 / 19", weight: "400", track: "0", use: "Help text, errors, fine print", text: "Top-up credits are used after your monthly credits." },
 ]
 
@@ -90,7 +90,7 @@ export default function TypographyPage() {
           </div>
           <div className="grid content-start gap-1 rounded-lg border bg-background p-6">
             <p className="type-label">A row</p>
-            <h3 className="type-heading-sm">Apple Photos</h3>
+            <h3 className="type-heading-sm">Photo Library</h3>
             <p className="type-body-sm text-muted-foreground">Favorites album · 86 items</p>
           </div>
         </div>

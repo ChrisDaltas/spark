@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { hueText, type Hue } from "@/components/ui/icon-tile"
 import { useConnected } from "@/lib/connected"
-import { sources, type Source, type SourceKind } from "@/lib/workspace"
+import { connectLabel, sources, type Source, type SourceKind } from "@/lib/workspace"
 
 /** Each kind of source has a color of its own, so you can find yours at a glance. */
 export const sourceHues: Record<SourceKind, Hue> = {
@@ -52,8 +52,9 @@ const UP_FRONT = 4
 /**
  * The row over the home's prompt box: personal sources by name, one click to connect each
  * (decided Dec 9, 2026; replaces the kinds-of-data buttons, which hid the sources in menus).
- * The first four are buttons, the rest sit under More. A connected source wears a check and
- * opens its own page.
+ * A source is the thing in your life (Photo Library, Health); which device or service it comes
+ * from is picked in the dialog. The first four are buttons, the rest sit under More. A connected
+ * source wears a check and opens its own page.
  */
 export function ConnectSources({ className }: { className?: string }) {
   const connected = useConnected() ?? []
@@ -74,7 +75,7 @@ export function ConnectSources({ className }: { className?: string }) {
               </Link>
             </Button>
           ) : (
-            <Button key={s.id} variant="outline" size="sm" aria-label={`Connect ${s.name}`} className="shrink-0" onClick={() => setSource(s)}>
+            <Button key={s.id} variant="outline" size="sm" aria-label={connectLabel(s)} className="shrink-0" onClick={() => setSource(s)}>
               <Icon />
               {s.name}
             </Button>

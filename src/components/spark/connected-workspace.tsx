@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Empty } from "@/components/ui/empty"
 import { disconnect, useConnected } from "@/lib/connected"
 import { getExample } from "@/lib/spark-examples"
-import { getSource } from "@/lib/workspace"
+import { connectLabel, getSource } from "@/lib/workspace"
 
 /**
  * A connected source's page (decided Dec 9, 2026): the place you prompt that source, reached from
@@ -36,7 +36,7 @@ export function ConnectedWorkspace({ id }: { id: string }) {
     const Icon = sourceIcons[source.kind]
     return (
       <Empty heading="h1" className="flex-1" icon={<Icon />} title={<>{source.name} isn&apos;t connected</>} description={source.what}>
-        <Button onClick={() => setAsking(true)}>Connect {source.name}</Button>
+        <Button onClick={() => setAsking(true)}>{connectLabel(source)}</Button>
         <SourceDialog source={asking ? source : null} onClose={() => setAsking(false)} />
       </Empty>
     )
@@ -48,7 +48,7 @@ export function ConnectedWorkspace({ id }: { id: string }) {
       own={{
         noun: source.noun,
         tryLimit: source.tryLimit,
-        detail: mine.album ? `${mine.album} album · ${mine.items} items` : `${example.fileCount.toLocaleString("en-US")} files · ${example.size}`,
+        detail: [mine.from, mine.album ? `${mine.album} album · ${mine.items} items` : `${example.fileCount.toLocaleString("en-US")} files · ${example.size}`].filter(Boolean).join(" · "),
         onDisconnect: () => {
           disconnect(id)
           router.push("/spark")
