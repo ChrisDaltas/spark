@@ -18,10 +18,11 @@ export type QA = { q: string; a: string[]; cites: Citation[]; moments?: boolean 
 export type MakeKind = "Video" | "Album" | "Chart" | "Table" | "Summary"
 /**
  * One thing to make from a sample, for the menu a sample opens on ("What do you want to make?").
- * Each is a saved result, so opening it is free; `next` are the follow-ups once it's open.
+ * `qa.q` is the prompt Spark hands you: the card shows it, and picking the card runs it.
+ * Each is a saved result, so running it is free; `next` are the follow-ups once it's open.
  * `thumbs`: stills for the card, for samples of photos and video.
  */
-export type Make = { kind: MakeKind; title: string; blurb: string; thumbs?: string[]; qa: QA; next?: QA[] }
+export type Make = { kind: MakeKind; title: string; thumbs?: string[]; qa: QA; next?: QA[] }
 
 export const exampleCategories = ["Personal", "Operations", "Finance", "Research", "Media", "Sports", "Learning"] as const
 export type ExampleCategory = (typeof exampleCategories)[number]
@@ -197,11 +198,10 @@ export const examples: Example[] = [
     primary: candles,
     followUps: candlesNext,
     makes: [
-      { kind: "Video", title: "Birthday candles, every year", blurb: "Every candle moment since 2019, cut into one video.", thumbs: ["/examples/moments/candles-1.jpg", "/examples/moments/candles-3.jpg", "/examples/moments/candles-4.jpg"], qa: candles, next: candlesNext },
+      { kind: "Video", title: "Birthday candles, every year", thumbs: ["/examples/moments/candles-1.jpg", "/examples/moments/candles-3.jpg", "/examples/moments/candles-4.jpg"], qa: candles, next: candlesNext },
       {
         kind: "Album",
         title: "First day of school",
-        blurb: "Every first-day photo on the porch, oldest first.",
         thumbs: ["/examples/moments/school-1.jpg", "/examples/moments/school-2.jpg", "/examples/moments/school-3.jpg"],
         qa: {
           q: "The first day of school, every year",
@@ -229,7 +229,6 @@ export const examples: Example[] = [
       {
         kind: "Video",
         title: "The dog, puppy to now",
-        blurb: "Biscuit at the beach, found by sight. He's never tagged.",
         thumbs: ["/examples/moments/dog-1.jpg", "/examples/moments/dog-2.jpg", "/examples/moments/dog-3.jpg"],
         qa: {
           q: "Biscuit at the beach, puppy to now",
@@ -278,11 +277,10 @@ export const examples: Example[] = [
     primary: healthSleep,
     followUps: healthNext,
     makes: [
-      { kind: "Chart", title: "Sleep and my runs", blurb: "What a short night does to the next day's run.", qa: healthSleep, next: healthNext },
+      { kind: "Chart", title: "Sleep and my runs", qa: healthSleep, next: healthNext },
       {
         kind: "Chart",
         title: "Resting heart rate, 2020 to now",
-        blurb: "Six years in one line, with what changed it.",
         qa: {
           q: "My resting heart rate, 2020 to now",
           a: [
@@ -298,7 +296,6 @@ export const examples: Example[] = [
       {
         kind: "Summary",
         title: "A one-page summary for my doctor",
-        blurb: "Trends and lab results on one page, ready to print.",
         qa: {
           q: "A one-page summary for my doctor",
           a: [
@@ -336,11 +333,10 @@ export const examples: Example[] = [
     primary: golfStrokes,
     followUps: golfNext,
     makes: [
-      { kind: "Chart", title: "Where I lose strokes", blurb: "The part of your game that costs the most, per round.", qa: golfStrokes, next: golfNext },
+      { kind: "Chart", title: "Where I lose strokes", qa: golfStrokes, next: golfNext },
       {
         kind: "Table",
         title: "My real club distances",
-        blurb: "Carry by club, from every shot you've tracked.",
         qa: {
           q: "My real club distances",
           a: [
@@ -355,7 +351,6 @@ export const examples: Example[] = [
       {
         kind: "Chart",
         title: "Before and after my lesson",
-        blurb: "Did the April lesson change anything?",
         qa: {
           q: "Before and after my lesson",
           a: [
@@ -391,11 +386,10 @@ export const examples: Example[] = [
     primary: stravaHill,
     followUps: stravaNext,
     makes: [
-      { kind: "Chart", title: "Am I faster on the hill?", blurb: "Every effort on your local climb, month by month.", qa: stravaHill, next: stravaNext },
+      { kind: "Chart", title: "Am I faster on the hill?", qa: stravaHill, next: stravaNext },
       {
         kind: "Summary",
         title: "My 2026 season on one page",
-        blurb: "Distance, climbing, records and your best photos.",
         qa: {
           q: "My 2026 season on one page",
           a: [
@@ -411,7 +405,6 @@ export const examples: Example[] = [
       {
         kind: "Album",
         title: "Every sunrise ride by the lake",
-        blurb: "Rides that started before 7 am, with the photos from them.",
         qa: {
           q: "Every sunrise ride by the lake",
           a: [

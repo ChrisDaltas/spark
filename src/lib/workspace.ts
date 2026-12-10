@@ -120,15 +120,17 @@ export type ConnectKind = {
   title: string
   sources: string[]
   upload: string
+  /** What connecting it lets you do, for the connect dialog. */
+  what: string
 }
 
 export const connectKinds: ConnectKind[] = [
-  { id: "photos", label: "Photos", title: "Connect a photo library", sources: ["Google Photos", "iCloud Photos", "Adobe Lightroom"], upload: "Upload photos" },
-  { id: "videos", label: "Videos", title: "Connect a video library", sources: ["YouTube channel", "Vimeo", "Frame.io", "Zoom recordings"], upload: "Upload videos" },
-  { id: "health", label: "Health", title: "Connect health and fitness data", sources: ["Apple Health", "Garmin Connect", "Strava", "Golf shot tracker (CSV export)"], upload: "Upload CSV exports" },
-  { id: "sheets", label: "Sheets", title: "Connect spreadsheets", sources: ["Google Sheets", "Excel on OneDrive", "Airtable"], upload: "Upload spreadsheets" },
-  { id: "docs", label: "Docs", title: "Connect documents", sources: ["Google Drive", "Dropbox", "SharePoint", "Notion"], upload: "Upload PDFs and docs" },
-  { id: "assets", label: "Assets", title: "Connect an asset library", sources: ["Bynder", "Adobe Experience Manager", "Box"], upload: "Upload assets" },
+  { id: "photos", label: "Photos", title: "Connect a photo library", sources: ["Google Photos", "iCloud Photos", "Adobe Lightroom"], upload: "Upload photos", what: "Find any moment across your photos and videos, then turn what it finds into an album or a video." },
+  { id: "videos", label: "Videos", title: "Connect a video library", sources: ["YouTube channel", "Vimeo", "Frame.io", "Zoom recordings"], upload: "Upload videos", what: "Search inside every video for what's said and what's shown, then cut the moments together." },
+  { id: "health", label: "Health", title: "Connect health and fitness data", sources: ["Apple Health", "Garmin Connect", "Strava", "Golf shot tracker (CSV export)"], upload: "Upload CSV exports", what: "Ask across your sleep, workouts, rounds and rides, and get charts and summaries back." },
+  { id: "sheets", label: "Sheets", title: "Connect spreadsheets", sources: ["Google Sheets", "Excel on OneDrive", "Airtable"], upload: "Upload spreadsheets", what: "Ask across all your spreadsheets at once and get tables and charts back." },
+  { id: "docs", label: "Docs", title: "Connect documents", sources: ["Google Drive", "Dropbox", "SharePoint", "Notion"], upload: "Upload PDFs and docs", what: "Search and ask across every document, with the page each result came from." },
+  { id: "assets", label: "Assets", title: "Connect an asset library", sources: ["Bynder", "Adobe Experience Manager", "Box"], upload: "Upload assets", what: "Find the right asset by what's in it, not by its file name." },
 ]
 
 // ── API ─────────────────────────────────────────────────────────────────────

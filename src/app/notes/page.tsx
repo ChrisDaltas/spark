@@ -467,6 +467,11 @@ const shellReferences = [
     took: "The whole home is a centred heading, the prompt box, one row of short prompts with a shuffle, and a single card. Spark's home follows it, with sample data as the prompts and the featured card.",
   },
   {
+    name: "Air · connect dialog",
+    href: mobbin("screens", "023ffe2b-bf50-4325-b715-1a96d1624cb2"),
+    took: "A small dialog when you connect something: its name, one paragraph on what you get, a quiet second button and one primary. Ours adds what the plan in hand allows.",
+  },
+  {
     name: "Perplexity · nav open and collapsed",
     href: mobbin("screens", "e2f12dd6-645c-4903-86f8-f92d428acfc4"),
     took: "One click between the full nav and the rail, the logo standing in for the open button, and no dragging. Spark's nav now works the same way (open: mobbin.com/screens/34fd3fc0).",
@@ -666,6 +671,7 @@ const questions = [
   "Onboarding answers (field, uses, file sources) are kept in the browser here. Should they live on the account, and can they feed the sample data, the plan suggestion and later emails?",
   "Moments: can Graphon find an event inside a video (candles blown out) and return the second it happens, and read a phone's photo library (iCloud Photos, Google Photos) without the person exporting it first?",
   "Health and fitness: Apple Health has no web API (an app on the phone, or the export.zip), Garmin's Health API needs a partner agreement, Strava's API is open. Golf shot trackers mostly export CSV. Which would launch first, and does CSV upload cover the rest?",
+  "Connecting on Free: the connect dialog only states the plan's limits (100 GB, 100 credits, 1 user). Are there limits per connection on Free, such as how many sources, how often they sync, or which connectors?",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
@@ -711,6 +717,7 @@ const buildLog = [
   { date: "Dec 9", what: "A side panel on the home, after Claude Code's: Personal and Developer tabs over folding sections of compact rows. With nothing done yet, Personal offers sample data and connections to try, and \"Made with Spark\", videos people cut from what they found (placeholders for real walkthrough videos). A member sees their connections with item counts. Developer holds usage, API keys, the plugin, MCP server and CLI, and storage, so developer tools have a home that isn't the consumer path." },
   { date: "Dec 9", what: "Renamed the Family Library sample to Photo Library (now /spark/photo-library)." },
   { date: "Dec 9", what: "Samples named after where the data lives: Apple Health, Garmin (golf scorecards, shot tracking and a range video) and Strava, next to Photo Library. These samples now open on \"What do you want to make?\": three things a person might make from that data (a birthday video, a first-day-of-school album, the dog growing up; a sleep chart, a summary for the doctor; real club distances). Each is a saved result, so free; follow-ups cost a credit." },
+  { date: "Dec 9", what: "Two kinds of user, each with the right tools. A consumer who doesn't know what to ask sees real output first: \"Made with Spark\" videos now sit under the prompt box. The side panel holds sample data to try and connections. A sample hands you a prompt and runs it: the card shows the prompt, and picking it reads the files and returns the result. Connect buttons say Connect, never Sign up: they open a dialog that says what the Free plan allows with that connection and what the next plan adds. Developers get the same on the Developer tab (Create, Install, Set up)." },
 ]
 
 export default function NotesPage() {

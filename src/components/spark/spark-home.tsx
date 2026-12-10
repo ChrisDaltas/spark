@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
-import { ArrowRight, PanelRightClose, PanelRightOpen, Shuffle } from "lucide-react"
+import { PanelRightClose, PanelRightOpen, Play, Shuffle } from "lucide-react"
 import { cn } from "cn"
 import { ExampleCard } from "@/components/spark/example-card"
 import { SparkMark } from "@/components/brand/spark-logo"
@@ -18,6 +18,7 @@ import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
 import { preferredCategories, useProfile } from "@/lib/profile"
 import { coverSrc, exampleCategories, examples, type Example, type ExampleCategory } from "@/lib/spark-examples"
+import { madeWithSpark } from "@/lib/workspace"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
 // What the right pane does with what you type: score each sample dataset on its title,
@@ -109,7 +110,6 @@ const partOfDay = () => {
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"
 }
 const noSubscribe = () => () => {}
-const fmt = (n: number) => n.toLocaleString("en-US")
 
 /** A small square of a sample's cover, as the icon in a suggestion or a match. */
 function Thumb({ slug, className }: { slug: string; className?: string }) {
@@ -154,29 +154,48 @@ function Suggestions({ pool }: { pool: Example[] }) {
   )
 }
 
-/** One featured sample, like Perplexity's single card under its prompt box. */
-function Featured({ example, visitor }: { example: Example; visitor: boolean }) {
+/**
+ * "Made with Spark": what people made, as the videos themselves (decided Dec 9, 2026). The
+ * consumer's reason to stay: see real output, get an idea, then try it on sample data.
+ * Placeholders until the real walkthrough videos replace them.
+ */
+function MadeWith() {
   return (
-    <Link
-      href={`/spark/${example.slug}`}
-      className="group flex items-center gap-4 rounded-lg border bg-card p-3 pr-4 hover:border-edge"
-    >
-      <span className="relative block aspect-video w-24 shrink-0 overflow-hidden rounded-md bg-muted sm:w-28">
-        <Image src={coverSrc(example.slug)} alt="" fill sizes="112px" className="object-cover" />
-      </span>
-      <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className="type-heading-sm">Try it on {example.title}</span>
-        <span className="type-body-sm text-muted-foreground">
-          {example.makes
-            ? `${example.makes.length} things to make, like “${example.makes[0].title}”, from ${fmt(example.fileCount)} files.`
-            : `“${example.primary.q}”, across ${fmt(example.fileCount)} files.`}{" "}
-          Free{visitor ? ", no account" : ""}.
-        </span>
-      </span>
-      <span className="hidden shrink-0 items-center gap-1.5 text-sm font-medium sm:inline-flex">
-        Try it <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-      </span>
-    </Link>
+    <section aria-labelledby="made-title" className="grid grid-cols-1 gap-3">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="made-title" className="type-key">Made with Spark</h2>
+        <Link href="/spark/explore" className="type-label underline underline-offset-[3px] hover:text-foreground">
+          See all sample data
+        </Link>
+      </div>
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5">
+        {madeWithSpark.map((m) => {
+          const from = examples.find((e) => e.slug === m.slug)
+          return (
+            <li key={m.title}>
+              <Link href={`/spark/${m.slug}${from?.makes ? "?make=0" : ""}`} className="group grid gap-2">
+                <span className="relative block aspect-video overflow-hidden rounded-md border border-edge bg-muted">
+                  <Image src={m.thumb} alt="" fill sizes="(min-width: 768px) 330px, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                  <span aria-hidden className="absolute inset-0 m-auto flex size-10 items-center justify-center rounded-full bg-background">
+                    <Play className="size-4 translate-x-px fill-foreground" />
+                  </span>
+                  <span className="absolute right-2 bottom-2 bg-foreground px-1.5 py-0.5 text-[length:var(--text-label)] leading-none text-background tabular-nums">
+                    {m.length}
+                  </span>
+                </span>
+                <span className="grid gap-0.5">
+                  <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{m.title}</span>
+                  <span className="truncate type-label">
+                    {m.by}
+                    {from ? ` · from ${from.title}` : ""}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 
@@ -218,15 +237,15 @@ function Matches({ query }: { query: string }) {
 
 /**
  * The Spark home, as in Perplexity (decided Dec 9, 2026): one centred column. The mark and a
- * heading, the connect buttons over the prompt box, a row of sample prompts with a shuffle, and one
- * featured sample. While you type, the closest samples list under the box and Enter opens the first.
- * The full gallery is "Sample data" in the nav (/spark/explore).
+ * heading, the connect buttons over the prompt box, a row of sample prompts with a shuffle, and
+ * "Made with Spark", videos of what people made. While you type, the closest samples list under
+ * the box and Enter opens the first. Sample data and connections sit in the right panel; the full
+ * gallery is "Sample data" in the nav (/spark/explore).
  */
 export function SparkHome() {
   const router = useRouter()
   const { preset } = useDemo()
   const member = preset.mode === "member"
-  const visitor = preset.mode === "anonymous"
   const profile = useProfile()
   const prefer = member ? preferredCategories(profile) : []
   const greeting = React.useSyncExternalStore(noSubscribe, partOfDay, () => null)
@@ -236,7 +255,6 @@ export function SparkHome() {
   const best = typing ? matchExamples(draft)[0] : undefined
   const rank = (e: Example) => (prefer.includes(e.category) ? prefer.indexOf(e.category) : prefer.length)
   const ranked = [...examples].sort((a, b) => rank(a) - rank(b))
-  const [featured, ...rest] = ranked
 
   function submit() {
     if (!draft.trim()) return
@@ -303,13 +321,8 @@ export function SparkHome() {
             <Matches query={draft} />
           ) : (
             <>
-              <Suggestions pool={rest} />
-              <div className="grid grid-cols-1 gap-2">
-                <Featured example={featured} visitor={visitor} />
-                <Link href="/spark/explore" className="justify-self-center type-label underline underline-offset-[3px] hover:text-foreground">
-                  See all sample data
-                </Link>
-              </div>
+              <Suggestions pool={ranked} />
+              <MadeWith />
             </>
           )}
         </div>

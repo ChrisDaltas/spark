@@ -106,7 +106,8 @@ const makeIcons: Record<MakeKind, React.ComponentType<{ className?: string }>> =
 
 /**
  * What a sample opens on, when it has things to make (decided Dec 9, 2026): a card per result,
- * stills for photo and video samples, an icon for the rest. Each is a saved result, so free.
+ * stills for photo and video samples, an icon for the rest, and the prompt Spark will run. Picking
+ * one sends that prompt, reads the files and returns the result. Saved results, so free.
  */
 function MakeMenu({ example, makes, onPick }: { example: Example; makes: Make[]; onPick: (m: Make) => void }) {
   return (
@@ -114,7 +115,7 @@ function MakeMenu({ example, makes, onPick }: { example: Example; makes: Make[];
       <div className="grid gap-1">
         <h2 id="make-title" className="type-heading-md">What do you want to make?</h2>
         <p className="type-body-sm text-muted-foreground">
-          From {fmt(example.fileCount)} files in {example.title}. Each one is a saved result, so it&apos;s free to open.
+          Pick one and Spark runs the prompt on the {fmt(example.fileCount)} files in {example.title}. Free to try.
         </p>
       </div>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -146,7 +147,7 @@ function MakeMenu({ example, makes, onPick }: { example: Example; makes: Make[];
                     {m.kind}
                   </span>
                   <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{m.title}</span>
-                  <span className="type-label">{m.blurb}</span>
+                  <span className="type-label">“{m.qa.q}”</span>
                 </span>
               </button>
             </li>
@@ -403,9 +404,19 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
   const opened = makes ? (make !== undefined ? makes[make] : undefined) : undefined
   const first = makes ? opened?.qa : example.primary
   const [made, setMade] = React.useState<Make | undefined>(opened)
-  const [turns, setTurns] = React.useState<Turn[]>(first ? [{ qa: first, cost: "saved" }] : [])
-  const [focus, setFocus] = React.useState<Focus | null>(first?.cites[0] ?? null)
-  const [reading, setReading] = React.useState<string[]>([])
+  // A make opened by link runs like a picked one: its prompt, the files being read, then the result.
+  const [turns, setTurns] = React.useState<Turn[]>(first ? [{ qa: first, cost: "saved", pending: !!opened }] : [])
+  const [focus, setFocus] = React.useState<Focus | null>(opened ? null : (first?.cites[0] ?? null))
+  const [reading, setReading] = React.useState<string[]>(opened ? [...new Set(opened.qa.cites.map((c) => c.file))] : [])
+  React.useEffect(() => {
+    if (!opened) return
+    const id = window.setTimeout(() => {
+      setTurns((t) => t.map((x) => ("qa" in x && x.qa === opened.qa ? { ...x, pending: false } : x)))
+      setReading([])
+      setFocus(opened.qa.cites[0] ?? null)
+    }, THINK_MS)
+    return () => window.clearTimeout(id)
+  }, [opened])
   const [paneOpen, setPaneOpen] = React.useState(true)
   const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.sources", 480)
   const [view, setView] = React.useState<"chat" | "sources">("chat")
@@ -434,9 +445,9 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
     setView("sources")
   }
 
-  const askSuggested = (qa: QA) => {
-    if (busy || !demo.ask()) return
-    setTurns((t) => [...t, { qa, cost: "credit", pending: true }])
+  // Send a prepared prompt: show it, read its files in the pane, then land the result.
+  const run = (qa: QA, cost: "saved" | "credit") => {
+    setTurns((t) => [...t, { qa, cost, pending: true }])
     setReading([...new Set(qa.cites.map((c) => c.file))])
     setPaneOpen(true)
     scrollDown()
@@ -448,12 +459,16 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
     }, THINK_MS)
   }
 
+  const askSuggested = (qa: QA) => {
+    if (busy || !demo.ask()) return
+    run(qa, "credit")
+  }
+
+  // A thing to make is a saved result: it runs the same way, and costs nothing.
   const pick = (m: Make) => {
     if (busy) return
     setMade(m)
-    setTurns((t) => [...t, { qa: m.qa, cost: "saved" }])
-    setFocus(m.qa.cites[0] ?? null)
-    scrollDown()
+    run(m.qa, "saved")
   }
 
   const askFreeText = () => {
