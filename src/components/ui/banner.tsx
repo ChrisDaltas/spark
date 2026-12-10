@@ -54,7 +54,7 @@ function Banner({
             type="button"
             onClick={() => (onDismiss ? onDismiss() : setHidden(true))}
             aria-label="Dismiss"
-            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
             <X className="size-4" />
           </button>

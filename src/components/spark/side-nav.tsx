@@ -11,6 +11,7 @@ import { CreditBar } from "@/components/spark/credit-bar"
 import { sourceIcons } from "@/components/spark/connect-sources"
 import { useDemo } from "@/components/spark/demo-provider"
 import { NAV_RAIL, NAV_WIDTH, useShell } from "@/components/spark/shell"
+import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -155,9 +156,7 @@ function AccountMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2.5 py-2 text-left hover:bg-accent">
-        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-medium text-background">
-          MO
-        </span>
+        <Avatar name="Maya Ortiz" />
         <span className="grid min-w-0 flex-1">
           <span className="truncate type-ui leading-normal">Maya Ortiz</span>
           <span className="truncate type-label">{getPlan(planId).name} plan</span>
@@ -455,9 +454,9 @@ function NavRail({ narrow }: { narrow?: boolean }) {
               <Link
                 href="/spark/billing"
                 aria-label={`Maya Ortiz, ${getPlan(planId).name} plan`}
-                className="inline-flex size-8 items-center justify-center rounded-full bg-foreground text-xs font-medium text-background"
+                className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
-                MO
+                <Avatar name="Maya Ortiz" />
               </Link>
             </TooltipTrigger>
             <TooltipContent side="right">Maya Ortiz · {getPlan(planId).name} plan</TooltipContent>

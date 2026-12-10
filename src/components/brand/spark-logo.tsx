@@ -85,3 +85,22 @@ export function SparkLogo({ by = false, className }: { by?: boolean; className?:
     </span>
   )
 }
+
+/**
+ * The lockup: the mark and the wordmark together, for places outside the product (merchandise,
+ * business cards, social, the sign-up page). Sized by the wordmark's cap height through
+ * `font-size`: the mark is 1.71 caps tall and sits 0.45 of a cap away, as in the artwork
+ * (public/brand/spark/spark-lockup.svg). Inside the app, use the wordmark or the mark alone.
+ */
+export function SparkLockup({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <span role="img" aria-label="Spark" className={cn("inline-flex shrink-0 items-center gap-[0.45em] text-[24px] leading-none text-foreground", className)} style={style}>
+      <SparkMark className="h-[1.71em] w-[1.56em]" />
+      <svg viewBox="0 0 344 88" aria-hidden className="h-[1em] w-auto shrink-0 overflow-visible" fill="currentColor">
+        {WORD.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
+    </span>
+  )
+}

@@ -7,16 +7,44 @@ import { Activity, Bike, Check, Ellipsis, Images, Mail, Sheet, Watch } from "luc
 import { SourceDialog } from "@/components/spark/source-dialog"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { hueText, type Hue } from "@/components/ui/icon-tile"
 import { useConnected } from "@/lib/connected"
 import { sources, type Source, type SourceKind } from "@/lib/workspace"
 
-export const sourceIcons: Record<SourceKind, React.ComponentType<{ className?: string }>> = {
+/** Each kind of source has a color of its own, so you can find yours at a glance. */
+export const sourceHues: Record<SourceKind, Hue> = {
+  photos: "pink",
+  health: "red",
+  watch: "blue",
+  rides: "orange",
+  mail: "violet",
+  sheets: "green",
+}
+
+const glyphs: Record<SourceKind, React.ComponentType<{ className?: string }>> = {
   photos: Images,
   health: Activity,
   watch: Watch,
   rides: Bike,
   mail: Mail,
   sheets: Sheet,
+}
+
+const inHue = (kind: SourceKind) => {
+  const Glyph = glyphs[kind]
+  const Tinted = ({ className }: { className?: string }) => <Glyph className={cn(hueText[sourceHues[kind]], className)} />
+  Tinted.displayName = `SourceIcon(${kind})`
+  return Tinted
+}
+
+/** A source's icon, in its hue. No borrowed logos: a generic icon for the kind of data. */
+export const sourceIcons: Record<SourceKind, React.ComponentType<{ className?: string }>> = {
+  photos: inHue("photos"),
+  health: inHue("health"),
+  watch: inHue("watch"),
+  rides: inHue("rides"),
+  mail: inHue("mail"),
+  sheets: inHue("sheets"),
 }
 
 const UP_FRONT = 4

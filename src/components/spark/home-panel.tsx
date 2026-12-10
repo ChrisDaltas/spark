@@ -7,8 +7,9 @@ import { Bot, Braces, ChevronDown, Database, Gauge, KeyRound, Plug, Terminal } f
 import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
 import { ConnectDialog, type ConnectTarget } from "@/components/spark/connect-dialog"
-import { sourceIcons } from "@/components/spark/connect-sources"
+import { sourceHues, sourceIcons } from "@/components/spark/connect-sources"
 import { SourceDialog } from "@/components/spark/source-dialog"
+import { IconTile } from "@/components/ui/icon-tile"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { meterStatus } from "@/components/ui/meter"
 import { examples, coverSrc } from "@/lib/spark-examples"
@@ -91,7 +92,11 @@ function Personal({ connect }: { connect: (s: Source) => void }) {
         {sources.map((s) => {
           const Icon = sourceIcons[s.kind]
           const mine = connected.find((c) => c.id === s.id)
-          const lead = <Icon className="size-4" />
+          const lead = (
+            <IconTile hue={sourceHues[s.kind]} size="sm">
+              <Icon />
+            </IconTile>
+          )
           if (mine) return <Row key={s.id} href={`/spark/my/${s.id}`} lead={lead} name={s.name} end={mine.items ? `${mine.items} items` : "Connected"} />
           if (!s.sample) return <Row key={s.id} lead={lead} name={s.name} end="Soon" />
           return <Row key={s.id} onClick={() => connect(s)} lead={lead} name={s.name} action="Connect" />

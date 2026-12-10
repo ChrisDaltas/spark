@@ -42,7 +42,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 cursor-pointer items-start justify-between gap-6 py-5 text-left type-heading-md hover:underline hover:underline-offset-[3px] disabled:pointer-events-none disabled:opacity-45 [&[data-state=open]>svg]:rotate-45",
+          "flex flex-1 cursor-pointer items-start justify-between gap-6 py-5 text-left type-heading-md hover:underline hover:underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-45 [&[data-state=open]>svg]:rotate-45",
           className
         )}
         {...props}

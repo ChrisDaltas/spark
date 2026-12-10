@@ -6,6 +6,7 @@ import { sourceIcons } from "@/components/spark/connect-sources"
 import { ExampleWorkspace } from "@/components/spark/example-workspace"
 import { SourceDialog } from "@/components/spark/source-dialog"
 import { Button } from "@/components/ui/button"
+import { Empty } from "@/components/ui/empty"
 import { disconnect, useConnected } from "@/lib/connected"
 import { getExample } from "@/lib/spark-examples"
 import { getSource } from "@/lib/workspace"
@@ -34,15 +35,10 @@ export function ConnectedWorkspace({ id }: { id: string }) {
   if (!mine || !example) {
     const Icon = sourceIcons[source.kind]
     return (
-      <div className="mx-auto grid w-full max-w-[480px] flex-1 content-center justify-items-center gap-4 px-5 py-16 text-center">
-        <Icon className="size-8" />
-        <div className="grid gap-2">
-          <h1 className="type-heading-lg">{source.name} isn&apos;t connected</h1>
-          <p className="type-body-sm text-muted-foreground">{source.what}</p>
-        </div>
+      <Empty heading="h1" className="flex-1" icon={<Icon />} title={<>{source.name} isn&apos;t connected</>} description={source.what}>
         <Button onClick={() => setAsking(true)}>Connect {source.name}</Button>
         <SourceDialog source={asking ? source : null} onClose={() => setAsking(false)} />
-      </div>
+      </Empty>
     )
   }
   return (

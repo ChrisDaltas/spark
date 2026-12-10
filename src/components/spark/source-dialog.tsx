@@ -11,6 +11,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { connect } from "@/lib/connected"
 import { FREE_QUESTIONS } from "@/lib/demo"
 import { getPlan } from "@/lib/plans"
+import { Spinner } from "@/components/ui/spinner"
 import type { Source } from "@/lib/workspace"
 
 const CONNECT_MS = 1100
@@ -80,6 +81,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
           <Link href={visitor ? "/pricing" : "/spark/billing"}>See plans</Link>
         </Button>
         <Button onClick={go} disabled={busy} aria-live="polite">
+          {busy && <Spinner />}
           {busy ? "Connecting…" : "Connect"}
         </Button>
       </DialogFooter>

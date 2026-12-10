@@ -41,6 +41,7 @@ function ChoiceItem({
   badge,
   aside,
   children,
+  disabled,
   className,
 }: {
   value: string
@@ -52,6 +53,8 @@ function ChoiceItem({
   aside?: React.ReactNode
   /** Shown under the row only while it is chosen. */
   children?: React.ReactNode
+  /** Can't be chosen right now. Say why in the description. */
+  disabled?: boolean
   className?: string
 }) {
   const id = React.useId()
@@ -60,10 +63,14 @@ function ChoiceItem({
     <div
       data-slot="choice"
       data-state={checked ? "checked" : "unchecked"}
-      className={cn("rounded-md border border-border hover:border-foreground data-[state=checked]:border-foreground", className)}
+      data-disabled={disabled ? "" : undefined}
+      className={cn(
+        "rounded-md border border-border hover:border-foreground data-[state=checked]:border-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+        className
+      )}
     >
       <label htmlFor={id} className="grid cursor-pointer grid-cols-[16px_1fr_auto] items-start gap-x-3 px-4 py-3.5">
-        <RadioGroupItem id={id} value={value} className="mt-[3px]" />
+        <RadioGroupItem id={id} value={value} disabled={disabled} className="mt-[3px]" />
         <span className="grid gap-1">
           <span className="flex flex-wrap items-center gap-2 type-heading-sm">
             {title}

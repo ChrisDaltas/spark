@@ -13,14 +13,17 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
  */
 function OptionGroup({
   value,
+  defaultValue,
   onValueChange,
   className,
   children,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
 }: {
-  value: string[]
-  onValueChange: (value: string[]) => void
+  value?: string[]
+  /** Starting choices, when the parent doesn't hold the value. */
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
   className?: string
   children: React.ReactNode
   "aria-label"?: string
@@ -31,6 +34,7 @@ function OptionGroup({
       data-slot="option-group"
       type="multiple"
       value={value}
+      defaultValue={defaultValue}
       onValueChange={onValueChange}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
@@ -42,7 +46,7 @@ function OptionGroup({
 }
 
 const base =
-  "cursor-pointer border border-border bg-control text-foreground shadow-control transition-[border-color,background-color] hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground data-[state=on]:shadow-none"
+  "cursor-pointer border border-border bg-control text-foreground shadow-control transition-[border-color,background-color] hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-45 data-[state=on]:shadow-none"
 
 function OptionChip({
   icon: Icon,

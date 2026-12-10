@@ -10,6 +10,23 @@
 
 @custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
 
+/* Pinned states for the design system reference: `data-show="hover"` (or "focus", "active",
+   "highlight") on a component draws that state without a pointer, so every state can sit side by
+   side in a specimen and in the Paper file. Nothing in the product sets data-show. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-show~="hover"] {
+    @slot;
+  }
+}
+@custom-variant focus-visible (&:is(:focus-visible, [data-show~="focus"]));
+@custom-variant active (&:is(:active, [data-show~="active"]));
+@custom-variant focus (&:is(:focus, [data-show~="highlight"]));
+
 @theme inline {
   /* shadcn semantic colors */
   --color-background: var(--background);
@@ -31,11 +48,40 @@
   --color-edge: var(--edge);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-scrim: var(--scrim);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  /* Accent hues: solid for fills and marks, soft for tinted grounds, strong for icons on them. */
+  --color-hue-red: var(--hue-red);
+  --color-hue-red-soft: var(--hue-red-soft);
+  --color-hue-red-strong: var(--hue-red-strong);
+  --color-hue-orange: var(--hue-orange);
+  --color-hue-orange-soft: var(--hue-orange-soft);
+  --color-hue-orange-strong: var(--hue-orange-strong);
+  --color-hue-yellow: var(--hue-yellow);
+  --color-hue-yellow-soft: var(--hue-yellow-soft);
+  --color-hue-yellow-strong: var(--hue-yellow-strong);
+  --color-hue-green: var(--hue-green);
+  --color-hue-green-soft: var(--hue-green-soft);
+  --color-hue-green-strong: var(--hue-green-strong);
+  --color-hue-cyan: var(--hue-cyan);
+  --color-hue-cyan-soft: var(--hue-cyan-soft);
+  --color-hue-cyan-strong: var(--hue-cyan-strong);
+  --color-hue-blue: var(--hue-blue);
+  --color-hue-blue-soft: var(--hue-blue-soft);
+  --color-hue-blue-strong: var(--hue-blue-strong);
+  --color-hue-violet: var(--hue-violet);
+  --color-hue-violet-soft: var(--hue-violet-soft);
+  --color-hue-violet-strong: var(--hue-violet-strong);
+  --color-hue-pink: var(--hue-pink);
+  --color-hue-pink-soft: var(--hue-pink-soft);
+  --color-hue-pink-strong: var(--hue-pink-strong);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -126,7 +172,9 @@
   --breakpoint-lg: 68.75rem; /* 1100px */
 }
 
-:root {
+/* `[data-theme="light"]` lets a light scope sit inside a dark page (design system specimens). */
+:root,
+[data-theme="light"] {
   --radius: 0rem;
 
   /* paper and ink */
@@ -148,6 +196,8 @@
   --border: #dcd9d2;
   --input: #bdb9b0;
   --ring: #111111;
+  /* What dims the page behind a dialog or sheet. Always dark, in both themes. */
+  --scrim: rgb(17 17 17 / 0.4);
   /* Edge: the outline of controls and framed things (buttons, inputs, cards, menus). Ink on paper;
      the tool surface turns it to a quiet gray. */
   --edge: var(--foreground);
@@ -197,6 +247,37 @@
   --chart-3: var(--tone-pdf);
   --chart-4: var(--tone-text);
   --chart-5: var(--tone-data);
+  --chart-6: var(--tone-photo);
+  --chart-7: var(--brand);
+  --chart-8: var(--muted-foreground);
+
+  /* Accent hues. Eight colors that name kinds of things (a source, a category, a series in a chart), never
+     status. Each has three steps: solid (fills, dots, chart marks), soft (a tinted ground, 16% over the
+     page) and strong (an icon on the soft ground or the page, at least 4:1). Text stays ink. */
+  --hue-red: #f0473c;
+  --hue-red-strong: #b3261e;
+  --hue-red-soft: color-mix(in srgb, var(--hue-red) 16%, var(--background));
+  --hue-orange: #ff7a1a;
+  --hue-orange-strong: #a84a08;
+  --hue-orange-soft: color-mix(in srgb, var(--hue-orange) 16%, var(--background));
+  --hue-yellow: #ffb800;
+  --hue-yellow-strong: #7a5800;
+  --hue-yellow-soft: color-mix(in srgb, var(--hue-yellow) 16%, var(--background));
+  --hue-green: #1fb25f;
+  --hue-green-strong: #13733d;
+  --hue-green-soft: color-mix(in srgb, var(--hue-green) 16%, var(--background));
+  --hue-cyan: #08c6ca;
+  --hue-cyan-strong: #06777a;
+  --hue-cyan-soft: color-mix(in srgb, var(--hue-cyan) 16%, var(--background));
+  --hue-blue: #2f6bff;
+  --hue-blue-strong: #1e49bf;
+  --hue-blue-soft: color-mix(in srgb, var(--hue-blue) 16%, var(--background));
+  --hue-violet: #8757f5;
+  --hue-violet-strong: #5a34ba;
+  --hue-violet-soft: color-mix(in srgb, var(--hue-violet) 16%, var(--background));
+  --hue-pink: #f0489b;
+  --hue-pink-strong: #ad226c;
+  --hue-pink-soft: color-mix(in srgb, var(--hue-pink) 16%, var(--background));
 
   --sidebar: #f2f0eb;
   --sidebar-foreground: #111111;
@@ -246,6 +327,7 @@
   --border: #262624;
   --input: #3a3936;
   --ring: #eeece6;
+  --scrim: rgb(0 0 0 / 0.6);
   --edge: var(--foreground);
   --featured-shadow: 6px 6px 0 var(--foreground);
   --dark: #1a1917;
@@ -265,6 +347,32 @@
   --tone-text: #889b80;
   --tone-data: #988aae;
   --tone-photo: #b38591;
+
+  /* Accent hues. In dark the solids brighten, strong becomes the light step, soft is 22% over the page. */
+  --hue-red: #ff5c52;
+  --hue-red-strong: #ff9a93;
+  --hue-red-soft: color-mix(in srgb, var(--hue-red) 22%, var(--background));
+  --hue-orange: #ff8a33;
+  --hue-orange-strong: #ffb27a;
+  --hue-orange-soft: color-mix(in srgb, var(--hue-orange) 22%, var(--background));
+  --hue-yellow: #ffc533;
+  --hue-yellow-strong: #ffd970;
+  --hue-yellow-soft: color-mix(in srgb, var(--hue-yellow) 22%, var(--background));
+  --hue-green: #34c773;
+  --hue-green-strong: #74e0a3;
+  --hue-green-soft: color-mix(in srgb, var(--hue-green) 22%, var(--background));
+  --hue-cyan: #1fd3d7;
+  --hue-cyan-strong: #6fe6e8;
+  --hue-cyan-soft: color-mix(in srgb, var(--hue-cyan) 22%, var(--background));
+  --hue-blue: #5285ff;
+  --hue-blue-strong: #94b3ff;
+  --hue-blue-soft: color-mix(in srgb, var(--hue-blue) 22%, var(--background));
+  --hue-violet: #9b72ff;
+  --hue-violet-strong: #bea6ff;
+  --hue-violet-soft: color-mix(in srgb, var(--hue-violet) 22%, var(--background));
+  --hue-pink: #ff5fab;
+  --hue-pink-strong: #ff9ccb;
+  --hue-pink-soft: color-mix(in srgb, var(--hue-pink) 22%, var(--background));
 
   --sidebar: #0d0d0c;
   --sidebar-foreground: #eeece6;
@@ -315,6 +423,26 @@
   --control-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0));
   --control-press: 1px;
   --glow: radial-gradient(60% 42% at 50% 100%, rgb(8 198 202 / 0.16), rgb(8 198 202 / 0) 100%);
+  /* Color with more life than the printed page: Spark's file types, charts and status take the
+     accent hues (the marketing surface keeps graphon.ai's chalky tones). Declared here and again
+     for a dark scope, so a nested light or dark specimen picks up its own values. */
+  --tone-video: var(--hue-red);
+  --tone-audio: var(--hue-yellow);
+  --tone-pdf: var(--hue-blue);
+  --tone-text: var(--hue-green);
+  --tone-data: var(--hue-violet);
+  --tone-photo: var(--hue-pink);
+  --chart-1: var(--hue-blue);
+  --chart-2: var(--hue-orange);
+  --chart-3: var(--hue-green);
+  --chart-4: var(--hue-pink);
+  --chart-5: var(--hue-violet);
+  --chart-6: var(--hue-yellow);
+  --chart-7: var(--hue-cyan);
+  --chart-8: var(--hue-red);
+  --success: var(--hue-green);
+  --warning: var(--hue-yellow);
+  --info: var(--hue-blue);
 }
 [data-surface="tool"][data-theme="dark"] {
   /* The same steps in dark: border 1.5:1 · edge 2.2:1 · input 3:1 · muted text 9.5:1 · subtle 6.7:1. */

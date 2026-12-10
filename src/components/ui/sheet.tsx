@@ -24,7 +24,7 @@ function SheetOverlay({ className, ...props }: React.ComponentProps<typeof Sheet
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-foreground/20 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        "fixed inset-0 z-50 bg-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
         className
       )}
       {...props}
@@ -37,14 +37,18 @@ function SheetContent({
   children,
   side = "right",
   hideClose = false,
+  container,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
+  /** Where the layer mounts. Default: the page body. The design system mounts it inside a specimen. */
+  container?: HTMLElement | null
+
   side?: "right" | "left"
   /** For content that puts its own SheetClose in its header row (the nav drawer). */
   hideClose?: boolean
 }) {
   return (
-    <SheetPrimitive.Portal>
+    <SheetPrimitive.Portal container={container}>
       <SheetOverlay />
       <SheetPrimitive.Content
         data-slot="sheet-content"
@@ -61,7 +65,7 @@ function SheetContent({
         <div aria-hidden data-slot="sheet-stripe" className="h-1.5 shrink-0 border-y border-edge bg-(image:--brand-paint)" />
         {children}
         {!hideClose && (
-          <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center hover:bg-accent">
+          <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-md hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>
