@@ -380,7 +380,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
         </div>
       </main>
 
-      <footer className="shrink-0 px-5 pb-5 text-center type-label">Spark by Graphon Labs · concept, not an official page. Nothing you enter here is collected.</footer>
+      <footer className="shrink-0 px-5 pb-5 text-center type-label">Nothing you enter here is collected.</footer>
     </div>
   )
 }
