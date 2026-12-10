@@ -414,7 +414,7 @@ export default function CoverPage() {
               <dl className="grid grid-cols-2 overflow-hidden rounded-lg border bg-card sm:grid-cols-3 lg:grid-cols-6">
                 {facts.map(([n, what]) => (
                   <div key={n} className="-mr-px -mb-px grid content-start gap-1 border-r border-b p-4">
-                    <dt className="type-stat tabular-nums">{n}</dt>
+                    <dt className="type-heading-xl whitespace-nowrap tabular-nums sm:type-stat">{n}</dt>
                     <dd className="type-body-sm text-muted-foreground">{what}</dd>
                   </div>
                 ))}
