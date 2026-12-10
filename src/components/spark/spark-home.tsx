@@ -11,7 +11,7 @@ import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Composer } from "@/components/ui/composer"
-import { ConnectKinds } from "@/components/spark/connect-kinds"
+import { ConnectSources } from "@/components/spark/connect-sources"
 import { HomePanel } from "@/components/spark/home-panel"
 import { useStoredNumber } from "@/components/spark/shell"
 import { Chip, ChipGroup } from "@/components/ui/chip"
@@ -287,7 +287,7 @@ export function SparkHome() {
           <p className="mt-2 text-center type-body-sm text-muted-foreground">Your workspace is ready. Connect your data, or start with sample data.</p>
         )}
         <div className="mt-8 grid grid-cols-1 gap-3">
-          <ConnectKinds className="sm:justify-center" />
+          <ConnectSources className="sm:justify-center" />
           <Composer
             id="spark-composer"
             rows={2}
@@ -310,7 +310,7 @@ export function SparkHome() {
                 <p>
                   {looksLikeSource(draft)
                     ? "It isn't wired up in this demo. Open a sample to see a real result, with its sources."
-                    : "Spark works from your files. Start with sample data, or sign up free to bring your own."}
+                    : "Spark works from your data. Connect a source above, free and with no account, or start with sample data."}
                 </p>
               </AlertDescription>
             </Alert>

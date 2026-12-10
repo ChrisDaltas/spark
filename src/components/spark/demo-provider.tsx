@@ -31,7 +31,7 @@ type DemoContext = {
   added: number
   remaining: number
   status: MeterStatus
-  /** Spend one credit (or one free question). Returns false when there is none left. */
+  /** Spend one credit (or one free try). Returns false when there is none left. */
   ask: () => boolean
   /** Mock purchases. Nothing is charged: they only move the demo state. */
   topUp: (credits: number, price: number) => void

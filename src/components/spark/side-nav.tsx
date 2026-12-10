@@ -8,6 +8,7 @@ import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
 import { CreditBar } from "@/components/spark/credit-bar"
+import { sourceIcons } from "@/components/spark/connect-sources"
 import { useDemo } from "@/components/spark/demo-provider"
 import { NAV_RAIL, NAV_WIDTH, useShell } from "@/components/spark/shell"
 import { Button } from "@/components/ui/button"
@@ -24,9 +25,16 @@ import {
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { getPlan } from "@/lib/plans"
-import { pinned, projects, recent } from "@/lib/workspace"
+import { useConnected } from "@/lib/connected"
+import { getSource, pinned, projects, recent, type Source } from "@/lib/workspace"
 
 type Icon = React.ComponentType<{ className?: string; strokeWidth?: number }>
+
+/** The connected personal sources, in the order they were connected. */
+function useMySources(): Source[] {
+  const connected = useConnected()
+  return (connected ?? []).flatMap((c) => getSource(c.id) ?? [])
+}
 
 /** An icon-only square for the collapsed rail, its name in a tooltip. */
 function RailItem({ href, icon: Icon, label, active, onClick }: {
@@ -192,6 +200,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const visitor = preset.mode === "anonymous"
   // Just signed up: no projects, pins or history yet.
   const fresh = preset.id.startsWith("new-")
+  const mine = useMySources()
   const drawer = !!onNavigate
   return (
     <div className="flex h-full flex-col">
@@ -244,6 +253,19 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           </NavItem>
         </div>
 
+        {/* Each connected source gets its own place: you prompt your photo library from its item here. */}
+        <Group title="Your data">
+          {mine.length === 0 ? (
+            <Empty>Connect your photos or health data and it shows up here.</Empty>
+          ) : (
+            mine.map((m) => (
+              <NavItem key={m.id} href={`/spark/my/${m.id}`} icon={sourceIcons[m.kind]} active={path === `/spark/my/${m.id}`} onNavigate={onNavigate}>
+                {m.name}
+              </NavItem>
+            ))
+          )}
+        </Group>
+
         {/* Projects are their own group; Recent is your recent Sparks (pinned ones sit above it). */}
         <Group title="Projects">
           {visitor || fresh ? (
@@ -295,7 +317,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="grid shrink-0 gap-3 border-t px-3 pt-3 pb-4">
         {visitor ? (
           <div className="grid gap-2 px-1">
-            <p className="type-body-sm text-muted-foreground">Save examples, keep your Sparks and bring your own files.</p>
+            <p className="type-body-sm text-muted-foreground">Keep your Sparks and connect all of your data.</p>
             <Button asChild variant="outline">
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
@@ -361,6 +383,7 @@ function NavRail({ narrow }: { narrow?: boolean }) {
   const path = usePathname()
   const visitor = preset.mode === "anonymous"
   const fresh = preset.id.startsWith("new-")
+  const mine = useMySources()
   const open = narrow ? () => setDrawerOpen(true) : toggleCollapsed
   const signedUp = !visitor && !fresh
   return (
@@ -399,6 +422,9 @@ function NavRail({ narrow }: { narrow?: boolean }) {
           <TooltipContent side="right">New Spark</TooltipContent>
         </Tooltip>
         <RailItem href="/spark/explore" icon={LayoutGrid} label="Sample data" active={path === "/spark/explore"} />
+        {mine.map((m) => (
+          <RailItem key={m.id} href={`/spark/my/${m.id}`} icon={sourceIcons[m.kind]} label={m.name} active={path === `/spark/my/${m.id}`} />
+        ))}
         <RailMenu
           icon={Folder}
           label="Projects"

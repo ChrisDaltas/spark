@@ -1,0 +1,101 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { Check } from "lucide-react"
+import { useDemo } from "@/components/spark/demo-provider"
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { connect } from "@/lib/connected"
+import { FREE_QUESTIONS } from "@/lib/demo"
+import { getPlan } from "@/lib/plans"
+import type { Source } from "@/lib/workspace"
+
+const CONNECT_MS = 1100
+
+function Body({ source, onClose }: { source: Source; onClose: () => void }) {
+  const router = useRouter()
+  const { preset, planId } = useDemo()
+  const visitor = preset.mode === "anonymous"
+  const plan = getPlan(planId)
+  const free = getPlan("free")
+  const [album, setAlbum] = React.useState("0")
+  const [busy, setBusy] = React.useState(false)
+  const picked = source.albums?.[Number(album)]
+  const includes = visitor
+    ? [source.tryLimit, `${FREE_QUESTIONS} free tries to see what it finds`, "No account and no card"]
+    : [
+        `${plan.storage} for everything you connect`,
+        plan.credits ? `${plan.credits.toLocaleString("en-US")} credits a month. A search or a thing you make is 1 credit.` : plan.creditsLabel,
+      ]
+  const go = () => {
+    setBusy(true)
+    window.setTimeout(() => {
+      connect({ id: source.id, album: picked?.name, items: picked?.items })
+      onClose()
+      router.push(`/spark/my/${source.id}`)
+    }, CONNECT_MS)
+  }
+  return (
+    <DialogContent className="sm:max-w-[440px]">
+      <DialogHeader>
+        <DialogTitle>Connect {source.name}</DialogTitle>
+        <DialogDescription>{source.what}</DialogDescription>
+      </DialogHeader>
+      <div className="grid gap-3 rounded-md border p-4">
+        <p className="type-key">{visitor ? "Free to try" : `On your ${plan.name} plan`}</p>
+        <ul className="grid gap-2">
+          {includes.map((line) => (
+            <li key={line} className="flex gap-2 type-body-sm">
+              <Check aria-hidden className="mt-0.5 size-4 shrink-0" />
+              {line}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {source.albums && (
+        <fieldset className="grid gap-2">
+          <legend className="mb-2 type-key">{visitor ? "Pick an album to start with" : "Start with"}</legend>
+          <RadioGroup value={album} onValueChange={setAlbum} className="gap-0 rounded-md border">
+            {source.albums.map((a, i) => (
+              <label key={a.name} className="flex h-10 cursor-pointer items-center gap-3 border-b px-3 last:border-b-0 hover:bg-accent">
+                <RadioGroupItem value={String(i)} />
+                <span className="flex-1 type-body-sm">{a.name}</span>
+                <span className="type-label tabular-nums">{a.items} items</span>
+              </label>
+            ))}
+          </RadioGroup>
+        </fieldset>
+      )}
+      <p className="type-body-sm text-muted-foreground">
+        {visitor
+          ? `Want all of it, kept up to date? A free account adds ${free.storage} and ${free.credits} credits a month.`
+          : `It shows up in the left menu as ${source.name}.`}
+      </p>
+      <DialogFooter className="sm:items-center">
+        <p className="type-label sm:mr-auto sm:max-w-[150px]">{source.name}&apos;s own permission step is skipped in this demo.</p>
+        <Button asChild variant="outline">
+          <Link href={visitor ? "/pricing" : "/spark/billing"}>See plans</Link>
+        </Button>
+        <Button onClick={go} disabled={busy} aria-live="polite">
+          {busy ? "Connecting…" : "Connect"}
+        </Button>
+      </DialogFooter>
+    </DialogContent>
+  )
+}
+
+/**
+ * Connecting a personal source (decided Dec 9, 2026): free, and no account needed. Says what you
+ * can bring in to try it, lets a photo library pick one album, then connects and opens the
+ * source's own page. Sign-up is offered once there's something worth keeping, not before.
+ */
+export function SourceDialog({ source, onClose }: { source: Source | null; onClose: () => void }) {
+  return (
+    <Dialog open={source !== null} onOpenChange={(o) => !o && onClose()}>
+      {source && <Body key={source.id} source={source} onClose={onClose} />}
+    </Dialog>
+  )
+}

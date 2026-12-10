@@ -23,6 +23,11 @@ const fmt = (n: number) => n.toLocaleString("en-US")
 
 type Turn = { qa: QA; cost: "saved" | "credit"; pending?: boolean } | { note: string; q: string }
 type Focus = { file: string; at: string }
+/**
+ * Set when the workspace is one of your own connected sources, not a sample: prompts then spend
+ * free tries or credits, and the sample-only parts (free saved results, "use your own files") go.
+ */
+export type Own = { noun: string; detail: string; tryLimit: string; onDisconnect: () => void }
 
 /** Answer text with its [n] markers turned into small numbered squares. */
 function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
@@ -109,14 +114,12 @@ const makeIcons: Record<MakeKind, React.ComponentType<{ className?: string }>> =
  * stills for photo and video samples, an icon for the rest, and the prompt Spark will run. Picking
  * one sends that prompt, reads the files and returns the result. Saved results, so free.
  */
-function MakeMenu({ example, makes, onPick }: { example: Example; makes: Make[]; onPick: (m: Make) => void }) {
+function MakeMenu({ note, makes, onPick }: { note: string; makes: Make[]; onPick: (m: Make) => void }) {
   return (
     <section aria-labelledby="make-title" className="grid gap-5">
       <div className="grid gap-1">
         <h2 id="make-title" className="type-heading-md">What do you want to make?</h2>
-        <p className="type-body-sm text-muted-foreground">
-          Pick one and Spark runs the prompt on the {fmt(example.fileCount)} files in {example.title}. Free to try.
-        </p>
+        <p className="type-body-sm text-muted-foreground">{note}</p>
       </div>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {makes.map((m) => {
@@ -164,9 +167,9 @@ function OutOfCredits() {
   if (preset.mode === "anonymous")
     return (
       <Alert variant="brand">
-        <AlertTitle>That was your last free question</AlertTitle>
+        <AlertTitle>That was your last free try</AlertTitle>
         <AlertDescription>
-          <p>Sign up free to keep going: 100 credits a month, your own files, no card.</p>
+          <p>Sign up free to keep going: 100 credits a month, all of your data, no card.</p>
         </AlertDescription>
         <AlertActions>
           <Button asChild variant="brand" size="sm">
@@ -289,8 +292,9 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
  * cited files get their numbers and the first one opens at the cited moment. Clicking a citation
  * in the answer brings that file here.
  */
-function SourcesPane({ example, focus, cited, reading, onFocus }: {
+function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
   example: Example
+  own?: Own
   focus: Focus | null
   cited: Map<string, { n: number; at: string }[]>
   reading: string[]
@@ -361,18 +365,33 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
           )
         })}
       </ul>
+      {own ? (
+        <div className="-mt-5 grid gap-4">
+          {example.fileCount > example.files.length && <p className="type-label">and {fmt(example.fileCount - example.files.length)} more in your {own.noun}</p>}
+          {!member && (
+            <div className="grid gap-2 rounded-md border p-4">
+              <p className="type-body-sm font-medium">This is a free try</p>
+              <p className="type-label">{own.tryLimit}. A free account connects all of it and keeps it up to date.</p>
+              <Button asChild variant="outline" size="sm" className="mt-1 w-full">
+                <Link href="/signup?plan=free">Create a free account</Link>
+              </Button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
       <div className="-mt-5 grid gap-4">
         <p className="type-label">and {fmt(example.fileCount - example.files.length)} more in this dataset</p>
         <div className="grid gap-2">
           <Button asChild variant="outline" size="sm" className="w-full">
-            <Link href={member ? "/spark" : "/signup?plan=free"}>
-              <Plus /> Use your own files
+            <Link href="/spark">
+              <Plus /> Connect your own data
             </Link>
           </Button>
           <p className="type-label">
             {member
-              ? `Try the same with your files · ${plan.storage} on ${plan.name}`
-              : "Needs a free account, so your files are saved."}
+              ? `Try the same with your own · ${plan.storage} on ${plan.name}`
+              : "Free to try with your own photos or health data. No account needed."}
           </p>
         </div>
       </div>
@@ -390,6 +409,8 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
           ))}
         </div>
       </section>
+        </>
+      )}
     </div>
   )
 }
@@ -397,7 +418,7 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
 const THINK_MS = 1400
 
 /** One example, open: the conversation in the middle, its sources in the right pane. */
-export function ExampleWorkspace({ example, make }: { example: Example; make?: number }) {
+export function ExampleWorkspace({ example, make, own }: { example: Example; make?: number; own?: Own }) {
   const demo = useDemo()
   const makes = example.makes
   // A sample with things to make opens on the menu, unless a link named one (?make=n).
@@ -464,11 +485,12 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
     run(qa, "credit")
   }
 
-  // A thing to make is a saved result: it runs the same way, and costs nothing.
+  // A sample's thing to make is a saved result: it runs the same way, and costs nothing.
+  // From your own data nothing is saved, so it spends a free try or a credit like any prompt.
   const pick = (m: Make) => {
-    if (busy) return
+    if (busy || (own && !demo.ask())) return
     setMade(m)
-    run(m.qa, "saved")
+    run(m.qa, own ? "credit" : "saved")
   }
 
   const askFreeText = () => {
@@ -476,7 +498,7 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
     if (!q) return
     setTurns((t) => [
       ...t,
-      { q, note: "In the concept, this example only runs its prepared prompts. Pick one below; it won't cost you for this." },
+      { q, note: `In the concept, ${own ? "a connection" : "this example"} only runs its prepared prompts. Pick one below; it won't cost you for this.` },
     ])
     setDraft("")
     scrollDown()
@@ -492,7 +514,7 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
           <div className="grid min-w-0 flex-1">
             <h1 className="truncate type-heading-sm">{example.title}</h1>
             <p className="truncate type-label">
-              {example.category} · sample data, free to try
+              {own ? `${own.detail}${visitor ? " · free try" : ""}` : `${example.category} · sample data, free to try`}
             </p>
           </div>
           <span className="hidden shrink-0 items-center gap-1.5 2xl:flex">
@@ -502,6 +524,11 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
               </FileChip>
             ))}
           </span>
+          {own && (
+            <Button variant="outline" size="xs" className="hidden shrink-0 sm:inline-flex" onClick={own.onDisconnect}>
+              Disconnect
+            </Button>
+          )}
           <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0 lg:hidden">
             <SegmentedItem value="chat" className="h-8 px-3">Chat</SegmentedItem>
             <SegmentedItem value="sources" className="h-8 px-3">Sources</SegmentedItem>
@@ -518,7 +545,17 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
         </div>
 
         <div className="mx-auto w-full max-w-[720px] flex-1 px-5 pt-8 pb-6 sm:px-8">
-          {makes && turns.length === 0 && <MakeMenu example={example} makes={makes} onPick={pick} />}
+          {makes && turns.length === 0 && (
+            <MakeMenu
+              note={
+                own
+                  ? `Pick one and Spark runs the prompt on your ${own.noun}. ${visitor ? `${demo.remaining} free ${demo.remaining === 1 ? "try" : "tries"} left, no account needed.` : "1 credit each."}`
+                  : `Pick one and Spark runs the prompt on the ${fmt(example.fileCount)} files in ${example.title}. Free to try.`
+              }
+              makes={makes}
+              onPick={pick}
+            />
+          )}
           <ol className="grid gap-10">
             {turns.map((t, i) => (
               <li key={i} className="grid gap-4">
@@ -587,7 +624,7 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
             ))}
           </ol>
 
-          <div className={cn("mt-10 grid gap-6", turns.length === 0 && "hidden")}>
+          <div className={cn("mt-10 grid gap-6", turns.length === 0 && !(own && out) && "hidden")}>
             {out ? (
               <OutOfCredits />
             ) : suggestions.length > 0 || otherMakes.length > 0 ? (
@@ -606,7 +643,7 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
               )}
               {otherMakes.length > 0 && (
                 <div className="grid gap-3">
-                  <p className="type-key">Make something else · free</p>
+                  <p className="type-key">{own ? "Make something else" : "Make something else · free"}</p>
                   <div className="flex flex-wrap gap-2">
                     {otherMakes.map((m) => {
                       const Icon = makeIcons[m.kind]
@@ -636,13 +673,13 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
         <div className="sticky bottom-0 z-10 bg-background">
           <Composer
             id="followup"
-            label={`Keep working with ${example.title}`}
+            label={own ? `Ask your ${own.noun}` : `Keep working with ${example.title}`}
             value={draft}
             onValueChange={setDraft}
             onSubmit={askFreeText}
             disabled={out}
-            placeholder={out ? (demo.preset.mode === "anonymous" ? "Out of free questions" : "Out of credits") : `Keep working with ${example.title}`}
-            cost={out ? undefined : "1 credit"}
+            placeholder={out ? (demo.preset.mode === "anonymous" ? "Out of free tries" : "Out of credits") : (own ? `Ask your ${own.noun}` : `Keep working with ${example.title}`)}
+            cost={out ? undefined : own && visitor ? "1 free try" : "1 credit"}
             className="mx-auto w-full max-w-[720px] px-5 py-3 sm:px-8"
           />
         </div>
@@ -670,7 +707,7 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
             <div className="grid min-w-0 flex-1">
               <p className="truncate type-heading-sm">{example.title}</p>
               <p className="truncate type-label">
-                {example.category} · sample data, free to try
+                {own ? `${own.detail}${visitor ? " · free try" : ""}` : `${example.category} · sample data, free to try`}
               </p>
             </div>
             <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0">
@@ -678,7 +715,7 @@ export function ExampleWorkspace({ example, make }: { example: Example; make?: n
               <SegmentedItem value="sources" className="h-8 px-3">Sources</SegmentedItem>
             </Segmented>
           </div>
-          <SourcesPane example={example} focus={focus} cited={cited} reading={reading} onFocus={showSource} />
+          <SourcesPane example={example} own={own} focus={focus} cited={cited} reading={reading} onFocus={showSource} />
         </aside>
       )}
     </div>

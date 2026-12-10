@@ -26,7 +26,7 @@ export type DemoPreset = {
 
 export const demoPresets: DemoPreset[] = [
   { id: "anonymous", label: "Visitor · no account", mode: "anonymous", plan: "free", used: 0, total: FREE_QUESTIONS, added: 0, day: 1 },
-  { id: "last", label: "Visitor · 1 free question left", mode: "anonymous", plan: "free", used: 4, total: FREE_QUESTIONS, added: 0, day: 1 },
+  { id: "last", label: "Visitor · 1 free try left", mode: "anonymous", plan: "free", used: 4, total: FREE_QUESTIONS, added: 0, day: 1 },
   // Just signed up (where /signup lands): nothing used yet.
   { id: "new-free", label: "New account · Free", mode: "member", plan: "free", used: 0, total: 100, added: 0, day: 8 },
   { id: "new-personal", label: "New account · Personal", mode: "member", plan: "personal", used: 0, total: 500, added: 0, day: 8 },

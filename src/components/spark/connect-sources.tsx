@@ -1,0 +1,88 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { cn } from "cn"
+import { Activity, Bike, Check, Ellipsis, Images, Mail, Sheet, Watch } from "lucide-react"
+import { SourceDialog } from "@/components/spark/source-dialog"
+import { Button } from "@/components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { useConnected } from "@/lib/connected"
+import { sources, type Source, type SourceKind } from "@/lib/workspace"
+
+export const sourceIcons: Record<SourceKind, React.ComponentType<{ className?: string }>> = {
+  photos: Images,
+  health: Activity,
+  watch: Watch,
+  rides: Bike,
+  mail: Mail,
+  sheets: Sheet,
+}
+
+const UP_FRONT = 4
+
+/**
+ * The row over the home's prompt box: personal sources by name, one click to connect each
+ * (decided Dec 9, 2026; replaces the kinds-of-data buttons, which hid the sources in menus).
+ * The first four are buttons, the rest sit under More. A connected source wears a check and
+ * opens its own page.
+ */
+export function ConnectSources({ className }: { className?: string }) {
+  const connected = useConnected() ?? []
+  const [source, setSource] = React.useState<Source | null>(null)
+  const isOn = (s: Source) => connected.some((c) => c.id === s.id)
+  return (
+    <>
+      {/* On phones the row scrolls sideways, edge to edge, instead of wrapping. */}
+      <div role="group" aria-label="Connect your data" className={cn("-mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0", className)}>
+        {sources.slice(0, UP_FRONT).map((s) => {
+          const Icon = sourceIcons[s.kind]
+          return isOn(s) ? (
+            <Button key={s.id} asChild variant="outline" size="sm" className="shrink-0">
+              <Link href={`/spark/my/${s.id}`} aria-label={`${s.name}, connected`}>
+                <Icon />
+                {s.name}
+                <Check />
+              </Link>
+            </Button>
+          ) : (
+            <Button key={s.id} variant="outline" size="sm" aria-label={`Connect ${s.name}`} className="shrink-0" onClick={() => setSource(s)}>
+              <Icon />
+              {s.name}
+            </Button>
+          )
+        })}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm" className="shrink-0 data-[state=open]:bg-accent">
+              <Ellipsis />
+              More
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-[220px]">
+            <DropdownMenuLabel className="type-key">Connect your data</DropdownMenuLabel>
+            {sources.slice(UP_FRONT).map((s) => {
+              const Icon = sourceIcons[s.kind]
+              return isOn(s) ? (
+                <DropdownMenuItem key={s.id} asChild>
+                  <Link href={`/spark/my/${s.id}`}>
+                    <Icon />
+                    <span className="flex-1">{s.name}</span>
+                    <Check />
+                  </Link>
+                </DropdownMenuItem>
+              ) : (
+                <DropdownMenuItem key={s.id} disabled={!s.sample} onSelect={() => setSource(s)}>
+                  <Icon />
+                  <span className="flex-1">{s.name}</span>
+                  {!s.sample && <span className="type-label">Soon</span>}
+                </DropdownMenuItem>
+              )
+            })}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <SourceDialog source={source} onClose={() => setSource(null)} />
+    </>
+  )
+}

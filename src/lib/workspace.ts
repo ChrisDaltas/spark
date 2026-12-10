@@ -109,33 +109,53 @@ export const connections: Connection[] = [
   { id: "website", name: "Website", blurb: "Paste a site. Spark reads its pages and PDFs.", mark: "WW", group: "web", concept: true },
 ]
 
+// ── Personal sources ─────────────────────────────────────────────────────────────
+
+export type SourceKind = "photos" | "health" | "watch" | "rides" | "mail" | "sheets"
+
 /**
- * The kinds of data you can connect, as buttons over the home's prompt box. Each lists where that
- * kind usually lives. Names only, no borrowed logos; all concept apart from uploading.
+ * A personal source someone can connect: their photo library, their health data, their rides.
+ * These are the consumer product (decided Dec 9, 2026): connecting one is free and needs no
+ * account, and it then gets its own place in the left nav, where you prompt it.
+ * Names only, no borrowed logos. All concept: see "Questions for engineering" on /notes.
  */
-export type ConnectKind = {
-  id: "photos" | "videos" | "health" | "sheets" | "docs" | "assets"
-  label: string
-  /** Menu title: "Connect a video library". */
-  title: string
-  sources: string[]
-  upload: string
-  /** What connecting it lets you do, for the connect dialog. */
+export type Source = {
+  id: string
+  name: string
+  kind: SourceKind
+  /** For "Ask your photo library". */
+  noun: string
+  /** What connecting it lets you do. */
   what: string
+  /** What you can bring in to try it, with no account. */
+  tryLimit: string
+  /** Photo libraries: the albums to pick one from. */
+  albums?: { name: string; items: number }[]
+  /** The sample that plays this source's part in the concept. Without one it's listed as "Soon". */
+  sample?: string
 }
 
-export const connectKinds: ConnectKind[] = [
-  { id: "photos", label: "Photos", title: "Connect a photo library", sources: ["Google Photos", "iCloud Photos", "Adobe Lightroom"], upload: "Upload photos", what: "Find any moment across your photos and videos, then turn what it finds into an album or a video." },
-  { id: "videos", label: "Videos", title: "Connect a video library", sources: ["YouTube channel", "Vimeo", "Frame.io", "Zoom recordings"], upload: "Upload videos", what: "Search inside every video for what's said and what's shown, then cut the moments together." },
-  { id: "health", label: "Health", title: "Connect health and fitness data", sources: ["Apple Health", "Garmin Connect", "Strava", "Golf shot tracker (CSV export)"], upload: "Upload CSV exports", what: "Ask across your sleep, workouts, rounds and rides, and get charts and summaries back." },
-  { id: "sheets", label: "Sheets", title: "Connect spreadsheets", sources: ["Google Sheets", "Excel on OneDrive", "Airtable"], upload: "Upload spreadsheets", what: "Ask across all your spreadsheets at once and get tables and charts back." },
-  { id: "docs", label: "Docs", title: "Connect documents", sources: ["Google Drive", "Dropbox", "SharePoint", "Notion"], upload: "Upload PDFs and docs", what: "Search and ask across every document, with the page each result came from." },
-  { id: "assets", label: "Assets", title: "Connect an asset library", sources: ["Bynder", "Adobe Experience Manager", "Box"], upload: "Upload assets", what: "Find the right asset by what's in it, not by its file name." },
+const albums = [
+  { name: "Favorites", items: 86 },
+  { name: "Birthdays", items: 64 },
+  { name: "Recents", items: 100 },
+]
+const photosWhat = "Find any moment across your photos and videos, then turn what it finds into an album or a video."
+const healthWhat = "Ask across your sleep, workouts and heart rate, and get charts and summaries back."
+
+export const sources: Source[] = [
+  { id: "apple-photos", name: "Apple Photos", kind: "photos", noun: "photo library", what: photosWhat, tryLimit: "One album, up to 100 photos and videos", albums, sample: "photo-library" },
+  { id: "apple-health", name: "Apple Health", kind: "health", noun: "health data", what: healthWhat, tryLimit: "Your Health export, up to 5 GB", sample: "apple-health" },
+  { id: "garmin", name: "Garmin", kind: "watch", noun: "Garmin data", what: "Ask across your activities, rounds and shot tracking, and get charts and tables back.", tryLimit: "Your activities and rounds, up to 5 GB", sample: "garmin" },
+  { id: "strava", name: "Strava", kind: "rides", noun: "Strava data", what: "Ask across every ride and run, your segments and your photos.", tryLimit: "Your activities, up to 5 GB", sample: "strava" },
+  { id: "google-photos", name: "Google Photos", kind: "photos", noun: "photo library", what: photosWhat, tryLimit: "One album, up to 100 photos and videos", albums, sample: "photo-library" },
+  { id: "google-health", name: "Google Health", kind: "health", noun: "health data", what: healthWhat, tryLimit: "Your health export, up to 5 GB", sample: "apple-health" },
+  { id: "gmail", name: "Gmail", kind: "mail", noun: "email", what: "Find anything across years of email and its attachments.", tryLimit: "One label, up to 1,000 messages" },
+  { id: "google-sheets", name: "Google Sheets", kind: "sheets", noun: "spreadsheets", what: "Ask across all your spreadsheets at once.", tryLimit: "Up to 10 spreadsheets" },
 ]
 
-// ── API ─────────────────────────────────────────────────────────────────────
+export const getSource = (id: string) => sources.find((s) => s.id === id)
 
-/** A key as the app lists it: never the secret, only its last four characters. */
 export const apiKeys = [
   { name: "Default", last4: "3f9a", created: "Nov 14", lastUsed: "Today", role: "Editor" },
   { name: "Notebook", last4: "c21e", created: "Dec 2", lastUsed: "Dec 6", role: "Viewer" },
@@ -155,16 +175,6 @@ export const agentSetups = [
 ]
 
 // ── The home's right panel ───────────────────────────────────────────────────
-
-/** Maya's personal connections, for the Personal tab. `items` when connected; otherwise not yet. */
-export const personalConnections: { kind: ConnectKind["id"]; name: string; items?: string }[] = [
-  { kind: "photos", name: "iCloud Photos", items: "8,412 items" },
-  { kind: "videos", name: "YouTube channel", items: "214 videos" },
-  { kind: "docs", name: "Google Drive", items: "38 files" },
-  { kind: "health", name: "Apple Health" },
-  { kind: "health", name: "Garmin Connect" },
-  { kind: "sheets", name: "Google Sheets" },
-]
 
 /**
  * Things people made with Spark, for "Made with Spark" (scripted for the concept). Videos cut from

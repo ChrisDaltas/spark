@@ -3,15 +3,17 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Bot, Braces, ChevronDown, Database, KeyRound, LayoutGrid, Terminal } from "lucide-react"
+import { Bot, Braces, ChevronDown, Database, KeyRound, Terminal } from "lucide-react"
 import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
 import { ConnectDialog, type ConnectTarget } from "@/components/spark/connect-dialog"
-import { connectIcons } from "@/components/spark/connect-kinds"
+import { sourceIcons } from "@/components/spark/connect-sources"
+import { SourceDialog } from "@/components/spark/source-dialog"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { meterStatus } from "@/components/ui/meter"
 import { examples, coverSrc } from "@/lib/spark-examples"
-import { apiKeys, connectKinds, personalConnections } from "@/lib/workspace"
+import { useConnected } from "@/lib/connected"
+import { apiKeys, sources, type Source } from "@/lib/workspace"
 
 // The home's right panel, after Claude Code's side panel (decided Dec 9, 2026): collapsible
 // sections of compact rows, an icon, a name, and a status or action on the right. Two tabs:
@@ -38,7 +40,8 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
 
 /**
  * One row: an icon or thumbnail, a name, and something on the right (a status, or an action).
- * A row with `onClick` is a button (it opens the connect dialog); otherwise it's a link.
+ * A row with `onClick` is a button (it opens a connect dialog), one with `href` a link, and one
+ * with neither just sits there ("Soon").
  */
 function Row({ href, onClick, lead, name, end, action }: { href?: string; onClick?: () => void; lead: React.ReactNode; name: React.ReactNode; end?: React.ReactNode; action?: string }) {
   const cls = "group flex h-10 w-full cursor-pointer items-center gap-3 rounded-md px-2 text-left hover:bg-accent"
@@ -60,10 +63,12 @@ function Row({ href, onClick, lead, name, end, action }: { href?: string; onClic
         <button type="button" onClick={onClick} className={cls}>
           {inner}
         </button>
-      ) : (
-        <Link href={href ?? "#"} className={cls}>
+      ) : href ? (
+        <Link href={href} className={cls}>
           {inner}
         </Link>
+      ) : (
+        <div className="flex h-10 items-center gap-3 px-2 text-muted-foreground">{inner}</div>
       )}
     </li>
   )
@@ -77,66 +82,48 @@ const MoreLink = ({ href, children }: { href: string; children: React.ReactNode 
   </li>
 )
 
-type Open = (t: ConnectTarget) => void
-
-function Personal({ open }: { open: Open }) {
-  const { preset } = useDemo()
-  // Nothing done yet: a visitor or a brand-new account has no connections to show.
-  const empty = preset.mode === "anonymous" || preset.id.startsWith("new-")
-  const whatFor = (kind: string) => connectKinds.find((k) => k.id === kind)?.what ?? ""
-  const samples = (lead: (slug: string) => React.ReactNode) => (
-    <>
-      {examples.slice(0, 4).map((e) => (
-        <Row key={e.slug} href={`/spark/${e.slug}`} lead={lead(e.slug)} name={e.title} end={`${e.fileCount.toLocaleString("en-US")} files`} />
-      ))}
-      <MoreLink href="/spark/explore">All sample data</MoreLink>
-    </>
-  )
-  if (empty)
-    return (
-      <>
-        <Section title="Sample data">
-          {samples((slug) => (
-            <span className="relative block size-6 overflow-hidden rounded-xs bg-muted">
-              <Image src={coverSrc(slug)} alt="" fill sizes="24px" className="object-cover" />
-            </span>
-          ))}
-        </Section>
-        <Section title="Connect your own">
-          {connectKinds.map((k) => {
-            const Icon = connectIcons[k.id]
-            return <Row key={k.id} onClick={() => open({ title: k.title, what: k.what })} lead={<Icon className="size-4" />} name={k.label} action="Connect" />
-          })}
-        </Section>
-      </>
-    )
+function Personal({ connect }: { connect: (s: Source) => void }) {
+  const connected = useConnected() ?? []
   return (
     <>
-      <Section title="Connections">
-        {personalConnections.map((c) => {
-          const Icon = connectIcons[c.kind]
-          return c.items ? (
-            <Row key={c.name} href="/spark/connections" lead={<Icon className="size-4" />} name={c.name} end={c.items} />
-          ) : (
-            <Row key={c.name} onClick={() => open({ title: `Connect ${c.name}`, what: whatFor(c.kind) })} lead={<Icon className="size-4" />} name={c.name} action="Connect" />
-          )
+      {/* The sources come first: they are the product. A connected one opens its own page. */}
+      <Section title="Your data">
+        {sources.map((s) => {
+          const Icon = sourceIcons[s.kind]
+          const mine = connected.find((c) => c.id === s.id)
+          const lead = <Icon className="size-4" />
+          if (mine) return <Row key={s.id} href={`/spark/my/${s.id}`} lead={lead} name={s.name} end={mine.items ? `${mine.items} items` : "Connected"} />
+          if (!s.sample) return <Row key={s.id} lead={lead} name={s.name} end="Soon" />
+          return <Row key={s.id} onClick={() => connect(s)} lead={lead} name={s.name} action="Connect" />
         })}
-        <MoreLink href="/spark/connections">Show more</MoreLink>
       </Section>
-      <Section title="Sample data" defaultOpen={false}>
-        {samples(() => <LayoutGrid className="size-4" />)}
+      <Section title="Sample data">
+        {examples.slice(0, 4).map((e) => (
+          <Row
+            key={e.slug}
+            href={`/spark/${e.slug}`}
+            lead={
+              <span className="relative block size-6 overflow-hidden rounded-xs bg-muted">
+                <Image src={coverSrc(e.slug)} alt="" fill sizes="24px" className="object-cover" />
+              </span>
+            }
+            name={e.title}
+            end={`${e.fileCount.toLocaleString("en-US")} files`}
+          />
+        ))}
+        <MoreLink href="/spark/explore">All sample data</MoreLink>
       </Section>
     </>
   )
 }
 
-function Developer({ open }: { open: Open }) {
+function Developer({ open }: { open: (t: ConnectTarget) => void }) {
   const { preset, planId, used, total } = useDemo()
   const visitor = preset.mode === "anonymous"
   const pct = total > 0 ? Math.min(100, Math.round((used / total) * 100)) : 0
   const fill = { ok: "bg-success", warning: "bg-warning", exhausted: "bg-destructive" }[meterStatus(used, total)]
   // A visitor's buttons keep their own verbs and open the dialog; a member's rows go to the page.
-  const tool = (t: ConnectTarget) => (visitor ? { onClick: () => open({ ...t, dev: true, href: "/spark/api" }) } : { href: "/spark/api" })
+  const tool = (t: ConnectTarget) => (visitor ? { onClick: () => open({ ...t, href: "/spark/api" }) } : { href: "/spark/api" })
   const mcpLocked = visitor || planId === "free"
   return (
     <>
@@ -144,7 +131,7 @@ function Developer({ open }: { open: Open }) {
         <Row
           href={visitor ? "/pricing" : "/spark/billing"}
           lead={<Braces className="size-4" />}
-          name={visitor ? "Free questions" : "Credits"}
+          name={visitor ? "Free tries" : "Credits"}
           end={
             <span className="flex items-center gap-2 tabular-nums">
               {pct}%
@@ -166,7 +153,7 @@ function Developer({ open }: { open: Open }) {
         <Row {...tool({ title: "Install the plugin", what: "One install for Claude Code, Codex and Cursor: the MCP server, the CLI and Graphon skills." })} lead={<Bot className="size-4" />} name="Plugin for Claude Code, Codex" action="Install" />
         {mcpLocked ? (
           <Row
-            onClick={() => open({ title: "Connect the MCP server", what: "One remote server for any MCP client, so your coding agent can search your data.", dev: true, locked: true, note: "The MCP server starts on Personal, $25 a month. The plugin and the CLI are on Free." })}
+            onClick={() => open({ title: "Connect the MCP server", what: "One remote server for any MCP client, so your coding agent can search your data.", locked: true, note: "The MCP server starts on Personal, $25 a month. The plugin and the CLI are on Free." })}
             lead={<Bot className="size-4" />}
             name="MCP server"
             end="Personal"
@@ -192,14 +179,16 @@ function Developer({ open }: { open: Open }) {
 export function HomePanel() {
   const [tab, setTab] = React.useState("personal")
   const [target, setTarget] = React.useState<ConnectTarget | null>(null)
+  const [source, setSource] = React.useState<Source | null>(null)
   return (
     <div className="px-3 pt-4 pb-10">
       <Segmented value={tab} onValueChange={setTab} aria-label="Show" className="mx-2 grid grid-cols-2">
         <SegmentedItem value="personal" className="h-8">Personal</SegmentedItem>
         <SegmentedItem value="developer" className="h-8">Developer</SegmentedItem>
       </Segmented>
-      <div className="mt-2">{tab === "personal" ? <Personal open={setTarget} /> : <Developer open={setTarget} />}</div>
+      <div className="mt-2">{tab === "personal" ? <Personal connect={setSource} /> : <Developer open={setTarget} />}</div>
       <ConnectDialog target={target} onClose={() => setTarget(null)} />
+      <SourceDialog source={source} onClose={() => setSource(null)} />
     </div>
   )
 }

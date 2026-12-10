@@ -139,20 +139,20 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
   )
 }
 
-/** What a visitor with no account sees: free questions left, and what signing up adds. */
+/** What a visitor with no account sees: free tries left, and what signing up adds. */
 function VisitorPanel() {
   const { used, total, remaining } = useDemo()
   return (
     <>
       <SheetHeader>
-        <SheetTitle>Free questions</SheetTitle>
-        <SheetDescription>No account needed to try the examples.</SheetDescription>
+        <SheetTitle>Free tries</SheetTitle>
+        <SheetDescription>No account needed to try the examples or connect your own data.</SheetDescription>
       </SheetHeader>
       <SheetBody className="grid content-start gap-8">
         <div className="grid gap-4">
           <p className="flex items-baseline gap-2.5">
             <span className="type-stat">{remaining}</span>
-            <span className="type-body-sm text-muted-foreground">of {total} free questions left</span>
+            <span className="type-body-sm text-muted-foreground">of {total} free tries left</span>
           </p>
           <Meter
             label="This visit"
@@ -202,13 +202,13 @@ export function CreditBar({ className }: { className?: string }) {
       <SheetTrigger
         data-slot="credit-bar"
         data-status={status}
-        aria-label={`${visitor ? "Free questions" : "Credits"}: ${Math.round(pct)}% used. Open details.`}
+        aria-label={`${visitor ? "Free tries" : "Credits"}: ${Math.round(pct)}% used. Open details.`}
         className={cn(
           "inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-edge bg-control px-2.5 shadow-control transition-[background-color,translate] duration-150 hover:bg-accent active:translate-y-(--control-press) sm:gap-3 sm:px-3",
           className
         )}
       >
-        <span className="type-key hidden sm:inline">{visitor ? "Free questions" : "Credits"}</span>
+        <span className="type-key hidden sm:inline">{visitor ? "Free tries" : "Credits"}</span>
         <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
           {added > 0 && (
             <i className="absolute inset-y-0 right-0 bg-brand" style={{ width: `${addedPct}%` }} />
