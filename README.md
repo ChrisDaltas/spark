@@ -220,7 +220,7 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 *Trade-off.* A tab is a choice the visitor has to make. Personal is the default, so nobody has to choose in order to start.
 
 ### 6. A new brand and product: Spark, by Graphon Labs
-**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "Everything you've kept, one sentence away."
+**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "Find it by describing it."
 
 *Why.*
 - **Focus.** Graphon Labs can stay a research company, and Spark can stay a customer product. Each gets its own voice. Spark's messaging can be simple ("relive every moment") without diluting the research story.

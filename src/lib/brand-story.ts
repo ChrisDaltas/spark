@@ -1,7 +1,7 @@
 // The Spark brand in words. The story page (/brand) and the cover page (/) both read from here,
 // so the idea, the story and the lines are written once.
 
-export const idea = "Everything you’ve kept, one sentence away."
+export const idea = "Find it by describing it."
 
 export const ideaNote =
   "People keep everything and can find almost none of it. Spark lets you describe what you remember, in your own words, and brings back the exact moment: the clip, the page, the row."
@@ -79,7 +79,6 @@ export const underneath: [string, string][] = [
 
 export const lines: [string, string][] = [
   ["The idea", idea],
-  ["The product", "Find it by describing it."],
   ["Films and the end slug", "Relive every moment."],
   ["Beside Graphon", pair],
   ["Short", "It’s in there. Describe it."],
