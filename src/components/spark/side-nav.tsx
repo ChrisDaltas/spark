@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Braces, ChevronDown, Database, Folder, History, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus, X } from "lucide-react"
+import { ChevronDown, Folder, History, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plus, UserPlus, X } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
@@ -172,6 +172,18 @@ function AccountMenu() {
           <Link href="/spark/feedback">Give feedback</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
+        {/* Developer pages left the nav (Dec 9, 2026); they stay one menu away from any page. */}
+        <DropdownMenuLabel className="type-key">Developer</DropdownMenuLabel>
+        <DropdownMenuItem asChild>
+          <Link href="/spark/data">Data sources</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/spark/connections">Connections</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/spark/api">API</Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuLabel className="type-key">Appearance</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
           <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
@@ -189,8 +201,9 @@ function AccountMenu() {
 
 /**
  * Everything in the side nav; the same list fills the phone drawer. Like ChatGPT and Claude, the nav
- * is for your work: New Spark (home, where the sample data lives), projects, pinned and recent Sparks, then where your
- * data comes from (data sources, connections, API). Plan, pricing and credits
+ * is for your work: New Spark (home), sample data, your connected sources, projects, pinned and recent
+ * Sparks. Developer pages (data sources, connections, API) are on the home panel's Developer tab and
+ * in the account menu, not here. Plan, pricing and credits
  * live in the top bar; the account sits at the foot. Everything under New Spark scrolls as one.
  */
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -299,18 +312,6 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
               </NavItem>
             ))
           )}
-        </Group>
-
-        <Group title="Workspace">
-          <NavItem href="/spark/data" icon={Database} active={path.startsWith("/spark/data")} onNavigate={onNavigate}>
-            Data sources
-          </NavItem>
-          <NavItem href="/spark/connections" icon={Plug} active={path.startsWith("/spark/connections")} onNavigate={onNavigate}>
-            Connections
-          </NavItem>
-          <NavItem href="/spark/api" icon={Braces} active={path.startsWith("/spark/api")} onNavigate={onNavigate}>
-            API
-          </NavItem>
         </Group>
       </nav>
 
@@ -444,10 +445,6 @@ function NavRail({ narrow }: { narrow?: boolean }) {
               : []
           }
         />
-        <span aria-hidden className="my-2 h-px w-6 bg-border" />
-        <RailItem href="/spark/data" icon={Database} label="Data sources" active={path.startsWith("/spark/data")} />
-        <RailItem href="/spark/connections" icon={Plug} label="Connections" active={path.startsWith("/spark/connections")} />
-        <RailItem href="/spark/api" icon={Braces} label="API" active={path.startsWith("/spark/api")} />
       </div>
       <div className="mt-auto flex w-full shrink-0 justify-center border-t py-3">
         {visitor ? (

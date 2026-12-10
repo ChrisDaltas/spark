@@ -3,7 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Bot, Braces, ChevronDown, Database, KeyRound, Terminal } from "lucide-react"
+import { Bot, Braces, ChevronDown, Database, Gauge, KeyRound, Plug, Terminal } from "lucide-react"
 import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
 import { ConnectDialog, type ConnectTarget } from "@/components/spark/connect-dialog"
@@ -13,7 +13,7 @@ import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { meterStatus } from "@/components/ui/meter"
 import { examples, coverSrc } from "@/lib/spark-examples"
 import { useConnected } from "@/lib/connected"
-import { apiKeys, sources, type Source } from "@/lib/workspace"
+import { apiKeys, connections, dataSources, sources, type Source } from "@/lib/workspace"
 
 // The home's right panel, after Claude Code's side panel (decided Dec 9, 2026): collapsible
 // sections of compact rows, an icon, a name, and a status or action on the right. Two tabs:
@@ -125,12 +125,20 @@ function Developer({ open }: { open: (t: ConnectTarget) => void }) {
   // A visitor's buttons keep their own verbs and open the dialog; a member's rows go to the page.
   const tool = (t: ConnectTarget) => (visitor ? { onClick: () => open({ ...t, href: "/spark/api" }) } : { href: "/spark/api" })
   const mcpLocked = visitor || planId === "free"
+  // A new account or a visitor has nothing to count yet.
+  const has = !visitor && !preset.id.startsWith("new-")
   return (
     <>
+      {/* The developer pages, moved here from the side nav (Dec 9, 2026). */}
+      <Section title="Workspace">
+        <Row href="/spark/data" lead={<Database className="size-4" />} name="Data sources" end={has ? `${dataSources.length} sources` : undefined} />
+        <Row href="/spark/connections" lead={<Plug className="size-4" />} name="Connections" end={has ? `${connections.filter((c) => c.connected).length} connected` : undefined} />
+        <Row href="/spark/api" lead={<Braces className="size-4" />} name="API" end={has ? `${apiKeys.length} keys` : undefined} />
+      </Section>
       <Section title="Usage">
         <Row
           href={visitor ? "/pricing" : "/spark/billing"}
-          lead={<Braces className="size-4" />}
+          lead={<Gauge className="size-4" />}
           name={visitor ? "Free tries" : "Credits"}
           end={
             <span className="flex items-center gap-2 tabular-nums">

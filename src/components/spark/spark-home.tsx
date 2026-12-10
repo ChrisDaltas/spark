@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Composer } from "@/components/ui/composer"
 import { ConnectSources } from "@/components/spark/connect-sources"
 import { HomePanel } from "@/components/spark/home-panel"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { useStoredNumber } from "@/components/spark/shell"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
@@ -279,6 +280,16 @@ export function SparkHome() {
       >
         <PanelIcon className="size-4" />
       </button>
+      {/* Below 1280 there is no room for the panel beside the column, so it opens as a sheet. */}
+      <Sheet>
+        <SheetTrigger aria-label="Show the side panel" className="absolute top-3 right-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent xl:hidden">
+          <PanelRightOpen className="size-4" />
+        </SheetTrigger>
+        <SheetContent side="right" className="w-[320px] overflow-y-auto bg-sidebar p-0 sm:max-w-[320px]">
+          <SheetTitle className="px-5 pt-5 type-heading-sm">Your data and tools</SheetTitle>
+          <HomePanel />
+        </SheetContent>
+      </Sheet>
       <div className="mx-auto w-full max-w-[720px] px-5 pt-12 pb-16 sm:px-8 lg:pt-[14vh]">
         <SparkMark className="mx-auto size-8" />
         <h1 className="mt-4 text-center type-heading-lg">{member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}</h1>
