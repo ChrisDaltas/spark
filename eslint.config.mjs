@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Saved copies of graphon.ai pages and bundles: reference material, not our source.
+    "research/**",
   ]),
 ]);
 
