@@ -111,7 +111,7 @@ export const connections: Connection[] = [
 
 // ── Personal sources ─────────────────────────────────────────────────────────────
 
-export type SourceKind = "photos" | "health" | "watch" | "rides" | "mail" | "sheets"
+export type SourceKind = "photos" | "health" | "watch" | "ring" | "water" | "food" | "rides" | "mail" | "sheets"
 
 /**
  * A personal source someone can connect: their photo library, their health data, their rides.
@@ -138,9 +138,17 @@ export type Source = {
   from?: string[]
   /** Photo libraries: the albums to pick one from. */
   albums?: { name: string; items: number }[]
-  /** The sample that plays this source's part in the concept. Without one it's listed as "Soon". */
+  /** The sample that plays this source's part in the concept. */
   sample?: string
+  /**
+   * Its numbers are in `src/lib/metrics.ts`, so connecting it builds a project with a dashboard,
+   * alerts and a data table (decided Dec 10, 2026). A source with neither this nor a sample is "Soon".
+   */
+  dashboard?: boolean
 }
+
+/** Can be connected in the concept: it has a sample to stand in for it, or numbers of its own. */
+export const isReady = (s: Source) => !!s.sample || !!s.dashboard
 
 const albums = [
   { name: "Favorites", items: 86 },
@@ -152,7 +160,12 @@ const healthWhat = "Ask across your sleep, workouts and heart rate, and get char
 
 export const sources: Source[] = [
   { id: "photos", name: "Photo Library", kind: "photos", noun: "photo library", what: photosWhat, tryLimit: "One album, up to 100 photos and videos", from: ["iPhone or iPad", "Android phone", "Mac", "Windows PC", "Google Photos"], albums, sample: "photo-library" },
-  { id: "health", name: "Health", kind: "health", noun: "health data", what: healthWhat, tryLimit: "Your health export, up to 5 GB", from: ["Apple Health", "Google Health", "Samsung Health", "Oura"], sample: "apple-health" },
+  { id: "health", name: "Health", kind: "health", noun: "health data", what: healthWhat, tryLimit: "Your health export, up to 5 GB", from: ["Apple Health", "Google Health", "Samsung Health"], sample: "apple-health", dashboard: true },
+  // Devices and apps that keep one kind of number each (decided Dec 10, 2026): what a combined dashboard pulls together.
+  { id: "watch", name: "Watch", kind: "watch", noun: "watch data", what: "Ask across your workouts, steps and the calories you burn, hour by hour.", tryLimit: "Your last 90 days of activity", from: ["Apple Watch", "Fitbit", "Pixel Watch", "Whoop"], dashboard: true },
+  { id: "ring", name: "Ring", kind: "ring", noun: "ring data", what: "Ask across your heart rate, HRV, sleep and readiness.", tryLimit: "Your last 90 days of readings", from: ["Oura", "Ultrahuman", "Galaxy Ring"], dashboard: true },
+  { id: "water", name: "Water", kind: "water", noun: "water intake", what: "See how much you drink, when, and what changes on the days you drink more.", tryLimit: "Your last 90 days of sips", from: ["HidrateSpark bottle", "WaterMinder", "LARQ bottle"], dashboard: true },
+  { id: "food", name: "Food log", kind: "food", noun: "food log", what: "Ask across every meal you've logged: calories, protein, and what you eat when.", tryLimit: "Your last 90 days of meals", from: ["Cal AI", "MyFitnessPal", "Lose It!", "Cronometer"], dashboard: true },
   { id: "garmin", name: "Garmin", kind: "watch", noun: "Garmin data", what: "Ask across your activities, rounds and shot tracking, and get charts and tables back.", tryLimit: "Your activities and rounds, up to 5 GB", sample: "garmin" },
   { id: "strava", name: "Strava", kind: "rides", noun: "Strava data", what: "Ask across every ride and run, your segments and your photos.", tryLimit: "Your activities, up to 5 GB", sample: "strava" },
   { id: "email", name: "Email", kind: "mail", noun: "email", what: "Find anything across years of email and its attachments.", tryLimit: "One folder, up to 1,000 messages", from: ["Gmail", "Outlook", "iCloud Mail"] },

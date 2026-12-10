@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { connect } from "@/lib/connected"
+import { saveProject, sourceProject } from "@/lib/projects"
 import { FREE_QUESTIONS } from "@/lib/demo"
 import { getPlan } from "@/lib/plans"
 import { Spinner } from "@/components/ui/spinner"
@@ -27,7 +28,7 @@ function thisDevice() {
   return undefined
 }
 
-function Body({ source, onClose }: { source: Source; onClose: () => void }) {
+function Body({ source, onClose, onConnected }: { source: Source; onClose: () => void; onConnected?: () => void }) {
   const router = useRouter()
   const { preset, planId } = useDemo()
   const visitor = preset.mode === "anonymous"
@@ -48,8 +49,11 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
     setBusy(true)
     window.setTimeout(() => {
       connect({ id: source.id, from, album: picked?.name, items: picked?.items })
+      // A source with numbers of its own becomes a project: its dashboard is built on the first visit.
+      if (source.dashboard) saveProject(sourceProject(source, from))
       onClose()
-      router.push(`/spark/my/${source.id}`)
+      if (onConnected) onConnected()
+      else router.push(`/spark/my/${source.id}`)
     }, CONNECT_MS)
   }
   return (
@@ -106,7 +110,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
       <p className="type-body-sm text-muted-foreground">
         {visitor
           ? `Want all of it, kept up to date? A free account adds ${free.storage} and ${free.credits} credits a month.`
-          : `It shows up in the left menu as ${source.name}.`}
+          : `It shows up in the left menu${source.dashboard ? ` as a project named ${from ?? source.name}` : ` as ${source.name}`}.`}
       </p>
       <DialogFooter className="sm:items-center">
         <p className="type-label sm:mr-auto sm:max-w-37.5">Its own permission step is skipped in this demo.</p>
@@ -126,12 +130,13 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
  * Connecting a personal source (decided Dec 9, 2026): free, and no account needed. Says what you
  * can bring in to try it, asks which device or service it comes from (a photo library starts on
  * the device you're using), lets a photo library pick one album, then connects and opens the
- * source's own page. Sign-up is offered once there's something worth keeping, not before.
+ * source's own page (or, with `onConnected`, stays where it was opened). A source with numbers of
+ * its own becomes a project. Sign-up is offered once there's something worth keeping, not before.
  */
-export function SourceDialog({ source, onClose }: { source: Source | null; onClose: () => void }) {
+export function SourceDialog({ source, onClose, onConnected }: { source: Source | null; onClose: () => void; onConnected?: () => void }) {
   return (
     <Dialog open={source !== null} onOpenChange={(o) => !o && onClose()}>
-      {source && <Body key={source.id} source={source} onClose={onClose} />}
+      {source && <Body key={source.id} source={source} onClose={onClose} onConnected={onConnected} />}
     </Dialog>
   )
 }

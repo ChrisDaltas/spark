@@ -43,7 +43,16 @@ const HEX_OK = [
   /^src\/app\/favicon\.ico$/,
 ]
 // Files skipped entirely (not ours, or binary).
-const SKIP = [/\.(ico|jpg|jpeg|png|mp4|woff2?)$/]
+const SKIP = [
+  /\.(ico|jpg|jpeg|png|mp4|woff2?)$/,
+  // Spark Widgets: 366 bought widgets (the Panora kit) kept as their authors wrote them, with fixed
+  // pixel sizes for a 196px cell. They are restyled from outside: every color, corner and font they
+  // read is bridged to Graphon tokens in globals.css ("SPARK WIDGETS"). The shell they render in
+  // (src/spark-widgets/motion/widget.tsx) and Spark's own dashboard code are checked as usual.
+  /^src\/spark-widgets\/(widgets|kit|lib|catalog)\//,
+  /^src\/spark-widgets\/motion\/(animated-number|glow-effect)\.tsx$/,
+  /^src\/spark-widgets\/spark-widgets\.css$/,
+]
 // Prose that records history ("Pen (#2A3FB8) was ..."): hex allowed and not held to the ramps. Classes are still checked.
 const PROSE_OK = [/^src\/app\/notes\//]
 // Feature files allowed to name a ramp step (they draw the ramps).

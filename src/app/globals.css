@@ -1,6 +1,9 @@
+/* Ant Design (inside Spark Widgets) writes its CSS into the `antd` layer, below components and utilities. */
+@layer theme, base, antd, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../spark-widgets/spark-widgets.css";
 
 /*
  * Graphon "Paper & Ink" theme for shadcn/ui.
@@ -182,6 +185,38 @@
   --container-doc: 47.5rem; /* 760 · a settings page or long document */
   --breakpoint-md: 56.25rem; /* 900px */
   --breakpoint-lg: 68.75rem; /* 1100px */
+
+  /* SPARK WIDGETS (added Dec 10, 2026). The widget kit's own color names, each pointed at a Graphon
+     token: its text grays are ink and muted, its fills are the neutral steps, and its iOS system
+     colors are the eight hues (two pairs share one: indigo is blue, mint is cyan). White and black
+     exist only for the kit, as sand-50 and black; the lint still refuses them in Graphon's code. */
+  --color-heading: var(--foreground);
+  --color-text: var(--foreground);
+  --color-text-base: var(--foreground);
+  --color-text-light-solid: var(--sand-50);
+  --color-tertiary: var(--muted-foreground);
+  --color-quaternary: var(--subtle-foreground);
+  --color-fill: var(--border);
+  --color-fill-secondary: var(--accent);
+  --color-fill-tertiary: var(--muted);
+  --color-fill-quaternary: var(--muted);
+  --color-split: var(--border);
+  --color-error: var(--destructive);
+  --color-widget-surface: var(--card);
+  --color-widget-page: var(--background);
+  --color-widget-ring: var(--border);
+  --color-white: var(--sand-50);
+  --color-black: var(--black);
+  --color-ios-red: var(--hue-red);
+  --color-ios-orange: var(--hue-orange);
+  --color-ios-yellow: var(--hue-yellow);
+  --color-ios-green: var(--hue-green);
+  --color-ios-mint: var(--hue-cyan);
+  --color-ios-teal: var(--hue-cyan);
+  --color-ios-blue: var(--hue-blue);
+  --color-ios-indigo: var(--hue-blue);
+  --color-ios-purple: var(--hue-violet);
+  --color-ios-pink: var(--hue-pink);
 }
 
 /*
@@ -549,6 +584,152 @@
 /* Sheets (credit panel, phone nav) carry their own stripe element. */
 [data-surface="tool"] [data-slot="sheet-stripe"] {
   display: none;
+}
+
+/*
+ * SPARK WIDGETS · the restyle, in one place (Dec 10, 2026). The kit draws with Ant Design, whose
+ * components read --ant-* variables, and with its own --ios-* colors written inline. Inside a widget
+ * (data-spark-widgets) both point at Graphon tokens, so a widget wears paper and ink, Instrument
+ * Sans, the tool's 6px corner steps and the eight hues. Ant Design writes its variables in the
+ * `antd` layer, so these unlayered ones win. Its menus and tooltips render outside the widget, so
+ * they are listed too.
+ */
+[data-spark-widgets],
+[data-spark-widgets] [class*="css-var-"],
+.ant-tooltip,
+.ant-popover,
+.ant-dropdown {
+  --ant-font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  --ant-color-text: var(--foreground);
+  --ant-color-text-base: var(--foreground);
+  --ant-color-text-heading: var(--foreground);
+  --ant-color-text-label: var(--muted-foreground);
+  --ant-color-text-secondary: var(--muted-foreground);
+  --ant-color-text-tertiary: var(--muted-foreground);
+  --ant-color-text-description: var(--muted-foreground);
+  --ant-color-text-quaternary: var(--subtle-foreground);
+  --ant-color-text-placeholder: var(--subtle-foreground);
+  --ant-color-text-disabled: var(--subtle-foreground);
+  --ant-color-text-light-solid: var(--primary-foreground);
+  --ant-color-bg-container: var(--card);
+  --ant-color-bg-elevated: var(--popover);
+  --ant-color-bg-layout: var(--background);
+  --ant-color-bg-spotlight: var(--foreground);
+  --ant-color-border: var(--edge);
+  --ant-color-border-secondary: var(--border);
+  --ant-color-split: var(--border);
+  --ant-color-fill: var(--border);
+  --ant-color-fill-secondary: var(--accent);
+  --ant-color-fill-tertiary: var(--muted);
+  --ant-color-fill-quaternary: var(--muted);
+  --ant-color-fill-content: var(--accent);
+  --ant-color-fill-alter: var(--muted);
+  --ant-color-primary: var(--primary);
+  --ant-color-primary-hover: var(--primary-hover);
+  --ant-color-primary-active: var(--primary-hover);
+  --ant-color-primary-bg: var(--accent);
+  --ant-color-primary-text: var(--foreground);
+  --ant-color-link: var(--foreground);
+  --ant-color-success: var(--success);
+  --ant-color-warning: var(--warning);
+  --ant-color-error: var(--destructive);
+  --ant-color-info: var(--info);
+  --ant-border-radius-xs: var(--radius-xs);
+  --ant-border-radius-sm: var(--radius-sm);
+  --ant-border-radius: var(--radius-md);
+  --ant-border-radius-lg: var(--radius-lg);
+  --ant-border-radius-outer: var(--radius-sm);
+  /* Buttons: antd works these out as fixed values, so they are set here too. Ink and outline, as Spark's own. */
+  --ant-button-primary-color: var(--primary-foreground);
+  --ant-button-danger-color: var(--destructive-foreground);
+  --ant-button-solid-text-color: var(--primary-foreground);
+  --ant-button-default-bg: var(--control);
+  --ant-button-default-hover-bg: var(--accent);
+  --ant-button-default-active-bg: var(--accent);
+  --ant-button-default-color: var(--foreground);
+  --ant-button-default-hover-color: var(--foreground);
+  --ant-button-default-active-color: var(--foreground);
+  --ant-button-default-border-color: var(--edge);
+  --ant-button-default-hover-border-color: var(--edge);
+  --ant-button-default-active-border-color: var(--edge);
+  --ant-button-default-bg-disabled: var(--muted);
+  --ant-button-dashed-bg-disabled: var(--muted);
+  --ant-button-border-color-disabled: var(--border);
+  --ant-button-default-border-color-disabled: var(--border);
+  --ant-button-text-hover-bg: var(--accent);
+  --ant-button-text-text-color: var(--foreground);
+  --ant-button-text-text-hover-color: var(--foreground);
+  --ant-button-text-text-active-color: var(--foreground);
+  --ant-button-group-border-color: var(--edge);
+  --ant-button-primary-shadow: none;
+  --ant-button-default-shadow: none;
+  --ant-button-danger-shadow: none;
+  --ios-red: var(--hue-red);
+  --ios-orange: var(--hue-orange);
+  --ios-yellow: var(--hue-yellow);
+  --ios-green: var(--hue-green);
+  --ios-mint: var(--hue-cyan);
+  --ios-teal: var(--hue-cyan);
+  --ios-blue: var(--hue-blue);
+  --ios-indigo: var(--hue-blue);
+  --ios-purple: var(--hue-violet);
+  --ios-pink: var(--hue-pink);
+}
+
+/* Text stays ink (see section 2, "Don't color text"): a kit word colored with an iOS hue reads in
+   ink, and an icon inside it keeps the hue at its strong step. */
+[data-spark-widgets] :is(.text-ios-red, .text-ios-orange, .text-ios-yellow, .text-ios-green, .text-ios-mint, .text-ios-teal, .text-ios-blue, .text-ios-indigo, .text-ios-purple, .text-ios-pink) {
+  color: var(--foreground);
+}
+[data-spark-widgets] :is(.text-ios-red svg, svg.text-ios-red) {
+  color: var(--hue-red-strong);
+}
+[data-spark-widgets] :is(.text-ios-orange svg, svg.text-ios-orange) {
+  color: var(--hue-orange-strong);
+}
+[data-spark-widgets] :is(.text-ios-yellow svg, svg.text-ios-yellow) {
+  color: var(--hue-yellow-strong);
+}
+[data-spark-widgets] :is(.text-ios-green svg, svg.text-ios-green) {
+  color: var(--hue-green-strong);
+}
+[data-spark-widgets] :is(.text-ios-mint svg, svg.text-ios-mint) {
+  color: var(--hue-cyan-strong);
+}
+[data-spark-widgets] :is(.text-ios-teal svg, svg.text-ios-teal) {
+  color: var(--hue-cyan-strong);
+}
+[data-spark-widgets] :is(.text-ios-blue svg, svg.text-ios-blue) {
+  color: var(--hue-blue-strong);
+}
+[data-spark-widgets] :is(.text-ios-indigo svg, svg.text-ios-indigo) {
+  color: var(--hue-blue-strong);
+}
+[data-spark-widgets] :is(.text-ios-purple svg, svg.text-ios-purple) {
+  color: var(--hue-violet-strong);
+}
+[data-spark-widgets] :is(.text-ios-pink svg, svg.text-ios-pink) {
+  color: var(--hue-pink-strong);
+}
+
+/* Fills that carry a light label: the hue's solid. The selected-cell outline: an ink ring. */
+[data-spark-widgets] .bg-ios-green-deep {
+  background-color: var(--hue-green);
+}
+[data-spark-widgets] .bg-ios-orange-deep {
+  background-color: var(--hue-orange);
+}
+[data-spark-widgets] .bg-ios-yellow-deep {
+  background-color: var(--hue-yellow);
+}
+[data-spark-widgets] .bg-ios-teal-deep {
+  background-color: var(--hue-cyan);
+}
+[data-spark-widgets] .bg-ios-mint-deep {
+  background-color: var(--hue-cyan);
+}
+[data-spark-widgets] .ring-sel {
+  --tw-ring-color: var(--foreground);
 }
 
 @layer base {

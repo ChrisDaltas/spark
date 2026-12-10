@@ -14,7 +14,7 @@ import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { meterStatus } from "@/components/ui/meter"
 import { examples, coverSrc } from "@/lib/spark-examples"
 import { useConnected } from "@/lib/connected"
-import { apiKeys, connections, dataSources, sources, type Source } from "@/lib/workspace"
+import { apiKeys, connections, dataSources, isReady, sources, type Source } from "@/lib/workspace"
 
 // The home's right panel, after Claude Code's side panel (decided Dec 9, 2026): collapsible
 // sections of compact rows, an icon, a name, and a status or action on the right. Two tabs:
@@ -98,9 +98,11 @@ function Personal({ connect }: { connect: (s: Source) => void }) {
             </IconTile>
           )
           if (mine) return <Row key={s.id} href={`/spark/my/${s.id}`} lead={lead} name={s.name} end={mine.items ? `${mine.items} items` : "Connected"} />
-          if (!s.sample) return <Row key={s.id} lead={lead} name={s.name} end="Soon" />
+          if (!isReady(s)) return <Row key={s.id} lead={lead} name={s.name} end="Soon" />
           return <Row key={s.id} onClick={() => connect(s)} lead={lead} name={s.name} action="Connect" />
         })}
+        {/* Two or more connected: one dashboard can pull them together. */}
+        <MoreLink href="/spark/board/new">Combine them in one dashboard</MoreLink>
       </Section>
       <Section title="Sample data">
         {examples.slice(0, 4).map((e) => (

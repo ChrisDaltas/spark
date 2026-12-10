@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { Copy, Download, Pin, RefreshCw } from "lucide-react"
 import { SparkMark } from "@/components/brand/spark-logo"
-import { DsPage, DsSection, Spec, Specimen } from "@/components/design-system/kit"
+import { DsPage, DsSection, Dual, Spec, Specimen } from "@/components/design-system/kit"
+import { DataWidgetSpecimens, ProjectIconSpecimens } from "@/components/design-system/project-specimens"
+import { WidgetSpecimens } from "@/components/design-system/widget-specimens"
 import { ConnectSources } from "@/components/spark/connect-sources"
 import { CreditBar } from "@/components/spark/credit-bar"
 import { DemoProvider } from "@/components/spark/demo-provider"
@@ -128,6 +130,48 @@ export default function SparkPartsPage() {
             ["Width", "720px at most. Text at 16/25."],
             ["Citations", "File chips under the paragraph they support. At least three, from more than one kind of file when the answer allows."],
             ["Cost", "What it cost and how much was read, in a label on the right. Never hidden."],
+          ]}
+        />
+      </DsSection>
+      <DsSection id="widgets" title="Widgets" note="Spark Widgets: 366 live widgets (the Panora kit) that fill in from a connected source and make up dashboards. Browse them at /spark/widgets.">
+        <Dual>
+          <WidgetSpecimens />
+        </Dual>
+        <Spec
+          rows={[
+            ["Cell", "196px square, 16px apart. Small 1×1, medium 2×1, large 2×2 (.widget-grid; .widget-gallery leaves room for a name under each)."],
+            ["Shell", "A card: --card ground, 1px --border, rounded-lg (9px in the tool), 16px padding. No glow, no squircle. A live widget (an alarm, a ring at the door) takes shadow-featured and an --edge border."],
+            ["Header", "An icon on a hue tile (IconTile sm), the title 13/600 ink, the subtitle 12 muted. The kit's iOS colors map to the eight hues: indigo is blue, teal and mint are cyan, purple is violet."],
+            ["Color", "Every kit color reads a Graphon token, bridged in globals.css (SPARK WIDGETS). A word the kit colored reads in ink; its icon keeps the hue at the strong step."],
+            ["Type", "Instrument Sans throughout. The kit's sizes stay as drawn for the 196px cell."],
+            ["Data", "Sample numbers until the widget's source is connected; the name under it says which source fills it in."],
+          ]}
+        />
+      </DsSection>
+      <DsSection id="data-widgets" title="Data widgets" note="What a project's dashboard is made of: the same shell as a Spark Widget, drawn from the project's own numbers. See them live at /spark/my/health after connecting Health.">
+        <Dual>
+          <DataWidgetSpecimens />
+        </Dual>
+        <Spec
+          rows={[
+            ["Kinds", "Stat, goal ring, by day, 30 days, by hour, recent workouts, today's meals, calories in and out, Spark noticed. A kit widget can sit beside them."],
+            ["Charts", "ui/chart.tsx: plain SVG that stretches to its box. 1px --border gridlines, axis words in type-label muted. A line gets 35% air above and below, so a steady reading looks steady."],
+            ["Hue", "The hue says what the number measures and is the same on every dashboard: movement orange, heart red, sleep violet, water cyan, food green, weight and net calories blue. Hue is on the mark only; every number is ink."],
+            ["Source", "On a combined dashboard the corner shows the small icon of each source behind the number."],
+            ["Menu", "A corner ⋯ on hover or focus, always showing on touch: size, move earlier or later, set an alert, ask about this, remove (with Undo)."],
+          ]}
+        />
+      </DsSection>
+      <DsSection id="project-icon" title="Project icon" note="A project's mark in the header and the side nav. The owner picks an icon on a hue, an emoji or a picture; a new project starts with its source's own icon.">
+        <Dual>
+          <ProjectIconSpecimens />
+        </Dual>
+        <Spec
+          rows={[
+            ["Sizes", "40 in the project header, 32 in a list, 24 in a row. In the side nav the mark is 16px with no tile."],
+            ["Icon", "One of 20 line icons, in the strong step on a soft-hue tile (the Icon tile)."],
+            ["Emoji", "Centred on a --muted tile."],
+            ["Picture", "Cropped square to 128px, kept in the browser, shown as the tile's ground."],
           ]}
         />
       </DsSection>

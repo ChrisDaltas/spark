@@ -3,19 +3,22 @@
 import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
-import { Activity, Bike, Check, Ellipsis, Images, Mail, Sheet, Watch } from "lucide-react"
+import { Activity, Bike, Check, CircleDot, Ellipsis, GlassWater, Images, Mail, Salad, Sheet, Watch } from "lucide-react"
 import { SourceDialog } from "@/components/spark/source-dialog"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { hueText, type Hue } from "@/components/ui/icon-tile"
 import { useConnected } from "@/lib/connected"
-import { connectLabel, sources, type Source, type SourceKind } from "@/lib/workspace"
+import { connectLabel, isReady, sources, type Source, type SourceKind } from "@/lib/workspace"
 
 /** Each kind of source has a color of its own, so you can find yours at a glance. */
 export const sourceHues: Record<SourceKind, Hue> = {
   photos: "pink",
   health: "red",
   watch: "blue",
+  ring: "violet",
+  water: "cyan",
+  food: "green",
   rides: "orange",
   mail: "violet",
   sheets: "green",
@@ -25,6 +28,9 @@ const glyphs: Record<SourceKind, React.ComponentType<{ className?: string }>> = 
   photos: Images,
   health: Activity,
   watch: Watch,
+  ring: CircleDot,
+  water: GlassWater,
+  food: Salad,
   rides: Bike,
   mail: Mail,
   sheets: Sheet,
@@ -42,12 +48,16 @@ export const sourceIcons: Record<SourceKind, React.ComponentType<{ className?: s
   photos: inHue("photos"),
   health: inHue("health"),
   watch: inHue("watch"),
+  ring: inHue("ring"),
+  water: inHue("water"),
+  food: inHue("food"),
   rides: inHue("rides"),
   mail: inHue("mail"),
   sheets: inHue("sheets"),
 }
 
-const UP_FRONT = 4
+/** The buttons shown before More. The rest, the single-purpose devices and apps included, sit under it. */
+const UP_FRONT = ["photos", "health", "garmin", "strava"]
 
 /**
  * The row over the home's prompt box: personal sources by name, one click to connect each
@@ -64,7 +74,7 @@ export function ConnectSources({ className }: { className?: string }) {
     <>
       {/* On phones the row scrolls sideways, edge to edge, instead of wrapping. */}
       <div role="group" aria-label="Connect your data" className={cn("-mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0", className)}>
-        {sources.slice(0, UP_FRONT).map((s) => {
+        {sources.filter((s) => UP_FRONT.includes(s.id)).map((s) => {
           const Icon = sourceIcons[s.kind]
           return isOn(s) ? (
             <Button key={s.id} asChild variant="outline" size="sm" className="shrink-0">
@@ -90,7 +100,7 @@ export function ConnectSources({ className }: { className?: string }) {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-55">
             <DropdownMenuLabel className="type-key">Connect your data</DropdownMenuLabel>
-            {sources.slice(UP_FRONT).map((s) => {
+            {sources.filter((s) => !UP_FRONT.includes(s.id)).map((s) => {
               const Icon = sourceIcons[s.kind]
               return isOn(s) ? (
                 <DropdownMenuItem key={s.id} asChild>
@@ -101,10 +111,10 @@ export function ConnectSources({ className }: { className?: string }) {
                   </Link>
                 </DropdownMenuItem>
               ) : (
-                <DropdownMenuItem key={s.id} disabled={!s.sample} onSelect={() => setSource(s)}>
+                <DropdownMenuItem key={s.id} disabled={!isReady(s)} onSelect={() => setSource(s)}>
                   <Icon />
                   <span className="flex-1">{s.name}</span>
-                  {!s.sample && <span className="type-label">Soon</span>}
+                  {!isReady(s) && <span className="type-label">Soon</span>}
                 </DropdownMenuItem>
               )
             })}

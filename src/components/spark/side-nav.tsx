@@ -3,13 +3,13 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, Folder, History, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plus, UserPlus, X } from "lucide-react"
+import { Blocks, ChevronDown, Folder, History, LayoutDashboard, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plus, UserPlus, X } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
 import { CreditBar } from "@/components/spark/credit-bar"
-import { sourceIcons } from "@/components/spark/connect-sources"
 import { useDemo } from "@/components/spark/demo-provider"
+import { ProjectMark } from "@/components/spark/project/glyph"
 import { NAV_RAIL, NAV_WIDTH, useShell } from "@/components/spark/shell"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -27,20 +27,30 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { getPlan } from "@/lib/plans"
 import { useConnected } from "@/lib/connected"
-import { getSource, pinned, projects, recent, type Source } from "@/lib/workspace"
+import { boardsOf, projectFor, projectHref, useProjects, type Project } from "@/lib/projects"
+import { pinned, projects, recent } from "@/lib/workspace"
 
 type Icon = React.ComponentType<{ className?: string; strokeWidth?: number }>
 
-/** The connected personal sources, in the order they were connected. */
-function useMySources(): Source[] {
+/**
+ * Your projects (decided Dec 10, 2026): one per connected source, in the order they were
+ * connected, then the dashboards that combine them. Each wears the name and icon you gave it.
+ */
+function useMyProjects(): Project[] {
   const connected = useConnected()
-  return (connected ?? []).flatMap((c) => getSource(c.id) ?? [])
+  const store = useProjects()
+  return React.useMemo(() => [...(connected ?? []).flatMap((c) => projectFor(store, c) ?? []), ...boardsOf(store)], [connected, store])
 }
 
+/** A project's page and its tabs all light its row. */
+const within = (path: string, href: string) => path === href || path.startsWith(`${href}/`)
+
 /** An icon-only square for the collapsed rail, its name in a tooltip. */
-function RailItem({ href, icon: Icon, label, active, onClick }: {
+function RailItem({ href, icon: Icon, glyph, label, active, onClick }: {
   href?: string
-  icon: Icon
+  icon?: Icon
+  /** In place of `icon`: a project's own mark. */
+  glyph?: React.ReactNode
   label: string
   active?: boolean
   onClick?: () => void
@@ -49,7 +59,7 @@ function RailItem({ href, icon: Icon, label, active, onClick }: {
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent",
     active && "bg-accent"
   )
-  const icon = <Icon className="size-4" />
+  const icon = glyph ?? (Icon ? <Icon className="size-4" /> : null)
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -68,9 +78,11 @@ function RailItem({ href, icon: Icon, label, active, onClick }: {
   )
 }
 
-function NavItem({ href, icon: Icon, children, active, onNavigate }: {
+function NavItem({ href, icon: Icon, glyph, children, active, onNavigate }: {
   href: string
   icon?: Icon
+  /** In place of `icon`: a project's own mark. */
+  glyph?: React.ReactNode
   children: React.ReactNode
   active?: boolean
   onNavigate?: () => void
@@ -85,7 +97,7 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
         active && "bg-accent"
       )}
     >
-      {Icon && <Icon className="size-4 shrink-0" />}
+      {glyph ?? (Icon && <Icon className="size-4 shrink-0" />)}
       <span className="flex-1 truncate leading-normal">{children}</span>
     </Link>
   )
@@ -200,8 +212,8 @@ function AccountMenu() {
 
 /**
  * Everything in the side nav; the same list fills the phone drawer. Like ChatGPT and Claude, the nav
- * is for your work: New Spark (home), sample data, your connected sources, projects, pinned and recent
- * Sparks. Developer pages (data sources, connections, API) are on the home panel's Developer tab and
+ * is for your work: New Spark (home), sample data, your projects (one per connected source, plus the
+ * dashboards that combine them), pinned and recent Sparks. Developer pages (data sources, connections, API) are on the home panel's Developer tab and
  * in the account menu, not here. Plan, pricing and credits
  * live in the top bar; the account sits at the foot. Everything under New Spark scrolls as one.
  */
@@ -212,7 +224,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const visitor = preset.mode === "anonymous"
   // Just signed up: no projects, pins or history yet.
   const fresh = preset.id.startsWith("new-")
-  const mine = useMySources()
+  const mine = useMyProjects()
   const drawer = !!onNavigate
   return (
     <div className="flex h-full flex-col">
@@ -263,34 +275,29 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           <NavItem href="/spark/explore" icon={LayoutGrid} active={path === "/spark/explore"} onNavigate={onNavigate}>
             Sample data
           </NavItem>
+          <NavItem href="/spark/widgets" icon={Blocks} active={path === "/spark/widgets"} onNavigate={onNavigate}>
+            Widgets
+          </NavItem>
         </div>
 
-        {/* Each connected source gets its own place: you prompt your photo library from its item here. */}
-        <Group title="Your data">
-          {mine.length === 0 ? (
-            <Empty>Connect your photos or health data and it shows up here.</Empty>
-          ) : (
-            mine.map((m) => (
-              <NavItem key={m.id} href={`/spark/my/${m.id}`} icon={sourceIcons[m.kind]} active={path === `/spark/my/${m.id}`} onNavigate={onNavigate}>
-                {m.name}
-              </NavItem>
-            ))
-          )}
-        </Group>
-
-        {/* Projects are their own group; Recent is your recent Sparks (pinned ones sit above it). */}
+        {/* A project per connected source, then the dashboards that combine them. A member's folders of Sparks follow. */}
         <Group title="Projects">
-          {visitor || fresh ? (
-            <Empty>
-              {visitor ? "Projects keep related Sparks and files together, once you have an account." : "Projects keep related Sparks and files together."}
-            </Empty>
-          ) : (
+          {mine.length === 0 && (visitor || fresh) && <Empty>Connect your health data or a watch and it becomes a project here, with a dashboard.</Empty>}
+          {mine.map((p) => (
+            <NavItem key={p.id} href={projectHref(p)} glyph={<ProjectMark project={p} />} active={within(path, projectHref(p))} onNavigate={onNavigate}>
+              {p.name}
+            </NavItem>
+          ))}
+          {!visitor &&
+            !fresh &&
             projects.map((p) => (
               <NavItem key={p.id} href={`/spark/${p.slug}`} icon={Folder} active={path === `/spark/${p.slug}`} onNavigate={onNavigate}>
                 {p.name}
               </NavItem>
-            ))
-          )}
+            ))}
+          <NavItem href="/spark/board/new" icon={LayoutDashboard} active={path === "/spark/board/new"} onNavigate={onNavigate}>
+            New dashboard
+          </NavItem>
         </Group>
         {!visitor && !fresh && (
           <Group title="Pinned">
@@ -383,7 +390,7 @@ function NavRail({ narrow }: { narrow?: boolean }) {
   const path = usePathname()
   const visitor = preset.mode === "anonymous"
   const fresh = preset.id.startsWith("new-")
-  const mine = useMySources()
+  const mine = useMyProjects()
   const open = narrow ? () => setDrawerOpen(true) : toggleCollapsed
   const signedUp = !visitor && !fresh
   return (
@@ -422,9 +429,11 @@ function NavRail({ narrow }: { narrow?: boolean }) {
           <TooltipContent side="right">New Spark</TooltipContent>
         </Tooltip>
         <RailItem href="/spark/explore" icon={LayoutGrid} label="Sample data" active={path === "/spark/explore"} />
-        {mine.map((m) => (
-          <RailItem key={m.id} href={`/spark/my/${m.id}`} icon={sourceIcons[m.kind]} label={m.name} active={path === `/spark/my/${m.id}`} />
+        <RailItem href="/spark/widgets" icon={Blocks} label="Widgets" active={path === "/spark/widgets"} />
+        {mine.map((p) => (
+          <RailItem key={p.id} href={projectHref(p)} glyph={<ProjectMark project={p} />} label={p.name} active={within(path, projectHref(p))} />
         ))}
+        <RailItem href="/spark/board/new" icon={LayoutDashboard} label="New dashboard" active={path === "/spark/board/new"} />
         <RailMenu
           icon={Folder}
           label="Projects"

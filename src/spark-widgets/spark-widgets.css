@@ -1,0 +1,260 @@
+/*
+ * Spark Widgets: motion and layout utilities the widget kit needs (keyframes, animate-*, wave lines,
+ * control heights, the 196px widget grid). No color lives here: the kit's color, type and corner
+ * tokens are bridged to Graphon's in globals.css ("SPARK WIDGETS"), where the lint checks them.
+ * Came from the Panora kit's antuikit.css and styles.css, Dec 10, 2026.
+ */
+@keyframes antuikit-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes antuikit-shrink-in {
+  from {
+    opacity: 0;
+    scale: 1.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes antuikit-shimmer {
+  from {
+    mask-position: var(--shimmer-from) 0;
+  }
+  to {
+    mask-position: var(--shimmer-to) 0;
+  }
+}
+
+@keyframes antuikit-breathe {
+  from {
+    scale: 1;
+  }
+  50% {
+    scale: var(--breathe-scale);
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes antuikit-fade-pulse {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  50% {
+    opacity: var(--fade-pulse-dim);
+    scale: var(--fade-pulse-scale);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes antuikit-ring {
+  from {
+    scale: 0.8;
+    opacity: 0.5;
+  }
+  to {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
+
+@keyframes antuikit-shake {
+  from {
+    translate: 0;
+  }
+  20% {
+    translate: calc(var(--shake-distance) * -1);
+  }
+  40% {
+    translate: var(--shake-distance);
+  }
+  60% {
+    translate: calc(var(--shake-distance) * -0.5);
+  }
+  80% {
+    translate: calc(var(--shake-distance) * 0.5);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+
+@utility z-base {
+  z-index: var(--ant-z-index-base);
+}
+
+@utility z-popup {
+  z-index: var(--ant-z-index-popup-base);
+}
+
+@utility duration-fast {
+  transition-duration: var(--ant-motion-duration-fast);
+}
+
+@utility duration-mid {
+  transition-duration: var(--ant-motion-duration-mid);
+}
+
+@utility duration-slow {
+  transition-duration: var(--ant-motion-duration-slow);
+}
+
+@utility animate-pop-in {
+  animation-name: antuikit-pop-in;
+  animation-duration: var(--ant-motion-duration-mid);
+  animation-timing-function: var(--ant-motion-ease-out-back);
+}
+
+@utility animate-shrink-in {
+  animation-name: antuikit-shrink-in;
+  animation-duration: var(--ant-motion-duration-mid);
+  animation-timing-function: var(--ant-motion-ease-out-back);
+}
+
+@utility animate-breathe {
+  --breathe-scale: 0.97;
+  --breathe-duration: calc(var(--ant-motion-duration-slow) * 6);
+  animation-name: antuikit-breathe;
+  animation-duration: var(--breathe-duration);
+  animation-timing-function: var(--ant-motion-ease-in-out);
+  animation-iteration-count: infinite;
+}
+
+@utility animate-fade-pulse {
+  --fade-pulse-dim: 0.3;
+  --fade-pulse-scale: 0.9;
+  --fade-pulse-duration: calc(var(--ant-motion-duration-slow) * 4);
+  animation-name: antuikit-fade-pulse;
+  animation-duration: var(--fade-pulse-duration);
+  animation-timing-function: var(--ant-motion-ease-in-out);
+  animation-iteration-count: infinite;
+}
+
+@utility animate-ring {
+  animation-name: antuikit-ring;
+  animation-duration: calc(var(--ant-motion-duration-slow) * 4);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@utility animate-shake {
+  --shake-distance: var(--ant-size-xs);
+  animation-name: antuikit-shake;
+  animation-duration: calc(var(--ant-motion-duration-slow) * 1.5);
+  animation-timing-function: var(--ant-motion-ease-in-out);
+}
+
+@utility shimmer-text {
+  --shimmer-dim: 0.6;
+  --shimmer-spread: 25%;
+  --shimmer-duration: calc(var(--ant-motion-duration-slow) * 6);
+  --shimmer-from: 100%;
+  --shimmer-to: 0%;
+  mask-image: linear-gradient(to right, rgb(0 0 0 / var(--shimmer-dim)) calc(50% - var(--shimmer-spread)), black 50%, rgb(0 0 0 / var(--shimmer-dim)) calc(50% + var(--shimmer-spread)));
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  mask-position: var(--shimmer-from) 0;
+  animation-name: antuikit-shimmer;
+  animation-duration: var(--shimmer-duration);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@utility wave-line {
+  --wave-size: var(--ant-size-xxs);
+  --wave-thickness: var(--ant-line-width);
+  --wave-curve: 1;
+  --wave-radius: calc(var(--wave-size) * sqrt(var(--wave-curve) * var(--wave-curve) + 1) + var(--wave-thickness) / 2);
+  --wave-stops: transparent calc(99% - var(--wave-thickness)), black calc(101% - var(--wave-thickness)) 99%, transparent 101%;
+  height: calc(2 * var(--wave-radius));
+  mask: radial-gradient(var(--wave-radius) at left 50% bottom calc(-1 * var(--wave-curve) * var(--wave-size)), var(--wave-stops)) calc(50% - 2 * var(--wave-size)) calc(50% - var(--wave-size) / 2 - var(--wave-thickness) / 2) / calc(4 * var(--wave-size)) calc(var(--wave-size) + var(--wave-thickness)) repeat-x, radial-gradient(var(--wave-radius) at left 50% top calc(-1 * var(--wave-curve) * var(--wave-size)), var(--wave-stops)) 50% calc(50% + var(--wave-size) / 2 + var(--wave-thickness) / 2) / calc(4 * var(--wave-size)) calc(var(--wave-size) + var(--wave-thickness)) repeat-x;
+}
+
+@utility wave-line-y {
+  --wave-size: var(--ant-size-xxs);
+  --wave-thickness: var(--ant-line-width);
+  --wave-curve: 1;
+  --wave-radius: calc(var(--wave-size) * sqrt(var(--wave-curve) * var(--wave-curve) + 1) + var(--wave-thickness) / 2);
+  --wave-stops: transparent calc(99% - var(--wave-thickness)), black calc(101% - var(--wave-thickness)) 99%, transparent 101%;
+  width: calc(2 * var(--wave-radius));
+  mask: radial-gradient(var(--wave-radius) at top 50% right calc(-1 * var(--wave-curve) * var(--wave-size)), var(--wave-stops)) calc(50% - var(--wave-size) / 2 - var(--wave-thickness) / 2) calc(50% - 2 * var(--wave-size)) / calc(var(--wave-size) + var(--wave-thickness)) calc(4 * var(--wave-size)) repeat-y, radial-gradient(var(--wave-radius) at top 50% left calc(-1 * var(--wave-curve) * var(--wave-size)), var(--wave-stops)) calc(50% + var(--wave-size) / 2 + var(--wave-thickness) / 2) 50% / calc(var(--wave-size) + var(--wave-thickness)) calc(4 * var(--wave-size)) repeat-y;
+}
+
+@utility h-control-xs {
+  height: var(--ant-control-height-xs);
+}
+
+@utility h-control-sm {
+  height: var(--ant-control-height-sm);
+}
+
+@utility h-control-base {
+  height: var(--ant-control-height);
+}
+
+@utility h-control-lg {
+  height: var(--ant-control-height-lg);
+}
+
+/* The widget grid: 196px cells, like a phone's fixed widget sizes, 16px apart. `gallery` leaves a
+ * taller row gap for the name under each widget. Columns step 2 → 3 → 4 → 5 with the width of the
+ * grid's own container, so a cell stays 196px whether the side nav is open or not. */
+.widget-shelf {
+  container-type: inline-size;
+}
+.widget-grid,
+.widget-gallery {
+  --cols: 2;
+  --cell: min(196px, calc((100cqw - (var(--cols) - 1) * 16px) / var(--cols)));
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+}
+.widget-grid {
+  gap: 16px;
+}
+.widget-gallery {
+  gap: 64px 16px;
+  padding-bottom: 48px;
+}
+@container (min-width: 620px) {
+  .widget-grid,
+  .widget-gallery {
+    --cols: 3;
+  }
+}
+@container (min-width: 832px) {
+  .widget-grid,
+  .widget-gallery {
+    --cols: 4;
+  }
+}
+@container (min-width: 1044px) {
+  .widget-grid,
+  .widget-gallery {
+    --cols: 5;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+

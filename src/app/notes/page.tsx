@@ -683,6 +683,119 @@ const questions = [
   "Connecting with no account: can a visitor connect a small slice of their own data (one album of 100 photos, a health export up to 5 GB) before signing up? It needs a temporary workspace, a cost limit (indexing 100 photos and 5 prompts per visitor) and a rule for how long it's kept and how it moves to an account. Are there limits per connection on Free (how many sources, how often they sync)?",
   "Personal connectors: Apple Photos and Apple Health have no web API, so they need an app on the phone or an export. Google Photos' API only reaches photos the app itself added or the user picks. Which sources are realistic first?",
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
+  "Widgets: every widget shows sample data today. Which sources can feed them for real (Health, Smart home, Car, Spreadsheets, Email, your location), and does Graphon keep a time series per source that a widget can read, or would each widget call the source itself?",
+  "Projects: connecting a source makes a project with a dashboard, alerts, a chat and a data table. That needs each source as a time series (a number, a time, a device), not only files. Does Graphon's graph hold readings like that today, or is a dashboard a second store beside it?",
+  "Which health sources can be read at all? Apple Health has no web API: it needs an iPhone app with HealthKit permission. Oura, Garmin, Fitbit and Whoop have cloud APIs. A water bottle (HidrateSpark) and a food-photo app (Cal AI) may only reach Spark through Apple Health. The concept shows each as its own connection.",
+  "Combined dashboards work a new number out across sources (net calories is food eaten minus energy burned, hour by hour). Who defines that sum: a fixed catalog Graphon maintains, or the model writing a query each time? The second needs a check that the units and time zones agree.",
+  "A widget or a dashboard built from a prompt costs one credit in the concept; a ready-made widget is free, and so is looking at a dashboard. Is a dashboard refresh a query? If every widget re-asks on open, a ten-widget dashboard would use ten credits a visit.",
+  "Alerts need something watching the data when nobody is asking: a job per rule each time a source syncs. How often can each source sync, and how late can an alert be? The concept promises once a day at most, when the number crosses the line. Push needs a phone app or web push; email works today.",
+  "Projects, their widgets, alerts and chosen pictures are kept in the browser in this concept. In the product they belong to the workspace. A picture would go to the workspace's storage; is a visitor with no account allowed to upload one?",
+]
+
+const projectReferences = [
+  { name: "Apple Fitness · summary", href: mobbin("screens", "2745a5a7-c443-46cf-80bb-a3e7b72ff8f7"), took: "One ring first, then small cards: today's number, and a week behind it." },
+  { name: "Withings · home", href: mobbin("screens", "70f85ead-6cc4-47f6-8852-a43300bd0343"), took: "Every card says the number, the unit and when it was measured, in that order." },
+  { name: "Fitbit · today", href: mobbin("screens", "10d034c3-883a-4e3f-aa84-6821c56ff632"), took: "A goal reads as what is left to go, not only what is done." },
+  { name: "Bevel · home", href: mobbin("screens", "70391296-e949-458c-aa02-d4d0dd63df76"), took: "A written finding sits among the charts, as one more card." },
+  { name: "Sentry · add widget", href: mobbin("flows", "62f92d52-2494-4d6d-b836-4c497a9d7caf"), took: "Pick from a library on the left, see the widget drawn on the right before it lands." },
+  { name: "Hotjar · add widget", href: mobbin("flows", "4d325fc2-9f8e-46d1-bcd9-e08d84d8e4b7"), took: "The preview is the real widget at its real size." },
+  { name: "Apollo · add widget", href: mobbin("flows", "9158a05f-04eb-4d59-8ff5-9676ee9fae38"), took: "Size is chosen in the same step, not afterwards." },
+  { name: "Whop · dashboard", href: mobbin("screens", "10310940-4573-4c35-8501-cecd2352db36"), took: "The grid ends in a dashed cell that adds the next widget." },
+  { name: "Steep · metric", href: mobbin("screens", "6d05ce9e-664f-4d17-9e02-a3bad0c09d01"), took: "A metric is asked for in words, and the chart follows." },
+  { name: "Mixpanel · alert", href: mobbin("screens", "4c548a42-0125-45b2-93f3-91a9de1c7b68"), took: "The rule reads as one sentence with three blanks." },
+  { name: "LangChain · alert rule", href: mobbin("screens", "8beb34d1-589f-4fc0-829a-0952ada025fc"), took: "What to watch, how it compares, the number; then who to tell." },
+  { name: "Sentry · alerts", href: mobbin("screens", "3f302b42-c710-4b24-a157-2abcf8767753"), took: "Each rule row shows when it last went off." },
+  { name: "Cloudflare · notifications", href: mobbin("screens", "b717300f-a70e-4b28-b98c-cb4f770d5833"), took: "A switch on the row turns a rule off without deleting it." },
+  { name: "Coinbase · price alert", href: mobbin("screens", "72c888c0-3611-4330-9048-c111822a66c2"), took: "A consumer alert is one number and one direction." },
+  { name: "Cash App · notifications", href: mobbin("screens", "1dcf345e-b246-455e-a8db-bcc756e229eb"), took: "Push and email are two ticks on the same rule." },
+  { name: "Dovetail · table", href: mobbin("screens", "4135f677-583f-41f7-a47e-61e07ec6bef4"), took: "Filters are rows of column, comparison, value, stacked above the table." },
+  { name: "Mercury · transactions", href: mobbin("screens", "a8225239-95e8-4be6-8f48-2cbf3e15ed05"), took: "Numbers right-aligned, a quiet toolbar, export at the far right." },
+  { name: "Remote · table", href: mobbin("screens", "4cbe7498-0064-49a8-a80c-692431aaaae3"), took: "Columns are shown and hidden from one menu with a count." },
+  { name: "Vanta · table", href: mobbin("screens", "28969a86-3647-434b-af2a-3962e51d35d3"), took: "The sorted column is marked in the head, nowhere else." },
+  { name: "Neon · tables", href: mobbin("screens", "926541e1-1d12-4677-8faf-54193a709b17"), took: "A plain grid is enough: it is a place to check, not to work." },
+  { name: "Notion · page icon", href: mobbin("screens", "fb444dc7-3d55-4361-8c3a-f23d9d285096"), took: "Emoji, icon and upload are three tabs of one picker." },
+  { name: "n8n · project icon", href: mobbin("screens", "3b6d5f09-c73a-404d-a8fe-13b6e4d9b3c0"), took: "The icon sits beside the name field, and is itself the button." },
+  { name: "Sprig · rename", href: mobbin("screens", "b7860f8f-5f5d-4756-be52-f83c6cf03d8f"), took: "Rename is a small dialog with one field." },
+  { name: "Basedash · icon", href: mobbin("screens", "67dd79ae-b97a-459d-bd03-6f16e7b14f54"), took: "An icon takes one of a few set colors." },
+  { name: "Clay · icon", href: mobbin("screens", "95d8b622-6604-46bc-b89f-a501018b8933"), took: "A short grid of icons, no search needed at this size." },
+  { name: "Mixpanel · Spark", href: mobbin("flows", "cdc609fe-b277-41d0-a252-a9127262f993"), took: "Ask for a report in a sentence; get a chart you can keep." },
+  { name: "Amplitude · ask", href: mobbin("flows", "e86cd3cd-fba2-4054-89d7-5f4193dc6795"), took: "Starting ideas under the prompt box show what is worth asking." },
+  { name: "Basedash · dashboard from a prompt", href: mobbin("flows", "493759a4-163a-4d6f-b700-a2258d2d438c"), took: "The prompt makes a whole dashboard, which you then edit widget by widget." },
+  { name: "Twenty · dashboard", href: mobbin("flows", "f63dd2ea-3900-4df5-966b-75cf66a3ca10"), took: "A building state names its steps while the dashboard is drawn." },
+  { name: "Gemini · sources", href: mobbin("screens", "39f47b67-e68c-46cc-a952-dabfad7bf43c"), took: "The sources an answer may read are ticked under the prompt." },
+]
+
+const widgetReferences = [
+  {
+    name: "WHOOP · home",
+    href: mobbin("screens", "44f95ec3-e60f-4cb3-987c-0085c2a6094c"),
+    took: "Each tile says where its number came from; the source sits above the data, not in a footnote.",
+  },
+  {
+    name: "Garmin Connect · my day",
+    href: mobbin("screens", "660680ad-f2c3-482c-9dbb-cec487ad05bb"),
+    took: "A grid of fixed-size cards you choose and order yourself, one metric per card.",
+  },
+  {
+    name: "Google Health (Fitbit) · today",
+    href: mobbin("screens", "e8c8fa3a-8dda-4022-a86a-4af0eb6bcf7c"),
+    took: "Small and wide tiles on one grid, so a ring and a chart sit side by side.",
+  },
+  {
+    name: "Fitbit · edit today",
+    href: mobbin("screens", "70f65a75-cd07-4057-a644-3ee856595e27"),
+    took: "Edit mode: remove badges and drag handles on the same tiles, no separate settings screen.",
+  },
+  {
+    name: "Bevel · home",
+    href: mobbin("screens", "36231197-1ba8-4f80-8b82-e56b30ee3dd1"),
+    took: "Quiet cards on a neutral page; color only in the data itself.",
+  },
+  {
+    name: "MacroFactor · dashboard",
+    href: mobbin("screens", "8fcbd3b3-c7f6-4063-881c-0f58bf220333"),
+    took: "A short title and one line under it on every card, then the number.",
+  },
+  {
+    name: "Monarch · dashboard",
+    href: mobbin("screens", "e038c2e6-29e9-4f66-8fc3-e8d6d703735f"),
+    took: "Money widgets fed by connected accounts, each card naming the account.",
+  },
+  {
+    name: "Xero · add widgets",
+    href: mobbin("screens", "258e296c-64b3-4c16-aab5-ec355de2d3f2"),
+    took: "Widgets added from a side panel while the dashboard stays in view.",
+  },
+  {
+    name: "Jira · add gadget",
+    href: mobbin("screens", "5ed0e08b-7c06-48dd-8feb-177095066e63"),
+    took: "A searchable gallery with categories down the side.",
+  },
+  {
+    name: "QuickBooks · customize",
+    href: mobbin("screens", "e265b8ec-56fd-46bd-885c-c179a275752c"),
+    took: "Show and hide widgets in place, with a count of what's on.",
+  },
+  {
+    name: "Hotjar · add widget",
+    href: mobbin("screens", "03acd5e8-22c5-4f53-851c-264887662adf"),
+    took: "Each widget previewed at its real size before you add it.",
+  },
+  {
+    name: "Wrike · widget gallery",
+    href: mobbin("screens", "b79f9ed7-a0fd-466f-941f-7bbb94d72a44"),
+    took: "Widgets grouped by what they're about, not by chart type.",
+  },
+  {
+    name: "Plane · dashboard widgets",
+    href: mobbin("screens", "a6d3561a-f9e8-43aa-a6bd-5a6133823fcb"),
+    took: "A plain grid of equal cells; wide widgets take two.",
+  },
+  {
+    name: "ClickUp · add card",
+    href: mobbin("screens", "36caf732-142f-4398-8824-4a46337d7490"),
+    took: "Search first, then groups, then the cards.",
+  },
 ]
 
 const colorReferences = [
@@ -871,6 +984,8 @@ const buildLog = [
   { date: "Dec 10", what: "Rebuilt color as named ramps after an audit found 116 opaque colors, 19 pairs of grays nobody could tell apart, and components minting more with hex and color-mix. Now one warm neutral ramp of 14 steps serves both themes, eight hue ramps share five steps, and Graphon's pastels, paint and the mail-client grays are closed sets: 76 values, each written once. Tokens point at steps, components use tokens, and npm run lint fails on anything else. Four audit agents found the problems, I drafted the plan, three review agents checked it against the goal, for regressions and by compiling it; their fixes are in. Every rendered color on all 31 pages, in light and dark, lands on a step." },
   { date: "Dec 10", what: "Did the same for sizes: 297 pixel values typed into classes became named tokens (four small text sizes, three content widths, one underline offset set once) or steps of the 4px spacing scale, with no visual change, and lint rejects new ones." },
   { date: "Dec 10", what: "Had a fresh agent try to prove the color work had not met its goal. It planted 20 violations and the check caught 3, so the check now also rejects color keywords, shades made from token variables, filters, Tailwind's default shadows, off-scale opacities and stray imports of the ramps: all 16 kinds of probe are caught. Transparencies went from 27 one-off strengths to nine. In dark, controls share the card's step as they do in light (a meter track inside a button was invisible), and \"stop\" is the red hue with an ink label, because the deeper red fell under 3:1 on dark rows." },
+  { date: "Dec 10", what: "Spark Widgets: a library of 366 animated widgets (activity rings, thermostat, flight status, budgets and more) brought in from a widget kit and restyled to the system, at /spark/widgets. Corners went from 16–24px to the 9px card radius, the glow and squircle shells became a plain card with a hairline edge, colored text became ink with the hue on the icon, and the kit's own font and blue gave way to Instrument Sans and the system's tokens, in light and dark. They're grouped by where the data comes from (Health and fitness, Home, Car, Weather, Travel, Money, Work) so they can be wired to connections and placed on dashboards. Reviewed fourteen dashboards and widget pickers on Mobbin first." },
+  { date: "Dec 10", what: "Projects. Connecting a source now makes something: a project named for it (Apple Health), with a dashboard as its landing page (an ask box, recent chats, widgets drawn from the data, alerts), a chat whose answers cite the numbers they used, an Alerts page with a history, and a Data page (a spreadsheet with filters, sorting, columns and CSV export). The project can be renamed and given an icon, an emoji or a picture. A new dashboard can combine sources from a prompt: tick a watch, a ring, a water bottle and a food log, ask for net calories through the day, and Spark builds it. Widgets and alerts can also be asked for in plain words. The side nav's Your data and Projects became one Projects list. Reviewed thirty dashboards, widget pickers, alert rules, data tables, icon pickers and prompt-built dashboards on Mobbin first." },
 ]
 
 export default function NotesPage() {
@@ -1202,6 +1317,50 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {billingReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline hover:decoration-2"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Widgets</h2>
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
+            Health dashboards and the widget pickers in work tools. They agree: a grid of fixed cells, one thing per
+            card, the source named on the card, and widgets added from a searchable side panel while the dashboard stays
+            in view. Spark groups its widgets by the connection that fills them.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {widgetReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline hover:decoration-2"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Projects, dashboards, alerts and the data table</h2>
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
+            What a connection turns into. They agree: today&apos;s number first and its history behind it; a widget
+            picked from a library and seen at its real size before it lands; an alert written as one sentence with three
+            blanks; a table whose filters are rows of column, comparison and value; and a dashboard asked for in words,
+            then edited one widget at a time. Spark puts all of it under one project per source, and lets a project
+            read from several.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {projectReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

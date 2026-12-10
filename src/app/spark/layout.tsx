@@ -5,6 +5,7 @@ import { GetCreditsDialog } from "@/components/spark/get-credits-dialog";
 import { ShellProvider } from "@/components/spark/shell";
 import { SideNav, TopBar } from "@/components/spark/side-nav";
 import { UsageBanner } from "@/components/spark/usage-banner";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: { default: "Spark", template: "%s · Spark concept" },
@@ -39,6 +40,7 @@ export default function SparkLayout({ children }: LayoutProps<"/spark">) {
         </div>
       </ShellProvider>
       <GetCreditsDialog />
+      <Toaster />
       <DemoMenu />
     </DemoProvider>
   );

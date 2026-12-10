@@ -162,7 +162,7 @@ function MakeMenu({ note, makes, onPick }: { note: string; makes: Make[]; onPick
 }
 
 /** The gate when there is nothing left to spend: sign-up for visitors, top-up or upgrade for members. */
-function OutOfCredits() {
+export function OutOfCredits() {
   const { preset, planId, used, total, openCredits } = useDemo()
   if (preset.mode === "anonymous")
     return (
