@@ -67,7 +67,7 @@ function Banner({
 /** The sentence: a short title in ink, then what happens next in muted text. */
 function BannerText({ title, children, className }: { title: React.ReactNode; children?: React.ReactNode; className?: string }) {
   return (
-    <p className={cn("min-w-0 flex-1 basis-[320px] type-body-sm text-muted-foreground", className)}>
+    <p className={cn("min-w-0 flex-1 basis-80 type-body-sm text-muted-foreground", className)}>
       <span className="font-medium text-foreground">{title}</span> {children}
     </p>
   )

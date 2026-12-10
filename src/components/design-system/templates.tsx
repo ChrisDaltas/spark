@@ -71,14 +71,14 @@ function Box({ region, dir, frame }: { region: Region; dir: "row" | "col"; frame
       {inner ? (
         inner.map((child, i) => <Box key={i} region={child} dir={dir === "row" ? "col" : "row"} frame={frame} />)
       ) : region.tone === "quiet" ? null : short ? (
-        <span className="truncate px-1 text-[10px] leading-none">
+        <span className="truncate px-1 text-[length:var(--text-micro)] leading-none">
           <span className="font-medium">{region.label}</span>
           {region.note && <span className="text-muted-foreground"> · {region.note}</span>}
         </span>
       ) : (
         <span className="grid justify-items-center gap-0.5 overflow-hidden px-1 text-center">
-          <span className="text-[11px] leading-tight font-medium">{region.label}</span>
-          {region.note && <span className="text-[10px] leading-tight text-muted-foreground">{region.note}</span>}
+          <span className="text-[length:var(--text-micro)] leading-tight font-medium">{region.label}</span>
+          {region.note && <span className="text-[length:var(--text-micro)] leading-tight text-muted-foreground">{region.note}</span>}
         </span>
       )}
     </div>

@@ -28,7 +28,7 @@ function Empty({
       data-slot="empty"
       data-size={size}
       className={cn(
-        "mx-auto grid w-full max-w-[480px] content-center justify-items-center text-center",
+        "mx-auto grid w-full max-w-120 content-center justify-items-center text-center",
         size === "sm" ? "gap-3 px-4 py-8 [&>svg]:size-6" : "gap-4 px-5 py-16 [&>svg]:size-8",
         className
       )}

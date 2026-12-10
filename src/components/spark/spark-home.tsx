@@ -169,7 +169,7 @@ function MadeWith() {
     <section aria-labelledby="made-title" className="grid grid-cols-1 gap-3">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="made-title" className="type-key">Made with Spark</h2>
-        <Link href="/spark/explore" className="type-label underline underline-offset-[3px] hover:text-foreground">
+        <Link href="/spark/explore" className="type-label underline hover:text-foreground">
           See all sample data
         </Link>
       </div>
@@ -189,7 +189,7 @@ function MadeWith() {
                   </span>
                 </span>
                 <span className="grid gap-0.5">
-                  <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{m.title}</span>
+                  <span className="type-body-sm font-medium group-hover:underline">{m.title}</span>
                   <span className="truncate type-label">
                     {m.by}
                     {from ? ` · from ${from.title}` : ""}
@@ -289,12 +289,12 @@ export function SparkHome() {
         <SheetTrigger aria-label="Show the side panel" className="absolute top-3 right-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent xl:hidden">
           <PanelRightOpen className="size-4" />
         </SheetTrigger>
-        <SheetContent side="right" className="w-[320px] overflow-y-auto bg-sidebar p-0 sm:max-w-[320px]">
+        <SheetContent side="right" className="w-80 overflow-y-auto bg-sidebar p-0 sm:max-w-80">
           <SheetTitle className="px-5 pt-5 type-heading-sm">Your data and tools</SheetTitle>
           <HomePanel />
         </SheetContent>
       </Sheet>
-      <div className="mx-auto w-full max-w-[720px] px-5 pt-12 pb-16 sm:px-8 lg:pt-[14vh]">
+      <div className="mx-auto w-full max-w-chat px-5 pt-12 pb-16 sm:px-8 lg:pt-[14vh]">
         <SparkMark className="mx-auto size-8" />
         <h1 className="mt-4 text-center type-heading-lg">{member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}</h1>
         {/* Like Perplexity's, Claude's and ChatGPT's home: no pitch under the heading. Only a new account gets a line. */}
@@ -344,7 +344,7 @@ export function SparkHome() {
       </div>
     </div>
       {panel && (
-        <aside aria-label="Side panel" className="hidden w-[320px] shrink-0 overflow-y-auto border-l bg-sidebar xl:block">
+        <aside aria-label="Side panel" className="hidden w-80 shrink-0 overflow-y-auto border-l bg-sidebar xl:block">
           <HomePanel />
         </aside>
       )}

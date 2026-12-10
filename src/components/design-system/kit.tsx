@@ -5,10 +5,10 @@ import { cn } from "cn"
 
 export function DsPage({ group, title, lede, children }: { group: string; title: string; lede?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[1120px] px-5 pt-8 pb-24 sm:px-10 sm:pt-12">
+    <div className="mx-auto w-full max-w-280 px-5 pt-8 pb-24 sm:px-10 sm:pt-12">
       <p className="type-label">{group}</p>
       <h1 className="mt-1.5 type-heading-xl">{title}</h1>
-      {lede && <p className="mt-3 max-w-[640px] type-body text-muted-foreground">{lede}</p>}
+      {lede && <p className="mt-3 max-w-measure type-body text-muted-foreground">{lede}</p>}
       <div className="mt-10 grid gap-14">{children}</div>
     </div>
   )
@@ -19,7 +19,7 @@ export function DsSection({ id, title, note, children }: { id: string; title: st
     <section id={id} data-ds-section={title} className="grid min-w-0 scroll-mt-20 gap-5 border-t pt-6">
       <div className="grid gap-1">
         <h2 className="type-heading-lg">{title}</h2>
-        {note && <p className="max-w-[640px] type-body-sm text-muted-foreground">{note}</p>}
+        {note && <p className="max-w-measure type-body-sm text-muted-foreground">{note}</p>}
       </div>
       {children}
     </section>
@@ -92,7 +92,7 @@ export function States({
                 {row.note && <span className="type-label">{row.note}</span>}
               </div>
               {cols.map((c, i) => (
-                <div key={c} className="flex min-h-[72px] min-w-0 items-center px-4 py-4">
+                <div key={c} className="flex min-h-18 min-w-0 items-center px-4 py-4">
                   {row.cells[i] ?? <span className="type-label">–</span>}
                 </div>
               ))}

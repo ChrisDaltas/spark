@@ -42,7 +42,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 cursor-pointer items-start justify-between gap-6 py-5 text-left type-heading-md hover:underline hover:underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-45 [&[data-state=open]>svg]:rotate-45",
+          "flex flex-1 cursor-pointer items-start justify-between gap-6 py-5 text-left type-heading-md hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-45 [&[data-state=open]>svg]:rotate-45",
           className
         )}
         {...props}
@@ -68,7 +68,7 @@ function AccordionContent({
       className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("max-w-[640px] pb-6 type-body text-muted-foreground", className)}>{children}</div>
+      <div className={cn("max-w-measure pb-6 type-body text-muted-foreground", className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

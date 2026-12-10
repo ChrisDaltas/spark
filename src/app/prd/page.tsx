@@ -45,7 +45,7 @@ const body = readme
 
 const sections = [...body.matchAll(/^## (.+)$/gm)].map((m) => ({ title: m[1].replace(/^\d+\.\s*/, ""), id: slug(m[1]) }))
 
-const link = "underline underline-offset-[3px] hover:decoration-2"
+const link = "underline hover:decoration-2"
 
 export default function PrdPage() {
   return (
@@ -72,7 +72,7 @@ export default function PrdPage() {
             </div>
           </nav>
 
-          <article className="min-w-0 max-w-[760px]">
+          <article className="min-w-0 max-w-doc">
             <p className="type-label">Product requirements</p>
             <h1 className="mt-1.5 type-stat leading-[1.08] text-balance">Spark: a self-serve, consumer-facing product built on Graphon&apos;s technology</h1>
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y py-4 sm:grid-cols-4">
@@ -102,7 +102,7 @@ export default function PrdPage() {
                     </details>
                   ),
                   summary: ({ children }) => (
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 type-heading-md hover:underline hover:underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground [&::-webkit-details-marker]:hidden [&_strong]:font-semibold">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 type-heading-md hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground [&::-webkit-details-marker]:hidden [&_strong]:font-semibold">
                       <span>{children}</span>
                       <PlusIcon aria-hidden className="pointer-events-none mt-1 size-4 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" />
                     </summary>
@@ -142,7 +142,7 @@ export default function PrdPage() {
                   pre: ({ children }) => <pre className="mt-4 overflow-x-auto rounded-md border bg-card p-3 type-body-sm [&_code]:bg-transparent [&_code]:p-0">{children}</pre>,
                   table: ({ children }) => (
                     <div className="mt-5 overflow-x-auto rounded-lg border bg-card">
-                      <table className="w-full min-w-[520px] border-collapse text-left type-body-sm">{children}</table>
+                      <table className="w-full min-w-130 border-collapse text-left type-body-sm">{children}</table>
                     </div>
                   ),
                   thead: ({ children }) => <thead className="border-b">{children}</thead>,

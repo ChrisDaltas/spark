@@ -15,8 +15,8 @@ export function SelectListOpen({ className }: { className?: string }) {
     { label: "Enterprise · talk to us", state: "disabled" },
   ]
   return (
-    <div aria-hidden className={cn("grid w-[260px] gap-1", className)}>
-      <div className="flex h-10 items-center justify-between gap-2 rounded-md border border-foreground bg-background px-3 text-[15px] outline-1 outline-foreground">
+    <div aria-hidden className={cn("grid w-65 gap-1", className)}>
+      <div className="flex h-10 items-center justify-between gap-2 rounded-md border border-foreground bg-background px-3 text-[length:var(--text-field)] outline-1 outline-foreground">
         Personal · 500 credits
         <ChevronDown className="size-4 opacity-45" />
       </div>

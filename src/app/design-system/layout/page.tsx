@@ -80,7 +80,7 @@ export default function LayoutPage() {
             { name: "Dashed", cls: "border border-dashed border-muted-foreground", note: "the lesser or optional choice" },
             { name: "Control", cls: "border border-edge bg-control shadow-control", note: "shadow-control · a raised button" },
             { name: "Float", cls: "border border-edge shadow-float", note: "shadow-float · menus, dialogs" },
-            { name: "Featured", cls: "border-[1.5px] border-edge shadow-featured", note: "shadow-featured · the one recommendation" },
+            { name: "Featured", cls: "border-(length:--border-featured) border-edge shadow-featured", note: "shadow-featured · the one recommendation" },
             { name: "Focus", cls: "border border-input outline-2 outline-offset-2 outline-foreground", note: "2px ink outline, 2px away" },
           ].map((l) => (
             <div key={l.name} className="grid gap-2">

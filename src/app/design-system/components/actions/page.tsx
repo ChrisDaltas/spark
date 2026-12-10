@@ -136,9 +136,9 @@ export default function ActionsPage() {
               <SegmentedItem value="monthly">Monthly</SegmentedItem>
               <SegmentedItem value="yearly">Yearly</SegmentedItem>
             </Segmented>
-            <Segmented defaultValue="personal" aria-label="Panel" className="grid w-[240px] grid-cols-2">
-              <SegmentedItem value="personal" className="h-[34px] px-0">Personal</SegmentedItem>
-              <SegmentedItem value="developer" className="h-[34px] px-0">Developer</SegmentedItem>
+            <Segmented defaultValue="personal" aria-label="Panel" className="grid w-60 grid-cols-2">
+              <SegmentedItem value="personal" className="h-8.5 px-0">Personal</SegmentedItem>
+              <SegmentedItem value="developer" className="h-8.5 px-0">Developer</SegmentedItem>
             </Segmented>
           </Specimen>
         </div>

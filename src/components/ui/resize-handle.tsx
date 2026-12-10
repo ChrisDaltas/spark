@@ -95,7 +95,7 @@ function ResizeHandle({
       <span
         aria-hidden
         className={cn(
-          "absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-foreground opacity-0 transition-opacity",
+          "absolute inset-y-0 left-1/2 w-0.75 -translate-x-1/2 bg-foreground opacity-0 transition-opacity",
           "group-hover:opacity-100 group-focus-visible:opacity-100 group-data-dragging:opacity-100"
         )}
       />

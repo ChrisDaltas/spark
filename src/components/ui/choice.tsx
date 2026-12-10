@@ -70,7 +70,7 @@ function ChoiceItem({
       )}
     >
       <label htmlFor={id} className="grid cursor-pointer grid-cols-[16px_1fr_auto] items-start gap-x-3 px-4 py-3.5">
-        <RadioGroupItem id={id} value={value} disabled={disabled} className="mt-[3px]" />
+        <RadioGroupItem id={id} value={value} disabled={disabled} className="mt-0.75" />
         <span className="grid gap-1">
           <span className="flex flex-wrap items-center gap-2 type-heading-sm">
             {title}

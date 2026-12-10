@@ -46,15 +46,15 @@ export function SiteFooter() {
         {columns.map((col) => (
           <div key={col.key}>
             <p className="type-key">{col.key}</p>
-            <ul className="mt-4 grid gap-2.5 text-[13px]">
+            <ul className="mt-4 grid gap-2.5 text-[length:var(--text-caption)]">
               {col.links.map((l) => (
                 <li key={l.label}>
                   {l.href.startsWith("/") ? (
-                    <Link href={l.href} className="underline-offset-[3px] hover:underline">
+                    <Link href={l.href} className="hover:underline">
                       {l.label}
                     </Link>
                   ) : (
-                    <a href={l.href} target="_blank" rel="noreferrer" className="underline-offset-[3px] hover:underline">
+                    <a href={l.href} target="_blank"rel="noreferrer"className="hover:underline">
                       {l.label}
                     </a>
                   )}
@@ -65,7 +65,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-[13px]">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-[length:var(--text-caption)]">
           <span>graphon · persistent intelligence</span>
           <span className="text-muted-foreground">nothing here is ever lost (except our keys)</span>
           <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>

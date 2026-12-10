@@ -39,7 +39,7 @@ export default function SparkPartsPage() {
       <DsSection id="credit-bar" title="Credit bar" note="spark/credit-bar.tsx. Always in the top bar. Shows the share used; a click opens the credit panel with the exact count and what to do next.">
         <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {creditStates.map((s) => (
-            <Specimen key={s.id} title={s.label} className="flex h-[84px] items-center justify-center">
+            <Specimen key={s.id} title={s.label} className="flex h-21 items-center justify-center">
               <DemoProvider initial={s.id}>
                 <CreditBar />
               </DemoProvider>
@@ -85,7 +85,7 @@ export default function SparkPartsPage() {
       <DsSection id="sample" title="Sample card" note="spark/example-card.tsx. A sandbox of real files to try Spark on. Cover, file mix, category, title and a first thing to ask.">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
           <Specimen title="Default" note="in the gallery, three across">
-            <div className="max-w-[360px]">
+            <div className="max-w-90">
               <ExampleCard example={sample} />
             </div>
           </Specimen>
@@ -101,7 +101,7 @@ export default function SparkPartsPage() {
       </DsSection>
 
       <DsSection id="result" title="A result" note="What Spark gives back: a title, the answer, the files it came from, then what you can do with it. The mark sits under the latest result only.">
-        <Specimen className="max-w-[720px]">
+        <Specimen className="max-w-chat">
           <article className="grid gap-4">
             <h3 className="type-heading-md">First day of school, every year</h3>
             <p className="type-body">

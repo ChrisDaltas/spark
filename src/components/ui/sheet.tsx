@@ -53,7 +53,7 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed inset-y-0 z-50 flex h-full w-full flex-col bg-background shadow-float transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:duration-300 sm:max-w-[420px]",
+          "fixed inset-y-0 z-50 flex h-full w-full flex-col bg-background shadow-float transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:duration-300 sm:max-w-105",
           side === "right" &&
             "right-0 border-l border-edge data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
           side === "left" &&

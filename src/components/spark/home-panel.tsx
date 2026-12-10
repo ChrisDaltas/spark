@@ -77,7 +77,7 @@ function Row({ href, onClick, lead, name, end, action }: { href?: string; onClic
 
 const MoreLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <li>
-    <Link href={href} className="flex h-9 items-center px-2 type-label underline-offset-[3px] hover:text-foreground hover:underline">
+    <Link href={href} className="flex h-9 items-center px-2 type-label hover:text-foreground hover:underline">
       {children}
     </Link>
   </li>
@@ -198,8 +198,8 @@ export function HomePanel() {
     // the right-hand actions share the same two edges. The tabs are 36 tall, level with the panel button.
     <div className="px-4 pt-3 pb-10">
       <Segmented value={tab} onValueChange={setTab} aria-label="Show" className="mx-2 grid grid-cols-2">
-        <SegmentedItem value="personal" className="h-[34px] px-0">Personal</SegmentedItem>
-        <SegmentedItem value="developer" className="h-[34px] px-0">Developer</SegmentedItem>
+        <SegmentedItem value="personal" className="h-8.5 px-0">Personal</SegmentedItem>
+        <SegmentedItem value="developer" className="h-8.5 px-0">Developer</SegmentedItem>
       </Segmented>
       <div className="mt-2">{tab === "personal" ? <Personal connect={setSource} /> : <Developer open={setTarget} />}</div>
       <ConnectDialog target={target} onClose={() => setTarget(null)} />

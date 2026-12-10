@@ -247,7 +247,7 @@ export default function FormsPage() {
       </DsSection>
 
       <DsSection id="form" title="A whole form" note="Fields stack 16px apart. Actions sit under the last field, primary first, aligned to the fields' left edge.">
-        <Specimen className="max-w-[440px]">
+        <Specimen className="max-w-110">
           <form className="grid gap-4">
             <Field>
               <Label htmlFor="w-name">Key name</Label>

@@ -124,9 +124,9 @@ function MessageList({ items, meta, read, onOpen }: { items: InboxMessage[]; met
             >
               {/* Desktop row */}
               <span className="hidden h-10 items-center gap-1 pr-4 pl-2 text-sm md:flex">
-                <span className="inline-flex size-8 items-center justify-center text-stage-muted"><Square className="size-[18px]" strokeWidth={1.5} /></span>
+                <span className="inline-flex size-8 items-center justify-center text-stage-muted"><Square className="size-4.5" strokeWidth={1.5} /></span>
                 <span className="inline-flex size-8 items-center justify-center">
-                  <Star className={cn("size-[18px]", m.starred ? "fill-stage-minimize text-stage-minimize" : "text-stage-muted")} strokeWidth={1.5} />
+                  <Star className={cn("size-4.5", m.starred ? "fill-stage-minimize text-stage-minimize" : "text-stage-muted")} strokeWidth={1.5} />
                 </span>
                 <span className={cn("w-44 shrink-0 truncate pl-1", unread && "font-bold")}>{m.from}</span>
                 <span className="min-w-0 flex-1 truncate">
@@ -167,18 +167,18 @@ function MessageView({ m, meta, account, onBack }: { m: InboxMessage; meta: Spar
         <button type="button" onClick={onBack} aria-label="Back to Inbox" title="Back to Inbox" className="inline-flex size-10 cursor-pointer items-center justify-center rounded-stage-pill text-stage-muted hover:bg-stage-field">
           <ArrowLeft className="size-5" strokeWidth={1.75} />
         </button>
-        <IconButton label="Archive"><Archive className="size-[18px]" strokeWidth={1.75} /></IconButton>
-        <IconButton label="Delete"><Trash2 className="size-[18px]" strokeWidth={1.75} /></IconButton>
-        <IconButton label="Mark as unread" className="hidden sm:inline-flex"><MailOpen className="size-[18px]" strokeWidth={1.75} /></IconButton>
-        <IconButton label="Snooze" className="hidden sm:inline-flex"><Clock className="size-[18px]" strokeWidth={1.75} /></IconButton>
-        <IconButton label="More"><MoreVertical className="size-[18px]" strokeWidth={1.75} /></IconButton>
+        <IconButton label="Archive"><Archive className="size-4.5" strokeWidth={1.75} /></IconButton>
+        <IconButton label="Delete"><Trash2 className="size-4.5" strokeWidth={1.75} /></IconButton>
+        <IconButton label="Mark as unread" className="hidden sm:inline-flex"><MailOpen className="size-4.5" strokeWidth={1.75} /></IconButton>
+        <IconButton label="Snooze" className="hidden sm:inline-flex"><Clock className="size-4.5" strokeWidth={1.75} /></IconButton>
+        <IconButton label="More"><MoreVertical className="size-4.5" strokeWidth={1.75} /></IconButton>
       </div>
-      <div className="px-4 pb-10 md:pr-6 md:pl-[72px]">
-        <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-[22px] leading-7 font-normal">
+      <div className="px-4 pb-10 md:pr-6 md:pl-18">
+        <h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xl leading-7 font-normal">
           {subject}
           <span className="inline-flex items-center gap-1 rounded-stage bg-stage-field px-1.5 py-0.5 text-xs text-stage-muted">Inbox</span>
         </h2>
-        <div className="mt-5 flex items-start gap-3 md:-ml-[56px]">
+        <div className="mt-5 flex items-start gap-3 md:-ml-14">
           <Avatar m={m} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -188,8 +188,8 @@ function MessageView({ m, meta, account, onBack }: { m: InboxMessage; meta: Spar
               </p>
               <p className="flex items-center gap-1 text-xs text-stage-muted">
                 {m.date}, 2026, {m.time}
-                <Star className="ml-2 hidden size-[18px] sm:block" strokeWidth={1.5} />
-                <CornerUpLeft className="ml-2 hidden size-[18px] sm:block" strokeWidth={1.5} />
+                <Star className="ml-2 hidden size-4.5 sm:block" strokeWidth={1.5} />
+                <CornerUpLeft className="ml-2 hidden size-4.5 sm:block" strokeWidth={1.5} />
               </p>
             </div>
             <p className="flex items-center gap-0.5 text-xs text-stage-muted">
@@ -201,7 +201,7 @@ function MessageView({ m, meta, account, onBack }: { m: InboxMessage; meta: Spar
           {m.spark ? (
             <MessageFrame id={m.spark} title={subject} />
           ) : (
-            <div className="grid max-w-[640px] gap-3 text-sm leading-6">
+            <div className="grid max-w-measure gap-3 text-sm leading-6">
               {(m.body ?? []).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -299,7 +299,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
             <ChevronRight className="size-8 p-1.5" strokeWidth={1.75} />
             <RotateCw className="size-8 p-2" strokeWidth={1.75} />
           </span>
-          <span className="flex h-8 flex-1 items-center gap-2 rounded-stage-pill bg-stage-field px-3 text-[13px] text-stage-text">
+          <span className="flex h-8 flex-1 items-center gap-2 rounded-stage-pill bg-stage-field px-3 text-[length:var(--text-caption)] text-stage-text">
             <Lock className="size-3.5 text-stage-muted" strokeWidth={2} />
             <span className="truncate">
               mail.example.com<span className="text-stage-muted">/mail/u/0/#inbox{open ? `/${open.id}` : ""}</span>
@@ -308,16 +308,16 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
         </div>
 
         {/* The mail app */}
-        <div className="relative flex h-[min(820px,calc(100dvh-9rem))] min-h-[560px] flex-col bg-stage-canvas text-stage-text">
+        <div className="relative flex h-[min(820px,calc(100dvh-9rem))] min-h-140 flex-col bg-stage-canvas text-stage-text">
           {/* App header */}
           <header className="flex h-16 shrink-0 items-center gap-2 px-2 md:px-4">
             <IconButton label="Main menu" className="hidden md:inline-flex"><Menu className="size-5" strokeWidth={1.75} /></IconButton>
-            <span className="hidden w-[190px] items-center gap-2 pl-1 md:flex">
+            <span className="hidden w-47.5 items-center gap-2 pl-1 md:flex">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/third-party/gmail-logo.svg" alt="" className="h-6 w-8 shrink-0" />
-              <span className="text-[22px] leading-none text-stage-muted">Gmail</span>
+              <span className="text-xl leading-none text-stage-muted">Gmail</span>
             </span>
-            <span className="flex h-12 max-w-[720px] flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1">
+            <span className="flex h-12 max-w-chat flex-1 items-center gap-2 rounded-stage-pill bg-stage-field pr-2 pl-1">
               <IconButton label="Search" className="md:inline-flex"><Search className="size-5" strokeWidth={1.75} /></IconButton>
               <span className="flex-1 truncate text-base text-stage-muted">Search mail</span>
               <IconButton label="Search options" className="hidden md:inline-flex"><SlidersHorizontal className="size-5" strokeWidth={1.75} /></IconButton>
@@ -378,12 +378,12 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
               ) : (
                 <>
                   <div className="hidden h-12 items-center gap-1 px-2 text-stage-muted md:flex">
-                    <IconButton label="Select"><Square className="size-[18px]" strokeWidth={1.5} /></IconButton>
-                    <IconButton label="Refresh"><RotateCw className="size-[18px]" strokeWidth={1.75} /></IconButton>
-                    <IconButton label="More"><MoreVertical className="size-[18px]" strokeWidth={1.75} /></IconButton>
+                    <IconButton label="Select"><Square className="size-4.5" strokeWidth={1.5} /></IconButton>
+                    <IconButton label="Refresh"><RotateCw className="size-4.5" strokeWidth={1.75} /></IconButton>
+                    <IconButton label="More"><MoreVertical className="size-4.5" strokeWidth={1.75} /></IconButton>
                     <span className="ml-auto text-xs">1–{items.length} of {items.length}</span>
-                    <IconButton label="Newer"><ChevronLeft className="size-[18px]" strokeWidth={1.75} /></IconButton>
-                    <IconButton label="Older"><ChevronRight className="size-[18px]" strokeWidth={1.75} /></IconButton>
+                    <IconButton label="Newer"><ChevronLeft className="size-4.5" strokeWidth={1.75} /></IconButton>
+                    <IconButton label="Older"><ChevronRight className="size-4.5" strokeWidth={1.75} /></IconButton>
                   </div>
                   <div className="hidden border-b border-stage-rule md:flex" role="tablist" aria-label="Categories">
                     {[
@@ -396,7 +396,7 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
                         role="tab"
                         aria-selected={i === 0}
                         className={cn(
-                          "flex h-14 w-60 items-center gap-4 border-b-[3px] px-4 text-sm",
+                          "flex h-14 w-60 items-center gap-4 border-b-3 px-4 text-sm",
                           i === 0 ? "border-stage-text font-medium text-stage-text" : "border-transparent text-stage-muted"
                         )}
                       >

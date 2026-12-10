@@ -64,8 +64,8 @@ export default function OverviewPage() {
       <DsSection id="build" title="Building with it" note="The order to reach for things when you make a new screen.">
         <Spec
           rows={[
-            ["1. A template", <>Start from the page layout that fits: home, workspace, gallery, settings, full-screen flow or empty. See <Link className="underline underline-offset-[3px]" href="/design-system/templates/web">Page templates</Link>.</>],
-            ["2. Components", <>Fill it with parts from <code>src/components/ui</code>. Every state you need is drawn in <Link className="underline underline-offset-[3px]" href="/design-system/components">Components</Link>.</>],
+            ["1. A template", <>Start from the page layout that fits: home, workspace, gallery, settings, full-screen flow or empty. See <Link className="underline" href="/design-system/templates/web">Page templates</Link>.</>],
+            ["2. Components", <>Fill it with parts from <code>src/components/ui</code>. Every state you need is drawn in <Link className="underline" href="/design-system/components">Components</Link>.</>],
             ["3. Tokens", <>Anything left is spacing, type and color utilities: <code>type-heading-md</code>, <code>bg-card</code>, <code>border-edge</code>. No raw hex, no one-off radius or shadow.</>],
             ["4. Missing?", "Add it to the system first (DESIGN.md, globals.css, this reference, the Paper file), then use it."],
           ]}

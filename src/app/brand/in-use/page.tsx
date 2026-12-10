@@ -23,9 +23,9 @@ const kit = [
 /** A business card at 3.5 × 2 in (the box is 350 × 200, so 1px = 0.01in). Margins are 24 all round. */
 function CardFace({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`relative h-[200px] w-[350px] max-w-full rounded-xs border border-edge bg-background text-foreground shadow-float ${className}`}>
+    <div className={`relative h-50 w-87.5 max-w-full rounded-xs border border-edge bg-background text-foreground shadow-float ${className}`}>
       {children}
-      <span aria-hidden className="absolute inset-x-0 -bottom-px h-[3px] bg-brand" />
+      <span aria-hidden className="absolute inset-x-0 -bottom-px h-0.75 bg-brand" />
     </div>
   )
 }
@@ -144,7 +144,7 @@ export default function BrandInUsePage() {
         </div>
         <div data-surface="tool" data-theme="light">
           <Specimen title="Sticker set" note="48mm circles in the eight accent hues, 88 × 32mm bars, 2mm white border" className="bg-card">
-            <div className="mx-auto grid max-w-[560px] gap-6">
+            <div className="mx-auto grid max-w-140 gap-6">
               <div className="grid grid-cols-4 justify-items-center gap-6">
                 {hues.map((h) => (
                   <span key={h} className={`flex size-24 items-center justify-center rounded-full border-4 border-card text-foreground shadow-float ${hueSolid[h]}`}>
@@ -154,10 +154,10 @@ export default function BrandInUsePage() {
               </div>
               <div className="grid grid-cols-2 justify-items-center gap-6">
                 <span className="flex h-16 w-44 items-center justify-center rounded-xl border-4 border-card bg-background text-foreground shadow-float">
-                  <SparkLockup className="text-[17px]" />
+                  <SparkLockup className="text-[length:var(--text-cta)]" />
                 </span>
                 <span className="flex h-16 w-44 items-center justify-center rounded-xl border-4 border-card bg-foreground shadow-float">
-                  <SparkLockup className="text-[17px] text-background" />
+                  <SparkLockup className="text-[length:var(--text-cta)] text-background" />
                 </span>
               </div>
             </div>

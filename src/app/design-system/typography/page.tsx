@@ -24,7 +24,7 @@ const labels = [
 function ScaleRows({ rows }: { rows: typeof scale }) {
   return (
     <div className="overflow-x-auto rounded-lg border bg-background">
-      <div className="min-w-[820px] divide-y">
+      <div className="min-w-205 divide-y">
         <div className="grid grid-cols-[minmax(0,1fr)_150px_84px_56px_72px] gap-x-4 bg-card px-4">
           {["Sample", "Class", "Size / line", "Weight", "Tracking"].map((h) => (
             <span key={h} className="flex h-9 items-center type-label">

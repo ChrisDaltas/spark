@@ -8,7 +8,7 @@ export function ResizeDemo() {
   const [w, setW] = React.useState(200)
   const clamp = (n: number) => Math.max(120, Math.min(360, n))
   return (
-    <div className="flex h-40 w-full max-w-[640px] border border-edge">
+    <div className="flex h-40 w-full max-w-measure border border-edge">
       <div className="relative shrink-0 border-r border-edge bg-background p-3" style={{ width: w }}>
         <p className="type-key">Side nav</p>
         <p className="mt-1 type-label tabular-nums">{Math.round(w)}px · drag the edge, or focus it and use the arrows</p>

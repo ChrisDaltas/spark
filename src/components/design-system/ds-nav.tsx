@@ -26,7 +26,7 @@ function Links({ section, onNavigate }: { section: SectionId; onNavigate?: () =>
   const [theme, setTheme] = useTheme()
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-2.5 px-[22px]">
+      <div className="flex h-14 shrink-0 items-center gap-2.5 px-5.5">
         <Link href={here.home} onClick={onNavigate} aria-label={`Spark ${here.name.toLowerCase()}, first page`} className="shrink-0">
           <SparkLogo />
         </Link>
@@ -56,11 +56,11 @@ function Links({ section, onNavigate }: { section: SectionId; onNavigate?: () =>
           </div>
         ))}
       </nav>
-      <div className="mt-auto grid gap-3 border-t px-[22px] py-4">
+      <div className="mt-auto grid gap-3 border-t px-5.5 py-4">
         <Segmented value={theme} onValueChange={(v) => setTheme(v as Theme)} aria-label="Appearance" className="grid grid-cols-3">
-          <SegmentedItem value="light" className="h-[30px] px-0 text-[13px]">Light</SegmentedItem>
-          <SegmentedItem value="dark" className="h-[30px] px-0 text-[13px]">Dark</SegmentedItem>
-          <SegmentedItem value="system" className="h-[30px] px-0 text-[13px]">Auto</SegmentedItem>
+          <SegmentedItem value="light" className="h-7.5 px-0 text-[length:var(--text-caption)]">Light</SegmentedItem>
+          <SegmentedItem value="dark" className="h-7.5 px-0 text-[length:var(--text-caption)]">Dark</SegmentedItem>
+          <SegmentedItem value="system" className="h-7.5 px-0 text-[length:var(--text-caption)]">Auto</SegmentedItem>
         </Segmented>
         <div className="grid gap-2">
           {[
@@ -68,7 +68,7 @@ function Links({ section, onNavigate }: { section: SectionId; onNavigate?: () =>
             { href: here.other.href, label: here.other.label, icon: ArrowRight },
             { href: "/spark", label: "Open Spark", icon: ArrowUpRight },
           ].map(({ href, label, icon: Icon, lead }) => (
-            <Link key={href} href={href} onClick={onNavigate} className="flex items-center gap-1.5 type-label underline-offset-[3px] hover:text-foreground hover:underline">
+            <Link key={href} href={href} onClick={onNavigate} className="flex items-center gap-1.5 type-label hover:text-foreground hover:underline">
               {lead && <Icon className="size-3.5 translate-y-px" />}
               {label}
               {!lead && <Icon className="size-3.5 translate-y-px" />}
@@ -94,7 +94,7 @@ export function DsNav({ section = "design-system" }: { section?: SectionId }) {
           <SheetTrigger aria-label={`Open the ${here.name.toLowerCase()} menu`} className="-ml-1.5 inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent">
             <Menu className="size-5" />
           </SheetTrigger>
-          <SheetContent side="left" className="w-[280px] overflow-y-auto bg-sidebar p-0 sm:max-w-[280px]">
+          <SheetContent side="left" className="w-70 overflow-y-auto bg-sidebar p-0 sm:max-w-70">
             <SheetTitle className="sr-only">{here.name}</SheetTitle>
             <Links section={section} onNavigate={() => setOpen(false)} />
           </SheetContent>

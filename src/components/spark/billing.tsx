@@ -56,7 +56,7 @@ function UsageChart({ months, current, projected, monthly, planName }: {
         {bars.map((b) => (
           <div key={b.month} className="grid gap-0.5 text-center">
             <span className={cn("type-key", b.now && "text-foreground")}>{b.month}</span>
-            <span className="text-[13px] tabular-nums">{fmt(b.used)}</span>
+            <span className="text-[length:var(--text-caption)] tabular-nums">{fmt(b.used)}</span>
           </div>
         ))}
       </div>
@@ -132,7 +132,7 @@ export function Billing() {
               {advice.pick === "monthly" ? `Upgrade to ${advice.next.name}` : "Change plan"}
             </Button>
           )}
-          <Link href="/pricing" className="type-ui underline underline-offset-[3px] hover:no-underline">
+          <Link href="/pricing" className="type-ui underline hover:no-underline">
             Compare plans
           </Link>
         </div>
@@ -275,9 +275,9 @@ export function Billing() {
           <TableBody>
             {invoices.map((inv) => (
               <TableRow key={inv.id}>
-                <TableCell className="pl-0 text-[13px] tabular-nums">{inv.date}</TableCell>
+                <TableCell className="pl-0 text-[length:var(--text-caption)] tabular-nums">{inv.date}</TableCell>
                 <TableCell className="type-body-sm">{inv.description}</TableCell>
-                <TableCell className="pr-0 text-right text-[13px] tabular-nums sm:pr-3.5">{money(inv.amount)}</TableCell>
+                <TableCell className="pr-0 text-right text-[length:var(--text-caption)] tabular-nums sm:pr-3.5">{money(inv.amount)}</TableCell>
                 <TableCell className="hidden pr-0 text-right sm:table-cell">
                   <Badge variant="success">{inv.status}</Badge>
                 </TableCell>

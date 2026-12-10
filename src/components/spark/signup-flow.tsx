@@ -196,7 +196,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
           key={step}
           className={cn(
             "w-full animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none",
-            step === "welcome" ? "max-w-[720px]" : "max-w-[620px]"
+            step === "welcome" ? "max-w-chat" : "max-w-155"
           )}
         >
           {history.length > 0 && (
@@ -208,7 +208,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
           )}
 
           {step === "account" && (
-            <div className="mx-auto grid max-w-[400px] justify-items-center text-center">
+            <div className="mx-auto grid max-w-100 justify-items-center text-center">
               <SparkMark className="size-9" />
               <div className="mt-6">
                 <StepTitle size="xl" lead={signIn ? "Welcome back." : "Free to start. No card needed."}>
@@ -227,7 +227,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               </p>
               <p className="mt-8 type-body-sm text-muted-foreground">
                 {signIn ? "New to Spark? " : "Already have an account? "}
-                <Link href={signIn ? "/signup" : "/signup?mode=signin"} className="text-foreground underline underline-offset-4 hover:decoration-2">
+                <Link href={signIn ? "/signup" : "/signup?mode=signin"} className="text-foreground underline hover:decoration-2">
                   {signIn ? "Create an account" : "Sign in"}
                 </Link>
               </p>
@@ -244,7 +244,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               </div>
               <WelcomeCards />
               <div className="grid justify-items-center gap-3">
-                <Button size="lg" onClick={next.welcome} className="min-w-[200px]">
+                <Button size="lg" onClick={next.welcome} className="min-w-50">
                   Get started <Shortcut />
                 </Button>
                 <p className="type-label">Three quick questions, then pick a plan</p>
@@ -288,7 +288,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               <OptionGroup value={sources} onValueChange={setSources} aria-label={QUESTIONS.sources} className="mt-6 flex flex-wrap gap-2">
                 {sourceOptions.map((s) => (
                   <OptionChip key={s.id} value={s.id} className="pl-2">
-                    <span aria-hidden className="inline-flex size-6 items-center justify-center rounded-full border border-edge bg-background text-[10px] font-medium text-foreground">
+                    <span aria-hidden className="inline-flex size-6 items-center justify-center rounded-full border border-edge bg-background text-[length:var(--text-micro)] font-medium text-foreground">
                       {s.mark}
                     </span>
                     {s.label}
@@ -332,7 +332,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               </p>
               <p className="mt-2 type-body-sm text-muted-foreground">
                 Need more?{" "}
-                <Link href="/pricing" className="text-foreground underline underline-offset-4 hover:decoration-2">
+                <Link href="/pricing" className="text-foreground underline hover:decoration-2">
                   Compare all plans
                 </Link>
                 , including Business and Enterprise.

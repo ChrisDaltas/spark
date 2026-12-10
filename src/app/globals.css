@@ -138,10 +138,16 @@
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-display--font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
 
-  /* The only loose size token: the 12px label. Everything else is set through the
-     type-* utilities below, so a size can't be paired with the wrong font. */
-  --text-label: 0.75rem;
+  /* Small sizes a control may set on its own, by name: text-[length:var(--text-caption)].
+     With Tailwind's text-xs (12), text-sm (14) and text-base (16) these are every size below
+     a heading. Anything larger is set through the type-* utilities below, so a size can't be
+     paired with the wrong font. No pixel value is typed in a class. */
+  --text-micro: 0.625rem; /* 10 · initials in a small avatar, diagram labels */
+  --text-label: 0.75rem; /* 12 · tags, counts, timecodes */
   --text-label--line-height: 1.5;
+  --text-caption: 0.8125rem; /* 13 · numbers in tables, small buttons, compact nav */
+  --text-field: 0.9375rem; /* 15 · what people type: inputs, selects, large buttons */
+  --text-cta: 1.0625rem; /* 17 · the display button on marketing pages */
 
   --tracking-caps: 0.06em;
 
@@ -170,7 +176,11 @@
   --shadow-lg: var(--float-shadow);
   --shadow-xl: var(--float-shadow);
 
-  --container-wrap: 80rem; /* 1280px */
+  /* Widths with a name. Other sizes are steps of the 4px spacing scale (w-80 is 320). */
+  --container-wrap: 80rem; /* 1280 · the page */
+  --container-measure: 40rem; /* 640 · a column of reading text */
+  --container-chat: 45rem; /* 720 · the conversation and its composer */
+  --container-doc: 47.5rem; /* 760 · a settings page or long document */
   --breakpoint-md: 56.25rem; /* 900px */
   --breakpoint-lg: 68.75rem; /* 1100px */
 }
@@ -342,6 +352,9 @@
   --chart-6: var(--hue-yellow);
   --chart-7: var(--hue-cyan);
   --chart-8: var(--hue-red);
+
+  /* The one heavier line: the edge of a featured card. */
+  --border-featured: 1.5px;
 
   /* Paper is flat: no fill, shadow, sheen or press on controls, and no glow. */
   --featured-shadow: 6px 6px 0 var(--foreground);
@@ -537,6 +550,8 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Every underline sits 3px below its text. Set once here; no underline-offset classes. */
+    text-underline-offset: 0.1875rem;
   }
   body {
     @apply bg-background text-foreground font-sans;
@@ -571,7 +586,7 @@
 /* Label: captions, units, metadata. Instrument Sans 12, muted. */
 @utility type-label {
   font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.5;
   letter-spacing: 0;
   font-weight: 400;
@@ -581,9 +596,9 @@
 /* Key: uppercase column heads, meter keys, footer keys. Instrument Sans 12 medium, caps. */
 @utility type-key {
   font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.5;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   font-weight: 500;
   color: var(--muted-foreground);
@@ -592,7 +607,7 @@
 /* Content wrap with the site's gutter. */
 @utility wrap {
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--container-wrap);
   margin-inline: auto;
   padding-inline: 2rem;
   @media (max-width: 600px) {

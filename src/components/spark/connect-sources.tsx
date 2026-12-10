@@ -88,7 +88,7 @@ export function ConnectSources({ className }: { className?: string }) {
               More
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="min-w-[220px]">
+          <DropdownMenuContent align="end" className="min-w-55">
             <DropdownMenuLabel className="type-key">Connect your data</DropdownMenuLabel>
             {sources.slice(UP_FRONT).map((s) => {
               const Icon = sourceIcons[s.kind]

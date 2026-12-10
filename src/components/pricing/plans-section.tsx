@@ -62,7 +62,7 @@ export function PlansSection() {
 
       <p className="mt-8 text-center text-sm text-muted-foreground">
         Pick the plan that fits your workspace. Switch or cancel at any time.{" "}
-        <Link href="#faq" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
+        <Link href="#faq" className="text-foreground underline hover:decoration-2">
           How billing works
         </Link>
       </p>

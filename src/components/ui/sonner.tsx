@@ -28,7 +28,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           toast: "!font-sans !shadow-float",
           title: "!text-sm !font-medium",
-          description: "!text-[13px] !text-muted-foreground",
+          description: "!text-[length:var(--text-caption)] !text-muted-foreground",
         },
       }}
       style={

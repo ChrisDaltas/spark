@@ -16,6 +16,10 @@
 //   css-theme      --color-x in @theme that is not var(--declared-token)
 //   css-scopes     light/dark and tool/tool-dark blocks declare different token sets
 //   ramps-sync     src/lib/ramps.ts and the CSS primitives differ
+// And the same idea for sizes:
+//   size-literal   a pixel or rem value typed into a class: max-w-[640px], text-[13px], underline-offset-[3px].
+//                  Use a named token (max-w-measure, text-[length:var(--text-caption)]) or a spacing step (w-80).
+//   type-size      Tailwind's large text sizes (text-lg and up): headings go through the type-* utilities.
 import fs from "node:fs"
 import path from "node:path"
 
@@ -40,6 +44,10 @@ const PROSE_OK = [/^src\/app\/notes\//]
 const PRIMITIVE_OK = [CSS, RAMPS, /^src\/app\/design-system\/color\//, /^src\/components\/design-system\/ramps?\.tsx$/]
 // Tokens tool may set without a dark twin (theme-independent on the tool surface).
 const TOOL_ONLY = /^--(radius|control-press|control-primary-edge|sidebar|tone-\w+|chart-\d|info)$/
+// Logo and type specimens: a size here is the thing being shown, not UI.
+const SPECIMEN_OK = [/^src\/app\/brand\//, /^src\/components\/brand\//, /^src\/app\/design-system\/typography\//]
+// The mail-client stage is someone else's software, in the system font: it may use Tailwind's own text sizes.
+const STAGE_OK = [/^src\/components\/email\/inbox\.tsx$/]
 // One line can opt out, with a reason: `// tokens-ok: print spec` or `{/* tokens-ok: ... */}`.
 const PRAGMA = /tokens-ok:\s*\S/
 
@@ -183,6 +191,8 @@ function checkSrc() {
   const ARBITRARY = /[\w-]*\[[^\]\s"'`]*\]/g
   const PRIMITIVE = ramp ? new RegExp(`(?:var\\(|\\(|\\[|:)\\s*--(?:${[...ramp.keys()].sort((a, b) => b.length - a.length).join("|")})(?![\\w-])`, "g") : /(?!)/g
 
+  const SIZE_LITERAL = /(?<![\w-])(?:[\w\-\[\]="'().&*>~+@/%]+:)*!?-?[a-z][a-z-]*-\[-?[\d.]+(?:px|rem)\](?![\w-])/g
+  const TYPE_SIZE = /(?<![\w-])(?:[\w\-\[\]="'().&*>~+@/%]+:)*!?text-(?:lg|xl|[2-9]xl)(?![\w-])/g
   for (const file of walk(path.join(ROOT, "src"))) {
     if (file === CSS || hit(SKIP, file)) continue
     if (!/\.(tsx?|mjs|jsx?|css|svg|mdx?)$/.test(file)) continue
@@ -207,6 +217,11 @@ function checkSrc() {
       for (const m of line.matchAll(OPACITY)) report("opacity-mod", file, n, m[0])
       for (const m of line.matchAll(PALETTE_RE)) report("palette", file, n, m[0])
       if (!hit(PRIMITIVE_OK, file)) for (const m of line.matchAll(PRIMITIVE)) report("primitive-ref", file, n, m[0])
+      if (!hit(SPECIMEN_OK, file) && !hit(PROSE_OK, file)) {
+        for (const m of line.matchAll(SIZE_LITERAL)) report("size-literal", file, n, m[0])
+        for (const m of line.matchAll(/(?<![\w-])underline-offset-[\w.\[\]]+/g)) report("size-literal", file, n, m[0])
+        if (!hit(STAGE_OK, file)) for (const m of line.matchAll(TYPE_SIZE)) report("type-size", file, n, m[0])
+      }
     })
     // data-surface needs data-theme on the same tag.
     if (/\.tsx$/.test(file))

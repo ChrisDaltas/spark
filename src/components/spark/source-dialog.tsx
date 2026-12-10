@@ -53,7 +53,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
     }, CONNECT_MS)
   }
   return (
-    <DialogContent className="sm:max-w-[440px]">
+    <DialogContent className="sm:max-w-110">
       <DialogHeader>
         <DialogTitle>{connectLabel(source)}</DialogTitle>
         <DialogDescription>{source.what}</DialogDescription>
@@ -109,7 +109,7 @@ function Body({ source, onClose }: { source: Source; onClose: () => void }) {
           : `It shows up in the left menu as ${source.name}.`}
       </p>
       <DialogFooter className="sm:items-center">
-        <p className="type-label sm:mr-auto sm:max-w-[150px]">Its own permission step is skipped in this demo.</p>
+        <p className="type-label sm:mr-auto sm:max-w-37.5">Its own permission step is skipped in this demo.</p>
         <Button asChild variant="outline">
           <Link href={visitor ? "/pricing" : "/spark/billing"}>See plans</Link>
         </Button>

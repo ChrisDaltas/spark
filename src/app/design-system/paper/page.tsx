@@ -138,7 +138,7 @@ function Section({
       <div className={`wrap grid gap-8 pt-8 pb-20 ${wide ? "" : "md:grid-cols-[240px_1fr]"}`}>
         <div>
           <p className="type-label">{label}</p>
-          {note && <p className={`mt-3 text-sm text-muted-foreground ${wide ? "max-w-[420px]" : "max-w-[200px]"}`}>{note}</p>}
+          {note && <p className={`mt-3 text-sm text-muted-foreground ${wide ? "max-w-105" : "max-w-50"}`}>{note}</p>}
         </div>
         <div className="min-w-0">
           <h2 className="mb-10 type-display-lg">{title}</h2>
@@ -180,7 +180,7 @@ function ScaleTable({
           <p className={`${t.cls} -my-[0.2em] min-w-0 truncate py-[0.2em]`}>{t.text}</p>
           <div>
             <p className="type-ui leading-normal">
-              <span className="text-[13px] font-normal">.{t.name.startsWith("type-") ? t.name : `type-${t.name}`}</span>
+              <span className="text-[length:var(--text-caption)] font-normal">.{t.name.startsWith("type-") ? t.name : `type-${t.name}`}</span>
             </p>
             <p className="type-label">{t.spec}</p>
             <p className="type-label">{t.use}</p>
@@ -214,7 +214,7 @@ export default function DesignSystemPage() {
       <div className="wrap pt-20 pb-16">
         <p className="type-label mb-5">Graphon · product design system · concept, Dec 2026</p>
         <h1 className="type-display-2xl">Paper &amp; ink.</h1>
-        <p className="mt-6 max-w-[620px] type-body-lg">
+        <p className="mt-6 max-w-155 type-body-lg">
           graphon.ai&apos;s brand, translated into a shadcn/ui theme for the product. Every screen in this concept is built from
           the tokens and components on this page.
         </p>
@@ -288,7 +288,7 @@ export default function DesignSystemPage() {
           {[
             ["Hairline", "1px --border", "border bg-card"],
             ["Ink", "1px --foreground", "border border-foreground bg-background"],
-            ["Featured", "1.5px ink + 6px 6px 0 ink", "border-[1.5px] border-foreground bg-card shadow-featured"],
+            ["Featured", "1.5px ink + 6px 6px 0 ink", "border-(length:--border-featured) border-foreground bg-card shadow-featured"],
             ["Dashed", "1px dashed muted", "border border-dashed border-muted-foreground"],
           ].map(([name, spec, cls]) => (
             <div key={name} className="grid gap-3">
@@ -376,7 +376,7 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section id="forms" label="05 · Forms" title="Forms." note="Small labels above. Focus is an ink edge, never a glow.">
-        <div className="grid max-w-[720px] gap-x-6 gap-y-5 sm:grid-cols-2">
+        <div className="grid max-w-chat gap-x-6 gap-y-5 sm:grid-cols-2">
           <div className="grid gap-1.5">
             <Label htmlFor="ds-email">Work email</Label>
             <Input id="ds-email" placeholder="you@company.com" />
@@ -421,7 +421,7 @@ export default function DesignSystemPage() {
           </div>
         </div>
         <div className="mt-10" />
-        <Group title="Choice list" className="max-w-[560px]">
+        <Group title="Choice list" className="max-w-140">
           <ChoiceGroup defaultValue="topup" aria-label="How to get more credits">
             <ChoiceItem
               value="topup"
@@ -453,7 +453,7 @@ export default function DesignSystemPage() {
         <div className="mt-10" />
         <Group title="Options · choose all that apply (sign-up)">
           <OptionDemo />
-          <p className="mt-3 max-w-[640px] type-caption text-muted-foreground">
+          <p className="mt-3 max-w-measure type-caption text-muted-foreground">
             Multi-select chips and cards for onboarding questions. Chosen is unmistakable in both themes: a chip fills solid ink, a card
             gets a 2px ink edge and a filled check box. The glow behind them is the sign-up backdrop (<code>--glow</code>), tool surface only.
           </p>
@@ -484,7 +484,7 @@ export default function DesignSystemPage() {
             <CardContent className="type-label">variant=&quot;dashed&quot;</CardContent>
           </Card>
         </Group>
-        <Group title="Boxed banners (inside a panel or a conversation)" className="grid max-w-[760px] gap-4">
+        <Group title="Boxed banners (inside a panel or a conversation)" className="grid max-w-doc gap-4">
           <Alert variant="info">
             <Info />
             <AlertTitle>You&apos;re halfway through this month&apos;s credits.</AlertTitle>
@@ -551,7 +551,7 @@ export default function DesignSystemPage() {
             </Banner>
           </div>
         </Group>
-        <Group title="Tabs" className="max-w-[760px]">
+        <Group title="Tabs" className="max-w-doc">
           <Tabs defaultValue="usage">
             <TabsList>
               <TabsTrigger value="usage">Usage</TabsTrigger>
@@ -569,7 +569,7 @@ export default function DesignSystemPage() {
             </TabsContent>
           </Tabs>
         </Group>
-        <Group title="Accordion" className="max-w-[760px]">
+        <Group title="Accordion" className="max-w-doc">
           <Accordion type="single" collapsible defaultValue="a">
             <AccordionItem value="a">
               <AccordionTrigger>What is a credit?</AccordionTrigger>
@@ -597,7 +597,7 @@ export default function DesignSystemPage() {
               <PlanCard key={p.id} plan={p} />
             ))}
         </div>
-        <Card variant="dashed" className="grid items-center gap-4 px-6 py-[26px] sm:grid-cols-2 lg:grid-cols-4">
+        <Card variant="dashed" className="grid items-center gap-4 px-6 py-6.5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="grid gap-3">
             <PlanName plan={free} />
             <PlanPrice plan={free} />
@@ -616,7 +616,7 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section id="usage" label="08 · Usage" title="Meters." note="Ink until 80%, mustard from 80%, red at the limit. Cyan is credit you just added.">
-        <div className="grid max-w-[760px] gap-8">
+        <div className="grid max-w-doc gap-8">
           <Meter label="Credits" used={60} total={500} hint="Resets Dec 31 · 1 credit = 1 query" />
           <Meter label="Credits" used={250} total={500} ticks />
           <Meter label="Credits" used={480} total={500} ticks hint="At this pace you'll run out in about 6 days." />
@@ -624,7 +624,7 @@ export default function DesignSystemPage() {
           <Meter label="Credits" used={500} total={1500} added={1000} hint="1,000 credits added today. They don't expire at reset." />
           <Meter label="Storage" used={38} total={100} unit="GB" />
         </div>
-        <Card variant="plain" className="max-w-[760px] gap-5 px-6">
+        <Card variant="plain" className="max-w-doc gap-5 px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="type-key">Personal · monthly</p>
@@ -701,14 +701,14 @@ export default function DesignSystemPage() {
           ))}
           <ExampleCard example={examples[2]} compact />
         </Group>
-        <Group title="Email" className="grid max-w-[760px] gap-3">
+        <Group title="Email" className="grid max-w-doc gap-3">
           <p className="type-body-sm text-muted-foreground">
             Emails use the same tokens as literal values (<code className="type-key">src/lib/email-tokens.ts</code>), tables and
             inline styles. Every one opens with thanks, shows used and left, offers one thing to try, three community examples
             with what they cost, and a feedback line.
           </p>
-          <iframe src="/emails/usage-80/html" title="80% used email" className="h-[1150px] w-full max-w-[680px] border border-input" />
-          <Link href="/emails" className="w-fit type-label underline underline-offset-[3px] hover:text-foreground">
+          <iframe src="/emails/usage-80/html" title="80% used email" className="h-287.5 w-full max-w-170 border border-input" />
+          <Link href="/emails" className="w-fit type-label underline hover:text-foreground">
             All nine emails at /emails
           </Link>
         </Group>
@@ -732,8 +732,8 @@ export default function DesignSystemPage() {
                 <TableCell>
                   <Badge variant="outline">{m.role}</Badge>
                 </TableCell>
-                <TableCell className="text-right text-[13px] tabular-nums">{m.used}</TableCell>
-                <TableCell className="text-right text-[13px] tabular-nums">{m.share}</TableCell>
+                <TableCell className="text-right text-[length:var(--text-caption)] tabular-nums">{m.used}</TableCell>
+                <TableCell className="text-right text-[length:var(--text-caption)] tabular-nums">{m.share}</TableCell>
                 <TableCell className="text-right text-muted-foreground">{m.last}</TableCell>
               </TableRow>
             ))}
@@ -742,7 +742,7 @@ export default function DesignSystemPage() {
       </Section>
 
       <footer className="border-t border-foreground">
-        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-[13px]">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-[length:var(--text-caption)]">
           <span>graphon · persistent intelligence</span>
           <span className="text-muted-foreground">Concept by Chris Daltas. Not an official Graphon page.</span>
         </div>

@@ -39,10 +39,10 @@ const stay = { onOpenAutoFocus: (e: Event) => e.preventDefault(), onInteractOuts
 
 export function DialogOpen() {
   return (
-    <Stage dim className="h-[340px]">
+    <Stage dim className="h-85">
       {(el) => (
         <Dialog open modal={false}>
-          <DialogContent container={el} className="sm:max-w-[440px]" {...stay}>
+          <DialogContent container={el} className="sm:max-w-110" {...stay}>
             <DialogHeader>
               <DialogTitle>Disconnect Photo Library?</DialogTitle>
               <DialogDescription>Spark forgets the 86 items it read from your Favorites album. Your photos stay where they are.</DialogDescription>
@@ -60,10 +60,10 @@ export function DialogOpen() {
 
 export function SheetOpen() {
   return (
-    <Stage dim className="h-[420px]">
+    <Stage dim className="h-105">
       {(el) => (
         <Sheet open modal={false}>
-          <SheetContent container={el} className="w-[320px] sm:max-w-[320px]" {...stay}>
+          <SheetContent container={el} className="w-80 sm:max-w-80" {...stay}>
             <SheetHeader>
               <SheetTitle>Free tries</SheetTitle>
               <SheetDescription>No account needed to try the examples or connect your own data.</SheetDescription>
@@ -87,7 +87,7 @@ export function SheetOpen() {
 
 export function MenuOpen() {
   return (
-    <Stage className="flex h-[300px] items-start p-6">
+    <Stage className="flex h-75 items-start p-6">
       {(el) => (
         <DropdownMenu open modal={false}>
           <DropdownMenuTrigger asChild>
@@ -95,7 +95,7 @@ export function MenuOpen() {
               Maya Ortiz <ChevronDown />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent container={el} align="start" className="min-w-[220px]" onInteractOutside={(e) => e.preventDefault()} onEscapeKeyDown={(e) => e.preventDefault()} onCloseAutoFocus={(e) => e.preventDefault()}>
+          <DropdownMenuContent container={el} align="start" className="min-w-55" onInteractOutside={(e) => e.preventDefault()} onEscapeKeyDown={(e) => e.preventDefault()} onCloseAutoFocus={(e) => e.preventDefault()}>
             <DropdownMenuLabel>maya@example.com</DropdownMenuLabel>
             <DropdownMenuItem>
               <Settings /> Billing and plan
@@ -119,7 +119,7 @@ export function MenuOpen() {
 
 export function TooltipOpen() {
   return (
-    <Stage className="flex h-[120px] items-end justify-center p-6">
+    <Stage className="flex h-30 items-end justify-center p-6">
       {(el) => (
         <Tooltip open>
           <TooltipTrigger asChild>

@@ -106,7 +106,7 @@ export function ApiAccess() {
             {!teamKeys && (
               <p className="type-body-sm text-muted-foreground">
                 Workspace keys, roles and webhooks come with Team.{" "}
-                <Link href="/pricing" className="text-foreground underline underline-offset-4">
+                <Link href="/pricing" className="text-foreground underline">
                   Compare plans
                 </Link>
               </p>
@@ -135,7 +135,7 @@ export function ApiAccess() {
                 href={a.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-fit items-center gap-1 type-label text-foreground underline underline-offset-4"
+                className="inline-flex w-fit items-center gap-1 type-label text-foreground underline"
               >
                 Setup guide <ExternalLink className="size-3" />
               </a>
@@ -152,7 +152,7 @@ export function ApiAccess() {
               <dt className="type-heading-sm">{a.name}</dt>
               <dd className="type-body-sm text-muted-foreground">{a.what}</dd>
               <dd className="col-start-2 sm:col-start-3">
-                <a href={a.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 type-label text-foreground underline underline-offset-4">
+                <a href={a.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 type-label text-foreground underline">
                   Docs <ExternalLink className="size-3" />
                 </a>
               </dd>

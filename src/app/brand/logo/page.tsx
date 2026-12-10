@@ -27,7 +27,7 @@ export default function LogoPage() {
             <SparkLockup className="text-[28px]" />
           </Plate>
           <Plate label="Wordmark · the app's corner">
-            <SparkWordmark className="h-[28px]" />
+            <SparkWordmark className="h-7" />
           </Plate>
           <Plate label="Mark · the product's voice">
             <SparkMark className="size-14" />

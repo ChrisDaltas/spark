@@ -91,7 +91,7 @@ function OptionCard({
     >
       <span
         aria-hidden
-        className="mt-[3px] grid size-4 place-content-center rounded-xs border border-input bg-background text-primary-foreground group-data-[state=on]/option:border-primary group-data-[state=on]/option:bg-primary"
+        className="mt-0.75 grid size-4 place-content-center rounded-xs border border-input bg-background text-primary-foreground group-data-[state=on]/option:border-primary group-data-[state=on]/option:bg-primary"
       >
         <CheckIcon className="size-3.5 opacity-0 group-data-[state=on]/option:opacity-100" strokeWidth={2} />
       </span>

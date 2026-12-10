@@ -17,8 +17,8 @@ export default function BrandStoryPage() {
     >
       <DsSection id="idea" title="The idea">
         <div className="grid gap-4 rounded-lg border bg-card p-6 sm:p-10">
-          <p className="max-w-[720px] type-stat leading-[1.1] text-balance">{idea}</p>
-          <p className="max-w-[640px] type-body-lg text-muted-foreground">{ideaNote}</p>
+          <p className="max-w-chat type-stat leading-[1.1] text-balance">{idea}</p>
+          <p className="max-w-measure type-body-lg text-muted-foreground">{ideaNote}</p>
         </div>
       </DsSection>
 
@@ -53,7 +53,7 @@ export default function BrandStoryPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-24 sm:w-[132px]">
+                <TableHead className="w-24 sm:w-33">
                   <span className="sr-only">Attribute</span>
                 </TableHead>
                 <TableHead>Graphon Labs</TableHead>
@@ -106,7 +106,7 @@ export default function BrandStoryPage() {
             { href: "/brand/logo", label: "Logo" },
             { href: "/brand/in-use", label: "Brand in use" },
           ].map((l) => (
-            <Link key={l.href} href={l.href} className="group flex items-center gap-1.5 type-ui leading-normal underline-offset-[3px] hover:underline">
+            <Link key={l.href} href={l.href} className="group flex items-center gap-1.5 type-ui leading-normal hover:underline">
               {l.label} <ArrowRight className="size-4 translate-y-px transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
             </Link>
           ))}

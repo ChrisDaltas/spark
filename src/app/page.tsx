@@ -110,7 +110,7 @@ function SectionHead({ id, title, note, children }: { id: string; title: string;
         <h2 id={`${id}-title`} className="type-heading-lg">
           {title}
         </h2>
-        {note && <p className="max-w-[640px] type-body-sm text-muted-foreground">{note}</p>}
+        {note && <p className="max-w-measure type-body-sm text-muted-foreground">{note}</p>}
       </div>
       {children}
     </div>
@@ -132,7 +132,7 @@ export default function CoverPage() {
                 <h1 id="cover-title" className="type-stat leading-[1.08] text-balance">
                   Spark, a self-serve product for Graphon Labs.
                 </h1>
-                <p className="max-w-[520px] type-body-lg text-muted-foreground">
+                <p className="max-w-130 type-body-lg text-muted-foreground">
                   Get the answer that is already in your own stuff: a photo library, a client list, blueprints, user data. Google plus ChatGPT, for what’s yours. Free to try, with no account. Everything here is working
                   code: the product, the plan behind it, the brand, the design system and two short films.
                 </p>
@@ -385,7 +385,7 @@ export default function CoverPage() {
                         <span className="type-heading-sm">{m.title}</span>
                         <span className="type-body-sm text-muted-foreground">{m.what}</span>
                       </span>
-                      {m.external ? <ArrowUpRight className="mt-[3px] size-4 shrink-0 text-muted-foreground group-hover:text-foreground" /> : <ArrowRight className="mt-[3px] size-4 shrink-0 text-muted-foreground group-hover:text-foreground" />}
+                      {m.external ? <ArrowUpRight className="mt-0.75 size-4 shrink-0 text-muted-foreground group-hover:text-foreground" /> : <ArrowRight className="mt-0.75 size-4 shrink-0 text-muted-foreground group-hover:text-foreground" />}
                     </>
                   )
                   const cls = "group flex h-full items-start gap-3 rounded-lg border bg-card p-4 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"

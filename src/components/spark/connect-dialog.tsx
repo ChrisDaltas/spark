@@ -33,7 +33,7 @@ export function ConnectDialog({ target, onClose }: { target: ConnectTarget | nul
   return (
     <Dialog open={target !== null} onOpenChange={(o) => !o && onClose()}>
       {target && (
-        <DialogContent className="sm:max-w-[440px]">
+        <DialogContent className="sm:max-w-110">
           <DialogHeader>
             <DialogTitle>{target.title}</DialogTitle>
             <DialogDescription>{target.what}</DialogDescription>

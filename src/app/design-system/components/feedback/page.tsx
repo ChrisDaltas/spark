@@ -17,11 +17,11 @@ export const metadata: Metadata = { title: "Feedback" }
 /** A toast as sonner draws it, held still: popover ground, edge, float shadow, status on the icon. */
 function ToastStill({ icon, title, description, action }: { icon?: React.ReactNode; title: string; description?: string; action?: string }) {
   return (
-    <div className="flex w-full max-w-[356px] items-center gap-2 rounded-lg border border-edge bg-popover p-4 text-popover-foreground shadow-float">
+    <div className="flex w-full max-w-89 items-center gap-2 rounded-lg border border-edge bg-popover p-4 text-popover-foreground shadow-float">
       {icon}
       <div className="grid min-w-0 flex-1 gap-0.5">
         <p className="text-sm font-medium">{title}</p>
-        {description && <p className="text-[13px] text-muted-foreground">{description}</p>}
+        {description && <p className="text-[length:var(--text-caption)] text-muted-foreground">{description}</p>}
       </div>
       {action && <Button size="xs" variant="outline">{action}</Button>}
     </div>

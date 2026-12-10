@@ -63,7 +63,7 @@ export function SparkWordmark({ className }: { className?: string }) {
       viewBox="0 0 344 88"
       role="img"
       aria-label="Spark"
-      className={cn("h-[15px] w-auto shrink-0 overflow-visible", className)}
+      className={cn("h-3.75 w-auto shrink-0 overflow-visible", className)}
       fill="currentColor"
     >
       {WORD.map((d) => (

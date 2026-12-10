@@ -253,6 +253,21 @@ List items inside plan cards are 15 / 1.45 (limits 500, features 400): a compone
 | `type-label` | `--text-label` | Instrument Sans 12 / 1.5, 400, `--muted-foreground`, sentence case | Captions, units, metadata, field labels |
 | `type-key` | `--text-label` | Instrument Sans 12 / 1.5, 500, 0.06em, UPPERCASE | Column heads, meter keys, footer keys |
 
+### Small sizes a control may set on its own
+Below a heading, a size is always one of these, by name. No pixel value is typed in a class (`text-[13px]` fails lint), and Tailwind's larger sizes (`text-lg` and up) are not used: headings go through the `type-*` utilities.
+
+| Size | How it is written | Use |
+|---|---|---|
+| 10 | `text-[length:var(--text-micro)]` | Initials in a small avatar, diagram labels |
+| 12 | `text-xs` or `text-[length:var(--text-label)]` | Tags, counts, timecodes |
+| 13 | `text-[length:var(--text-caption)]` | Numbers in tables, small buttons, the compact nav |
+| 14 | `text-sm` | Controls, menus, table text |
+| 15 | `text-[length:var(--text-field)]` | What people type: inputs, selects, large buttons |
+| 16 | `text-base` | Body |
+| 17 | `text-[length:var(--text-cta)]` | The display button on marketing pages; the Spark lockup in a top bar |
+
+The long form is on purpose: the class merger reads `text-[length:…]` as a size, where a short `text-caption` would be taken for a color and dropped. Logo and type specimens (brand pages, the typography page) and the mail-client stage are the only places that set other sizes.
+
 ### Which scale where
 | Surface | Headlines | Everything else |
 |---|---|---|
@@ -262,9 +277,11 @@ List items inside plan cards are 15 / 1.45 (limits 500, features 400): a compone
 The plan card is a marketing component (it mirrors graphon.ai/pricing), so its plan name and price use the display scale. In-product plan pickers use sans headings.
 
 ## 4. Space, layout, shape
-- Spacing scale: 4, 8, 12, 16, 24, 32, 56, 96. Gutter 32 (20 under 600px). Content wrap 1280.
+- Spacing: every length is a step of the 4px scale, written as the step (`w-80` is 320, `size-4.5` is 18, `mt-0.75` is 3). No pixel value is typed in a class (`max-w-[640px]` fails lint). Rhythm between blocks stays on 4, 8, 12, 16, 24, 32, 56, 96. Gutter 32 (20 under 600px).
+- Widths with a name: `max-w-measure` 640 (a column of reading text) · `max-w-chat` 720 (the conversation and its composer) · `max-w-doc` 760 (a settings page or long document) · `wrap` 1280 (the page).
+- Underlines sit 3px below their text, set once on `<html>`; there are no `underline-offset` classes. A text link's hover thickens the underline (`hover:decoration-2`); it does not change color.
 - Breakpoints: 640, 900, 1100.
-- Radius: `--radius` (0 on paper, 6px in the tool); components use `rounded-xs` … `rounded-xl`, which scale from it. Borders: 1px `--border` default, 1px `--edge` for emphasis and control outlines, 1.5px `--edge` for featured, 1px dashed `--muted-foreground` for "lesser / optional" (the Free plan row).
+- Radius: `--radius` (0 on paper, 6px in the tool); components use `rounded-xs` … `rounded-xl`, which scale from it. Borders: 1px `--border` default, 1px `--edge` for emphasis and control outlines, 1.5px `--edge` for featured (`--border-featured`), 1px dashed `--muted-foreground` for "lesser / optional" (the Free plan row).
 - Shadows: `shadow-featured` reads `--featured-shadow` (paper `6px 6px 0` ink; tool a 3px ring); `shadow-float` reads `--float-shadow` (paper `0 18px 40px` at 10%; tool `0 8px 24px` at 8% plus a contact shadow; darker in dark mode). `shadow-control` / `shadow-control-primary` read the button shadows (none on paper).
 - Section rhythm: a 1px ink rule on top, a 240px label column + content column on wide screens.
 - App shell widths (from 1100 up; 640–1099 is always the 56px rail): side nav 240 open or a 56px rail collapsed (no dragging, as in Perplexity); the conversation never narrower than `--chat-min` (480); right panes 320 up to whatever leaves the conversation 480. Widths are kept between visits.

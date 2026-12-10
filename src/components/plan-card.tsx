@@ -33,8 +33,8 @@ export function PlanLimits({ plan, className }: { plan: Plan; className?: string
   return (
     <ul className={cn("grid gap-2.5", className)} aria-label={`${plan.name} limits`}>
       {rows.map(({ icon: Icon, text }) => (
-        <li key={text} className="flex gap-2.5 text-[15px] leading-[1.45] font-medium">
-          <Icon className="mt-[3px] size-4 shrink-0" />
+        <li key={text} className="flex gap-2.5 text-[length:var(--text-field)] leading-[1.45] font-medium">
+          <Icon className="mt-0.75 size-4 shrink-0" />
           <span>{text}</span>
         </li>
       ))}
@@ -46,8 +46,8 @@ export function PlanFeatures({ plan, className }: { plan: Plan; className?: stri
   return (
     <ul className={cn("grid gap-2.5", className)} aria-label={`${plan.name} features`}>
       {plan.features.map((f) => (
-        <li key={f} className="flex gap-2.5 text-[15px] leading-[1.45]">
-          <Check className="mt-[3px] size-4 shrink-0 text-hue-cyan-strong" />
+        <li key={f} className="flex gap-2.5 text-[length:var(--text-field)] leading-[1.45]">
+          <Check className="mt-0.75 size-4 shrink-0 text-hue-cyan-strong" />
           <span>{f}</span>
         </li>
       ))}
@@ -125,15 +125,15 @@ export function PlanCard({
   const variant = current ? "outline" : plan.featured ? "brand" : plan.monthly === null ? "outline" : "default"
   const label = current ? "Current plan" : plan.cta
   return (
-    <Card variant={plan.featured ? "featured" : "default"} className={cn("gap-0 px-6 pt-7 pb-[30px]", className)}>
+    <Card variant={plan.featured ? "featured" : "default"} className={cn("gap-0 px-6 pt-7 pb-7.5", className)}>
       {plan.featured && (
-        <Badge variant="brand" className="absolute -top-3 left-[22px]">
+        <Badge variant="brand" className="absolute -top-3 left-5.5">
           Most popular
         </Badge>
       )}
       <PlanName plan={plan} />
-      <p className="mt-2 min-h-[42px] type-body-sm text-muted-foreground">{plan.blurb}</p>
-      <div className="mt-3 min-h-[88px]">
+      <p className="mt-2 min-h-10.5 type-body-sm text-muted-foreground">{plan.blurb}</p>
+      <div className="mt-3 min-h-22">
         <PlanPrice plan={plan} {...pricing} />
       </div>
       {href && !current ? (
@@ -145,8 +145,8 @@ export function PlanCard({
           {label}
         </Button>
       )}
-      <PlanLimits plan={plan} className="mt-[22px] border-t pt-5" />
-      <PlanFeatures plan={plan} className="mt-[22px] border-t pt-5" />
+      <PlanLimits plan={plan} className="mt-5.5 border-t pt-5" />
+      <PlanFeatures plan={plan} className="mt-5.5 border-t pt-5" />
     </Card>
   )
 }
@@ -159,7 +159,7 @@ export function CreditPackCard({ pack, className }: { pack: TopUp; className?: s
   return (
     <Card className={cn("gap-0 px-6 pt-6 pb-5", className)}>
       {pack.tag && (
-        <Badge variant="default" className="absolute -top-3 left-[22px]">
+        <Badge variant="default" className="absolute -top-3 left-5.5">
           {pack.tag}
         </Badge>
       )}

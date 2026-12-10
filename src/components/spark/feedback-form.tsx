@@ -46,7 +46,7 @@ export function FeedbackForm() {
         <Label>So far, Spark is</Label>
         <Segmented aria-label="Rating" value={rating} onValueChange={setRating} className="flex w-full sm:w-fit">
           {["Not useful yet", "Getting there", "Already useful"].map((r) => (
-            <SegmentedItem key={r} value={r} className="flex-1 justify-center px-2 whitespace-nowrap sm:px-[18px]">
+            <SegmentedItem key={r} value={r} className="flex-1 justify-center px-2 whitespace-nowrap sm:px-4.5">
               {r}
             </SegmentedItem>
           ))}

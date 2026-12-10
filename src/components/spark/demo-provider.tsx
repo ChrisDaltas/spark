@@ -144,7 +144,7 @@ export function DemoMenu() {
         <SlidersHorizontal className="size-3" />
         Demo: {preset.label}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" side="top" className="min-w-[260px]">
+      <DropdownMenuContent align="end" side="top" className="min-w-65">
         <DropdownMenuLabel>Show the app as</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={preset.id} onValueChange={(v) => setPreset(v as DemoPresetId)}>
           {demoPresets.map((p) => (

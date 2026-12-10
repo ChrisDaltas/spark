@@ -81,7 +81,7 @@ function NavItem({ href, icon: Icon, children, active, onNavigate }: {
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium hover:bg-accent",
+        "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[length:var(--text-caption)] font-medium hover:bg-accent",
         active && "bg-accent"
       )}
     >
@@ -162,7 +162,7 @@ function AccountMenu() {
           <span className="truncate type-label">{getPlan(planId).name} plan</span>
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" side="top" className="min-w-[220px]">
+      <DropdownMenuContent align="start" side="top" className="min-w-55">
         <DropdownMenuLabel>maya@example.com</DropdownMenuLabel>
         <DropdownMenuItem asChild>
           <Link href="/spark/billing">Billing and plan</Link>
@@ -353,7 +353,7 @@ function RailMenu({ icon: Icon, label, empty, items }: {
         </TooltipTrigger>
         <TooltipContent side="right">{label}</TooltipContent>
       </Tooltip>
-      <DropdownMenuContent side="right" align="start" sideOffset={8} className="w-[280px]">
+      <DropdownMenuContent side="right" align="start" sideOffset={8} className="w-70">
         <DropdownMenuLabel className="type-key">{label}</DropdownMenuLabel>
         {items.length === 0 ? (
           <p className="px-2 pt-0.5 pb-2 type-body-sm text-muted-foreground">{empty}</p>
@@ -508,7 +508,7 @@ export function TopBar() {
         <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent sm:hidden">
           <Menu className="size-5" />
         </SheetTrigger>
-        <SheetContent side="left" hideClose className="w-[280px] p-0 sm:max-w-[280px]">
+        <SheetContent side="left" hideClose className="w-70 p-0 sm:max-w-70">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <NavContent onNavigate={() => setOpen(false)} />
         </SheetContent>

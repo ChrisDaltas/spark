@@ -186,7 +186,7 @@ export default function ColorPage() {
         note="Eight colors that say what kind of thing this is: a source, a file type, a category, a series in a chart. Each has three jobs. Soft is a tinted ground, solid is a fill or a mark, strong is an icon on the soft ground. The solid is the same step in both themes."
       >
         <div className="overflow-x-auto rounded-lg border bg-background">
-          <div className="min-w-[860px] divide-y">
+          <div className="min-w-215 divide-y">
             <div className="grid grid-cols-[168px_repeat(2,minmax(0,1fr))] gap-x-6 bg-card px-4">
               <span className="flex h-9 items-center type-label">Hue</span>
               {themes.map((t) => (

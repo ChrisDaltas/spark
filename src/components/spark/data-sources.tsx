@@ -91,20 +91,20 @@ export function DataSources() {
                   return (
                     <TableRow key={d.id}>
                       <TableCell className="pl-0">
-                        <div className="grid min-w-[120px] gap-1.5">
+                        <div className="grid min-w-30 gap-1.5">
                           {project ? (
-                            <Link href={`/spark/${project.slug}`} className="type-heading-sm underline-offset-[3px] hover:underline">
+                            <Link href={`/spark/${project.slug}`} className="type-heading-sm hover:underline">
                               {d.name}
                             </Link>
                           ) : (
                             <span className="type-heading-sm">{d.name}</span>
                           )}
-                          <FileMixBar mix={d.mix} className="max-w-[200px]" />
+                          <FileMixBar mix={d.mix} className="max-w-50" />
                           <span className="type-label">Updated {d.updated}</span>
                         </div>
                       </TableCell>
-                      <TableCell className="hidden text-right text-[13px] tabular-nums sm:table-cell">{d.files}</TableCell>
-                      <TableCell className="text-right text-[13px] tabular-nums">{d.size.toFixed(1)} GB</TableCell>
+                      <TableCell className="hidden text-right text-[length:var(--text-caption)] tabular-nums sm:table-cell">{d.files}</TableCell>
+                      <TableCell className="text-right text-[length:var(--text-caption)] tabular-nums">{d.size.toFixed(1)} GB</TableCell>
                       <TableCell className="hidden type-body-sm md:table-cell">{d.from}</TableCell>
                       <TableCell className="pr-0 text-right sm:pr-3.5">
                         {d.status.state === "indexed" ? (

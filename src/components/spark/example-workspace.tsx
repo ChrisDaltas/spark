@@ -45,7 +45,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
                 type="button"
                 onClick={() => cite && onCite(cite)}
                 aria-label={`Source ${m[1]}`}
-                className="mx-0.5 inline-flex size-[18px] -translate-y-px cursor-pointer items-center justify-center rounded-xs border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
+                className="mx-0.5 inline-flex size-4.5 -translate-y-px cursor-pointer items-center justify-center rounded-xs border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
               >
                 {m[1]}
               </button>
@@ -75,7 +75,7 @@ function Moments({ qa, files, onOpen }: { qa: QA; files: SourceFile[]; onOpen: (
                 {f.thumb && (
                   <Image src={f.thumb} alt="" fill sizes="(min-width: 640px) 220px, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                 )}
-                <span className="absolute top-2 left-2 inline-flex size-[18px] items-center justify-center rounded-xs bg-background text-[length:var(--text-label)] leading-none">
+                <span className="absolute top-2 left-2 inline-flex size-4.5 items-center justify-center rounded-xs bg-background text-[length:var(--text-label)] leading-none">
                   {n + 1}
                 </span>
                 {clip && (
@@ -90,7 +90,7 @@ function Moments({ qa, files, onOpen }: { qa: QA; files: SourceFile[]; onOpen: (
                 )}
               </span>
               <span className="grid gap-0.5">
-                <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{c.label ?? f.name}</span>
+                <span className="type-body-sm font-medium group-hover:underline">{c.label ?? f.name}</span>
                 <span className="type-label">{f.meta.split(" · ")[0]}</span>
               </span>
             </button>
@@ -149,7 +149,7 @@ function MakeMenu({ note, makes, onPick }: { note: string; makes: Make[]; onPick
                     <Icon className="size-3.5" />
                     {m.kind}
                   </span>
-                  <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{m.title}</span>
+                  <span className="type-body-sm font-medium group-hover:underline">{m.title}</span>
                   <span className="type-label">“{m.qa.q}”</span>
                 </span>
               </button>
@@ -175,7 +175,7 @@ function OutOfCredits() {
           <Button asChild variant="brand" size="sm">
             <Link href="/signup?plan=free">Sign up free</Link>
           </Button>
-          <Link href="/pricing" className="text-sm underline underline-offset-[3px]">
+          <Link href="/pricing" className="text-sm underline">
             See plans
           </Link>
         </AlertActions>
@@ -350,7 +350,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
                     <span className="type-label animate-pulse">reading</span>
                   ) : (
                     marks.map((m) => (
-                      <span key={m.n} className="inline-flex size-[18px] items-center justify-center rounded-xs border border-edge text-[length:var(--text-label)] leading-none">
+                      <span key={m.n} className="inline-flex size-4.5 items-center justify-center rounded-xs border border-edge text-[length:var(--text-label)] leading-none">
                         {m.n}
                       </span>
                     ))
@@ -399,7 +399,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
       <section aria-labelledby="related-title" className="grid gap-3">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="related-title" className="type-heading-md">More sample data to try</h2>
-          <Link href="/spark" className="type-label underline underline-offset-[3px] hover:text-foreground">
+          <Link href="/spark" className="type-label underline hover:text-foreground">
             See all
           </Link>
         </div>
@@ -544,7 +544,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
           </button>
         </div>
 
-        <div className="mx-auto w-full max-w-[720px] flex-1 px-5 pt-8 pb-6 sm:px-8">
+        <div className="mx-auto w-full max-w-chat flex-1 px-5 pt-8 pb-6 sm:px-8">
           {makes && turns.length === 0 && (
             <MakeMenu
               note={
@@ -661,7 +661,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
             ) : (
               <p className="type-label">
                 That&apos;s every prepared prompt for this example.{" "}
-                <Link href="/spark" className="underline underline-offset-[3px] hover:text-foreground">
+                <Link href="/spark" className="underline hover:text-foreground">
                   Try another
                 </Link>
               </p>
@@ -680,7 +680,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
             disabled={out}
             placeholder={out ? (demo.preset.mode === "anonymous" ? "Out of free tries" : "Out of credits") : (own ? `Ask your ${own.noun}` : `Keep working with ${example.title}`)}
             cost={out ? undefined : own && visitor ? "1 free try" : "1 credit"}
-            className="mx-auto w-full max-w-[720px] px-5 py-3 sm:px-8"
+            className="mx-auto w-full max-w-chat px-5 py-3 sm:px-8"
           />
         </div>
       </div>

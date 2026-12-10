@@ -22,7 +22,7 @@ const links = [
 export function SiteNav({ current }: { current?: string }) {
   return (
     <header className="sticky top-0 z-40 bg-veil backdrop-blur-sm">
-      <div className="wrap flex h-[60px] items-center gap-8">
+      <div className="wrap flex h-15 items-center gap-8">
         <Link href="/" aria-label="Graphon home">
           <Logo />
         </Link>
@@ -31,7 +31,7 @@ export function SiteNav({ current }: { current?: string }) {
             const internal = l.href.startsWith("/")
             const isCurrent = l.href === current
             const cls = cn(
-              "text-sm underline-offset-[3px] hover:underline",
+              "text-sm hover:underline",
               isCurrent && "underline decoration-foreground"
             )
             return internal ? (

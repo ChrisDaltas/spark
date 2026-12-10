@@ -36,10 +36,10 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
           </Link>
           <span className="type-label">Spark emails · concept</span>
           <nav className="ml-auto flex items-center gap-5">
-            <Link href="/emails/inbox" className="text-sm underline-offset-[3px] hover:underline">
+            <Link href="/emails/inbox" className="text-sm hover:underline">
               In an inbox
             </Link>
-            <Link href="/notes" className="text-sm underline-offset-[3px] hover:underline">
+            <Link href="/notes" className="text-sm hover:underline">
               Notes
             </Link>
           </nav>
@@ -88,7 +88,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
         </nav>
 
         <main className="order-1 min-w-0 px-4 pt-6 pb-16 sm:px-8 lg:order-2">
-          <div className="mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-6">
+          <div className="mx-auto grid max-w-doc grid-cols-[minmax(0,1fr)] gap-6">
             <dl className="grid grid-cols-[72px_1fr] gap-x-4 gap-y-1.5 border-t border-foreground pt-4">
               <dt className="type-label pt-0.5">From</dt>
               <dd className="type-body-sm">{FROM}</dd>
@@ -117,16 +117,16 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
 
             <section aria-labelledby="who" className="mt-6">
               <h2 id="who" className="type-heading-lg">Who gets what</h2>
-              <p className="mt-2 max-w-[600px] type-body-sm text-muted-foreground">
+              <p className="mt-2 max-w-150 type-body-sm text-muted-foreground">
                 On a team, admins hear about usage and members are only emailed when they are stopped, with a line saying the
                 admins already know.
               </p>
               <div className="mt-4 overflow-x-auto">
-                <table className="w-full min-w-[560px] text-left">
+                <table className="w-full min-w-140 text-left">
                   <thead>
                     <tr className="border-b border-foreground">
                       {["Email", "Personal", "Team admins", "Team members"].map((h) => (
-                        <th key={h} className="py-2 pr-4 text-[length:var(--text-label)] font-normal tracking-[0.08em] uppercase">
+                        <th key={h} className="py-2 pr-4 type-key">
                           {h}
                         </th>
                       ))}

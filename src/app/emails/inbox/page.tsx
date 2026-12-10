@@ -17,19 +17,19 @@ export default function InboxPage() {
           </Link>
           <span className="type-label hidden sm:inline">Spark emails · concept</span>
           <nav className="ml-auto flex items-center gap-5">
-            <Link href="/emails" className="text-sm underline-offset-[3px] hover:underline">
+            <Link href="/emails" className="text-sm hover:underline">
               Each email
             </Link>
-            <Link href="/notes" className="text-sm underline-offset-[3px] hover:underline">
+            <Link href="/notes" className="text-sm hover:underline">
               Notes
             </Link>
           </nav>
         </div>
       </header>
-      <main className="mx-auto grid w-full max-w-[1440px] flex-1 gap-6 px-3 pt-8 pb-16 sm:px-8">
+      <main className="mx-auto grid w-full max-w-360 flex-1 gap-6 px-3 pt-8 pb-16 sm:px-8">
         <div className="grid gap-2 px-2 sm:px-0">
           <h1 className="type-heading-xl">In a customer&apos;s inbox</h1>
-          <p className="max-w-[640px] type-body-sm text-muted-foreground">
+          <p className="max-w-measure type-body-sm text-muted-foreground">
             The Spark emails as sent, among ordinary mail, in a Gmail-style inbox. Maya runs out of credits on Dec 22 and tops up; Sam
             is on her team. Open any message to read it.
           </p>

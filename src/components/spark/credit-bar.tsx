@@ -99,7 +99,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
                 <span className="h-1.5 bg-muted">
                   <i className="block h-full bg-foreground" style={{ width: `${(s.count / max) * 100}%` }} />
                 </span>
-                <span className="text-right text-[13px] tabular-nums">{fmt(s.count)}</span>
+                <span className="text-right text-[length:var(--text-caption)] tabular-nums">{fmt(s.count)}</span>
               </li>
             ))}
           </ul>
@@ -111,7 +111,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             {recentActivity.map((r) => (
               <li key={r.title} className="grid grid-cols-[1fr_auto] gap-x-4 border-b py-2.5">
                 <span className="truncate type-body-sm">{r.title}</span>
-                <span className="text-[13px] tabular-nums">−1</span>
+                <span className="text-[length:var(--text-caption)] tabular-nums">−1</span>
                 <span className="type-label col-span-2">
                   {r.type} · {r.when}
                 </span>
@@ -131,7 +131,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             Upgrade plan
           </Button>
         </div>
-        <Link href="/pricing#faq" className="type-label underline underline-offset-[3px] hover:text-foreground">
+        <Link href="/pricing#faq" className="type-label underline hover:text-foreground">
           How credits work
         </Link>
       </SheetFooter>
@@ -176,7 +176,7 @@ function VisitorPanel() {
         </Button>
         <p className="type-label">
           No card needed.{" "}
-          <Link href="/pricing" className="underline underline-offset-[3px] hover:text-foreground">
+          <Link href="/pricing" className="underline hover:text-foreground">
             See plans
           </Link>
         </p>
@@ -215,7 +215,7 @@ export function CreditBar({ className }: { className?: string }) {
           )}
           <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
         </span>
-        <span className="text-[13px] leading-none whitespace-nowrap tabular-nums">
+        <span className="text-[length:var(--text-caption)] leading-none whitespace-nowrap tabular-nums">
           {Math.round(pct)}%
         </span>
       </SheetTrigger>

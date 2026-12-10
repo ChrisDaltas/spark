@@ -120,7 +120,7 @@ export function GetCreditsDialog() {
 
   return (
     <Dialog open={creditsDialog.open} onOpenChange={(open) => !open && closeCredits()}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto pb-0 sm:max-w-[600px]">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto pb-0 sm:max-w-150">
         {step === "choose" && (
           <>
             <DialogHeader>
@@ -303,7 +303,7 @@ export function GetCreditsDialog() {
             />
 
             <DialogFooter className={cn(pinned, "sm:items-center sm:justify-between")}>
-              <Link href="/pricing#faq" className="type-label underline underline-offset-[3px] hover:text-foreground">
+              <Link href="/pricing#faq" className="type-label underline hover:text-foreground">
                 How credits work
               </Link>
               <Button onClick={closeCredits}>Back to work</Button>

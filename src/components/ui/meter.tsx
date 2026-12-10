@@ -49,7 +49,7 @@ function Meter({
     <div data-slot="meter" data-status={status} className={cn("grid gap-2", className)}>
       <div className="flex items-baseline justify-between gap-4">
         <span className="type-key">{label}</span>
-        <span className="text-[13px] tabular-nums">
+        <span className="text-[length:var(--text-caption)] tabular-nums">
           <span>{fmt(used)}</span>
           <span className="text-muted-foreground">
             {" / "}

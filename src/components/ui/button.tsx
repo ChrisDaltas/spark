@@ -24,16 +24,16 @@ const buttonVariants = cva(
           "border-destructive bg-destructive text-destructive-foreground hover:border-destructive-hover hover:bg-destructive-hover",
         ghost:
           "border-transparent bg-transparent text-foreground hover:bg-accent",
-        link: "h-auto border-transparent bg-transparent p-0 text-foreground underline underline-offset-[3px] hover:decoration-2",
+        link: "h-auto border-transparent bg-transparent p-0 text-foreground underline hover:decoration-2",
       },
       size: {
         default: "h-10 px-4",
         xs: "h-7 gap-1.5 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-2 px-3 text-[13px]",
-        lg: "h-11 px-5 text-[15px]",
+        sm: "h-8 gap-2 px-3 text-[length:var(--text-caption)]",
+        lg: "h-11 px-5 text-[length:var(--text-field)]",
         display:
           // Marketing CTAs only (hero, footer): the one button that speaks in Fraunces.
-          "h-11 px-5 font-display text-[17px] leading-[1.2] font-normal",
+          "h-11 px-5 font-display text-[length:var(--text-cta)] leading-[1.2] font-normal",
         icon: "size-10",
         "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",

@@ -94,6 +94,10 @@ const sparkDecisions = [
     why: "Spark is software people work in for hours, not a page they read once, and the paper look made it feel like a brochure. It's one switch on <html> (data-surface=\"tool\"); components read --radius, --edge and the shadow variables, so feature code is the same on both surfaces. Cyan stays for what Graphon remembers: credit bars, citations, the one brand button.",
   },
   {
+    change: "Every color is a named step on a ramp. One warm neutral (sand, 14 steps) serves light and dark; eight hues share five steps; tokens point at steps and components use tokens. Light cards, the side nav and controls are now one shade (sand-50), the dark page is ink itself, and a hue's solid is the same in both themes.",
+    why: "The system had 116 colors and many were copies a step apart: three near-whites for page, card and control, two for hover. Hex values in the stylesheet made it free to add one more, so they kept arriving. With names, a new color has to be a new step in one visible list, and the lint check fails on a value anywhere else. Graphon's own pastels and cyan paint are kept exactly, as closed sets.",
+  },
+  {
     change: "No all-caps labels in Spark. Group titles, column heads and keys read in sentence case.",
     why: "Caps labels are part of the printed, editorial look; in a tool they shout. The tool surface turns type-key to sentence case, so no copy changed.",
   },
@@ -864,12 +868,14 @@ const buildLog = [
   { date: "Dec 9", what: "Brand story rewritten to sell the outcome, not the mechanism. The idea is now \"You already have the answer\": it is somewhere in your photo library, your client list, your blueprints or your user data, and Spark gets it out in seconds. The shorthand is Google plus ChatGPT for your own stuff. Lines that described how it works (\"one sentence away\", \"find it by describing it\") are gone." },
   { date: "Dec 10", what: "Sources renamed for the thing, not the app: Apple Photos is now Photo Library and Apple Health is now Health. The device or service (iPhone, Mac, Google Photos; Apple Health, Google Health) is picked inside the connect dialog, and a photo library starts on the device you're using. Gmail and Google Sheets became Email and Spreadsheets." },
   { date: "Dec 10", what: "Home: the sample prompts under the box now centre and wrap like the connect buttons above it, so the two rows line up and no prompt is cut off mid-word." },
+  { date: "Dec 10", what: "Rebuilt color as named ramps after an audit found 116 opaque colors, 19 pairs of grays nobody could tell apart, and components minting more with hex and color-mix. Now one warm neutral ramp of 14 steps serves both themes, eight hue ramps share five steps, and Graphon's pastels, paint and the mail-client grays are closed sets: 76 values, each written once. Tokens point at steps, components use tokens, and npm run lint fails on anything else. Four audit agents found the problems, I drafted the plan, three review agents checked it against the goal, for regressions and by compiling it; their fixes are in. Every rendered color on all 31 pages, in light and dark, lands on a step." },
+  { date: "Dec 10", what: "Did the same for sizes: 297 pixel values typed into classes became named tokens (four small text sizes, three content widths, one underline offset set once) or steps of the 4px spacing scale, with no visual change, and lint rejects new ones." },
 ]
 
 export default function NotesPage() {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="wrap flex h-[60px] items-center">
+      <header className="wrap flex h-15 items-center">
         <Link href="/" aria-label="Concept index">
           <Logo />
         </Link>
@@ -878,7 +884,7 @@ export default function NotesPage() {
         <div className="wrap pt-16 pb-20">
           <p className="mb-5 type-label">Spark · self-serve concept · rationale</p>
           <h1 className="type-display-xl">Notes.</h1>
-          <p className="mt-6 max-w-[620px] type-body-lg">
+          <p className="mt-6 max-w-155 type-body-lg">
             Why each screen is the way it is, what it borrows from, and what needs an answer from engineering before it
             could ship.
           </p>
@@ -888,10 +894,10 @@ export default function NotesPage() {
           <h2 id="pricing-title" className="type-heading-lg">
             What changed from graphon.ai/pricing, and why
           </h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             Same plans, same prices, same look. The changes are about a self-serve visitor understanding the unit, the
             limits and what happens at the edge of them.{" "}
-            <Link href="/pricing" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
+            <Link href="/pricing" className="text-foreground underline hover:decoration-2">
               Open /pricing
             </Link>
           </p>
@@ -917,12 +923,12 @@ export default function NotesPage() {
           <h2 id="spark-title" className="type-heading-lg">
             Into the product first, credits always in view
           </h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             The same funnel from both ends: Spark gets people to a first answer without an account, and the credit bar
             makes sure nobody is surprised later. A switch in the bottom-left corner of Spark flips between a visitor
             and a Personal workspace at 20%, 40%, 50%, 60%, 80%, out of credits, topped up, and heavy use (where Team is the better
             deal). Top up or upgrade from the credit panel to walk through Get more credits.{" "}
-            <Link href="/spark" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
+            <Link href="/spark" className="text-foreground underline hover:decoration-2">
               Open /spark
             </Link>
           </p>
@@ -943,10 +949,10 @@ export default function NotesPage() {
             </TableBody>
           </Table>
           <h2 className="mt-14 type-heading-lg">Billing and plan</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             Where a workspace sees its plan, its credits over time, auto top-up and invoices. Every number follows the demo
             state, so it agrees with the credit bar, the banners and the emails.{" "}
-            <Link href="/spark/billing?demo=heavy" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
+            <Link href="/spark/billing?demo=heavy" className="text-foreground underline hover:decoration-2">
               Open /spark/billing
             </Link>
           </p>
@@ -967,14 +973,14 @@ export default function NotesPage() {
             </TableBody>
           </Table>
           <h2 className="mt-14 type-heading-lg">Emails</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             Nine emails built from one set of parts: usage at every 20%, two receipts, and a Team admin and member pair. Each
             is real HTML (tables, inline styles) that a sending service could take as it is.{" "}
-            <Link href="/emails" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
+            <Link href="/emails" className="text-foreground underline hover:decoration-2">
               Open /emails
             </Link>
             , or{" "}
-            <Link href="/emails/inbox" className="text-foreground underline underline-offset-[3px] hover:decoration-2">
+            <Link href="/emails/inbox" className="text-foreground underline hover:decoration-2">
               see them in an inbox
             </Link>
             .
@@ -1001,7 +1007,7 @@ export default function NotesPage() {
           <h2 id="references-title" className="type-heading-lg">
             Pricing pages reviewed on Mobbin
           </h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             What the good ones share: the unit is defined on the page, Free is in the row, the yearly figure is the one
             you are charged, top-ups show a per-unit rate, and running out is explained before it happens. Structure comes
             from these; the look comes from Graphon.
@@ -1013,7 +1019,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1022,7 +1028,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Spark home, example chat and credit panel</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             What they share: the product opens on one question and a composer, examples are one click from a result,
             and the credit balance opens a small panel with the number, where it went and one way to get more.
           </p>
@@ -1033,7 +1039,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1042,7 +1048,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">The app shell: side nav, top bar and right pane</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             What they share: what you ask and what you saved live in a fixed column on the left, the plan and upgrade sit up
             top, the conversation stays in the middle, and whatever it is about opens on the right. Layout and behaviour come from these; colours, type
             and buttons stay Graphon&apos;s.
@@ -1054,7 +1060,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1063,7 +1069,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Top up and upgrade</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             What they share: one short dialog, fixed amounts, the price due today, and a line on what happens after.
             None of them recommends an option from your own usage; that is what Get more credits adds.
           </p>
@@ -1074,7 +1080,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1083,7 +1089,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Sign-up and onboarding</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             The model is Perplexity&rsquo;s (from Chris&rsquo;s screenshots): one question per screen, earlier answers stacked faded
             above, ⌘↵ to go on, a plan at the end. On Mobbin they agree on the rest: big choices you can tap, several answers
             allowed, every question skippable, and the answers changing what you see first.
@@ -1095,7 +1101,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1104,7 +1110,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Usage banners</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             What they share: one line, a close button for the early warning, and at the limit, what still works. Most
             say only that you are near a limit; the Spark banner adds when you will hit it at your pace.
           </p>
@@ -1115,7 +1121,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1124,7 +1130,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Cover page</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             The page at / is a way in to everything else, not an announcement. What the references share: say what it
             is in one line, put the ways in as buttons, and let the film play where it sits. The Spark cover adds who
             made it, for whom and when, live previews of the four places to start, direct links into each part of the demo, and the plan and the brand in short.
@@ -1136,7 +1142,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1145,7 +1151,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Brand story</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             The page at /brand says what Spark means before it shows how it looks. What the references share: one
             large statement under a small label, the story as a few short headed paragraphs, and the voice shown as
             real lines to use and to avoid. Spark adds a table that sets it beside Graphon Labs, and the short list
@@ -1158,7 +1164,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1167,7 +1173,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Color</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             How shipped products use color. They agree: the interface stays neutral, and color arrives with content, as
             the identity of a thing (a soft tile under a saturated icon), a series in a chart, or a status. Each hue
             comes as a solid and a soft tint. Spark&apos;s eight accent hues follow that: one hue per kind of source and
@@ -1180,7 +1186,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1189,7 +1195,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Billing and plan</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             Nine billing pages and six auto top-up settings. They agree on the order (plan, usage, payment, invoices) and on
             ending auto top-up with a sentence that names the charge and the ceiling.
           </p>
@@ -1200,7 +1206,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1209,7 +1215,7 @@ export default function NotesPage() {
             ))}
           </ul>
           <h2 className="mt-14 type-heading-lg">Emails</h2>
-          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
             Mobbin has few emails, but it has the settings behind them. They agree: usage alerts go to owners and admins,
             at a few fixed thresholds; receipts lead with the amount and one button.
           </p>
@@ -1220,7 +1226,7 @@ export default function NotesPage() {
                   href={r.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="type-heading-sm underline underline-offset-[3px] hover:decoration-2"
+                  className="type-heading-sm underline hover:decoration-2"
                 >
                   {r.name}
                 </a>
@@ -1238,7 +1244,7 @@ export default function NotesPage() {
             {questions.map((q, i) => (
               <li key={q} className="grid grid-cols-[40px_1fr] gap-x-4 border-b py-4">
                 <span className="type-label pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                <span className="max-w-[720px] type-body-sm">{q}</span>
+                <span className="max-w-chat type-body-sm">{q}</span>
               </li>
             ))}
           </ol>
@@ -1252,7 +1258,7 @@ export default function NotesPage() {
             {buildLog.map((b) => (
               <li key={b.what} className="grid grid-cols-[72px_1fr] gap-x-4 border-b py-4">
                 <span className="type-label pt-0.5">{b.date}</span>
-                <span className="max-w-[720px] type-body-sm">{b.what}</span>
+                <span className="max-w-chat type-body-sm">{b.what}</span>
               </li>
             ))}
           </ul>

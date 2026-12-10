@@ -83,7 +83,7 @@ const hueSteps = [
 export function HueRamps() {
   return (
     <div className="overflow-x-auto rounded-lg border bg-background">
-      <div className="min-w-[820px] divide-y">
+      <div className="min-w-205 divide-y">
         <div className="grid grid-cols-[96px_repeat(6,minmax(0,1fr))] gap-x-3 bg-card px-4">
           <span className="flex h-11 items-center type-label">Ramp</span>
           {hueSteps.map((s) => (

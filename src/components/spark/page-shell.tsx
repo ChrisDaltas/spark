@@ -18,9 +18,9 @@ export function PageShell({ title, lede, actions, children }: {
   const { preset } = useDemo()
   const visitor = preset.mode === "anonymous"
   return (
-    <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
+    <main className="mx-auto w-full max-w-260 flex-1 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pb-10">
-        <div className="grid max-w-[640px] gap-2">
+        <div className="grid max-w-measure gap-2">
           <p className="type-label">{visitor ? "Spark · no account yet" : "Maya Ortiz’s workspace"}</p>
           <h1 className="type-heading-lg">{title}</h1>
           {lede && <p className="type-body text-muted-foreground">{lede}</p>}
