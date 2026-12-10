@@ -2,8 +2,8 @@
 
 import * as React from "react"
 
-// Layout limits for the app shell. As in Perplexity (decided Dec 8, 2026): from 1024 up the nav is
-// open at a fixed width or collapsed to the rail, one click either way, no dragging. From 640 to 1023
+// Layout limits for the app shell. As in Perplexity (decided Dec 8, 2026): from 1100 up the nav is
+// open at a fixed width or collapsed to the rail, one click either way, no dragging. From 640 to 1099
 // it is always the rail, and opens over the page as a drawer; phones get the drawer from the menu
 // button and a Chat / Sources switch.
 export const NAV_WIDTH = 240
@@ -16,7 +16,7 @@ export const PANE_MIN = 320
 type Shell = {
   collapsed: boolean
   toggleCollapsed: () => void
-  /** The nav as a drawer over the page: the menu button on phones, the rail's top button below 1024. */
+  /** The nav as a drawer over the page: the menu button on phones, the rail's top button below 1100. */
   drawerOpen: boolean
   setDrawerOpen: (open: boolean) => void
 }

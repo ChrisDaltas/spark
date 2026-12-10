@@ -374,7 +374,7 @@ function RailMenu({ icon: Icon, label, empty, items }: {
 
 /**
  * The nav as an icon rail, with the same destinations and their names on hover. It's what you get
- * when you collapse the nav, and all you get from 640 to 1023, where there isn't room for the full
+ * when you collapse the nav, and all you get from 640 to 1099, where there isn't room for the full
  * nav (there the top button opens the full nav over the page instead of pushing it).
  */
 function NavRail({ narrow }: { narrow?: boolean }) {
@@ -468,8 +468,8 @@ function NavRail({ narrow }: { narrow?: boolean }) {
 }
 
 /**
- * From 640 to 1023 the nav is always the 56px rail (its top button opens the full nav as a drawer).
- * From 1024 up it's the full nav, on the left, full height. Collapse it to the rail, or drag its edge
+ * From 640 to 1099 the nav is always the 56px rail (its top button opens the full nav as a drawer).
+ * From 1100 up it's the full nav, on the left, full height. Collapse it to the rail, or drag its edge
  * between 200 and 520 (drag it most of the way in and it collapses; double-click the edge to reset).
  * It pushes the page until the conversation reaches its minimum, then goes over it; see ShellProvider.
  */
@@ -482,7 +482,7 @@ export function SideNav() {
       className="sticky top-0 z-50 hidden h-dvh shrink-0 overflow-hidden border-r bg-sidebar transition-[width] duration-200 ease-out max-lg:w-14! sm:block"
       style={{ width: collapsed ? NAV_RAIL : NAV_WIDTH }}
     >
-      {/* CSS picks the rail below 1024, so the first paint is right before the width is known. */}
+      {/* CSS picks the rail below 1100, so the first paint is right before the width is known. */}
       <div className="h-full lg:hidden">
         <NavRail narrow />
       </div>

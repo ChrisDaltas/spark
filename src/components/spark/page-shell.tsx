@@ -32,7 +32,7 @@ export function PageShell({ title, lede, actions, children }: {
   )
 }
 
-/** A settings section: a 1px ink rule, a 240px label column beside the content from 1024 up. */
+/** A settings section: a 1px ink rule, a 240px label column beside the content from 1100 up. */
 export function PageSection({ title, description, children, id }: {
   title: string
   description?: React.ReactNode
