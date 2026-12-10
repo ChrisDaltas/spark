@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const doors = [
   { href: "/spark", title: "Product demo", what: "The working product. Ask a question, open sample data, connect a source, run out of credits and top up.", action: "Open the demo" },
   { href: "/design-system", title: "Design system", what: "Brand, colors, type, every component in every state, and page templates for web and mobile.", action: "Open the design system" },
-  { href: "/prd", title: "The plan", what: "The full product requirements: what we don't know, the decisions and why, how we measure success.", action: "Read the PRD" },
+  { href: "/prd", title: "The plan", what: "The full product requirements: the open questions, the decisions and why, how we measure success.", action: "Read the PRD" },
 ]
 
 // The PRD in short (README.md sections 3 and 5). Keep the wording in step with it.

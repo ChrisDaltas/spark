@@ -21,7 +21,7 @@ Everything below is marked one of three ways:
 
 ## Contents
 
-1. [What we don't know yet](#1-what-we-dont-know-yet)
+1. [Open questions](#1-open-questions)
 2. [The research we would have done](#2-the-research-we-would-have-done)
 3. [Objective](#3-objective)
 4. [Who it is for](#4-who-it-is-for)
@@ -39,38 +39,113 @@ Everything below is marked one of three ways:
 
 ---
 
-## 1. What we don't know yet
+## 1. Open questions
 
-We built this without access to users or usage data. These are the questions we would want answered first, in rough order of how much the answer would change the product.
+We built this without access to users or usage data. These are the eight questions whose answers would change the product most. Open any one to see why it matters, what we assumed in the meantime, how we would find out, and what the answer would change.
 
-**Who shows up**
+<details>
+<summary><strong>1. Who shows up, and what do they bring?</strong></summary>
 
-1. Who uses the self-serve product today, and how did they find it? Developers testing an API, people from a team evaluating Enterprise, or curious individuals?
-2. What share of visitors have their own data ready to bring, and what share only want to see what it does?
-3. Which matters more to a first-time visitor: their photos and videos, their health and fitness data, or their work files?
+**Why it matters.** Everything else depends on it. A developer testing an API, a team sizing up Enterprise and a parent looking for a birthday video need different first screens, different words and different prices. We also don't know how many visitors arrive with their own data ready, and how many only want to see what the product does.
 
-**What they are trying to do**
+**What we assumed.** Two audiences, personal and developer, with personal as the default. Most first-time visitors will not have data ready, which is why the sandbox comes first.
 
-4. What is the first question people ask? Is it a search ("find the clip where…"), a question ("how has my resting heart rate changed?") or a task ("make a summary for my doctor")?
-5. How often does someone come back with a real need? Daily, weekly, or once a year when they want one photo?
-6. What do they do with an answer: read it, share it, export it, or ask a follow-up?
+**How we would find out.** Referral source and first action for every visitor; a one-question prompt at sign-up ("what brought you here?"); eight to ten interviews with current self-serve users.
 
-**Where they get stuck**
+**What it would change.** Which tab is the default, what the home screen leads with, and whether landing pages should differ by where someone came from.
 
-7. Where do people leave today: before the first question, at sign-up, while connecting data, or after a weak answer?
-8. When someone runs out of credits, what do they do next? Do they know what a credit is?
-9. How long does a person wait for their own data to be indexed before giving up?
+</details>
 
-**Trust**
+<details>
+<summary><strong>2. What do people ask first?</strong></summary>
 
-10. Will people connect a photo library or health export to a product they met two minutes ago? What would they need to see first?
-11. Do they understand where their data goes, who can see it, and how to remove it?
+**Why it matters.** The first question is the clearest evidence of what someone believes the product is for. It could be a search ("find the clip where…"), a question about a trend ("how has my resting heart rate changed?") or a task ("make a one-page summary for my doctor"). Each points at a different product.
 
-**Money**
+**What we assumed.** Search inside your own media is the main use, with questions and tasks close behind. So there is one input and no modes: people describe what they want and the product decides how to get it.
 
-12. What is a search inside your own memories worth to a person, compared with what it costs to serve?
-13. Is there a middle group who need more than 500 credits a month but far fewer than 25,000?
-14. Do paying self-serve users ever turn into team or Enterprise accounts?
+**How we would find out.** Label every first question by intent and by source. This is the single most valuable thing the free tier produces, and it needs no sign-up to collect.
+
+**What it would change.** The starter prompts, the examples in the sandbox, the films and the headline. If one intent dominates, the product should be shaped around it.
+
+</details>
+
+<details>
+<summary><strong>3. Will people connect personal data to a product they met two minutes ago?</strong></summary>
+
+**Why it matters.** Without their own data, Spark is a demo. A photo library or a health export is about as personal as data gets, and we are asking for it before any relationship exists.
+
+**What we assumed.** They will, if three things are true: they have already seen a real answer on sample data, the first step is small (one album, not the whole library), and the screen says plainly what is read, where it is kept and how to remove it.
+
+**How we would find out.** A trust test: show the connect dialog cold and ask people what they think happens to their data. Then measure drop-off inside the dialog and how many disconnect within a day.
+
+**What it would change.** The size of the first ask, the copy in the connect dialog, whether an account is required before connecting, and which sources are offered first.
+
+</details>
+
+<details>
+<summary><strong>4. Where do people get stuck today?</strong></summary>
+
+**Why it matters.** We are designing a path without knowing where the current one breaks. The loss could be before the first question, at sign-up, while data is being indexed, or after a weak answer. Each has a different fix.
+
+**What we assumed.** The two biggest losses are finding the product in the first place and the wait between adding data and getting a first answer.
+
+**How we would find out.** A funnel from the existing product: visit, first question, sign-up, first answer on own data, return in week two. Then interviews with people who signed up and left, to learn the reason behind the numbers.
+
+**What it would change.** Where the design effort goes first. If indexing time is the problem, the answer is progress and partial results, not a better home screen.
+
+</details>
+
+<details>
+<summary><strong>5. Do people understand credits, and what to do when they run out?</strong></summary>
+
+**Why it matters.** Running out with no clear next step is the known pain. But we don't know whether people grasp what a credit is, whether they see the limit coming, or what they do when they hit it: leave, wait for the reset, or look for a way to pay.
+
+**What we assumed.** One credit is one question. People want a warning before the limit, reassurance that nothing is lost at the limit, and one obvious action. We also assume a group exists who need more than 500 credits a month and far fewer than 25,000.
+
+**How we would find out.** Support and sales messages about limits; what people do in the hour after reaching zero; the distribution of monthly usage per account, to see whether the middle group is real.
+
+**What it would change.** The warning thresholds, the wording of the paused state, and whether top-ups are worth building at all.
+
+</details>
+
+<details>
+<summary><strong>6. Is there a habit here, or a once-a-year need?</strong></summary>
+
+**Why it matters.** A monthly subscription only makes sense if people come back. Finding one photo for an anniversary is real value, but it is a different business from a weekly look at your training data.
+
+**What we assumed.** It differs by source. Health and fitness data bring people back weekly; photo and video search is occasional but high-value. That is one reason one-time top-ups sit beside the plans.
+
+**How we would find out.** Repeat rate by source over the first eight weeks, and what brings people back: a new question, new data arriving, or an email.
+
+**What it would change.** The pricing model (subscription, packs or both), which sources lead the home screen, and how much the emails should try to bring people back.
+
+</details>
+
+<details>
+<summary><strong>7. What is it worth, and what does it cost to serve?</strong></summary>
+
+**Why it matters.** Free by default is only affordable if the cost per visitor is small and known. Paid only works if an answer from your own data is worth more to a person than it costs to produce.
+
+**What we assumed.** Saved answers on the sample data make exploring nearly free. Five free tries and size limits on connected data keep the rest bounded. Top-up prices in the build are placeholders.
+
+**How we would find out.** A cost model with engineering: per question, per GB indexed, per anonymous visitor. A simple willingness-to-pay survey for packs and for Personal.
+
+**What it would change.** The number of free tries, the size of the daily allowance, the connect limits, and every price on the page.
+
+</details>
+
+<details>
+<summary><strong>8. Does self-serve lead to teams and Enterprise?</strong></summary>
+
+**Why it matters.** Spark could be a business of its own, a source of leads for the sales-led product, or both. The answer decides how much the product should push people toward a team plan or a sales conversation.
+
+**What we assumed.** Some self-serve accounts will grow into teams, and team features (roles, SSO, audit logs) stay on the higher plans so the two do not compete.
+
+**How we would find out.** Track accounts that add seats or ask for sales, and where they started. Watch demo requests on the marketing site for any drop after Spark launches.
+
+**What it would change.** How prominent the team and Enterprise paths are inside Spark, and how the two products are described next to each other.
+
+</details>
 
 ## 2. The research we would have done
 
@@ -431,7 +506,7 @@ Each of these is a guess we needed in order to keep going. The full list, with d
 
 | Phase | What ships | What we learn | Moves on when |
 |---|---|---|---|
-| **0. Check** | Answers to section 1 and the engineering questions; a cost model | Whether the plan is affordable and feasible | Cost per visitor and the first two connectors are agreed |
+| **0. Check** | Answers to the open questions and the engineering questions; a cost model | Whether the plan is affordable and feasible | Cost per visitor and the first two connectors are agreed |
 | **1. Sandbox** | Home, sample data, free tries, sign-up, events | What people ask, which examples they open | Enough first questions to see patterns |
 | **2. Your data** | Upload and the first two connectors; Free plan; credit bar | Whether people connect and return | Week-two return is measurable |
 | **3. Paying** | Banners, top-ups, upgrade advice, emails, billing | Whether the path to paid works | First paid cohort reaches month two |

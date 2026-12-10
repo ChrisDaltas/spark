@@ -3,8 +3,9 @@ import path from "node:path"
 import type { Metadata } from "next"
 import Link from "next/link"
 import Markdown from "react-markdown"
+import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, PlusIcon } from "lucide-react"
 import { CoverFooter, CoverNav } from "@/components/cover/cover-nav"
 import { ToolSurface } from "@/components/spark/appearance"
 import { Button } from "@/components/ui/button"
@@ -91,7 +92,21 @@ export default function PrdPage() {
             <div className="mt-8">
               <Markdown
                 remarkPlugins={[remarkGfm]}
+                // The README is our own file, so the little HTML it uses (<details> for the open questions) is drawn as written.
+                rehypePlugins={[rehypeRaw]}
                 components={{
+                  // An open question: the accordion from the system, as a native <details> so it needs no script.
+                  details: ({ children }) => (
+                    <details className="group border-b border-t-edge [&:not(details+details)]:mt-6 [&:not(details+details)]:border-t [&>p:first-of-type]:mt-0 [&>p:last-of-type]:pb-6">
+                      {children}
+                    </details>
+                  ),
+                  summary: ({ children }) => (
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 type-heading-md hover:underline hover:underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground [&::-webkit-details-marker]:hidden [&_strong]:font-semibold">
+                      <span>{children}</span>
+                      <PlusIcon aria-hidden className="pointer-events-none mt-1 size-4 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" />
+                    </summary>
+                  ),
                   h2: ({ children }) => (
                     <h2 id={slug(plain(children))} className="mt-14 scroll-mt-20 border-t pt-6 type-heading-xl">
                       {children}
