@@ -863,6 +863,7 @@ const buildLog = [
   { date: "Dec 9", what: "The cover page gained a Brand way in, the brand in short, and Walk the demo: direct links to each part of the product in the order a person meets it, from the first visit to billing. Arrows beside text now sit 1px lower, on the middle of the lowercase letters." },
   { date: "Dec 9", what: "Brand story rewritten to sell the outcome, not the mechanism. The idea is now \"You already have the answer\": it is somewhere in your photo library, your client list, your blueprints or your user data, and Spark gets it out in seconds. The shorthand is Google plus ChatGPT for your own stuff. Lines that described how it works (\"one sentence away\", \"find it by describing it\") are gone." },
   { date: "Dec 10", what: "Sources renamed for the thing, not the app: Apple Photos is now Photo Library and Apple Health is now Health. The device or service (iPhone, Mac, Google Photos; Apple Health, Google Health) is picked inside the connect dialog, and a photo library starts on the device you're using. Gmail and Google Sheets became Email and Spreadsheets." },
+  { date: "Dec 10", what: "Home: the sample prompts under the box now centre and wrap like the connect buttons above it, so the two rows line up and no prompt is cut off mid-word." },
 ]
 
 export default function NotesPage() {

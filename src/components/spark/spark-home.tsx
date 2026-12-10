@@ -121,37 +121,41 @@ function Thumb({ slug, className }: { slug: string; className?: string }) {
   )
 }
 
-/** Three sample prompts at a time under the prompt box, and a shuffle for the next three. */
+/**
+ * Three sample prompts at a time under the prompt box, and a shuffle for the next three. The row
+ * behaves like the connect row above the box, so the two line up: centred and wrapping from 640,
+ * and on phones one line that scrolls sideways edge to edge. Nothing is ever cut off mid-word.
+ */
 function Suggestions({ pool }: { pool: Example[] }) {
   const [page, setPage] = React.useState(0)
   const per = 3
   const pages = Math.max(1, Math.ceil(pool.length / per))
   const shown = pool.slice((page % pages) * per, (page % pages) * per + per)
   return (
-    <div className="flex items-center gap-2">
-      <ul aria-label="Try one" className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none]">
-        {shown.map((e) => (
-          <li key={e.slug} className="shrink-0">
-            <Button asChild variant="outline" size="sm" className="rounded-full pl-1.5">
-              <Link href={`/spark/${e.slug}${e.makes ? "?make=0" : ""}`}>
-                <Thumb slug={e.slug} className="size-5 rounded-full" />
-                {e.starter}
-              </Link>
-            </Button>
-          </li>
-        ))}
-      </ul>
+    <ul aria-label="Try one" className="-mx-5 -my-1 flex items-center gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:my-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0">
+      {shown.map((e) => (
+        <li key={e.slug} className="shrink-0">
+          <Button asChild variant="outline" size="sm" className="rounded-full pl-1.5">
+            <Link href={`/spark/${e.slug}${e.makes ? "?make=0" : ""}`}>
+              <Thumb slug={e.slug} className="size-5 rounded-full" />
+              {e.starter}
+            </Link>
+          </Button>
+        </li>
+      ))}
       {pages > 1 && (
-        <button
-          type="button"
-          onClick={() => setPage((p) => p + 1)}
-          aria-label="Show other suggestions"
-          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-accent"
-        >
-          <Shuffle className="size-4" />
-        </button>
+        <li className="shrink-0">
+          <button
+            type="button"
+            onClick={() => setPage((p) => p + 1)}
+            aria-label="Show other suggestions"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full hover:bg-accent"
+          >
+            <Shuffle className="size-4" />
+          </button>
+        </li>
       )}
-    </div>
+    </ul>
   )
 }
 
