@@ -49,7 +49,7 @@ function SegmentedItem({
     <ToggleGroupPrimitive.Item
       data-slot="segmented-item"
       className={cn(
-        "inline-flex h-[38px] cursor-pointer items-center gap-2 px-[18px] text-sm font-medium text-foreground hover:bg-accent focus-visible:z-10 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground",
+        "inline-flex h-[38px] cursor-pointer items-center justify-center gap-2 px-[18px] text-sm font-medium text-foreground hover:bg-accent focus-visible:z-10 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground",
         className
       )}
       {...props}

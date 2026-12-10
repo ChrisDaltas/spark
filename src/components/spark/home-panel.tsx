@@ -44,10 +44,10 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
  * with neither just sits there ("Soon").
  */
 function Row({ href, onClick, lead, name, end, action }: { href?: string; onClick?: () => void; lead: React.ReactNode; name: React.ReactNode; end?: React.ReactNode; action?: string }) {
-  const cls = "group flex h-10 w-full cursor-pointer items-center gap-3 rounded-md px-2 text-left hover:bg-accent"
+  const cls = "group flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 text-left hover:bg-accent"
   const inner = (
     <>
-      <span className="flex size-6 shrink-0 items-center justify-center">{lead}</span>
+      <span className="flex size-6 shrink-0 items-center justify-start">{lead}</span>
       <span className="min-w-0 flex-1 truncate type-body-sm">{name}</span>
       {end && <span className="shrink-0 type-label">{end}</span>}
       {action && (
@@ -68,7 +68,7 @@ function Row({ href, onClick, lead, name, end, action }: { href?: string; onClic
           {inner}
         </Link>
       ) : (
-        <div className="flex h-10 items-center gap-3 px-2 text-muted-foreground">{inner}</div>
+        <div className="flex h-10 items-center gap-2.5 px-2 text-muted-foreground">{inner}</div>
       )}
     </li>
   )
@@ -189,10 +189,12 @@ export function HomePanel() {
   const [target, setTarget] = React.useState<ConnectTarget | null>(null)
   const [source, setSource] = React.useState<Source | null>(null)
   return (
-    <div className="px-3 pt-4 pb-10">
+    // One inset for everything (24px, the top bar's): tabs, section titles, icons, thumbnails and
+    // the right-hand actions share the same two edges. The tabs are 36 tall, level with the panel button.
+    <div className="px-4 pt-3 pb-10">
       <Segmented value={tab} onValueChange={setTab} aria-label="Show" className="mx-2 grid grid-cols-2">
-        <SegmentedItem value="personal" className="h-8">Personal</SegmentedItem>
-        <SegmentedItem value="developer" className="h-8">Developer</SegmentedItem>
+        <SegmentedItem value="personal" className="h-[34px] px-0">Personal</SegmentedItem>
+        <SegmentedItem value="developer" className="h-[34px] px-0">Developer</SegmentedItem>
       </Segmented>
       <div className="mt-2">{tab === "personal" ? <Personal connect={setSource} /> : <Developer open={setTarget} />}</div>
       <ConnectDialog target={target} onClose={() => setTarget(null)} />
