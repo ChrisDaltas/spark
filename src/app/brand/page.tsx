@@ -91,7 +91,7 @@ export default function BrandStoryPage() {
         </ul>
       </DsSection>
 
-      <DsSection id="voice" title="Voice" note="How the traits sound in the product, an email or a film.">
+      <DsSection id="voice" title="Voice" note="How the traits sound in the product, an email or a film. Lead with what people get, not with how it works.">
         <Rules yes={voice.yes} no={voice.no} />
       </DsSection>
 

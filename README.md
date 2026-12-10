@@ -9,7 +9,7 @@
 | Last updated | December 9, 2026 |
 | Stack | Next.js 16, React 19, TypeScript, Tailwind 4, shadcn/ui. All data is mocked. |
 
-Spark lets a person search inside their own photos, videos, health data, email and files by describing what they are looking for. It is free to try with no account. This document says what we built, what we assumed in order to build it, why we made the main decisions, and how we would know whether it is working.
+Spark gets a person the answer that is already somewhere in their own stuff: photos, videos, health data, email, files. Think Google plus ChatGPT, for what is yours. It is free to try with no account. This document says what we built, what we assumed in order to build it, why we made the main decisions, and how we would know whether it is working.
 
 Everything below is marked one of three ways:
 
@@ -220,7 +220,7 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 *Trade-off.* A tab is a choice the visitor has to make. Personal is the default, so nobody has to choose in order to start.
 
 ### 6. A new brand and product: Spark, by Graphon Labs
-**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "Find it by describing it."
+**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "You already have the answer."
 
 *Why.*
 - **Focus.** Graphon Labs can stay a research company, and Spark can stay a customer product. Each gets its own voice. Spark's messaging can be simple ("relive every moment") without diluting the research story.

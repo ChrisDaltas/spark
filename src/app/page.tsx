@@ -133,7 +133,7 @@ export default function CoverPage() {
                   Spark, a self-serve product for Graphon Labs.
                 </h1>
                 <p className="max-w-[520px] type-body-lg text-muted-foreground">
-                  Search your own photos, videos and data by describing what you remember. Free to try, with no account. Everything here is working
+                  Get the answer that is already in your own stuff: a photo library, a client list, blueprints, user data. Google plus ChatGPT, for what’s yours. Free to try, with no account. Everything here is working
                   code: the product, the plan behind it, the brand, the design system and two short films.
                 </p>
               </div>
