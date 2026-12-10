@@ -31,7 +31,7 @@ The same palette and the same type family, worn two ways.
 | Floating shadow | `0 18px 40px` at 10% | `0 8px 24px` at 8% + a 1px contact shadow |
 | Menus, sheets | 6px cyan paint stripe on top | No stripe |
 | Keys (`type-key`) | Caps, 0.06em tracking | Sentence case, no tracking (no all-caps in the product) |
-| Buttons | Flat: square, 1px ink, no shadow (as graphon.ai) | Raised so they read as buttons: `outline` on a `--control` fill (sand-50; sand-850 in dark) with `--control-shadow`; the ink button gets a top sheen (`--control-sheen`) and `--control-primary-shadow`; 1px press (`--control-press`). Hover on both: `default` takes `--primary-hover`, `outline` takes the `--accent` fill |
+| Buttons | Flat: square, 1px ink, no shadow (as graphon.ai) | Raised so they read as buttons: `outline` on a `--control` fill (sand-50; sand-900 in dark) with `--control-shadow`; the ink button gets a top sheen (`--control-sheen`) and `--control-primary-shadow`; 1px press (`--control-press`). Hover on both: `default` takes `--primary-hover`, `outline` takes the `--accent` fill |
 | Sidebar ground | Paper | `--card` |
 | Contrast | Hairlines: `--border` 1.24:1, hover fill 1.13:1, `--input` 1.7:1 (fine on an editorial page) | Firmer, for dense software (decided Dec 8, 2026; steps set Dec 10): `--border` sand-250, 1.5:1 (dividers, card edges) · `--edge` sand-400, 2.3:1 (buttons, menus, framed things) · `--input` sand-500, 3.0:1 (form fields, check boxes, radios; WCAG 1.4.11) · `--accent` sand-200 (hover, selected rows) · muted text sand-700, 8:1 · placeholder sand-600, 4.9:1. Dark keeps the same jobs on the same ramp (section 2) |
 | Light / dark | Light only | The person's setting: Light, Dark or Match system |
@@ -65,9 +65,10 @@ credit just added), never behind text. Feature code doesn't change between surfa
 | **Class**: what code writes | `bg-muted` | Components and screens |
 
 Rules, checked by `npm run lint` (`scripts/check-tokens.mjs`):
-- No hex, `rgb()`, `oklch()` or `color-mix()` outside the ramp block. A token is `var(--step)`, or `color-mix(in srgb, var(--step) N%, transparent)` when it needs to be see-through.
-- Feature code never names a step (`var(--sand-200)`, `bg-(--sand-200)`); it uses token classes. Only the color reference page and the emails read steps.
-- No shade made on the spot: no opacity modifier on a color class (`bg-accent/60`), no Tailwind palette class (`bg-red-500`, `text-white`; the default palette is switched off).
+- No hex, `rgb()`, `oklch()`, `color-mix()` or color keyword (`red`, `black`) outside the ramp block. A token is `var(--step)`, or `color-mix(in srgb, var(--step) N%, transparent)` when it needs to be see-through.
+- See-through colors come in nine strengths: 5, 10, 15, 20, 30, 40, 50, 60, 90%. (The paint texture keeps graphon.ai's own 13% and 7% stripes.)
+- Feature code never names a step (`var(--sand-200)`, `bg-(--sand-200)`); it uses token classes. Only the color reference, the emails and the print spec on `/brand/in-use` read steps (`src/lib/ramps.ts`); the check holds an allow-list.
+- No shade made on the spot: no opacity modifier on a color class (`bg-accent/60`, `bg-(--accent)/50`), no filter class (`brightness-90`, `invert`), no Tailwind palette class (`bg-red-500`, `text-white`) and no Tailwind default shadow (`shadow-lg`, `drop-shadow-md`). The default palette and shadows are switched off; the shadows that exist are `featured`, `float`, `control`, `control-primary` and the three stage ones.
 - A new color is a new step first (here, `globals.css`, `ramps.ts`), then a token. If two steps would be closer than the next pair on the ramp, use the existing one.
 - Light and dark declare the same token names; so do tool and tool-dark.
 
@@ -90,8 +91,8 @@ Why: before this the stylesheet held 116 opaque colors and 25 see-through ones, 
 | `sand-600` | `#6B6862` | muted text (paper) · subtle text (tool) | input (tool) · subtle text (paper) |
 | `sand-700` | `#4A4843` | muted text (tool) | edge (tool) · input (paper) |
 | `sand-800` | `#33322F` | primary-hover | border, accent (tool) |
-| `sand-850` | `#262624` | | muted · control · border, accent (paper) |
-| `sand-900` | `#1A1917` | | card |
+| `sand-850` | `#262624` | | muted · border, accent (paper) |
+| `sand-900` | `#1A1917` | | card · control (tool) |
 | `sand-950` | `#111111` | foreground | background |
 
 `black` `#000000` is the one extra value: scrims and shadows in dark mode, where ink would not show on ink. There is no white: sheens and the label on a delete button are sand-50.
@@ -109,7 +110,7 @@ Why: before this the stylesheet held 116 opaque colors and 25 see-through ones, 
 | `violet` | `#E1D8ED` | `#BEA6FF` | `#8757F5` | `#5A34BA` | `#2B2043` |
 | `pink` | `#F2D5DE` | `#FF9CCB` | `#F0489B` | `#AD226C` | `#421D2F` |
 
-Plus `red-600` `#DC2626`: "stop" (`--destructive`) only, a step deeper than the hue so a label reads on it (sand-50 on red-600 is 4.7:1). `blue-700` is graphon.ai's pen blue and `cyan-500` is the brand cyan: they are steps on these ramps, not separate colors.
+Plus `red-600` `#DC2626`: "stop" (`--destructive`) in light only, a step deeper than the hue so a light label reads on it (sand-50 on red-600 is 4.7:1). `blue-700` is graphon.ai's pen blue and `cyan-500` is the brand cyan: they are steps on these ramps, not separate colors.
 
 **Fenced sets** · named and closed. Not ramps, not Spark's palette, and nothing may be added to them.
 
@@ -126,7 +127,7 @@ Plus `red-600` `#DC2626`: "stop" (`--destructive`) only, a step deeper than the 
 | `--background` | sand-100 | sand-100 | sand-950 | Page ground |
 | `--foreground` | sand-950 | sand-950 | sand-100 | Text, icons |
 | `--card` | sand-50 | sand-50 | sand-900 | Cards, side nav, panels |
-| `--control` | none | sand-50 | sand-850 | Outline buttons, option chips, the composer |
+| `--control` | none | sand-50 | sand-900 | Outline buttons, option chips, the composer. The same step as `--card` in both themes: the edge and shadow do the lifting |
 | `--muted` (= `--secondary`) | sand-150 | sand-150 | sand-850 | Meter tracks, skeletons, quiet tags, a quiet row state |
 | `--accent` | sand-150 | sand-200 | sand-800 | Hover and selected rows |
 | `--border` | sand-200 | sand-250 | sand-800 | Dividers, card edges |
@@ -137,7 +138,7 @@ Plus `red-600` `#DC2626`: "stop" (`--destructive`) only, a step deeper than the 
 | `--primary-hover` | sand-800 | sand-800 | sand-250 | The ink button, hovered (`hover:bg-primary-hover`) |
 | `--brand` | cyan-500 | cyan-500 | cyan-500 | Cyan, flat. `--brand-foreground` is sand-950 |
 | `--success` / `--warning` | green-500 / yellow-500 | same | same | Status fills |
-| `--destructive` | red-600 | same | same | Stop. `--destructive-foreground` sand-50, `--destructive-hover` red-700 |
+| `--destructive` | red-600 | red-600 | red-500 | Stop. Light: label sand-50 (4.7:1), hover red-700. Dark: the hue's own solid, which reads on ink (5.1:1), with an ink label (5.1:1) and hover red-300 |
 | `--info` | blue-700 (pen) | blue-500 | blue-500 | Neutral notes |
 | `--scrim` | sand-950 at 40% | same | black at 60% | Behind a dialog or sheet. Always dark |
 | `--veil` | sand-100 at 90% | same | sand-950 at 90% | A sticky bar the page shows through (`bg-veil`) |
@@ -146,7 +147,7 @@ Names for the same thing, so they never drift: `--popover` and `--primary-foregr
 
 Removed on Dec 10, 2026, with what replaced them: `--brand-strong` (links stay ink and thicken their underline; the plan check is `text-hue-cyan-strong`), `--pen` (`blue-700`, through `--info`), `--dark` (`sand-900`), `--brand-edge` (`--edge`), `--brand-paint-pressed`, the seven unused `--sidebar-*`, the dark chalk tones, and the lighter dark-theme hue solids (a hue's solid is now one step in both themes).
 
-Contrast, measured on `/design-system/color`: tool light · text 16.6:1, muted text 8.0, placeholder 4.9 (5.4 in the composer), border 1.5, edge 2.3, field outline 3.0. Tool dark · text 16.6, muted text 9.6, placeholder 7.1 (5.7 in the composer), border 1.5, edge 2.1, field outline 3.4. Paper · muted text 4.9, border 1.24, field outline 1.7 (fine on an editorial page). This reverses one Dec 8 number: placeholder text in light was 5.9:1 and is now 4.9:1. It is used for placeholders only, and it bought one fewer gray.
+Contrast, measured on `/design-system/color`: tool light · text 16.6:1, muted text 8.0, placeholder 4.9 (5.4 in the composer), border 1.5, edge 2.3, field outline 3.0. Tool dark · text 16.6, muted text 9.6, placeholder 7.1 (6.6 in the composer), border 1.5, edge 2.1, field outline 3.4, hover on a control 1.37. Paper · muted text 4.9, border 1.24, field outline 1.7 (fine on an editorial page). This reverses one Dec 8 number: placeholder text in light was 5.9:1 and is now 4.9:1. It is used for placeholders only, and it bought one fewer gray.
 
 ### Accent hues (Spark, decided Dec 9, 2026)
 Eight hues that say **what kind of thing this is**: a source, a file type, a category, a series in a chart. Why: with only cyan and four chalky tones, every connected source, file and chart series looked the same. The pattern comes from shipped products (Dovetail, Jasper, Canva, hilos, Plane; references on `/notes`): chrome stays neutral, and color arrives with content.
@@ -164,7 +165,7 @@ Each hue has three jobs, each a step on its ramp. **Solid** (`--hue-blue`, step 
 | `violet` | data, mail |
 | `pink` | photos |
 
-Classes: `bg-hue-blue`, `bg-hue-blue-soft`, `text-hue-blue-strong` (and the literal maps `hueSolid`, `hueSoft`, `hueText` in `ui/icon-tile.tsx`). Checked: strong on soft is at least 4.2:1 in light and 7:1 in dark; ink on soft is at least 10:1.
+Classes: `bg-hue-blue`, `bg-hue-blue-soft`, `text-hue-blue-strong` (and the literal maps `hueSolid`, `hueSoft`, `hueText` in `ui/icon-tile.tsx`). Checked: strong on soft is at least 4.1:1 in light (cyan is the lowest) and 7:1 in dark; ink on soft is at least 10:1.
 
 Rules:
 - **A hue belongs to a thing, not to a screen.** Photos are pink in the nav, on the home panel, on the source's own page and in a chart.
@@ -186,7 +187,7 @@ Plain traffic-light meanings, the same everywhere (app, pricing, emails). **One 
 |---|---|---|---|
 | **Go** (green) | `--success` | green-500 | Plenty left, paid, topped up, connected |
 | **Slow down** (yellow) | `--warning` | yellow-500 | 80% used, getting close, needs attention soon |
-| **Stop** (red) | `--destructive` | red-600 | Out of credits, failed payment, errors, can't |
+| **Stop** (red) | `--destructive` | red-600 in light, red-500 in dark | Out of credits, failed payment, errors, can't |
 | **Info** (blue) | `--info` | blue-700 on paper, blue-500 in Spark | Neutral notes, tips |
 
 Green, yellow and info are the hue ramps' own steps, so a status color and its hue are the same value on every surface and in emails.
@@ -277,7 +278,7 @@ The long form is on purpose: the class merger reads `text-[length:…]` as a siz
 The plan card is a marketing component (it mirrors graphon.ai/pricing), so its plan name and price use the display scale. In-product plan pickers use sans headings.
 
 ## 4. Space, layout, shape
-- Spacing: every length is a step of the 4px scale, written as the step (`w-80` is 320, `size-4.5` is 18, `mt-0.75` is 3). No pixel value is typed in a class (`max-w-[640px]` fails lint). Rhythm between blocks stays on 4, 8, 12, 16, 24, 32, 56, 96. Gutter 32 (20 under 600px).
+- Spacing: every length is a step of the 4px scale, written as the step (`w-80` is 320, `size-4.5` is 18, `mt-0.75` is 3). No pixel value is typed in a class (`max-w-[640px]` fails lint). The one exception is a grid's track list (`grid-cols-[148px_minmax(0,1fr)]`), where the template is the layout. Rhythm between blocks stays on 4, 8, 12, 16, 24, 32, 56, 96. Gutter 32 (20 under 600px).
 - Widths with a name: `max-w-measure` 640 (a column of reading text) · `max-w-chat` 720 (the conversation and its composer) · `max-w-doc` 760 (a settings page or long document) · `wrap` 1280 (the page).
 - Underlines sit 3px below their text, set once on `<html>`; there are no `underline-offset` classes. A text link's hover thickens the underline (`hover:decoration-2`); it does not change color.
 - Breakpoints: 640, 900, 1100.

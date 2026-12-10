@@ -32,6 +32,11 @@
    are the semantic tokens mapped below. */
 @theme {
   --color-*: initial;
+  /* Same for shadows: Tailwind's defaults carry their own black. Only the named ones below exist. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
 }
 
 @theme inline {
@@ -169,12 +174,6 @@
   --shadow-control-primary: var(--control-primary-shadow);
   --color-control: var(--control);
   --color-control-primary-edge: var(--control-primary-edge);
-  --shadow-2xs: none;
-  --shadow-xs: none;
-  --shadow-sm: none;
-  --shadow-md: var(--float-shadow);
-  --shadow-lg: var(--float-shadow);
-  --shadow-xl: var(--float-shadow);
 
   /* Widths with a name. Other sizes are steps of the 4px spacing scale (w-80 is 320). */
   --container-wrap: 80rem; /* 1280 · the page */
@@ -190,6 +189,7 @@
  * The only place a color value is written. Every other token below points at a step by name, and
  * feature code never names a step: it uses the semantic tokens (bg-muted, border-edge, ...).
  * A new color means a new step here, in src/lib/ramps.ts and in DESIGN.md, or it does not exist.
+ * A see-through color is a step at one of nine strengths: 5, 10, 15, 20, 30, 40, 50, 60, 90%.
  * `npm run lint` checks all of that (scripts/check-tokens.mjs).
  */
 :root {
@@ -320,9 +320,7 @@
      edges and icons. Never text: text stays ink or gray. */
   --success: var(--green-500); /* green: good to go */
   --warning: var(--yellow-500); /* yellow: slow down, getting close */
-  --destructive: var(--red-600); /* red: stop, out, can't */
-  --destructive-foreground: var(--sand-50);
-  --destructive-hover: var(--red-700);
+  /* red (stop, out, can't) is --destructive, set per theme below so it reads on a dark page. */
 
   /* Accent hues. Eight colors that name kinds of things (a source, a category, a series in a
      chart). Each has one solid, the same in light and dark; its soft ground and the icon color on
@@ -383,7 +381,7 @@
   --stage-close: var(--mail-close);
   --stage-minimize: var(--yellow-500);
   --stage-zoom: var(--mail-zoom);
-  --stage-shadow: 0 1px 2px color-mix(in srgb, var(--mail-shadow) 30%, transparent), 0 8px 28px color-mix(in srgb, var(--mail-shadow) 18%, transparent);
+  --stage-shadow: 0 1px 2px color-mix(in srgb, var(--mail-shadow) 30%, transparent), 0 8px 28px color-mix(in srgb, var(--mail-shadow) 20%, transparent);
   --stage-shadow-row: inset 1px 0 0 var(--stage-rule), inset -1px 0 0 var(--stage-rule), 0 1px 2px 0 color-mix(in srgb, var(--mail-shadow) 30%, transparent);
   --stage-shadow-raised: 0 1px 2px color-mix(in srgb, var(--mail-shadow) 15%, transparent);
 }
@@ -407,6 +405,10 @@
   --subtle-foreground: var(--sand-500);
   /* The ink button, hovered. */
   --primary-hover: var(--sand-800);
+  /* Stop: a step deeper than the red hue, so a light label reads on it. */
+  --destructive: var(--red-600);
+  --destructive-foreground: var(--sand-50);
+  --destructive-hover: var(--red-700);
   /* Info on paper is graphon.ai's pen blue. */
   --info: var(--blue-700);
   /* What dims the page behind a dialog or sheet. Always dark, in both themes. */
@@ -445,6 +447,10 @@
   --muted-foreground: var(--sand-500);
   --subtle-foreground: var(--sand-600);
   --primary-hover: var(--sand-250);
+  /* Stop, in dark: the hue's own solid, which reads on ink (5:1), with an ink label. */
+  --destructive: var(--red-500);
+  --destructive-foreground: var(--sand-950);
+  --destructive-hover: var(--red-300);
   --info: var(--blue-300);
   --scrim: color-mix(in srgb, var(--black) 60%, transparent);
   --veil: color-mix(in srgb, var(--sand-950) 90%, transparent);
@@ -490,16 +496,16 @@
   --subtle-foreground: var(--sand-600);
   --sidebar: var(--card);
   --featured-shadow: 0 0 0 3px color-mix(in srgb, var(--sand-950) 10%, transparent);
-  --float-shadow: 0 8px 24px color-mix(in srgb, var(--sand-950) 8%, transparent), 0 1px 2px color-mix(in srgb, var(--sand-950) 6%, transparent);
+  --float-shadow: 0 8px 24px color-mix(in srgb, var(--sand-950) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--sand-950) 5%, transparent);
   /* Buttons read as buttons: a raised fill, a soft drop shadow, a top sheen on the ink one,
      and a 1px press. */
   --control: var(--sand-50);
-  --control-shadow: 0 1px 2px color-mix(in srgb, var(--sand-950) 10%, transparent), 0 2px 6px color-mix(in srgb, var(--sand-950) 5%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--sand-950) 6%, transparent);
-  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--sand-950) 28%, transparent), 0 3px 10px color-mix(in srgb, var(--sand-950) 14%, transparent);
+  --control-shadow: 0 1px 2px color-mix(in srgb, var(--sand-950) 10%, transparent), 0 2px 6px color-mix(in srgb, var(--sand-950) 5%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--sand-950) 5%, transparent);
+  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--sand-950) 30%, transparent), 0 3px 10px color-mix(in srgb, var(--sand-950) 15%, transparent);
   --control-primary-edge: var(--primary);
   --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--sand-50) 10%, transparent), transparent);
   --control-press: 1px;
-  --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--cyan-500) 16%, transparent), transparent 100%);
+  --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--cyan-500) 15%, transparent), transparent 100%);
   /* Color with more life than the printed page: Spark's file types take the accent hues (the
      marketing surface keeps graphon.ai's chalky tones), and info is the blue hue. */
   --tone-video: var(--hue-red);
@@ -521,10 +527,11 @@
   --subtle-foreground: var(--sand-400);
   --featured-shadow: 0 0 0 3px color-mix(in srgb, var(--sand-100) 10%, transparent);
   --float-shadow: 0 8px 24px color-mix(in srgb, var(--black) 50%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 40%, transparent);
-  --control: var(--sand-850);
-  --control-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 6%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 50%, transparent);
-  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 50%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 60%, transparent), 0 3px 10px color-mix(in srgb, var(--black) 35%, transparent);
-  --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--sand-50) 12%, transparent), color-mix(in srgb, var(--black) 6%, transparent));
+  /* Raised things share the card's step, as in light; the edge and shadow do the lifting. */
+  --control: var(--sand-900);
+  --control-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 5%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 50%, transparent);
+  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 50%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 60%, transparent), 0 3px 10px color-mix(in srgb, var(--black) 30%, transparent);
+  --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--sand-50) 10%, transparent), color-mix(in srgb, var(--black) 5%, transparent));
   --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--cyan-500) 20%, transparent), transparent 100%);
 }
 /* Unlayered on purpose: these win over the component utilities without touching the components. */

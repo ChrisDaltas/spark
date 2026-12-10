@@ -16,6 +16,12 @@
 //   css-theme      --color-x in @theme that is not var(--declared-token)
 //   css-scopes     light/dark and tool/tool-dark blocks declare different token sets
 //   ramps-sync     src/lib/ramps.ts and the CSS primitives differ
+//   named-color    a CSS color keyword used as a value: color: "red", fill="black", bg-[tomato]
+//   ramps-import   a file outside the short allow-list importing src/lib/ramps.ts
+//   alpha-scale    a see-through color in globals.css at a strength off the scale (5 10 15 20 30 40 50 60 90)
+//   opacity-scale  an element opacity other than 0, 45 (disabled), 60 (quiet) or 100
+//   filter         brightness / saturate / invert / hue-rotate classes: a filter is an unnamed color
+//   shadow         a Tailwind default shadow (shadow-lg, drop-shadow-md, text-shadow-sm): they carry their own black
 // And the same idea for sizes:
 //   size-literal   a pixel or rem value typed into a class: max-w-[640px], text-[13px], underline-offset-[3px].
 //                  Use a named token (max-w-measure, text-[length:var(--text-caption)]) or a spacing step (w-80).
@@ -50,6 +56,21 @@ const SPECIMEN_OK = [/^src\/app\/brand\//, /^src\/components\/brand\//, /^src\/a
 const STAGE_OK = [/^src\/components\/email\/inbox\.tsx$/]
 // One line can opt out, with a reason: `// tokens-ok: print spec` or `{/* tokens-ok: ... */}`.
 const PRAGMA = /tokens-ok:\s*\S/
+// Who may read the ramps as data: the emails, the color reference, and the print spec on the brand page.
+const RAMPS_IMPORT_OK = [
+  "src/lib/email-tokens.ts",
+  "src/components/design-system/tokens.tsx",
+  "src/components/design-system/ramps.tsx",
+  "src/app/design-system/color/page.tsx",
+  "src/app/brand/in-use/page.tsx",
+]
+const ALPHA_SCALE = new Set([5, 10, 15, 20, 30, 40, 50, 60, 90])
+// graphon.ai's paint texture keeps its own stripe strengths.
+const ALPHA_FREE = /^--brand-paint$/
+const OPACITY_SCALE = new Set(["0", "45", "60", "100"])
+const SHADOWS = new Set(["featured", "float", "control", "control-primary", "stage", "stage-row", "stage-raised", "none"])
+const NAMED =
+  "aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgr[ae]y|darkgreen|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategr[ae]y|darkturquoise|darkviolet|deeppink|deepskyblue|dimgr[ae]y|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gr[ae]y|green|greenyellow|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgr[ae]y|lightgreen|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategr[ae]y|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategr[ae]y|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen"
 
 const RAMP_NAMES = "sand|black|red|orange|yellow|green|cyan|blue|violet|pink|chalk|paint|mail"
 const PALETTE =
@@ -58,7 +79,7 @@ const COLOR_UTIL =
   "bg|text|border(?:-[trblxyse])?|ring|ring-offset|inset-ring|outline|fill|stroke|from|via|to|decoration|shadow|inset-shadow|drop-shadow|text-shadow|divide|caret|accent|placeholder"
 const HEX = /(?<![&\w/])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z_-])/g
 // Not \b: an arbitrary value writes spaces as "_" ("0_1px_2px_rgb(60_64_67/0.3)") and "_" is a word character.
-const COLOR_FN = /(?<![a-zA-Z-])(?:(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\((?=[\s_]*(?:[\d.+-]|var\(|from[\s_]|calc\())|color\((?=[\s_]*(?:srgb|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz|from)\b))/g
+const COLOR_FN = /(?<![a-zA-Z-])(?:(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\((?=[\s_]*(?:[\d.+-]|\$\{|var\(|from[\s_]|calc\())|color\((?=[\s_]*(?:srgb|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz|from)\b))/g
 
 const hit = (list, file) => list.some((p) => (typeof p === "string" ? p === file : p.test(file)))
 const findings = []
@@ -88,6 +109,16 @@ function declarations(body) {
   return out
 }
 const lineOf = (text, index) => text.slice(0, index).split("\n").length
+// The custom property a line of globals.css belongs to (a value can run over several lines).
+function currentDecl(css, lineIndex) {
+  const lines = css.split("\n")
+  for (let i = lineIndex; i >= 0; i--) {
+    const m = lines[i].match(/^\s*(--[\w-]+)\s*:/)
+    if (m) return m[1]
+    if (i < lineIndex && /;\s*$/.test(lines[i])) break
+  }
+  return ""
+}
 
 let ramp = null // Map "sand-100" -> "#F2F0EB"
 let themeColors = new Set() // utility colour names from @theme: "muted-foreground", ...
@@ -130,6 +161,7 @@ function checkCss() {
 {
         const ok = m[1].trim().match(/^in srgb, var\(--([\w-]+)\) \d+(\.\d+)?%, transparent$/)
         if (!ok || (ramp && !ramp.has(ok[1]))) report("css-mix", CSS, i + 1, m[0])
+        else if (!ALPHA_SCALE.has(Number(m[1].match(/ (\d+(?:\.\d+)?)%/)[1])) && !ALPHA_FREE.test(currentDecl(css, i))) report("alpha-scale", CSS, i + 1, m[0])
       }
   })
 
@@ -186,7 +218,11 @@ function checkSrc() {
   const tokenAlt = [...themeColors].sort((a, b) => b.length - a.length).join("|") || "background"
   const variants = "(?:[\\w\\-\\[\\]=\"'().&*>~+@/%]+:)*" // hover:  md:  data-[state=open]:  [&_svg]:  dark:aria-invalid:
   const lead = "(?<![\\w-])" + variants + "!?-?"
-  const OPACITY = new RegExp(`${lead}(?:${COLOR_UTIL})-(?:${tokenAlt})\\/(?:\\d+|\\[[^\\]]+\\]|\\(--[\\w-]+\\))`, "g")
+  const OPACITY = new RegExp(`${lead}(?:${COLOR_UTIL})-(?:${tokenAlt}|\\(--[\\w-]+\\)|\\[var\\(--[\\w-]+\\)\\])\\/(?:\\d+|\\[[^\\]]+\\]|\\(--[\\w-]+\\))`, "g")
+  const NAMED_VALUE = new RegExp(`(?:\\b(?:color|background|backgroundColor|borderColor|fill|stroke|stopColor|floodColor|outlineColor|caretColor|accentColor|boxShadow|textShadow)\\s*[:=]\\s*\\{?\\s*[\"'\`][^\"'\`]*?\\b(?:${NAMED})\\b|(?:${COLOR_UTIL})-\\[(?:${NAMED})\\])`, "g")
+  const OPACITY_UTIL = new RegExp(`${lead}opacity-(\\d+|\\[[^\\]]+\\])(?![\\w-])`, "g")
+  const FILTER = new RegExp(`${lead}(?:backdrop-)?(?:(?:brightness|saturate|hue-rotate|contrast)-[\\w.\\[\\]%]+|(?:grayscale|sepia|invert)(?:-[\\w.\\[\\]%]+)?(?=[\\s"'\`]))(?![\\w-:])`, "g")
+  const SHADOW = new RegExp(`${lead}(?:inset-shadow|drop-shadow|text-shadow|shadow)-([a-z0-9-]+)(?![\\w-])`, "g")
   const PALETTE_RE = new RegExp(`${lead}(?:${COLOR_UTIL})-(?:${PALETTE})(?:\\/[\\w.\\[\\]%-]+)?(?![\\w-])`, "g")
   const ARBITRARY = /[\w-]*\[[^\]\s"'`]*\]/g
   const PRIMITIVE = ramp ? new RegExp(`(?:var\\(|\\(|\\[|:)\\s*--(?:${[...ramp.keys()].sort((a, b) => b.length - a.length).join("|")})(?![\\w-])`, "g") : /(?!)/g
@@ -217,6 +253,14 @@ function checkSrc() {
       for (const m of line.matchAll(OPACITY)) report("opacity-mod", file, n, m[0])
       for (const m of line.matchAll(PALETTE_RE)) report("palette", file, n, m[0])
       if (!hit(PRIMITIVE_OK, file)) for (const m of line.matchAll(PRIMITIVE)) report("primitive-ref", file, n, m[0])
+      if (!hit(PROSE_OK, file)) {
+        for (const m of line.matchAll(NAMED_VALUE)) report("named-color", file, n, m[0])
+        if (/color-mix\(/.test(rest)) report("color-fn", file, n, `color-mix(  ·  ${line}`)
+        for (const m of line.matchAll(OPACITY_UTIL)) if (!OPACITY_SCALE.has(m[1])) report("opacity-scale", file, n, m[0])
+        if (/class(Name)?=|\bcn\(|\bcva\(/.test(line)) for (const m of line.matchAll(FILTER)) report("filter", file, n, m[0])
+        for (const m of line.matchAll(SHADOW)) if (!SHADOWS.has(m[1]) && !themeColors.has(m[1])) report("shadow", file, n, m[0])
+      }
+      if (/from\s+["'](?:@\/lib\/ramps|.*\/ramps)["']/.test(line) && /\bramps\b|\bstepOf\b|\brampGroups\b|\bfencedGroups\b|\bhueNames\b/.test(line) && !hit(RAMPS_IMPORT_OK, file)) report("ramps-import", file, n, line)
       if (!hit(SPECIMEN_OK, file) && !hit(PROSE_OK, file)) {
         for (const m of line.matchAll(SIZE_LITERAL)) report("size-literal", file, n, m[0])
         for (const m of line.matchAll(/(?<![\w-])underline-offset-[\w.\[\]]+/g)) report("size-literal", file, n, m[0])

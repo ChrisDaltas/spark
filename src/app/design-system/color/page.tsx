@@ -15,7 +15,7 @@ const groups: { id: string; title: string; note: string; tokens: Token[] }[] = [
   {
     id: "grounds",
     title: "Grounds",
-    note: "What things sit on. In light, the page is sand-100 and anything raised off it (cards, the side nav, controls) is sand-50: one lighter step, not three. Muted and accent are the two darker steps.",
+    note: "What things sit on. Anything raised off the page (cards, the side nav, controls) shares one step: sand-50 in light, sand-900 in dark. Muted and accent are the two steps on the other side of the page.",
     tokens: [
       { name: "Background", token: "--background", cls: "bg-background", use: "The page" },
       { name: "Card", token: "--card", cls: "bg-card", use: "Cards, side nav, panels" },
@@ -58,7 +58,7 @@ const groups: { id: string; title: string; note: string; tokens: Token[] }[] = [
   {
     id: "status",
     title: "Status",
-    note: "A plain traffic light, plus blue for information. On bars, edges and icons only. Green, yellow and blue are the accent hues' solid step; red is one step deeper (red-600) so the label reads on a delete button.",
+    note: "A plain traffic light, plus blue for information. On bars, edges and icons only. Green, yellow and blue are the accent hues' solid step. Red is one step deeper in light (red-600) so a light label reads on a delete button; in dark it is the hue's own solid with an ink label.",
     tokens: [
       { name: "Success", token: "--success", cls: "bg-success", use: "Plenty left, paid, connected" },
       { name: "Warning", token: "--warning", cls: "bg-warning", use: "80% used, getting close" },
@@ -157,7 +157,7 @@ export default function ColorPage() {
           rows={[
             ["Three layers", "Ramp step (sand-150) → token (--muted) → class (bg-muted). Feature code only ever writes the class."],
             ["Adding a color", "Add the step to the ramp in globals.css, ramps.ts and DESIGN.md, point a token at it, then use the token. The lint check fails on anything else."],
-            ["Tints and shadows", "A see-through color is a step at a percentage (sand-950 at 10%), never a new value."],
+            ["Tints and shadows", "A see-through color is a step at one of nine strengths (5, 10, 15, 20, 30, 40, 50, 60, 90%), never a new value."],
             ["black", "One extra value, for scrims and shadows in dark mode, where ink would not show on ink."],
             ["Not on these ramps", "graphon.ai's pastels and cyan paint, and the mail client around an email preview. They are named, closed sets kept for the marketing surface. See Paper surface."],
           ]}
@@ -220,7 +220,7 @@ export default function ColorPage() {
           </div>
         </div>
         <p className="type-label">
-          Classes: bg-hue-blue · bg-hue-blue-soft · text-hue-blue-strong (icons only). Strong on soft is at least 4.2:1 in light and 7:1 in dark; ink on soft is at least 10:1.
+          Classes: bg-hue-blue · bg-hue-blue-soft · text-hue-blue-strong (icons only). Strong on soft is at least 4.1:1 in light and 7:1 in dark; ink on soft is at least 10:1.
         </p>
       </DsSection>
 

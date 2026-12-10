@@ -226,7 +226,7 @@ export default function CoverPage() {
                     <ul className="divide-y overflow-hidden rounded-lg border bg-card">
                       {group.links.map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} className="group grid gap-0.5 px-4 py-3 hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground">
+                          <Link href={l.href} className="group grid gap-0.5 px-4 py-3 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground">
                             <span className="flex items-center justify-between gap-3 type-heading-sm">
                               {l.title}
                               <ArrowRight className="size-4 shrink-0 translate-y-px text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" />
