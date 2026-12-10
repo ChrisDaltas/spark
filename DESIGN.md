@@ -50,6 +50,8 @@ credit just added), never behind text. Feature code doesn't change between surfa
 6. **Solid buttons.** Ink buttons darken a little on hover, outline buttons take the `--accent` fill; text links underline with a 3px offset. No cyan paint on any button, tag or note.
 7. **Plain, confident copy.** Short sentences, concrete numbers, a little dry wit in empty moments ("Curiosity, uncapped").
 
+**In Spark these read as six** (the list on `/design-system`): paper and ink; one brand color; text stays ink; hairlines, not shadows; one type family (Instrument Sans, no serif in the tool); say what happens. Square corners and the Fraunces voice belong to the paper surface only.
+
 ## 2. Color
 
 ### Core (from the site)
@@ -93,7 +95,7 @@ credit just added), never behind text. Feature code doesn't change between surfa
 | `--tone-text` | `#9FB096` | txt, md |
 | `--tone-data` | `#B3A5C4` | json, xlsx, csv |
 
-Charts use these five in this order (`--chart-1` … `--chart-5`) on the paper surface.
+Charts use these in this order on the paper surface: `--chart-1` … `--chart-5` are the five tones above, then `--chart-6` photo, `--chart-7` brand cyan and `--chart-8` muted ink.
 
 **In Spark (the tool surface) the tones point at the accent hues** (decided Dec 9, 2026): video red, audio yellow, pdf blue, text green, data violet, photo pink. Charts get eight series there (`--chart-1` … `--chart-8`: blue, orange, green, pink, violet, yellow, cyan, red). The chalky values stay as they are on graphon.ai-style marketing pages and in emails.
 
@@ -145,7 +147,7 @@ Plain traffic-light meanings, the same everywhere (app, pricing, emails). **One 
 | **Go** (green) | `--success` | `#16A34A` | `#22C55E` | Plenty left, paid, topped up, connected |
 | **Slow down** (yellow) | `--warning` | `#EAB308` | `#EAB308` | 80% used, getting close, needs attention soon |
 | **Stop** (red) | `--destructive` | `#DC2626` | `#EF4444` | Out of credits, failed payment, errors, can't |
-| **Info** (blue) | `--info` = `--pen` | `#2A3FB8` | `#9AAEFF` | Neutral notes, tips. Pen is the only blue in the system: no second, almost-the-same blue for status, and the email stage is neutral gray (decided Dec 8, 2026) |
+| **Info** (blue) | `--info` = `--pen` | `#2A3FB8` | `#9AAEFF` | Neutral notes, tips. On the paper surface pen is the only blue: no second, almost-the-same blue for status, and the email stage is neutral gray (decided Dec 8, 2026) |
 
 **In Spark, status rides the hues** (decided Dec 9, 2026): `--success` is `--hue-green`, `--warning` is `--hue-yellow`, `--info` is `--hue-blue`. `--destructive` keeps its own red. The table above is still what the paper surface and the emails use.
 
@@ -263,7 +265,7 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | **Sources pane** **(derived)** | The right pane inside an example (same width rules as the home pane, 42%, max 600). Header: `type-heading-md` "Sources" + a `type-label` status that follows the conversation ("38 files · the last answer cites 5", "Reading 2 files…"). Then a preview of the focused file at the cited place: a tone-filled 16:9 frame with a play or audio mark and the timestamp in an ink tag for video and audio, a grid with the cited row outlined for data, ruled lines with the cited ones in the tone for documents; a caption row with the file name and the place. Then the file list: name, file-type chip and size; cited files carry their citation number in a 20px ink-edged square and come first; the focused one has the accent fill and the 2px ink left rule; while an answer is being worked out the files being read show "reading" and the rest dim to 45%. Then "and 33 more in this dataset", an outline "Use your own files" (a visitor's note: "Needs a free account, so your files are saved"; a member's: "Try the same with your files · 100 GB storage on Personal"), and "More from the community" (two compact cards). While an answer is being read the last answer's numbers are hidden. **Behaviour:** a new answer takes ~1.4s ("Reading N files…" in the chat and the pane), then the pane focuses its first citation; clicking any citation in the chat focuses that file. **Below 1024:** a Chat / Sources segmented control in the sticky header switches the whole view; both views keep the back link and the title. |
 | **Citation chip** | Label 12, 1px `--border`, px8 py4, 8px tone square by file type. As a file-type tag: `▪ video`. Under an answer: number, file name, place, e.g. `▪ 3 · Line 2 operator training · 31:20`. |
 | **Nav** | h60, sticky, paper (blurred paper once scrolled). Logo lockup 32px high. Links 14/400. Right side: outline "Book a demo" + ink "Try Spark" (the live site has outline "Try now" + ink "Book a demo"; self-serve flips the emphasis). |
-| **Icon tile** **(derived)** | `ui/icon-tile.tsx`. A soft-hue square with a strong-hue icon: 24 (`sm`, 14px icon), 32 (default, 16px) or 40 (`lg`, 20px), radius `rounded-md`. The lead of a source row, a category card, a stat. One hue per kind of thing (see Accent hues). |
+| **Icon tile** **(derived)** | `ui/icon-tile.tsx`. A soft-hue square with a strong-hue icon: 24 (`sm`, 14px icon), 32 (default, 16px) or 40 (`lg`, 20px). Radius `rounded-md`, or `rounded-sm` at 24. The lead of a source row, a category card, a stat. One hue per kind of thing (see Accent hues). |
 | **Avatar** **(derived)** | `ui/avatar.tsx`. Initials in a circle: 24, 32 or 40. `ink` (you) or `muted` (someone else, 1px edge). No photos in the concept. |
 | **Spinner / Skeleton** **(derived)** | `ui/spinner.tsx`: a 16px quarter-ring in the text color, for an action in progress (in a button, before its label; in a line of text). `ui/skeleton.tsx`: a muted bar that pulses, for content that is loading; keep the frame (card, table head) and swap only the text. Both hold still under reduced motion. |
 | **Empty** **(derived)** | `ui/empty.tsx`. One icon in ink (32px; the Spark mark for first run), a `type-heading-lg` title, one muted line, then at most one primary action and one quiet one. Centred, 480px at most. `size="sm"` for panes and cards: 24px icon, `type-heading-sm` title. `heading="h1"` when it is the whole page. For nothing yet, nothing found, not connected, and failed. |
