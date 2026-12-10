@@ -4,20 +4,19 @@ import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
-import { PanelRightClose, PanelRightOpen, Play, Shuffle } from "lucide-react"
+import { PanelRightClose, PanelRightOpen, Play } from "lucide-react"
 import { cn } from "cn"
 import { ExampleCard } from "@/components/spark/example-card"
 import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
 import { Composer } from "@/components/ui/composer"
 import { ConnectSources } from "@/components/spark/connect-sources"
 import { HomePanel } from "@/components/spark/home-panel"
+import { TemplateIdeas } from "@/components/spark/template/ideas"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { useStoredNumber } from "@/components/spark/shell"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
-import { preferredCategories, useProfile } from "@/lib/profile"
 import { coverSrc, exampleCategories, examples, type Example, type ExampleCategory } from "@/lib/spark-examples"
 import { madeWithSpark } from "@/lib/workspace"
 
@@ -122,44 +121,6 @@ function Thumb({ slug, className }: { slug: string; className?: string }) {
 }
 
 /**
- * Three sample prompts at a time under the prompt box, and a shuffle for the next three. The row
- * behaves like the connect row above the box, so the two line up: centred and wrapping from 640,
- * and on phones one line that scrolls sideways edge to edge. Nothing is ever cut off mid-word.
- */
-function Suggestions({ pool }: { pool: Example[] }) {
-  const [page, setPage] = React.useState(0)
-  const per = 3
-  const pages = Math.max(1, Math.ceil(pool.length / per))
-  const shown = pool.slice((page % pages) * per, (page % pages) * per + per)
-  return (
-    <ul aria-label="Try one" className="-mx-5 -my-1 flex items-center gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:my-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0">
-      {shown.map((e) => (
-        <li key={e.slug} className="shrink-0">
-          <Button asChild variant="outline" size="sm" className="rounded-full pl-1.5">
-            <Link href={`/spark/${e.slug}${e.makes ? "?make=0" : ""}`}>
-              <Thumb slug={e.slug} className="size-5 rounded-full" />
-              {e.starter}
-            </Link>
-          </Button>
-        </li>
-      ))}
-      {pages > 1 && (
-        <li className="shrink-0">
-          <button
-            type="button"
-            onClick={() => setPage((p) => p + 1)}
-            aria-label="Show other suggestions"
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full hover:bg-accent"
-          >
-            <Shuffle className="size-4" />
-          </button>
-        </li>
-      )}
-    </ul>
-  )
-}
-
-/**
  * "Made with Spark": what people made, as the videos themselves (decided Dec 9, 2026). The
  * consumer's reason to stay: see real output, get an idea, then try it on sample data.
  * Placeholders until the real walkthrough videos replace them.
@@ -242,8 +203,9 @@ function Matches({ query }: { query: string }) {
 
 /**
  * The Spark home, as in Perplexity (decided Dec 9, 2026): one centred column. The mark and a
- * heading, the connect buttons over the prompt box, a row of sample prompts with a shuffle, and
- * "Made with Spark", videos of what people made. While you type, the closest samples list under
+ * heading, the connect buttons over the prompt box, templates grouped by what you can connect
+ * (Media, Health, Smart home, Money; decided Dec 10, 2026), and "Made with Spark", videos of
+ * what people made. While you type, the closest samples list under
  * the box and Enter opens the first. Sample data and connections sit in the right panel; the full
  * gallery is "Sample data" in the nav (/spark/explore).
  */
@@ -251,15 +213,11 @@ export function SparkHome() {
   const router = useRouter()
   const { preset } = useDemo()
   const member = preset.mode === "member"
-  const profile = useProfile()
-  const prefer = member ? preferredCategories(profile) : []
   const greeting = React.useSyncExternalStore(noSubscribe, partOfDay, () => null)
   const [draft, setDraft] = React.useState("")
   const [notice, setNotice] = React.useState(false)
   const typing = draft.trim().length >= 2
   const best = typing ? matchExamples(draft)[0] : undefined
-  const rank = (e: Example) => (prefer.includes(e.category) ? prefer.indexOf(e.category) : prefer.length)
-  const ranked = [...examples].sort((a, b) => rank(a) - rank(b))
 
   function submit() {
     if (!draft.trim()) return
@@ -336,7 +294,7 @@ export function SparkHome() {
             <Matches query={draft} />
           ) : (
             <>
-              <Suggestions pool={ranked} />
+              <TemplateIdeas />
               <MadeWith />
             </>
           )}
