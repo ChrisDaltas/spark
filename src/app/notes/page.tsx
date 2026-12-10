@@ -681,6 +681,64 @@ const questions = [
   "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
 ]
 
+const colorReferences = [
+  {
+    name: "Dovetail · home",
+    href: mobbin("screens", "b8f54d5c-c35e-4eca-a2c9-7f715484e29d"),
+    took: "One hue per kind of object, as a tinted cover with a saturated icon. The page around it stays neutral.",
+  },
+  {
+    name: "Jasper · home",
+    href: mobbin("screens", "c5e75e1e-653d-4c58-9086-01ff1487dad4"),
+    took: "Soft tinted icon tiles tell the starting points apart at a glance; every label stays black.",
+  },
+  {
+    name: "Canva · categories",
+    href: mobbin("screens", "b53729cd-a239-40de-86b1-257eaaecb158"),
+    took: "A full spectrum of category icons in one row works because each is a small, round, flat fill.",
+  },
+  {
+    name: "Canva · brand colors",
+    href: mobbin("screens", "c92e0e15-35f0-4d53-b176-ff4da438140a"),
+    took: "Colors are listed with their contrast checks beside them, so the palette is a tool, not a poster.",
+  },
+  {
+    name: "hilos · home",
+    href: mobbin("screens", "9451f28e-56c1-4401-802c-a20c8eaa0b51"),
+    took: "Four tinted cards on warm paper: proof that saturated hues sit well on an off-white ground.",
+  },
+  {
+    name: "Plane · labels",
+    href: mobbin("screens", "c3e698b6-efb2-48e5-a1d5-755391b06ae0"),
+    took: "Each hue comes as a pair: a strong color and its soft tint.",
+  },
+  {
+    name: "VEED · color picker",
+    href: mobbin("screens", "527ce943-1c85-4267-a1b5-d6a270e46eb1"),
+    took: "Eight hues by a few steps covers what a person needs to tell things apart.",
+  },
+  {
+    name: "Mintlify · usage",
+    href: mobbin("screens", "10c8d677-e8f8-40f2-95e5-7e57afccf066"),
+    took: "Neutral chrome, with color only in the chart's series.",
+  },
+  {
+    name: "Stripe · usage",
+    href: mobbin("screens", "5d86895e-92e1-41e6-9ad0-a640887cc15b"),
+    took: "Three to five categorical colors, always in the same order.",
+  },
+  {
+    name: "Gumloop · credit usage",
+    href: mobbin("screens", "690a3101-806b-4ddb-b670-0bc190897916"),
+    took: "Each series keeps its color between the chart and the legend.",
+  },
+  {
+    name: "Tines · usage",
+    href: mobbin("screens", "d5f562e4-ebc7-4824-b2a0-bf7424487785"),
+    took: "Status color and category color are kept apart.",
+  },
+]
+
 const buildLog = [
   { date: "Dec 4", what: "Read all 13 pages of graphon.ai and 222 docs pages into two research digests." },
   { date: "Dec 4", what: "Extracted the site's design tokens and delivered them as a shadcn/ui theme, with a living reference at /design-system and a matching Paper file." },
@@ -726,6 +784,9 @@ const buildLog = [
   { date: "Dec 9", what: "Two kinds of user, each with the right tools. A consumer who doesn't know what to ask sees real output first: \"Made with Spark\" videos now sit under the prompt box. The side panel holds sample data to try and connections. A sample hands you a prompt and runs it: the card shows the prompt, and picking it reads the files and returns the result. Connect buttons say Connect, never Sign up: they open a dialog that says what the Free plan allows with that connection and what the next plan adds. Developers get the same on the Developer tab (Create, Install, Set up)." },
   { date: "Dec 9", what: "Try before sign-up. Personal sources (Apple Photos, Apple Health, Garmin, Strava, Google Photos, Google Health) connect free with no account: the dialog says what you can bring (one album, up to 100 photos and videos) and that you get 5 free tries. A connected source gets its own item in the left nav and its own page, where you prompt it (\"Ask your photo library\"). The sources are named and one click away over the prompt box and first in the side panel, instead of sitting inside menus. \"Free questions\" is now \"Free tries\"." },
   { date: "Dec 9", what: "Developer pages left the consumer nav. Data sources, Connections and API are now on the side panel's Developer tab, and in the account menu for a member, so the left nav is only your work and your data. Below 1280 the side panel opens as a sheet, so both tabs are reachable on any screen." },
+  { date: "Dec 9", what: "A design system you can build from. /design-system now has its own navigation: brand, colors, typography, space and shape, every component in every state (rest, hover, focus, pressed, on, disabled, working, error), and six page templates for web and mobile, each drawn to scale and shown as the real page. Building it turned up gaps, now fixed: several controls had no keyboard focus style, the switch was square, chips and options had no disabled style, and there was no spinner, skeleton, avatar, empty state or field wrapper." },
+  { date: "Dec 9", what: "A wider palette. Eight accent hues (red, orange, yellow, green, cyan, blue, violet, pink), each with a solid, a soft tint and a strong step, checked for contrast in light and dark. In Spark each kind of source and file has its own hue, charts get eight series, and status rides the same hues. The interface itself stays paper and ink, and words are never colored. Reviewed eleven shipped products on Mobbin first." },
+  { date: "Dec 9", what: "Spark off the screen. A brand kit (tee, mug, business cards, tote, cap, notebook, stickers) mocked up with an image model (Nano Banana 3) from the real logo artwork, with the flat print artwork beside it, and two short brand films, on /design-system/brand/in-use." },
 ]
 
 export default function NotesPage() {
@@ -972,6 +1033,28 @@ export default function NotesPage() {
           </p>
           <ul className="mt-8 border-t border-foreground">
             {bannerReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline underline-offset-[3px] hover:text-brand-strong"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Color</h2>
+          <p className="mt-3 max-w-[640px] type-body text-muted-foreground">
+            How shipped products use color. They agree: the interface stays neutral, and color arrives with content, as
+            the identity of a thing (a soft tile under a saturated icon), a series in a chart, or a status. Each hue
+            comes as a solid and a soft tint. Spark&apos;s eight accent hues follow that: one hue per kind of source and
+            file, never on words or buttons.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {colorReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}
