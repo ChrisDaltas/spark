@@ -295,7 +295,7 @@ export default function CoverPage() {
                 <p className="type-label">From first visit to paying</p>
                 <ol className="grid overflow-hidden rounded-lg border bg-card sm:grid-cols-3 lg:grid-cols-6">
                   {path.map((p, i) => (
-                    <li key={p.stage} className="grid content-start gap-1 border-b p-4 last:border-b-0 sm:border-r sm:[&:nth-child(3n)]:border-r-0 sm:[&:nth-last-child(-n+3)]:border-b-0 lg:border-b-0 lg:[&:nth-child(3n)]:border-r lg:last:border-r-0">
+                    <li key={p.stage} className="-mr-px -mb-px grid content-start gap-1 border-r border-b p-4">
                       <span className="type-label tabular-nums">{i + 1}</span>
                       <span className="type-heading-sm">{p.stage}</span>
                       <span className="type-body-sm text-muted-foreground">{p.gets}</span>
