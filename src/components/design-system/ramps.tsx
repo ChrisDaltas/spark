@@ -5,7 +5,7 @@
 import { hueNames, ramps, rampGroups, type Step } from "@/lib/ramps"
 import { resolve } from "./tokens"
 
-// The neutral tokens, and the three scopes that pick steps for them.
+// The neutral tokens, and the four scopes that pick steps for them.
 const neutralTokens = [
   "background",
   "card",
@@ -24,6 +24,7 @@ const scopes = [
   { label: "light", theme: "light", surface: "tool" },
   { label: "dark", theme: "dark", surface: "tool" },
   { label: "paper", theme: "light", surface: "paper" },
+  { label: "paper dark", theme: "dark", surface: "paper" },
 ] as const
 
 const chip = (step: Step) => ({ background: `var(--${step})` })
@@ -74,7 +75,7 @@ const hueSteps = [
   { n: "50", use: "Soft ground, light" },
   { n: "300", use: "Icon, dark" },
   { n: "500", use: "Solid, both themes" },
-  { n: "600", use: "Stop (red only)" },
+  { n: "600", use: "Stop, light (red only)" },
   { n: "700", use: "Icon, light" },
   { n: "950", use: "Soft ground, dark" },
 ]
