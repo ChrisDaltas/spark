@@ -367,6 +367,33 @@ The Developer tab holds API keys, the plugin for coding agents, the MCP server, 
 | Business | $500 | 100,000 | 5 TB | Unlimited |
 | Enterprise | Contact | Custom | Custom | Custom |
 
+### Introductory pricing
+
+**Proposed.** While it runs, every paid self-serve plan costs less than its list price. The pricing page is built both ways: `/pricing` with it on, `/pricing/list` without it. `/pricing/rules` is this section as a page, with every price worked out live.
+
+Three rules:
+
+1. **The bigger the plan, the bigger the discount.** Personal 10%, Team 20%, Business 30%, off the list price.
+2. **Yearly adds 20 points to each.** 30%, 40% and 50%. This replaces "two months free" (about 17%), which is what yearly saves at list prices.
+3. **It can end at any time.** There is no end date and no countdown. The page says so in the notice above the plans and in the first FAQ.
+
+| Plan | List, monthly | Introductory, monthly | List, yearly (two months free) | Introductory, yearly |
+|---|---|---|---|---|
+| Free | $0 | $0 | $0 | $0 |
+| Personal | $25 | $22.50 (10% off) | $250 | $210 (30% off), $17.50 a month |
+| Team | $100 | $80 (20% off) | $1,000 | $720 (40% off), $60 a month |
+| Business | $500 | $350 (30% off) | $5,000 | $3,000 (50% off), $250 a month |
+| Enterprise | Contact | Contact | Contact | Contact |
+
+- **What it does not touch.** Free stays free, Enterprise stays a conversation, and top-ups cost the same for everyone.
+- **Why tiered.** A flat discount is worth the most dollars where it is needed least. A rising one makes the next plan up the better deal, which is the move we want people to consider: at list prices Team is four times Personal, on introductory pricing it is about three and a half.
+- **How it is shown.** The list price stays on the card, struck through, with the percent off beside it in a tag. The yearly toggle says "Extra 20% off". Prices are never colored and nothing counts down.
+- **What happens when it ends.** New sign-ups pay list prices from that day. Someone already subscribed gets an email 30 days before their price changes. This is a recommendation, and a decision for the founders.
+- **One place in code.** The percentages, the yearly bonus and the notice period are three values in `src/lib/plans.ts`. Every price on the pricing page and in sign-up is worked out from them.
+- **Not built yet.** The upgrade dialog, the billing page and the emails still show list prices.
+
+Open questions for the founders: the percentages themselves; whether yearly adds 20 points (as built) or multiplies the discount by 1.2 (12%, 24%, 36%); whether a subscriber keeps the introductory price for a set time after it ends; and whether 50% off a yearly Business plan is a price they would honor at volume.
+
 ## 9. How we measure success
 
 There are no baselines yet. The first two weeks of real traffic set them. Until then, the numbers we would watch, and what each tells us:

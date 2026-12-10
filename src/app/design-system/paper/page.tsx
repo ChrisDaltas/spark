@@ -608,6 +608,13 @@ export default function DesignSystemPage() {
             {free.cta}
           </Button>
         </Card>
+        <Group title="On introductory pricing (proposed)" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {plans
+            .filter((p) => p.id !== "free")
+            .map((p) => (
+              <PlanCard key={p.id} plan={p} intro />
+            ))}
+        </Group>
         <Group title="Credit packs (proposed)" className="grid gap-4 sm:grid-cols-3">
           {topUps.map((pack) => (
             <CreditPackCard key={pack.id} pack={pack} />

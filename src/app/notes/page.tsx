@@ -22,6 +22,10 @@ const pricingChanges = [
     why: "The live toggle says \"2 months free\" but no yearly figure is in the page source.",
   },
   {
+    change: "Introductory pricing, as a second version of the page. Each paid plan shows its list price struck through, the percent off in a tag and the lower price: 10% on Personal, 20% on Team, 30% on Business, and 20 points more on yearly. /pricing has it on; /pricing/list is the page without it.",
+    why: "A way to test price without changing the list. The discount grows with the plan, so the next plan up is the better deal. It has no end date and the page says it can end at any time, so there is no countdown to fake.",
+  },
+  {
     change: "Each plan gets one line on who it is for.",
     why: "Limits alone don't tell a new visitor which card is theirs.",
   },
@@ -414,6 +418,36 @@ const references = [
     href: mobbin("sites/sections", "fe160aba-a2d8-4984-8223-d924e9069b64"),
     took: "Label on the left, questions on the right, separated by rules instead of boxes.",
   },
+  {
+    name: "Craft · discounted plans",
+    href: mobbin("sites/sections", "1d233811-a8c1-46dc-9b29-eb4c12feba62"),
+    took: "Introductory pricing: the list price stays on the card, struck through, beside the price you pay. One notice above the plans carries the terms.",
+  },
+  {
+    name: "Circle · change plan",
+    href: mobbin("screens", "9a2658e5-fc4f-4756-a6ec-5a1008a922bf"),
+    took: "Introductory pricing: a different percent on each plan, as a small tag by the list price. The discount is a fact about the plan, not a page-wide shout.",
+  },
+  {
+    name: "Wix · premium plans",
+    href: mobbin("screens", "a495a3e8-7309-405f-802d-ab1fba2c167d"),
+    took: "Introductory pricing: the plan with no discount sits in the same row without a tag, and its price stays on the same line as the others.",
+  },
+  {
+    name: "Mailchimp · plan offer",
+    href: mobbin("sites/sections", "2ae4f6c7-4214-4f02-95ff-4cd67304da43"),
+    took: "Introductory pricing: says what the price becomes afterwards, next to the offer. Ours has no end date, so it says it can end and how much notice you get.",
+  },
+  {
+    name: "Uxcel · pricing plans",
+    href: mobbin("screens", "02aea727-a82c-4861-ae61-b99be0d5fdde"),
+    took: "Introductory pricing: the yearly saving shown in dollars under the price. Left behind: the countdown in the banner.",
+  },
+  {
+    name: "Higgsfield · pricing",
+    href: mobbin("screens", "fe7c5bed-bdf9-4e60-a62d-be8205db191c"),
+    took: "Introductory pricing: the yearly toggle carries its own, larger percent. Left behind: colored prices, a timer and a tag on everything.",
+  },
 ]
 
 const sparkReferences = [
@@ -677,6 +711,8 @@ const questions = [
   "Templates: which of their sources can Spark read first? Health ones use a ring, a watch, a food log and a water bottle. Media needs faces and light read from a photo library. Smart home needs doorbell and camera events and room sensors. Money needs read-only bank transactions, a credit report and utility bills, which also raises what Graphon is willing to hold.",
   "Which connectors are realistic first? The home offers photo libraries (Google Photos, iCloud, Lightroom), video libraries (YouTube, Vimeo, Frame.io, Zoom), spreadsheets (Sheets, Excel, Airtable), documents (Drive, Dropbox, SharePoint, Notion) and asset libraries (Bynder, AEM, Box). The docs describe S3-style storage and upload only.",
   "Yearly prices: is yearly exactly ten times monthly ($250, $1,000, $5,000)? The live page computes it in the browser and I could not confirm the figures.",
+  "Introductory pricing: are 10%, 20% and 30% the right sizes, and does yearly add 20 points (30%, 40%, 50%, as built) or multiply the discount by 1.2 (12%, 24%, 36%)? The numbers are three values in one file. Also for the founders: when it ends, does a subscriber keep their price for a while, and is 30 days' notice right?",
+  "Introductory pricing in billing: can Stripe hold a list price and a discount per plan and interval (a coupon per price), so an invoice shows both and ending the offer is one switch?",
   "Does a search cost the same as an answer or a research run? The self-serve docs count each as one query. The Enterprise Engine API weights them (answer 1, research 4, indexing 12).",
   "Spark has one composer and no modes: it never asks people to choose between the Answer, Search and Research APIs. Can one request decide which to run (or run Answer and return the cited spots, as Search would)? And how long does a research run take, if it comes back as an option?",
   "The API hard-stops at 200% of the plan limit today (403 plan_limit_reached). What is meant to happen between 100% and 200%? This concept pauses new queries at 100% and offers a top-up.",
@@ -1013,6 +1049,7 @@ const buildLog = [
   { date: "Dec 10", what: "Spark Widgets: a library of 366 animated widgets (activity rings, thermostat, flight status, budgets and more) brought in from a widget kit and restyled to the system, at /spark/widgets. Corners went from 16–24px to the 9px card radius, the glow and squircle shells became a plain card with a hairline edge, colored text became ink with the hue on the icon, and the kit's own font and blue gave way to Instrument Sans and the system's tokens, in light and dark. They're grouped by where the data comes from (Health and fitness, Home, Car, Weather, Travel, Money, Work) so they can be wired to connections and placed on dashboards. Reviewed fourteen dashboards and widget pickers on Mobbin first." },
   { date: "Dec 10", what: "Projects. Connecting a source now makes something: a project named for it (Apple Health), with a dashboard as its landing page (an ask box, recent chats, widgets drawn from the data, alerts), a chat whose answers cite the numbers they used, an Alerts page with a history, and a Data page (a spreadsheet with filters, sorting, columns and CSV export). The project can be renamed and given an icon, an emoji or a picture. A new dashboard can combine sources from a prompt: tick a watch, a ring, a water bottle and a food log, ask for net calories through the day, and Spark builds it. Widgets and alerts can also be asked for in plain words. The side nav's Your data and Projects became one Projects list. Reviewed thirty dashboards, widget pickers, alert rules, data tables, icon pickers and prompt-built dashboards on Mobbin first." },
   { date: "Dec 10", what: "Templates. The prompts under the home's box are now ideas grouped by what you can connect: Media, Health, Smart home and Money, seventeen in all (family photos that aren't backlit, how my sleep changes my runs, who came to the door this week, what moves my credit score). Each opens as a finished dashboard on sample data that says what it reads and how it works. Use this template asks for your own sources in place of the sample, then builds your dashboard from Spark Widgets; the health ones become projects. Reviewed eighteen template galleries, previews and connect-to-set-up flows on Mobbin first." },
+  { date: "Dec 10", what: "Introductory pricing: tiered discounts that grow with the plan, 20 points more on yearly, no end date. The rules are three values in lib/plans; /pricing shows it on and /pricing/list shows the page without it. Six shipped discount pages on Mobbin set the pattern." },
 ]
 
 export default function NotesPage() {
