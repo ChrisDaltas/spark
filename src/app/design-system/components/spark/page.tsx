@@ -1,0 +1,136 @@
+import type { Metadata } from "next"
+import { Copy, Download, Pin, RefreshCw } from "lucide-react"
+import { SparkMark } from "@/components/brand/spark-logo"
+import { DsPage, DsSection, Spec, Specimen } from "@/components/design-system/kit"
+import { ConnectSources } from "@/components/spark/connect-sources"
+import { CreditBar } from "@/components/spark/credit-bar"
+import { DemoProvider } from "@/components/spark/demo-provider"
+import { ExampleCard, FileMixBar } from "@/components/spark/example-card"
+import { UsageBanner } from "@/components/spark/usage-banner"
+import { Button } from "@/components/ui/button"
+import { FileChip } from "@/components/ui/file-chip"
+import type { DemoPresetId } from "@/lib/demo"
+import { examples } from "@/lib/spark-examples"
+
+export const metadata: Metadata = { title: "Spark parts" }
+
+const creditStates: { id: DemoPresetId; label: string }[] = [
+  { id: "anonymous", label: "Visitor, 5 free tries" },
+  { id: "last", label: "Visitor, 1 left" },
+  { id: "p20", label: "Member, 20% used" },
+  { id: "p80", label: "80%: turns yellow" },
+  { id: "p100", label: "Out: turns red" },
+  { id: "topped", label: "Topped up: cyan end" },
+]
+
+const bannerStates: { id: DemoPresetId; label: string }[] = [
+  { id: "p80", label: "80% used" },
+  { id: "p100", label: "Out of credits" },
+]
+
+export default function SparkPartsPage() {
+  const sample = examples[0]
+  return (
+    <DsPage
+      group="Components"
+      title="Spark parts"
+      lede="Parts that only make sense in Spark, built from the primitives: the credit bar, the usage banner, the row of sources, sample cards and a result with its citations. Each is the real component in a fixed demo state."
+    >
+      <DsSection id="credit-bar" title="Credit bar" note="spark/credit-bar.tsx. Always in the top bar. Shows the share used; a click opens the credit panel with the exact count and what to do next.">
+        <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {creditStates.map((s) => (
+            <Specimen key={s.id} title={s.label} className="flex h-[84px] items-center justify-center">
+              <DemoProvider initial={s.id}>
+                <CreditBar />
+              </DemoProvider>
+            </Specimen>
+          ))}
+        </div>
+        <Spec
+          rows={[
+            ["Anatomy", "36px, control ground, edge outline. The key (Free tries or Credits), a 96px bar, then the percentage."],
+            ["Color", "Green to 80%, yellow from 80%, red at the limit. Credit just added is a cyan segment at the end of the bar."],
+            ["Phone", "The key drops away and the bar shortens to 32px."],
+          ]}
+        />
+      </DsSection>
+
+      <DsSection id="usage-banner" title="Usage banner" note="spark/usage-banner.tsx. Under the top bar on every page, for people with an account, from 80% used. It says what happens next and offers the one action the numbers recommend. Under 80% there is no banner: the credit bar already shows the share.">
+        <div className="grid gap-4">
+          {bannerStates.map((s) => (
+            <Specimen key={s.id} title={s.label} flush className="overflow-hidden [&_[data-slot=banner]]:border-b-0">
+              <DemoProvider initial={s.id}>
+                <UsageBanner />
+              </DemoProvider>
+            </Specimen>
+          ))}
+        </div>
+      </DsSection>
+
+      <DsSection id="connect" title="Connect sources" note="spark/connect-sources.tsx. Above the home prompt box: sources by name, one click each. Each kind of source has its own hue. A connected source shows a check and opens its page.">
+        <Specimen title="At rest" note="four up front, the rest under More; scrolls sideways on a phone">
+          <DemoProvider>
+            <ConnectSources />
+          </DemoProvider>
+        </Specimen>
+        <Spec
+          rows={[
+            ["Names", "Real source names with a generic icon for the kind of data. No borrowed logos."],
+            ["Hues", "Photos pink · health red · watch blue · rides orange · mail violet · sheets green. The same hue follows the source into the nav and its page."],
+            ["No account", "Connecting is free and needs no sign-up. The dialog says what Spark reads and what the free try covers."],
+          ]}
+        />
+      </DsSection>
+
+      <DsSection id="sample" title="Sample card" note="spark/example-card.tsx. A sandbox of real files to try Spark on. Cover, file mix, category, title and a first thing to ask.">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <Specimen title="Default" note="in the gallery, three across">
+            <div className="max-w-[360px]">
+              <ExampleCard example={sample} />
+            </div>
+          </Specimen>
+          <div className="grid content-start gap-4">
+            <Specimen title="Compact" note="in the 320px right pane">
+              <ExampleCard example={sample} compact />
+            </Specimen>
+            <Specimen title="File mix bar" note="6px; one segment per kind of file, sized by share">
+              <FileMixBar mix={sample.mix} className="border" />
+            </Specimen>
+          </div>
+        </div>
+      </DsSection>
+
+      <DsSection id="result" title="A result" note="What Spark gives back: a title, the answer, the files it came from, then what you can do with it. The mark sits under the latest result only.">
+        <Specimen className="max-w-[720px]">
+          <article className="grid gap-4">
+            <h3 className="type-heading-md">First day of school, every year</h3>
+            <p className="type-body">
+              Five first days, 2021 to 2025, all at the front door. The 2023 clip is the only video; the rest are photos taken within a minute of 8:10 am.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <FileChip kind="photo">IMG_0412.heic · Sep 1, 2021</FileChip>
+              <FileChip kind="photo">IMG_2291.heic · Aug 31, 2022</FileChip>
+              <FileChip kind="video">IMG_4410.mov · 0:42</FileChip>
+              <FileChip kind="data">Calendar export · row 212</FileChip>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 border-t pt-3">
+              <SparkMark className="mr-2 size-5" />
+              <Button variant="ghost" size="sm"><Copy /> Copy</Button>
+              <Button variant="ghost" size="sm"><Download /> Save</Button>
+              <Button variant="ghost" size="sm"><Pin /> Pin</Button>
+              <Button variant="ghost" size="sm"><RefreshCw /> Try again</Button>
+              <span className="ml-auto type-label">1 credit · 5 of 8,412 files</span>
+            </div>
+          </article>
+        </Specimen>
+        <Spec
+          rows={[
+            ["Width", "720px at most. Text at 16/25."],
+            ["Citations", "File chips under the paragraph they support. At least three, from more than one kind of file when the answer allows."],
+            ["Cost", "What it cost and how much was read, in a label on the right. Never hidden."],
+          ]}
+        />
+      </DsSection>
+    </DsPage>
+  )
+}
