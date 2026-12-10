@@ -40,7 +40,9 @@ function UsageChart({ months, current, projected, monthly, planName }: {
     <figure className="grid gap-3">
       <div className="relative h-48 border-b border-edge" role="img" aria-label={`Credits used per month, July to December. ${planName} includes ${fmt(monthly)} a month. This month: ${fmt(current)} so far, about ${fmt(projected)} at this pace.`}>
         <div className="absolute inset-x-0 z-10 border-t border-dashed border-edge" style={{ bottom: h(monthly) }}>
-          <span className="type-label absolute left-0 -top-5 bg-background pr-2">{fmt(monthly)} a month on {planName}</span>
+          <span className="type-label absolute left-0 -top-5 bg-background pr-2">
+            {fmt(monthly)} a month<span className="hidden sm:inline"> on {planName}</span>
+          </span>
         </div>
         <div className="absolute inset-0 grid grid-cols-6 items-end gap-2 px-1 sm:gap-4 sm:px-2">
           {bars.map((b) => (

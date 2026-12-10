@@ -38,7 +38,9 @@ function ConnectionCard({ c, visitor, onConnect }: { c: Connection; visitor: boo
         {connected ? (
           <span className="inline-flex items-center gap-1.5 type-label">
             <Check className="size-3.5 text-success" strokeWidth={2} />
-            <span className="text-foreground">Connected</span> · feeds {c.connected}
+            <span>
+              <span className="text-foreground">Connected</span> · feeds {c.connected}
+            </span>
           </span>
         ) : (
           <span className="type-label">{c.concept ? "Not in the docs yet" : "Available on every plan"}</span>

@@ -148,10 +148,10 @@ export function ApiAccess() {
         <CopyLine text={API_BASE} label="the base URL" />
         <dl className="border-t border-edge">
           {apis.map((a) => (
-            <div key={a.name} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-3 sm:grid-cols-[160px_minmax(0,1fr)_auto]">
+            <div key={a.name} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-3 sm:grid-cols-[160px_minmax(0,1fr)_auto] sm:items-center">
               <dt className="type-heading-sm">{a.name}</dt>
               <dd className="type-body-sm text-muted-foreground">{a.what}</dd>
-              <dd className="col-start-2 sm:col-start-3">
+              <dd className="col-start-2 flex sm:col-start-3">
                 <a href={a.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 type-label text-foreground underline">
                   Docs <ExternalLink className="size-3" />
                 </a>
