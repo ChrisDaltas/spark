@@ -132,7 +132,7 @@ function Suggestions({ pool }: { pool: Example[] }) {
         {shown.map((e) => (
           <li key={e.slug} className="shrink-0">
             <Button asChild variant="outline" size="sm" className="rounded-full pl-1.5">
-              <Link href={`/spark/${e.slug}`}>
+              <Link href={`/spark/${e.slug}${e.makes ? "?make=0" : ""}`}>
                 <Thumb slug={e.slug} className="size-5 rounded-full" />
                 {e.starter}
               </Link>
@@ -167,7 +167,10 @@ function Featured({ example, visitor }: { example: Example; visitor: boolean }) 
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="type-heading-sm">Try it on {example.title}</span>
         <span className="type-body-sm text-muted-foreground">
-          “{example.primary.q}”, across {fmt(example.fileCount)} files. Free{visitor ? ", no account" : ""}.
+          {example.makes
+            ? `${example.makes.length} things to make, like “${example.makes[0].title}”, from ${fmt(example.fileCount)} files.`
+            : `“${example.primary.q}”, across ${fmt(example.fileCount)} files.`}{" "}
+          Free{visitor ? ", no account" : ""}.
         </span>
       </span>
       <span className="hidden shrink-0 items-center gap-1.5 text-sm font-medium sm:inline-flex">

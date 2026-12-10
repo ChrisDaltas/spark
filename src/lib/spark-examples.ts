@@ -14,6 +14,15 @@ export type Citation = { file: string; at: string; label?: string }
  */
 export type QA = { q: string; a: string[]; cites: Citation[]; moments?: boolean }
 
+/** What a "make" turns into, shown on its card with an icon. */
+export type MakeKind = "Video" | "Album" | "Chart" | "Table" | "Summary"
+/**
+ * One thing to make from a sample, for the menu a sample opens on ("What do you want to make?").
+ * Each is a saved result, so opening it is free; `next` are the follow-ups once it's open.
+ * `thumbs`: stills for the card, for samples of photos and video.
+ */
+export type Make = { kind: MakeKind; title: string; blurb: string; thumbs?: string[]; qa: QA; next?: QA[] }
+
 export const exampleCategories = ["Personal", "Operations", "Finance", "Research", "Media", "Sports", "Learning"] as const
 export type ExampleCategory = (typeof exampleCategories)[number]
 
@@ -39,7 +48,125 @@ export type Example = {
   files: SourceFile[]
   primary: QA
   followUps: QA[]
+  /**
+   * Samples that open on a menu of things to make (decided Dec 9, 2026). The first is usually
+   * the primary result. Samples without it open straight on the primary result.
+   */
+  makes?: Make[]
 }
+
+// ── Results shared by a sample's primary prompt and its first "make" ───────────────────
+
+const candles: QA = {
+  q: "Every video of the kids blowing out their birthday candles",
+  a: [
+    "6 videos from 2019 to 2026, each cued to the moment the candles go out. None of them is in an album, captioned or named for a birthday, so a search in Photos won't find them.",
+  ],
+  cites: [
+    { file: "v2019", at: "0:12", label: "Nora turns 1" },
+    { file: "v2022a", at: "0:31", label: "Theo turns 6, lights off" },
+    { file: "v2022b", at: "1:04", label: "Nora turns 4, backyard" },
+    { file: "v2025", at: "0:22", label: "One cake for both" },
+    { file: "v2026a", at: "0:09", label: "Theo turns 10" },
+    { file: "v2026b", at: "0:47", label: "Nora turns 8, at the park" },
+  ],
+  moments: true,
+}
+const candlesNext: QA[] = [
+  {
+    q: "Just the ones with Grandma and Grandpa",
+    a: ["2 of the 6. They're at Nora's first birthday, off to the side, and clapping at the park this summer."],
+    cites: [
+      { file: "v2019", at: "0:05", label: "Nora turns 1" },
+      { file: "v2026b", at: "0:44", label: "Nora turns 8, at the park" },
+    ],
+    moments: true,
+  },
+  {
+    q: "Put them in one video, oldest first",
+    a: ["A 58-second video: each clip trimmed from the countdown to the cheer, oldest first. Save it to your library or share a link."],
+    cites: [
+      { file: "v2019", at: "0:08 to 0:17", label: "Nora turns 1" },
+      { file: "v2022a", at: "0:26 to 0:36", label: "Theo turns 6, lights off" },
+      { file: "v2022b", at: "0:58 to 1:08", label: "Nora turns 4, backyard" },
+      { file: "v2025", at: "0:17 to 0:27", label: "One cake for both" },
+      { file: "v2026a", at: "0:04 to 0:13", label: "Theo turns 10" },
+      { file: "v2026b", at: "0:41 to 0:52", label: "Nora turns 8, at the park" },
+    ],
+    moments: true,
+  },
+]
+
+const healthSleep: QA = {
+  q: "How does my sleep change my runs?",
+  a: [
+    "On nights under 6.5 hours, your easy runs the next day are 14 seconds per km slower at the same heart rate, across 212 runs since 2023 [1][2].",
+    "Two short nights in a row double it, and those are the weeks your journal says \"legs heavy\" most [3][4].",
+  ],
+  cites: [
+    { file: "sleep", at: "212 nights under 6.5 h" },
+    { file: "workouts", at: "easy runs, 2023 to 2026" },
+    { file: "hrv", at: "next-morning HRV" },
+    { file: "journal", at: "14 entries" },
+  ],
+}
+const healthNext: QA[] = [
+  {
+    q: "Does running late keep me up?",
+    a: ["A little. On days you ran after 8 pm you fell asleep 22 minutes later on average, and deep sleep was 9% shorter [1][2]."],
+    cites: [
+      { file: "workouts", at: "after 8 pm, 96 runs" },
+      { file: "sleep", at: "same nights" },
+    ],
+  },
+]
+
+const golfStrokes: QA = {
+  q: "Where am I losing strokes?",
+  a: [
+    "Approach shots from 100 to 150 yards. You hit 31% of greens from there against 52% from inside 100, and it costs you about 3 strokes a round across 86 rounds [1][2].",
+    "Most misses are short and right, the miss your lesson notes call out, and the range video shows the early release behind it [3][4].",
+  ],
+  cites: [
+    { file: "shots", at: "approaches, 100 to 150 yd" },
+    { file: "rounds", at: "86 rounds, 2024 to 2026" },
+    { file: "lesson", at: "Apr 10" },
+    { file: "swing", at: "2:14" },
+  ],
+}
+const golfNext: QA[] = [
+  {
+    q: "Which holes cost me the most at my home course?",
+    a: ["Holes 7 and 14, both long par 4s with a carry over water: you average 5.6 and 5.4 there, and 9 of your 11 balls in the water came on them [1][2]."],
+    cites: [
+      { file: "rounds", at: "41 rounds at home" },
+      { file: "shots", at: "holes 7 and 14" },
+    ],
+  },
+]
+
+const stravaHill: QA = {
+  q: "Am I getting faster on the hill?",
+  a: [
+    "Yes. On the Cougar Mountain climb your best time each month went from 14:52 to 12:31 over 96 efforts since 2024, about 16% faster [1].",
+    "Two things changed with it: you ride it fresher now, mostly first thing on Saturdays, and your notes mention a new bike in May 2025, after which times drop fastest [2][3].",
+  ],
+  cites: [
+    { file: "hill", at: "96 efforts" },
+    { file: "acts", at: "Saturdays, 2025 to 2026" },
+    { file: "notes", at: "May 18, 2025" },
+  ],
+}
+const stravaNext: QA[] = [
+  {
+    q: "What pace should I try for a new record?",
+    a: ["Hold about 290 watts for the first half, 10 more than your record run, and ease off on the flat at the switchback where you have lost 15 seconds before [1][2]."],
+    cites: [
+      { file: "hill", at: "top 10 efforts" },
+      { file: "gpx", at: "switchback, km 2.1" },
+    ],
+  },
+]
 
 export const examples: Example[] = [
   {
@@ -60,44 +187,241 @@ export const examples: Example[] = [
       { id: "v2025", kind: "video", name: "IMG_8102.MOV", meta: "Mar 9, 2025 · 41 sec", thumb: "/examples/moments/candles-4.jpg" },
       { id: "v2026a", kind: "video", name: "IMG_0418.MOV", meta: "Feb 3, 2026 · 27 sec", thumb: "/examples/moments/candles-6.jpg" },
       { id: "v2026b", kind: "video", name: "IMG_1377.MOV", meta: "Jun 13, 2026 · 1 min 5 sec", thumb: "/examples/moments/candles-5.jpg" },
+      { id: "p2021", kind: "photo", name: "IMG_3390.HEIC", meta: "Sep 8, 2021", thumb: "/examples/moments/school-1.jpg" },
+      { id: "p2023", kind: "photo", name: "IMG_6624.HEIC", meta: "Sep 6, 2023", thumb: "/examples/moments/school-2.jpg" },
+      { id: "p2025", kind: "photo", name: "IMG_9051.HEIC", meta: "Sep 3, 2025", thumb: "/examples/moments/school-3.jpg" },
+      { id: "d2020", kind: "video", name: "IMG_1127.MOV", meta: "Jul 4, 2020 · 34 sec", thumb: "/examples/moments/dog-1.jpg" },
+      { id: "d2022", kind: "video", name: "IMG_4410.MOV", meta: "Aug 13, 2022 · 1 min 2 sec", thumb: "/examples/moments/dog-2.jpg" },
+      { id: "d2026", kind: "video", name: "IMG_0952.MOV", meta: "Aug 22, 2026 · 52 sec", thumb: "/examples/moments/dog-3.jpg" },
     ],
-    primary: {
-      q: "Every video of the kids blowing out their birthday candles",
-      a: [
-        "6 videos from 2019 to 2026, each cued to the moment the candles go out. None of them is in an album, captioned or named for a birthday, so a search in Photos won't find them.",
-      ],
-      cites: [
-        { file: "v2019", at: "0:12", label: "Nora turns 1" },
-        { file: "v2022a", at: "0:31", label: "Theo turns 6, lights off" },
-        { file: "v2022b", at: "1:04", label: "Nora turns 4, backyard" },
-        { file: "v2025", at: "0:22", label: "One cake for both" },
-        { file: "v2026a", at: "0:09", label: "Theo turns 10" },
-        { file: "v2026b", at: "0:47", label: "Nora turns 8, at the park" },
-      ],
-      moments: true,
-    },
-    followUps: [
+    primary: candles,
+    followUps: candlesNext,
+    makes: [
+      { kind: "Video", title: "Birthday candles, every year", blurb: "Every candle moment since 2019, cut into one video.", thumbs: ["/examples/moments/candles-1.jpg", "/examples/moments/candles-3.jpg", "/examples/moments/candles-4.jpg"], qa: candles, next: candlesNext },
       {
-        q: "Just the ones with Grandma and Grandpa",
-        a: ["2 of the 6. They're at Nora's first birthday, off to the side, and clapping at the park this summer."],
-        cites: [
-          { file: "v2019", at: "0:05", label: "Nora turns 1" },
-          { file: "v2026b", at: "0:44", label: "Nora turns 8, at the park" },
+        kind: "Album",
+        title: "First day of school",
+        blurb: "Every first-day photo on the porch, oldest first.",
+        thumbs: ["/examples/moments/school-1.jpg", "/examples/moments/school-2.jpg", "/examples/moments/school-3.jpg"],
+        qa: {
+          q: "The first day of school, every year",
+          a: ["3 mornings on the front porch, 2021 to 2025, the same door behind them each time. Lined up oldest first so you can watch them grow."],
+          cites: [
+            { file: "p2021", at: "Sep 8, 2021", label: "Theo, first grade" },
+            { file: "p2023", at: "Sep 6, 2023", label: "Nora, kindergarten" },
+            { file: "p2025", at: "Sep 3, 2025", label: "Both, on the steps" },
+          ],
+          moments: true,
+        },
+        next: [
+          {
+            q: "Make it a side-by-side I can share",
+            a: ["The three photos side by side, cropped to the door so they line up, with the year under each. Save it or share a link."],
+            cites: [
+              { file: "p2021", at: "Sep 8, 2021", label: "2021" },
+              { file: "p2023", at: "Sep 6, 2023", label: "2023" },
+              { file: "p2025", at: "Sep 3, 2025", label: "2025" },
+            ],
+            moments: true,
+          },
         ],
-        moments: true,
       },
       {
-        q: "Put them in one video, oldest first",
-        a: ["A 58-second video: each clip trimmed from the countdown to the cheer, oldest first. Save it to your library or share a link."],
-        cites: [
-          { file: "v2019", at: "0:08 to 0:17", label: "Nora turns 1" },
-          { file: "v2022a", at: "0:26 to 0:36", label: "Theo turns 6, lights off" },
-          { file: "v2022b", at: "0:58 to 1:08", label: "Nora turns 4, backyard" },
-          { file: "v2025", at: "0:17 to 0:27", label: "One cake for both" },
-          { file: "v2026a", at: "0:04 to 0:13", label: "Theo turns 10" },
-          { file: "v2026b", at: "0:41 to 0:52", label: "Nora turns 8, at the park" },
+        kind: "Video",
+        title: "The dog, puppy to now",
+        blurb: "Biscuit at the beach, found by sight. He's never tagged.",
+        thumbs: ["/examples/moments/dog-1.jpg", "/examples/moments/dog-2.jpg", "/examples/moments/dog-3.jpg"],
+        qa: {
+          q: "Biscuit at the beach, puppy to now",
+          a: ["3 beach days from 2020 to 2026: his first time in the waves, the big shake, and the stick at sunset. Spark matched him by sight; he isn't tagged in any of them."],
+          cites: [
+            { file: "d2020", at: "0:06", label: "First time in the waves" },
+            { file: "d2022", at: "0:41", label: "The big shake" },
+            { file: "d2026", at: "0:18", label: "Stick at sunset" },
+          ],
+          moments: true,
+        },
+        next: [
+          {
+            q: "Cut it to 30 seconds with music",
+            a: ["A 30-second video: ten seconds from each beach day, oldest first, set to a track from the free library. Save it or share a link."],
+            cites: [
+              { file: "d2020", at: "0:02 to 0:12", label: "First time in the waves" },
+              { file: "d2022", at: "0:36 to 0:46", label: "The big shake" },
+              { file: "d2026", at: "0:12 to 0:22", label: "Stick at sunset" },
+            ],
+            moments: true,
+          },
         ],
-        moments: true,
+      },
+    ],
+  },
+  {
+    slug: "apple-health",
+    title: "Apple Health",
+    starter: "How sleep changes my runs",
+    category: "Personal",
+    by: "Graphon",
+    opens: 2180,
+    credits: 18,
+    fileCount: 14,
+    size: "2.1 GB",
+    mix: { data: 9, pdf: 3, text: 2 },
+    files: [
+      { id: "export", kind: "data", name: "export.xml", meta: "Jan 2020 to Dec 2026 · 4.2 million records" },
+      { id: "sleep", kind: "data", name: "Sleep analysis.csv", meta: "2,190 nights" },
+      { id: "workouts", kind: "data", name: "Workouts.csv", meta: "1,104 workouts" },
+      { id: "hrv", kind: "data", name: "Heart rate and HRV.csv", meta: "6 years, every 5 minutes" },
+      { id: "labs", kind: "pdf", name: "Lab results, Mar 2026.pdf", meta: "4 pages" },
+      { id: "journal", kind: "text", name: "Training journal.md", meta: "312 entries" },
+    ],
+    primary: healthSleep,
+    followUps: healthNext,
+    makes: [
+      { kind: "Chart", title: "Sleep and my runs", blurb: "What a short night does to the next day's run.", qa: healthSleep, next: healthNext },
+      {
+        kind: "Chart",
+        title: "Resting heart rate, 2020 to now",
+        blurb: "Six years in one line, with what changed it.",
+        qa: {
+          q: "My resting heart rate, 2020 to now",
+          a: [
+            "Down from 64 to 53 bpm. Most of the drop came in 2023, the year runs went from two a week to four [1][2]. It rose for about three weeks after each illness your journal mentions, then came back [3].",
+          ],
+          cites: [
+            { file: "hrv", at: "daily resting rate" },
+            { file: "workouts", at: "2023" },
+            { file: "journal", at: "Feb 2024, Nov 2025" },
+          ],
+        },
+      },
+      {
+        kind: "Summary",
+        title: "A one-page summary for my doctor",
+        blurb: "Trends and lab results on one page, ready to print.",
+        qa: {
+          q: "A one-page summary for my doctor",
+          a: [
+            "One page: resting heart rate and HRV over the last year, sleep averages, training by month, and your March 2026 lab results beside them [1][2][3][4]. Nothing leaves your account until you share it.",
+          ],
+          cites: [
+            { file: "hrv", at: "Dec 2025 to Dec 2026" },
+            { file: "sleep", at: "monthly averages" },
+            { file: "workouts", at: "by month" },
+            { file: "labs", at: "pp. 1 to 2" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    slug: "garmin",
+    title: "Garmin",
+    starter: "Where am I losing strokes?",
+    category: "Personal",
+    by: "Graphon",
+    opens: 1960,
+    credits: 21,
+    fileCount: 41,
+    size: "3.8 GB",
+    mix: { data: 31, video: 6, text: 4 },
+    files: [
+      { id: "rounds", kind: "data", name: "Golf scorecards.csv", meta: "86 rounds" },
+      { id: "shots", kind: "data", name: "Shot tracker export.csv", meta: "6,912 shots" },
+      { id: "clubs", kind: "data", name: "Club distances.csv", meta: "14 clubs" },
+      { id: "swing", kind: "video", name: "Range session, Apr 12.MOV", meta: "6 min" },
+      { id: "lesson", kind: "text", name: "Lesson notes, Apr 10.md", meta: "1 page" },
+      { id: "acts", kind: "data", name: "Activities.csv", meta: "1,410 activities" },
+    ],
+    primary: golfStrokes,
+    followUps: golfNext,
+    makes: [
+      { kind: "Chart", title: "Where I lose strokes", blurb: "The part of your game that costs the most, per round.", qa: golfStrokes, next: golfNext },
+      {
+        kind: "Table",
+        title: "My real club distances",
+        blurb: "Carry by club, from every shot you've tracked.",
+        qa: {
+          q: "My real club distances",
+          a: [
+            "Your carry, not your total: your 7-iron carries 148 yards on average, not the 160 you play it for, and your 5-wood and 4-hybrid land within 4 yards of each other [1][2]. A table by club, with the usual spread, is ready to save.",
+          ],
+          cites: [
+            { file: "clubs", at: "14 clubs" },
+            { file: "shots", at: "6,912 shots" },
+          ],
+        },
+      },
+      {
+        kind: "Chart",
+        title: "Before and after my lesson",
+        blurb: "Did the April lesson change anything?",
+        qa: {
+          q: "Before and after my lesson",
+          a: [
+            "Since the Apr 10 lesson, greens hit from 100 to 150 yards went from 31% to 44% over 12 rounds [1][2]. The range video after it shows the later release the notes asked for [3].",
+          ],
+          cites: [
+            { file: "shots", at: "after Apr 10" },
+            { file: "lesson", at: "Apr 10" },
+            { file: "swing", at: "4:02" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    slug: "strava",
+    title: "Strava",
+    starter: "Am I faster on the hill?",
+    category: "Personal",
+    by: "Graphon",
+    opens: 2410,
+    credits: 16,
+    fileCount: 2981,
+    size: "4.6 GB",
+    mix: { data: 2568, photo: 412, text: 1 },
+    files: [
+      { id: "acts", kind: "data", name: "activities.csv", meta: "1,284 activities" },
+      { id: "hill", kind: "data", name: "Segment efforts, Cougar Mountain climb.csv", meta: "96 efforts" },
+      { id: "gpx", kind: "data", name: "GPX tracks", meta: "1,284 files" },
+      { id: "photos", kind: "photo", name: "Ride photos", meta: "412 photos", thumb: "/examples/strava.jpg" },
+      { id: "notes", kind: "text", name: "Activity descriptions", meta: "1,284 entries" },
+    ],
+    primary: stravaHill,
+    followUps: stravaNext,
+    makes: [
+      { kind: "Chart", title: "Am I faster on the hill?", blurb: "Every effort on your local climb, month by month.", qa: stravaHill, next: stravaNext },
+      {
+        kind: "Summary",
+        title: "My 2026 season on one page",
+        blurb: "Distance, climbing, records and your best photos.",
+        qa: {
+          q: "My 2026 season on one page",
+          a: [
+            "4,812 km, 61,300 m of climbing and 212 activities in 2026, with your longest ride, your hill record and your best month [1][2]. Twelve of your ride photos sit beside the routes they came from [3].",
+          ],
+          cites: [
+            { file: "acts", at: "2026" },
+            { file: "hill", at: "record, Sep 13" },
+            { file: "photos", at: "12 photos" },
+          ],
+        },
+      },
+      {
+        kind: "Album",
+        title: "Every sunrise ride by the lake",
+        blurb: "Rides that started before 7 am, with the photos from them.",
+        qa: {
+          q: "Every sunrise ride by the lake",
+          a: [
+            "34 rides that started before 7 am along the lake road, most of them in June and July, with the 18 photos you took on them [1][2].",
+          ],
+          cites: [
+            { file: "gpx", at: "34 tracks" },
+            { file: "photos", at: "18 photos" },
+          ],
+        },
       },
     ],
   },

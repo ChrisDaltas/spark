@@ -10,17 +10,20 @@ export function generateStaticParams() {
   return examples.map((e) => ({ slug: e.slug }))
 }
 
-async function Workspace({ params }: { params: Promise<{ slug: string }> }) {
+async function Workspace({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { slug } = await params
   const example = getExample(slug)
   if (!example) notFound()
-  return <ExampleWorkspace example={example} />
+  // ?make=n opens straight on one of the sample's things to make, skipping the menu.
+  const { make } = await searchParams
+  const n = typeof make === "string" ? Number(make) : NaN
+  return <ExampleWorkspace example={example} make={Number.isInteger(n) && example.makes?.[n] ? n : undefined} />
 }
 
-export default function ExamplePage({ params }: PageProps<"/spark/[slug]">) {
+export default function ExamplePage({ params, searchParams }: PageProps<"/spark/[slug]">) {
   return (
     <Suspense fallback={<div className="flex-1" />}>
-      <Workspace params={params} />
+      <Workspace params={params} searchParams={searchParams} />
     </Suspense>
   )
 }

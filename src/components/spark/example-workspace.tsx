@@ -4,7 +4,7 @@ import * as React from "react"
 import { SparkMark } from "@/components/brand/spark-logo"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, AudioLines, PanelRightClose, PanelRightOpen, Play, Plus } from "lucide-react"
+import { ArrowLeft, AudioLines, ChartLine, Clapperboard, FileText, Images, PanelRightClose, PanelRightOpen, Play, Plus, Table2 } from "lucide-react"
 import { cn } from "cn"
 import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
 import { ResizeHandle } from "@/components/ui/resize-handle"
@@ -17,7 +17,7 @@ import { FileChip, type FileKind } from "@/components/ui/file-chip"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { creditAdvice, RESET_LABEL } from "@/lib/demo"
 import { getPlan, usd } from "@/lib/plans"
-import { examples, type Example, type QA, type SourceFile } from "@/lib/spark-examples"
+import { examples, type Example, type Make, type MakeKind, type QA, type SourceFile } from "@/lib/spark-examples"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 
@@ -93,6 +93,67 @@ function Moments({ qa, files, onOpen }: { qa: QA; files: SourceFile[]; onOpen: (
         )
       })}
     </ul>
+  )
+}
+
+const makeIcons: Record<MakeKind, React.ComponentType<{ className?: string }>> = {
+  Video: Clapperboard,
+  Album: Images,
+  Chart: ChartLine,
+  Table: Table2,
+  Summary: FileText,
+}
+
+/**
+ * What a sample opens on, when it has things to make (decided Dec 9, 2026): a card per result,
+ * stills for photo and video samples, an icon for the rest. Each is a saved result, so free.
+ */
+function MakeMenu({ example, makes, onPick }: { example: Example; makes: Make[]; onPick: (m: Make) => void }) {
+  return (
+    <section aria-labelledby="make-title" className="grid gap-5">
+      <div className="grid gap-1">
+        <h2 id="make-title" className="type-heading-md">What do you want to make?</h2>
+        <p className="type-body-sm text-muted-foreground">
+          From {fmt(example.fileCount)} files in {example.title}. Each one is a saved result, so it&apos;s free to open.
+        </p>
+      </div>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {makes.map((m) => {
+          const Icon = makeIcons[m.kind]
+          return (
+            <li key={m.title}>
+              <button
+                type="button"
+                onClick={() => onPick(m)}
+                className="group grid h-full w-full cursor-pointer content-start gap-3 rounded-md border bg-card p-2 pb-3 text-left hover:border-foreground"
+              >
+                {m.thumbs ? (
+                  <span aria-hidden className="grid aspect-video grid-cols-3 gap-px overflow-hidden rounded-xs bg-border">
+                    {m.thumbs.slice(0, 3).map((t) => (
+                      <span key={t} className="relative block bg-muted">
+                        <Image src={t} alt="" fill sizes="80px" className="object-cover" />
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  <span aria-hidden className="flex aspect-video items-center justify-center rounded-xs bg-muted">
+                    <Icon className="size-6" />
+                  </span>
+                )}
+                <span className="grid gap-1 px-1">
+                  <span className="flex items-center gap-1.5 type-label">
+                    <Icon className="size-3.5" />
+                    {m.kind}
+                  </span>
+                  <span className="type-body-sm font-medium group-hover:underline group-hover:underline-offset-[3px]">{m.title}</span>
+                  <span className="type-label">{m.blurb}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 
@@ -335,10 +396,15 @@ function SourcesPane({ example, focus, cited, reading, onFocus }: {
 const THINK_MS = 1400
 
 /** One example, open: the conversation in the middle, its sources in the right pane. */
-export function ExampleWorkspace({ example }: { example: Example }) {
+export function ExampleWorkspace({ example, make }: { example: Example; make?: number }) {
   const demo = useDemo()
-  const [turns, setTurns] = React.useState<Turn[]>([{ qa: example.primary, cost: "saved" }])
-  const [focus, setFocus] = React.useState<Focus | null>(example.primary.cites[0] ?? null)
+  const makes = example.makes
+  // A sample with things to make opens on the menu, unless a link named one (?make=n).
+  const opened = makes ? (make !== undefined ? makes[make] : undefined) : undefined
+  const first = makes ? opened?.qa : example.primary
+  const [made, setMade] = React.useState<Make | undefined>(opened)
+  const [turns, setTurns] = React.useState<Turn[]>(first ? [{ qa: first, cost: "saved" }] : [])
+  const [focus, setFocus] = React.useState<Focus | null>(first?.cites[0] ?? null)
   const [reading, setReading] = React.useState<string[]>([])
   const [paneOpen, setPaneOpen] = React.useState(true)
   const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.sources", 480)
@@ -347,7 +413,9 @@ export function ExampleWorkspace({ example }: { example: Example }) {
   const endRef = React.useRef<HTMLDivElement>(null)
 
   const asked = new Set(turns.flatMap((t) => ("qa" in t ? [t.qa.q] : [])))
-  const suggestions = example.followUps.filter((f) => !asked.has(f.q))
+  const suggestions = (makes ? (made?.next ?? []) : example.followUps).filter((f) => !asked.has(f.q))
+  // The other things to make, once one is open: saved results, so free.
+  const otherMakes = makes && made ? makes.filter((m) => !asked.has(m.qa.q)) : []
   const out = demo.remaining <= 0
   const visitor = demo.preset.mode === "anonymous"
   const busy = reading.length > 0
@@ -378,6 +446,14 @@ export function ExampleWorkspace({ example }: { example: Example }) {
       setFocus(qa.cites[0] ?? null)
       scrollDown()
     }, THINK_MS)
+  }
+
+  const pick = (m: Make) => {
+    if (busy) return
+    setMade(m)
+    setTurns((t) => [...t, { qa: m.qa, cost: "saved" }])
+    setFocus(m.qa.cites[0] ?? null)
+    scrollDown()
   }
 
   const askFreeText = () => {
@@ -427,6 +503,7 @@ export function ExampleWorkspace({ example }: { example: Example }) {
         </div>
 
         <div className="mx-auto w-full max-w-[720px] flex-1 px-5 pt-8 pb-6 sm:px-8">
+          {makes && turns.length === 0 && <MakeMenu example={example} makes={makes} onPick={pick} />}
           <ol className="grid gap-10">
             {turns.map((t, i) => (
               <li key={i} className="grid gap-4">
@@ -495,11 +572,13 @@ export function ExampleWorkspace({ example }: { example: Example }) {
             ))}
           </ol>
 
-          <div className="mt-10 grid gap-3">
+          <div className={cn("mt-10 grid gap-6", turns.length === 0 && "hidden")}>
             {out ? (
               <OutOfCredits />
-            ) : suggestions.length > 0 ? (
+            ) : suggestions.length > 0 || otherMakes.length > 0 ? (
               <>
+              {suggestions.length > 0 && (
+              <div className="grid gap-3">
                 <p className="type-key">Keep going</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map((s) => (
@@ -508,6 +587,24 @@ export function ExampleWorkspace({ example }: { example: Example }) {
                     </Button>
                   ))}
                 </div>
+              </div>
+              )}
+              {otherMakes.length > 0 && (
+                <div className="grid gap-3">
+                  <p className="type-key">Make something else · free</p>
+                  <div className="flex flex-wrap gap-2">
+                    {otherMakes.map((m) => {
+                      const Icon = makeIcons[m.kind]
+                      return (
+                        <Button key={m.title} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => pick(m)}>
+                          <Icon />
+                          {m.title}
+                        </Button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
               </>
             ) : (
               <p className="type-label">
