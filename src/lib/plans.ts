@@ -109,6 +109,40 @@ export const yearlySavings = (monthly: number) => monthly * YEARLY_MONTHS_FREE
 export const yearlyMonthly = (monthly: number) =>
   Math.round(((monthly * (12 - YEARLY_MONTHS_FREE)) / 12) * 100) / 100
 
+// Introductory pricing. PROPOSED (Dec 10, 2026): while it runs, every paid self-serve plan costs less
+// than its list price. Three rules, all of them here:
+//   1. The bigger the plan, the bigger the discount (`introOff`, percent off the list price).
+//   2. Yearly billing adds `INTRO_YEARLY_BONUS` percentage points to the plan's discount. It replaces
+//      "two months free" (about 17%), which is what yearly saves at list prices.
+//   3. It has no end date and can end at any time.
+// Free and Enterprise have no discount, and top-ups aren't part of it. The percentages are placeholders.
+export const introOff: Partial<Record<PlanId, number>> = { personal: 10, team: 20, business: 30 }
+export const INTRO_YEARLY_BONUS = 20
+/** Days of notice a subscriber gets before an introductory price changes. PROPOSED. */
+export const INTRO_NOTICE_DAYS = 30
+
+/** Percent off the list price on introductory pricing. 0 for Free and Enterprise. */
+export const introPercent = (plan: Plan, interval: BillingInterval) => {
+  const base = introOff[plan.id]
+  return base === undefined ? 0 : base + (interval === "yearly" ? INTRO_YEARLY_BONUS : 0)
+}
+
+const cents = (n: number) => Math.round(n * 100) / 100
+
+/**
+ * What a paid plan costs on an interval, at list prices or on introductory pricing.
+ * `charged` is the amount billed each period, `list` what that period costs paid monthly at
+ * list price, `off` the percent taken off (0 at list prices), `saved` the difference.
+ */
+export function quote(plan: Plan, interval: BillingInterval, intro = false) {
+  const m = plan.monthly ?? 0
+  const months = interval === "yearly" ? 12 : 1
+  const list = m * months
+  const off = intro ? introPercent(plan, interval) : 0
+  const charged = off > 0 ? cents(list * (1 - off / 100)) : interval === "yearly" ? yearlyTotal(m) : m
+  return { charged, list, off, saved: cents(list - charged), perMonth: cents(charged / months) }
+}
+
 // One-time credit packs. PROPOSED: Graphon has no top-ups today, and these prices are placeholders.
 // Sized for the Free and Personal gap (Personal is 500 credits; Team jumps to 25,000).
 export type TopUp = { id: string; credits: number; price: number; tag?: string }

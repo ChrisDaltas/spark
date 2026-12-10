@@ -10,13 +10,15 @@ const PLAN_IDS: PlanId[] = ["free", "personal", "team", "business"]
 
 type SearchParams = PageProps<"/signup">["searchParams"]
 
-/** Reads the plan and interval picked on /pricing. Streams in, so the shell can prerender. */
+/** Reads the plan, interval and offer picked on /pricing. Streams in, so the shell can prerender. */
 async function Flow({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams
   const plan = PLAN_IDS.find((id) => id === sp.plan)
   const billing: BillingInterval = sp.billing === "yearly" ? "yearly" : "monthly"
   const signIn = sp.mode === "signin"
-  return <SignupFlow key={signIn ? "in" : "up"} initialPlan={plan} initialBilling={billing} signIn={signIn} />
+  // /pricing on introductory pricing sends `offer=intro`, so the price picked there is the price shown here.
+  const intro = sp.offer === "intro"
+  return <SignupFlow key={signIn ? "in" : "up"} initialPlan={plan} initialBilling={billing} signIn={signIn} intro={intro} />
 }
 
 // Sign-up wears Spark's tool surface (and the person's Light / Dark setting): it's the first

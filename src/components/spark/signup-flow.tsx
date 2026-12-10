@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input"
 import { OptionCard, OptionChip, OptionGroup } from "@/components/ui/option"
 import { Segmented, SegmentedItem, SegmentedNote } from "@/components/ui/segmented"
 import { fieldOptions, saveProfile, sourceOptions, suggestPlan, useOptions } from "@/lib/profile"
-import { getPlan, usd, YEARLY_MONTHS_FREE, type BillingInterval, type PlanId } from "@/lib/plans"
+import { getPlan, INTRO_NOTICE_DAYS, INTRO_YEARLY_BONUS, usd, YEARLY_MONTHS_FREE, type BillingInterval, type PlanId } from "@/lib/plans"
 
 // Sign-up, Perplexity-style: one full screen, one question at a time, earlier answers stacked
 // faded above the current one, then a plan. Nothing is collected: the account buttons are
@@ -102,7 +102,7 @@ function WelcomeCards() {
   )
 }
 
-export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { initialPlan?: PlanId; initialBilling: BillingInterval; signIn?: boolean }) {
+export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro = false }: { initialPlan?: PlanId; initialBilling: BillingInterval; signIn?: boolean; /** Came from /pricing on introductory pricing. */ intro?: boolean }) {
   const router = useRouter()
   const [step, setStep] = React.useState<Step>("account")
   const [fields, setFields] = React.useState<string[]>([])
@@ -305,13 +305,13 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               <Segmented value={interval} onValueChange={(v) => setInterval(v as BillingInterval)} aria-label="Billing" className="mt-6">
                 <SegmentedItem value="monthly">Monthly</SegmentedItem>
                 <SegmentedItem value="yearly">
-                  Yearly <SegmentedNote>{YEARLY_MONTHS_FREE} months free</SegmentedNote>
+                  Yearly <SegmentedNote>{intro ? `Extra ${INTRO_YEARLY_BONUS}% off` : `${YEARLY_MONTHS_FREE} months free`}</SegmentedNote>
                 </SegmentedItem>
               </Segmented>
               <ChoiceGroup value={plan.id} onValueChange={(v) => setPicked(v as PlanId)} aria-label="Plan" className="mt-4">
                 {planIds.map((id) => {
                   const p = getPlan(id)
-                  const price = planPricing(p, interval)
+                  const price = planPricing(p, interval, intro)
                   return (
                     <ChoiceItem
                       key={id}
@@ -319,7 +319,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
                       title={p.name}
                       badge={id === suggestion.plan ? <Badge variant="brand">Suggested</Badge> : null}
                       description={`${p.creditsLabel} · ${p.storage} · ${p.users}`}
-                      aside={<ChoicePrice amount={usd(price.price ?? 0)} note={price.period} />}
+                      aside={<ChoicePrice amount={usd(price.price ?? 0)} was={price.was !== undefined ? usd(price.was) : undefined} note={price.off ? `${price.period} · ${price.off}% off` : price.period} />}
                     />
                   )
                 })}
@@ -332,7 +332,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               </p>
               <p className="mt-2 type-body-sm text-muted-foreground">
                 Need more?{" "}
-                <Link href="/pricing" className="text-foreground underline hover:decoration-2">
+                <Link href={intro ? "/pricing" : "/pricing/list"} className="text-foreground underline hover:decoration-2">
                   Compare all plans
                 </Link>
                 , including Business and Enterprise.
@@ -353,12 +353,18 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
                 <p className="flex flex-wrap items-baseline gap-x-3">
                   <span className="type-heading-md">{plan.name}</span>
                   <span className="type-body-sm text-muted-foreground">
-                    {usd(planPricing(plan, interval).price ?? 0)} {planPricing(plan, interval).period}, billed {interval}
+                    {usd(planPricing(plan, interval, intro).price ?? 0)} {planPricing(plan, interval, intro).period}, billed {interval}
                   </span>
                 </p>
                 <p className="type-body-sm text-muted-foreground">
                   {plan.creditsLabel} · {plan.storage} · {plan.users}
                 </p>
+                {planPricing(plan, interval, intro).off ? (
+                  <p className="mt-2 border-t pt-3 type-body-sm text-muted-foreground">
+                    <span className="text-foreground">Introductory price: {planPricing(plan, interval, intro).off}% off</span> the{" "}
+                    {usd(planPricing(plan, interval, intro).was ?? 0)} list price. It can end at any time. We email you {INTRO_NOTICE_DAYS} days before your price changes.
+                  </p>
+                ) : null}
               </div>
               <p className="mt-4 type-label">
                 In the product this opens Stripe Checkout. In this concept nothing is charged and no card is asked for: you go straight to your workspace.

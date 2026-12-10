@@ -86,10 +86,20 @@ function ChoiceItem({
 }
 
 /** Price in the aside: amount on top, small label under it. */
-function ChoicePrice({ amount, note }: { amount: React.ReactNode; note?: React.ReactNode }) {
+function ChoicePrice({ amount, note, was }: { amount: React.ReactNode; note?: React.ReactNode; /** The list price this one replaces, struck through before it. */ was?: React.ReactNode }) {
   return (
     <>
-      <span className="type-heading-sm tabular-nums">{amount}</span>
+      {was ? (
+        <span className="flex items-baseline justify-end gap-1.5 type-heading-sm tabular-nums">
+          <s className="type-label font-normal">
+            <span className="sr-only">List price </span>
+            {was}
+          </s>
+          {amount}
+        </span>
+      ) : (
+        <span className="type-heading-sm tabular-nums">{amount}</span>
+      )}
       {note && <span className="type-label">{note}</span>}
     </>
   )

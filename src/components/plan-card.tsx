@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
   centsPerCredit,
+  quote,
   usd,
   yearlyMonthly,
   yearlySavings,
@@ -70,30 +71,71 @@ export function PlanPrice({
   price,
   period = "per month",
   note,
+  was,
+  off,
+  lead,
 }: {
   plan: Plan
   price?: number | null
   period?: string
   note?: string
+  /** The list price this one replaces, struck through above it. */
+  was?: number
+  /** Percent off, shown as a tag beside the list price. */
+  off?: number
+  /**
+   * A short line in the list-price row when there's no discount ("Stays free"). Pass `""` to
+   * keep the row empty, so the prices of a row of cards stay on one line.
+   */
+  lead?: string
 }) {
   const value = price === undefined ? plan.monthly : price
+  const above = was !== undefined || lead !== undefined
   return (
-    <p className="flex flex-wrap items-baseline gap-1.5">
-      <b className="type-display-md tabular-nums">{value === null ? "Contact us" : usd(value)}</b>
-      {value !== null && <span className="text-sm text-muted-foreground">{period}</span>}
-      {note && <em className="basis-full pt-1.5 text-[length:var(--text-label)] not-italic">{note}</em>}
-    </p>
+    <div className="grid gap-1">
+      {above && (
+        <p className="flex h-6 items-center gap-2 text-sm text-muted-foreground">
+          {was !== undefined ? (
+            <>
+              <s className="tabular-nums">
+                <span className="sr-only">List price </span>
+                {usd(was)}
+              </s>
+              {off ? <Badge variant="offer">{off}% off</Badge> : null}
+            </>
+          ) : (
+            lead
+          )}
+        </p>
+      )}
+      <p className="flex flex-wrap items-baseline gap-1.5">
+        <b className="type-display-md tabular-nums">{value === null ? "Contact us" : usd(value)}</b>
+        {value !== null && <span className="text-sm text-muted-foreground">{period}</span>}
+        {note && <em className="basis-full pt-1.5 text-[length:var(--text-label)] not-italic">{note}</em>}
+      </p>
+    </div>
   )
 }
+
+type Pricing = { price: number | null; period: string; note?: string; was?: number; off?: number; lead?: string }
 
 /**
  * What a plan costs on a billing interval. Yearly shows the amount actually charged
  * (ten months), with the per-month equivalent and the saving underneath.
+ * With `intro`, the introductory price, the list price it replaces and the percent off; plans
+ * with no discount still get the list-price row, so a row of cards keeps its prices on one line.
  */
-export function planPricing(plan: Plan, interval: BillingInterval) {
+export function planPricing(plan: Plan, interval: BillingInterval, intro = false): Pricing {
   const m = plan.monthly
-  if (m === null) return { price: null, period: "per month", note: undefined }
-  if (m === 0) return { price: 0, period: "per month", note: "No card needed" }
+  if (m === null) return { price: null, period: "per month", note: undefined, lead: intro ? "" : undefined }
+  if (m === 0) return { price: 0, period: "per month", note: "No card needed", lead: intro ? "Stays free" : undefined }
+  const q = quote(plan, interval, intro)
+  if (q.off > 0) {
+    const year = quote(plan, "yearly", true)
+    return interval === "yearly"
+      ? { price: q.charged, period: "per year", was: q.list, off: q.off, note: `${usd(q.perMonth)} / mo · save ${usd(q.saved)}` }
+      : { price: q.charged, period: "per month", was: q.list, off: q.off, note: `or ${usd(year.charged)} per year · ${year.off}% off` }
+  }
   if (interval === "yearly")
     return {
       price: yearlyTotal(m),
@@ -110,18 +152,21 @@ export function planPricing(plan: Plan, interval: BillingInterval) {
 export function PlanCard({
   plan,
   interval = "monthly",
+  intro = false,
   href,
   current = false,
   className,
 }: {
   plan: Plan
   interval?: BillingInterval
+  /** Show introductory pricing: the list price struck through, the percent off, the lower price. */
+  intro?: boolean
   /** Where the button goes. Carry the plan and interval so sign-up knows the choice. */
   href?: string
   current?: boolean
   className?: string
 }) {
-  const pricing = planPricing(plan, interval)
+  const pricing = planPricing(plan, interval, intro)
   const variant = current ? "outline" : plan.featured ? "brand" : plan.monthly === null ? "outline" : "default"
   const label = current ? "Current plan" : plan.cta
   return (
@@ -133,7 +178,7 @@ export function PlanCard({
       )}
       <PlanName plan={plan} />
       <p className="mt-2 min-h-10.5 type-body-sm text-muted-foreground">{plan.blurb}</p>
-      <div className="mt-3 min-h-22">
+      <div className={cn("mt-3", intro ? "min-h-29" : "min-h-22")}>
         <PlanPrice plan={plan} {...pricing} />
       </div>
       {href && !current ? (

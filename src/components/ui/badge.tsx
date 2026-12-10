@@ -14,6 +14,8 @@ const badgeVariants = cva(
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline:
           "border-border bg-transparent text-[length:var(--text-label)] leading-none font-normal text-muted-foreground",
+        // What a price has off it ("10% off"): the soft green of the segmented note, ink text.
+        offer: "border-transparent bg-hue-green-soft text-[length:var(--text-label)] leading-none text-foreground",
         success: "border-success bg-transparent text-foreground",
         warning: "border-warning bg-transparent text-foreground",
         destructive: "border-destructive bg-transparent text-foreground",
