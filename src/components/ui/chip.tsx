@@ -36,7 +36,7 @@ function ChipGroup({
         setInner(next)
         onValueChange?.(next)
       }}
-      className={cn("-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]", className)}
+      className={cn("-m-1 flex gap-1.5 overflow-x-auto p-1 [scrollbar-width:none]", className)}
     >
       {children}
     </ToggleGroupPrimitive.Root>

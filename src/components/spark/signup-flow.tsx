@@ -365,7 +365,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false }: { in
               </p>
               {footer(
                 <Button size="lg" onClick={next.checkout}>
-                  Continue to checkout (Stripe) <Shortcut />
+                  Continue to checkout <span className="hidden sm:inline">(Stripe)</span> <Shortcut />
                 </Button>
               )}
             </>
