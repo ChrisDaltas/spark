@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { Activity, Bike, Images, Mail, Sheet, Watch } from "lucide-react"
 import { DsPage, DsSection, Rules, Spec, Specimen } from "@/components/design-system/kit"
-import { Contrast, TokenValue } from "@/components/design-system/tokens"
+import { HueRamps, SandRamp } from "@/components/design-system/ramps"
+import { Contrast, TokenStep } from "@/components/design-system/tokens"
 import { Badge } from "@/components/ui/badge"
 import { FileChip } from "@/components/ui/file-chip"
 import { hueSolid, IconTile, type Hue } from "@/components/ui/icon-tile"
@@ -14,7 +15,7 @@ const groups: { id: string; title: string; note: string; tokens: Token[] }[] = [
   {
     id: "grounds",
     title: "Grounds",
-    note: "What things sit on. The page is paper; cards and the side nav are one step lighter; controls are lighter again so they read as raised.",
+    note: "What things sit on. In light, the page is sand-100 and anything raised off it (cards, the side nav, controls) is sand-50: one lighter step, not three. Muted and accent are the two darker steps.",
     tokens: [
       { name: "Background", token: "--background", cls: "bg-background", use: "The page" },
       { name: "Card", token: "--card", cls: "bg-card", use: "Cards, side nav, panels" },
@@ -51,14 +52,13 @@ const groups: { id: string; title: string; note: string; tokens: Token[] }[] = [
     note: "Cyan means Spark made or remembered this: the mark, credit just added, a thin edge on a recommendation.",
     tokens: [
       { name: "Cyan", token: "--brand", cls: "bg-brand", use: "Credit just added, brand edges" },
-      { name: "Cyan, strong", token: "--brand-strong", cls: "bg-brand-strong", use: "Cyan on paper where it must be seen" },
       { name: "Paint", token: "--brand-paint", cls: "bg-paint", use: "Marketing surfaces only. Never behind text" },
     ],
   },
   {
     id: "status",
     title: "Status",
-    note: "A plain traffic light, plus blue for information. On bars, edges and icons only. Green, yellow and blue are the accent hues; red is a step deeper so white text reads on a delete button.",
+    note: "A plain traffic light, plus blue for information. On bars, edges and icons only. Green, yellow and blue are the accent hues' solid step; red is one step deeper (red-600) so the label reads on a delete button.",
     tokens: [
       { name: "Success", token: "--success", cls: "bg-success", use: "Plenty left, paid, connected" },
       { name: "Warning", token: "--warning", cls: "bg-warning", use: "80% used, getting close" },
@@ -111,9 +111,14 @@ function Row({ t }: { t: Token }) {
       {themes.map((theme) => (
         <div key={theme} className="flex items-center gap-2.5">
           <span data-surface="tool" data-theme={theme} className={`size-9 shrink-0 rounded-md border ${t.cls}`} />
-          <span className="truncate type-label tabular-nums">
-            {t.token === "--brand-paint" ? "Gradient" : <TokenValue token={t.token} theme={theme} />}
-          </span>
+          {t.token === "--brand-paint" ? (
+            <span className="grid min-w-0">
+              <span className="truncate type-caption text-foreground">paint-1 to paint-4</span>
+              <span className="truncate type-label">Gradient</span>
+            </span>
+          ) : (
+            <TokenStep token={t.token} theme={theme} />
+          )}
         </div>
       ))}
     </div>
@@ -125,8 +130,10 @@ const pairs: { name: string; fg: string; bg: string; need: string }[] = [
   { name: "Muted text on the page", fg: "--muted-foreground", bg: "--background", need: "4.5:1" },
   { name: "Muted text on a card", fg: "--muted-foreground", bg: "--card", need: "4.5:1" },
   { name: "Placeholder in a field", fg: "--subtle-foreground", bg: "--background", need: "4.5:1" },
+  { name: "Placeholder in the composer", fg: "--subtle-foreground", bg: "--control", need: "4.5:1" },
   { name: "Text on the ink button", fg: "--primary-foreground", bg: "--primary", need: "4.5:1" },
   { name: "Text on a hovered row", fg: "--foreground", bg: "--accent", need: "4.5:1" },
+  { name: "Label on a delete button", fg: "--destructive-foreground", bg: "--destructive", need: "4.5:1" },
   { name: "Field outline", fg: "--input", bg: "--background", need: "3:1" },
   { name: "Button outline", fg: "--edge", bg: "--background", need: "decorative" },
   { name: "Divider", fg: "--border", bg: "--background", need: "decorative" },
@@ -137,8 +144,26 @@ export default function ColorPage() {
     <DsPage
       group="Foundations"
       title="Colors"
-      lede="Warm paper and near-black ink carry the interface; eight accent hues give kinds of things their own color. Every value below is read from the stylesheet as the page loads, in both themes, so this table is always the truth."
+      lede="Every color is a named step on a ramp. Tokens point at steps, components use tokens, and no value is written anywhere else. One warm neutral ramp carries the interface in both themes; eight hue ramps give kinds of things their own color. Everything below is read from the stylesheet as the page loads."
     >
+      <DsSection
+        id="ramps"
+        title="Ramps"
+        note="The whole palette. sand is the neutral: paper is sand-100, ink is sand-950, and dark mode swaps them, so both themes draw from the same fourteen steps. A new color has to be a new step here first, which is what stops near-copies from piling up."
+      >
+        <SandRamp />
+        <HueRamps />
+        <Spec
+          rows={[
+            ["Three layers", "Ramp step (sand-150) → token (--muted) → class (bg-muted). Feature code only ever writes the class."],
+            ["Adding a color", "Add the step to the ramp in globals.css, ramps.ts and DESIGN.md, point a token at it, then use the token. The lint check fails on anything else."],
+            ["Tints and shadows", "A see-through color is a step at a percentage (sand-950 at 10%), never a new value."],
+            ["black", "One extra value, for scrims and shadows in dark mode, where ink would not show on ink."],
+            ["Not on these ramps", "graphon.ai's pastels and cyan paint, and the mail client around an email preview. They are named, closed sets kept for the marketing surface. See Paper surface."],
+          ]}
+        />
+      </DsSection>
+
       {groups.map((g) => (
         <DsSection key={g.id} id={g.id} title={g.title} note={g.note}>
           <div className="divide-y rounded-lg border bg-background">
@@ -158,7 +183,7 @@ export default function ColorPage() {
       <DsSection
         id="accents"
         title="Accent hues"
-        note="Eight colors that say what kind of thing this is: a source, a file type, a category, a series in a chart. Each has three steps. Soft is a tinted ground, solid is a fill or a mark, strong is an icon on the soft ground."
+        note="Eight colors that say what kind of thing this is: a source, a file type, a category, a series in a chart. Each has three jobs. Soft is a tinted ground, solid is a fill or a mark, strong is an icon on the soft ground. The solid is the same step in both themes."
       >
         <div className="overflow-x-auto rounded-lg border bg-background">
           <div className="min-w-[860px] divide-y">
@@ -185,9 +210,7 @@ export default function ColorPage() {
                     {steps.map((step) => (
                       <div key={step} className="flex items-center gap-2">
                         <span data-surface="tool" data-theme={theme} className="size-9 shrink-0 rounded-md border" style={{ background: `var(${stepToken(hue, step)})` }} />
-                        <span className="truncate type-label tabular-nums">
-                          <TokenValue token={stepToken(hue, step)} theme={theme} />
-                        </span>
+                        <TokenStep token={stepToken(hue, step)} theme={theme} />
                       </div>
                     ))}
                   </div>
@@ -197,7 +220,7 @@ export default function ColorPage() {
           </div>
         </div>
         <p className="type-label">
-          Classes: bg-hue-blue · bg-hue-blue-soft · text-hue-blue-strong. Strong on soft is at least 4.2:1 in light and 7:1 in dark; ink on soft is at least 10:1.
+          Classes: bg-hue-blue · bg-hue-blue-soft · text-hue-blue-strong (icons only). Strong on soft is at least 4.2:1 in light and 7:1 in dark; ink on soft is at least 10:1.
         </p>
       </DsSection>
 
@@ -308,10 +331,12 @@ export default function ColorPage() {
           yes={[
             "Keep text ink or muted. Put status on a bar, an edge or an icon beside it.",
             "Give a kind of thing one hue and keep it everywhere that thing appears.",
-            "Use the Tailwind names (bg-card, border-edge, text-muted-foreground), which follow the theme.",
+            "Use the token classes (bg-card, border-edge, text-muted-foreground), which follow the theme.",
+            "Need a color that is not here? Add the step to the ramp first, then a token that points at it.",
           ]}
           no={[
-            "Write a hex value in a component.",
+            "Write a hex value, an rgb() or a ramp step (--sand-200) in a component.",
+            "Make a new shade with an opacity class (bg-accent/60) or a color-mix in a class name.", // tokens-ok: names the thing not to do
             "Fill a button, a tag or a note with cyan, or set text on the paint.",
             "Use an accent hue to mean good, bad or warning, or pick a hue by taste for one screen.",
           ]}
@@ -320,7 +345,8 @@ export default function ColorPage() {
           rows={[
             ["Themes", "Light, Dark, or match the system. Set from the account menu; kept between visits."],
             ["Scopes", <>Any element can carry a theme: <code>data-surface=&quot;tool&quot;</code> with <code>data-theme=&quot;light&quot;</code> or <code>&quot;dark&quot;</code>. This page uses that to show both at once.</>],
-            ["Marketing", "The paper surface uses the same names with quieter values. See Paper surface."],
+            ["Marketing", "The paper surface uses the same tokens on quieter steps of the same ramps. See Paper surface."],
+            ["Checked", <>npm run lint fails on a color value outside the ramps, an opacity-made shade, a Tailwind palette class, or a ramp step used directly in a component.</>],
           ]}
         />
       </DsSection>

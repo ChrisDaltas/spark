@@ -38,45 +38,46 @@ import { Textarea } from "@/components/ui/textarea"
 import { getPlan, plans, topUps } from "@/lib/plans"
 import { examples } from "@/lib/spark-examples"
 import { OptionDemo } from "@/components/design-system/option-demo"
+import { TokenStep } from "@/components/design-system/tokens"
 
 export const metadata: Metadata = { title: "Paper surface" }
 
 const core = [
-  { name: "Paper", token: "--background", hex: "#F2F0EB", cls: "bg-background" },
-  { name: "Card", token: "--card", hex: "#F7F6F2", cls: "bg-card" },
-  { name: "Muted", token: "--muted", hex: "#EAE7E0", cls: "bg-muted" },
-  { name: "Accent", token: "--accent", hex: "#E6E3DC", cls: "bg-accent" },
-  { name: "Border", token: "--border", hex: "#DCD9D2", cls: "bg-border" },
-  { name: "Input", token: "--input", hex: "#BDB9B0", cls: "bg-input" },
-  { name: "Subtle text", token: "--subtle-foreground", hex: "#8D8A83", cls: "bg-subtle-foreground" },
-  { name: "Muted text", token: "--muted-foreground", hex: "#6B6862", cls: "bg-muted-foreground" },
-  { name: "Ink", token: "--foreground", hex: "#111111", cls: "bg-foreground" },
+  { name: "Paper", token: "--background", cls: "bg-background" },
+  { name: "Card", token: "--card", cls: "bg-card" },
+  { name: "Muted", token: "--muted", cls: "bg-muted" },
+  { name: "Accent", token: "--accent", cls: "bg-accent" },
+  { name: "Border", token: "--border", cls: "bg-border" },
+  { name: "Input", token: "--input", cls: "bg-input" },
+  { name: "Subtle text", token: "--subtle-foreground", cls: "bg-subtle-foreground" },
+  { name: "Muted text", token: "--muted-foreground", cls: "bg-muted-foreground" },
+  { name: "Ink", token: "--foreground", cls: "bg-foreground" },
 ]
 
 const tones = [
-  { name: "Video", token: "--tone-video", hex: "#D98C78", cls: "bg-tone-video" },
-  { name: "Photo", token: "--tone-photo", hex: "#CFA0AC", cls: "bg-tone-photo" },
-  { name: "Audio", token: "--tone-audio", hex: "#D4B160", cls: "bg-tone-audio" },
-  { name: "PDF", token: "--tone-pdf", hex: "#9DB8C9", cls: "bg-tone-pdf" },
-  { name: "Text", token: "--tone-text", hex: "#9FB096", cls: "bg-tone-text" },
-  { name: "Data", token: "--tone-data", hex: "#B3A5C4", cls: "bg-tone-data" },
+  { name: "Video", token: "--tone-video", cls: "bg-tone-video" },
+  { name: "Photo", token: "--tone-photo", cls: "bg-tone-photo" },
+  { name: "Audio", token: "--tone-audio", cls: "bg-tone-audio" },
+  { name: "PDF", token: "--tone-pdf", cls: "bg-tone-pdf" },
+  { name: "Text", token: "--tone-text", cls: "bg-tone-text" },
+  { name: "Data", token: "--tone-data", cls: "bg-tone-data" },
 ]
 
 const status = [
-  { name: "Go · green", token: "--success", hex: "#16A34A", cls: "bg-success", use: "Plenty left, paid, connected: bars, icons" },
-  { name: "Slow down · yellow", token: "--warning", hex: "#EAB308", cls: "bg-warning", use: "80% used, getting close: bars, icons" },
-  { name: "Stop · red", token: "--destructive", hex: "#DC2626", cls: "bg-destructive", use: "Out of credits, errors: bars, icons" },
-  { name: "Info · pen blue", token: "--info = --pen", hex: "#2A3FB8", cls: "bg-info", use: "Neutral notes, tips. The only blue in the system" },
+  { name: "Go · green", token: "--success", cls: "bg-success", use: "Plenty left, paid, connected: bars, icons" },
+  { name: "Slow down · yellow", token: "--warning", cls: "bg-warning", use: "80% used, getting close: bars, icons" },
+  { name: "Stop · red", token: "--destructive", cls: "bg-destructive", use: "Out of credits, errors: bars, icons" },
+  { name: "Info · pen blue", token: "--info", cls: "bg-info", use: "Neutral notes, tips. The only blue in the system" },
 ]
 
 // Stage: other people's software around Graphon (the inbox preview). Never Graphon's own UI.
 const stage = [
-  { name: "Chrome", token: "--stage-chrome", hex: "#DEE1E6", cls: "bg-stage-chrome", use: "Tab strip, selected folder, compose button" },
-  { name: "Field", token: "--stage-field", hex: "#EEF1F5", cls: "bg-stage-field", use: "Search, address bar, hover" },
-  { name: "Canvas", token: "--stage-canvas", hex: "#F6F8FC", cls: "bg-stage-canvas", use: "Mail app, read rows" },
-  { name: "Surface", token: "--stage-surface", hex: "#FFFFFF", cls: "bg-stage-surface", use: "List, unread rows" },
-  { name: "Text", token: "--stage-text", hex: "#1F1F1F", cls: "bg-stage-text", use: "Text, active tab" },
-  { name: "Muted", token: "--stage-muted", hex: "#5F6368", cls: "bg-stage-muted", use: "Secondary text, icons" },
+  { name: "Chrome", token: "--stage-chrome", cls: "bg-stage-chrome", use: "Tab strip, selected folder, compose button" },
+  { name: "Field", token: "--stage-field", cls: "bg-stage-field", use: "Search, address bar, hover" },
+  { name: "Canvas", token: "--stage-canvas", cls: "bg-stage-canvas", use: "Mail app, read rows" },
+  { name: "Surface", token: "--stage-surface", cls: "bg-stage-surface", use: "List, unread rows" },
+  { name: "Text", token: "--stage-text", cls: "bg-stage-text", use: "Text, active tab" },
+  { name: "Muted", token: "--stage-muted", cls: "bg-stage-muted", use: "Secondary text, icons" },
 ]
 
 // Scale 1 of 2. Fraunces: marketing page headlines only.
@@ -190,15 +191,15 @@ function ScaleTable({
   )
 }
 
-function Swatch({ name, token, hex, cls, use }: { name: string; token: string; hex: string; cls: string; use?: string }) {
+/** One token on the paper surface: the step it points at is read from the page, never typed here. */
+function Swatch({ name, token, cls, use }: { name: string; token: string; cls: string; use?: string }) {
   return (
     <div className="grid gap-2">
-      <div className={`h-20 border border-foreground/15 ${cls}`} />
+      <div className={`h-20 border border-border ${cls}`} />
       <div>
         <p className="text-sm font-medium">{name}</p>
-        <p className="type-label">
-          {token} · {hex}
-        </p>
+        <p className="type-label">{token}</p>
+        <TokenStep token={token} theme="light" surface="paper" />
         {use && <p className="type-label">{use}</p>}
       </div>
     </div>
@@ -213,7 +214,7 @@ export default function DesignSystemPage() {
       <div className="wrap pt-20 pb-16">
         <p className="type-label mb-5">Graphon · product design system · concept, Dec 2026</p>
         <h1 className="type-display-2xl">Paper &amp; ink.</h1>
-        <p className="mt-6 max-w-[620px] type-body-lg opacity-85">
+        <p className="mt-6 max-w-[620px] type-body-lg">
           graphon.ai&apos;s brand, translated into a shadcn/ui theme for the product. Every screen in this concept is built from
           the tokens and components on this page.
         </p>
@@ -227,14 +228,13 @@ export default function DesignSystemPage() {
         </Group>
         <Group title="Cyan" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="grid gap-2">
-            <div className="h-20 border border-(--brand-edge) bg-paint" />
+            <div className="h-20 border border-edge bg-paint" />
             <div>
               <p className="text-sm font-medium">Cyan paint</p>
               <p className="type-label">.bg-paint · marketing stripes only, never behind text</p>
             </div>
           </div>
-          <Swatch name="Cyan" token="--brand" hex="#08C6CA" cls="bg-brand" />
-          <Swatch name="Cyan strong" token="--brand-strong" hex="#0E9AA0" cls="bg-brand-strong" />
+          <Swatch name="Cyan" token="--brand" cls="bg-brand" />
           <p className="self-center text-sm text-muted-foreground">
             Cyan means remembered: the Spark mark, credit that was just added, a recommendation&apos;s edge. Never a button fill, never behind text. Status uses the functional palette below.
           </p>
@@ -647,7 +647,7 @@ export default function DesignSystemPage() {
             <div
               key={theme}
               data-surface="tool"
-              data-theme={theme === "dark" ? "dark" : undefined}
+              data-theme={theme}
               className="flex flex-wrap items-center gap-8 border bg-background p-5 text-foreground"
             >
               <SparkLogo />
@@ -666,7 +666,7 @@ export default function DesignSystemPage() {
         <Group title="Surfaces · the same parts on paper (marketing) and in the tool (Spark)" className="grid gap-3">
           <div className="grid gap-4 md:grid-cols-2">
             {(["paper", "tool"] as const).map((surface) => (
-              <div key={surface} data-surface={surface === "tool" ? "tool" : undefined} className="grid content-start gap-4 border bg-background p-5">
+              <div key={surface} data-surface={surface === "tool" ? "tool" : undefined} data-theme="light" className="grid content-start gap-4 border bg-background p-5">
                 <p className="type-key">{surface === "tool" ? "Tool · data-surface=\"tool\"" : "Paper · default"}</p>
                 <div className="flex flex-wrap gap-2">
                   <Button size="sm">Continue</Button>

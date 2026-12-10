@@ -14,7 +14,7 @@ Three places hold the same system and must stay in sync:
 | `/brand` routes | Brand is its own section beside the design system (decided Dec 9, 2026): Story (`/brand`), Logo (`/brand/logo`) and Brand in use (`/brand/in-use`). Same shell and page kit as the reference, its own navigation (`brandNav` in `nav-data.ts`). The old `/design-system/brand` addresses redirect. |
 | `/` and `/prd` | The cover page (the way in to the demo, the design system, the PRD and the films) and the full PRD, read from `README.md`. Parts in `src/components/cover/*`. |
 
-**Rule: build from tokens and `src/components/ui/*` only.** No raw hex, no arbitrary radii, no new fonts in feature code.
+**Rule: build from tokens and `src/components/ui/*` only.** No raw hex, no arbitrary radii, no new fonts in feature code. Colors are named ramp steps (section 2), and `npm run lint` fails on anything else.
 If a screen needs something missing, add it to the system first (here, in `globals.css`, in Paper), then use it.
 
 ## 0. Two surfaces: Paper and Tool (decided Dec 8, 2026)
@@ -25,16 +25,16 @@ The same palette and the same type family, worn two ways.
 |---|---|---|
 | Where | Marketing pages, pricing, emails, `/notes` | Spark, the product (`/spark/*`) |
 | Corners | Square (`--radius: 0`) | 6px (`--radius: .375rem`); steps scale from it: xs 3, sm 4.5, md 6, lg 9, xl 12 |
-| Edges (`--edge`) | Ink | A firm gray (`#A29E95`): outlines on controls, cards, menus (see Contrast) |
+| Edges (`--edge`) | Ink | A firm gray (sand-400; sand-700 in dark): outlines on controls, cards, menus (see Contrast) |
 | Structure | 1px ink rules | 1px `--border` hairlines (nav, top bar, panes, sections) |
 | Featured / focus shadow | Hard ink offset `6px 6px 0` | A soft 3px ring at 10% ink |
 | Floating shadow | `0 18px 40px` at 10% | `0 8px 24px` at 8% + a 1px contact shadow |
 | Menus, sheets | 6px cyan paint stripe on top | No stripe |
 | Keys (`type-key`) | Caps, 0.06em tracking | Sentence case, no tracking (no all-caps in the product) |
-| Buttons | Flat: square, 1px ink, no shadow (as graphon.ai) | Raised so they read as buttons: `outline` on a `--control` fill (near-white; `#242421` in dark) with `--control-shadow`; the ink button gets a top sheen (`--control-sheen`) and `--control-primary-shadow`; 1px press (`--control-press`). Hover on both: `default` darkens a little, `outline` takes the `--accent` fill |
+| Buttons | Flat: square, 1px ink, no shadow (as graphon.ai) | Raised so they read as buttons: `outline` on a `--control` fill (sand-50; sand-850 in dark) with `--control-shadow`; the ink button gets a top sheen (`--control-sheen`) and `--control-primary-shadow`; 1px press (`--control-press`). Hover on both: `default` takes `--primary-hover`, `outline` takes the `--accent` fill |
 | Sidebar ground | Paper | `--card` |
-| Contrast | Hairlines: `--border` 1.24:1, hover fill 1.13:1, `--input` 1.7:1 (fine on an editorial page) | Firmer, for dense software (decided Dec 8, 2026): `--border` `#CCC8BF` 1.5:1 (dividers, card edges) · `--edge` `#A29E95` 2.35:1 (buttons, menus, framed things) · `--input` `#8A867E` 3.2:1 (form fields, check boxes; WCAG 1.4.11) · `--accent` `#E0DCD3` (hover, selected rows) · `--muted` `#E6E2DA` · muted text `#4A4843` 8:1 · subtle text `#5F5C56` 5.9:1 (raised Dec 8: small gray text needs more than the 4.5:1 floor to read easily). Dark: border `#33322F`, edge `#4D4B47`, input `#5F5D58`, accent `#2C2C29`, muted text `#B8B5AE` 9.5:1, subtle `#9A978F` 6.7:1 |
-| Light / dark | Light (dark variant exists) | The person's setting: Light, Dark or Match system |
+| Contrast | Hairlines: `--border` 1.24:1, hover fill 1.13:1, `--input` 1.7:1 (fine on an editorial page) | Firmer, for dense software (decided Dec 8, 2026; steps set Dec 10): `--border` sand-250, 1.5:1 (dividers, card edges) · `--edge` sand-400, 2.3:1 (buttons, menus, framed things) · `--input` sand-500, 3.0:1 (form fields, check boxes, radios; WCAG 1.4.11) · `--accent` sand-200 (hover, selected rows) · muted text sand-700, 8:1 · placeholder sand-600, 4.9:1. Dark keeps the same jobs on the same ramp (section 2) |
+| Light / dark | Light only | The person's setting: Light, Dark or Match system |
 | Glow (`--glow`, `.glow`) | None | Full-screen onboarding only (sign-up): a soft cyan radial rising from the bottom edge, 16% in light, 20% in dark. Never behind product screens |
 
 Why: Spark is software people work in for hours, not a page they read once. The paper look (square ink boxes,
@@ -44,80 +44,127 @@ credit just added), never behind text. Feature code doesn't change between surfa
 
 ## 1. Principles (what makes it look like Graphon)
 
-1. **Paper and ink.** Warm off-white ground `#F2F0EB`, near-black ink `#111`. No pure white pages, no grey UI chrome.
+1. **Paper and ink.** Warm off-white ground (sand-100), near-black ink (sand-950). No pure white pages, no cool gray UI chrome. Every color is a named step on a ramp (section 2).
 2. **Square on paper.** On the paper surface radius is 0 everywhere: buttons, inputs, cards, menus, tags, meters, switches, checkboxes. Only avatars, status dots and radio buttons are round (a square radio reads as a checkbox). The tool surface (Spark) rounds the same parts to 6px (section 0).
 3. **One brand color, plus functional status.** Cyan means "remembered": the Spark mark, credit just added, a thin edge on a recommendation. It is never a button fill and never behind text (the paint gradient was hard to read). Status is plain traffic light: green go, yellow slow down, red stop, blue info (section 2, Status).
 4. **Rules, not shadows.** Structure comes from 1px hairlines. The only shadows are the hard offset on a featured card (`6px 6px 0 ink`) and a soft drop on floating menus.
 5. **Two voices, two scales.** Fraunces headlines marketing pages and nothing else. Instrument Sans is the system font: it runs the whole product, headings, numbers and labels included. No monospace font anywhere.
-6. **Solid buttons.** Ink buttons darken a little on hover, outline buttons take the `--accent` fill; text links underline with a 3px offset. No cyan paint on any button, tag or note.
+6. **Solid buttons.** Ink buttons take `--primary-hover` on hover, outline buttons take the `--accent` fill; text links underline with a 3px offset. No cyan paint on any button, tag or note.
 7. **Plain, confident copy.** Short sentences, concrete numbers, a little dry wit in empty moments ("Curiosity, uncapped").
 
 **In Spark these read as six** (the list on `/design-system`): paper and ink; one brand color; text stays ink; hairlines, not shadows; one type family (Instrument Sans, no serif in the tool); say what happens. Square corners and the Fraunces voice belong to the paper surface only.
 
 ## 2. Color
 
-### Core (from the site)
-| Token (code) | Paper token | Light | Dark | Use |
-|---|---|---|---|---|
-| `--background` | `--color-background` | `#F2F0EB` | `#0D0D0C` | Page ground (site `--paper`) |
-| `--foreground` | `--color-foreground` | `#111111` | `#EEECE6` | Text, rules (site `--ink`) |
-| `--card` | `--color-card` | `#F7F6F2` | `#161614` | Raised surface (pricing cards) |
-| `--popover` | — | `#F2F0EB` | `#0D0D0C` | Menus, dialogs: paper with a 1px `--edge` border |
-| `--edge` | `--color-edge` | ink (tool: `#A29E95`) | ink (tool: `#4D4B47`) | Outline of controls and framed things: buttons, menus, framed cards. Ink on paper, a firm gray in the tool (form fields use `--input`) |
-| `--muted` / `--secondary` | `--color-muted` | `#EAE7E0` | `#1F1F1D` | Sunken surface, meter track |
-| `--accent` | — | `#E6E3DC` | `#262624` | Row / menu-item hover |
-| `--muted-foreground` | `--color-muted-foreground` | `#6B6862` | `#8D8A83` | Secondary text, labels |
-| `--subtle-foreground` | `--color-subtle-foreground` | `#8D8A83` | `#6B6862` | Tertiary text, placeholder |
-| `--border` | `--color-border` | `#DCD9D2` | `#262624` | Hairlines (site `--faint`) |
-| `--input` | `--color-input` | `#BDB9B0` | `#3A3936` | Control borders |
-| `--ring` | — | `#111111` | `#EEECE6` | Focus ring (2px, offset 2px) |
-| `--primary` | `--color-primary` | `#111111` | `#EEECE6` | Primary button fill |
-| `--primary-foreground` | `--color-primary-foreground` | `#F2F0EB` | `#0D0D0C` | Text on primary |
-| `--brand` | `--color-brand` | `#08C6CA` | `#08C6CA` | Cyan, flat |
-| `--brand-strong` | `--color-brand-strong` | `#0E9AA0` | `#3FD5D9` | Checks, cyan text on paper |
-| `--brand-foreground` | `--color-brand-foreground` | `#111111` | `#111111` | Text on cyan |
-| `--pen` | `--color-pen` | `#2A3FB8` | `#9AAEFF` | The one blue: annotation and info (`--info` points here) |
-| `--dark` | `--color-dark` | `#1A1917` | `#1A1917` | Inverted blocks on a light page (site `--dark`). Not the dark-mode ground. |
+**Every color is a named step on a ramp (decided Dec 10, 2026).** Three layers, and each one only talks to the next:
 
-### Cyan paint (the signature surface)
-```css
---brand-paint:
-  repeating-linear-gradient(176deg, rgba(255,255,255,.13) 0 1px, transparent 1px 3px, rgba(0,60,66,.07) 3px 4px, transparent 4px 6px),
-  linear-gradient(100deg, #00ECF0 0%, #0BD3D8 38%, #10B4BB 72%, #16A0A8 100%);
-```
-`#111` text on top. Utility: `.bg-paint`. Buttons and tags pair it with a single 1px ink border (`border-(--brand-edge)`). Small fills go without an edge: the topped-up segment of a meter, the left bar of a callout, the "2 months free" note.
-
-### File-type tones (chalky; never for status)
-| Token | Hex | Means |
+| Layer | Example | Where it is written |
 |---|---|---|
-| `--tone-video` | `#D98C78` | video |
-| `--tone-photo` | `#CFA0AC` | photo (jpg, heic, png; dark `#B38591`) |
-| `--tone-audio` | `#D4B160` | audio |
-| `--tone-pdf` | `#9DB8C9` | pdf |
-| `--tone-text` | `#9FB096` | txt, md |
-| `--tone-data` | `#B3A5C4` | json, xlsx, csv |
+| **Ramp step**: the value | `--sand-150: #E6E3DC` | Once, in the first color block of `globals.css` (mirrored in `src/lib/ramps.ts` for emails) |
+| **Token**: the job | `--muted: var(--sand-150)` | `globals.css`, per theme and surface |
+| **Class**: what code writes | `bg-muted` | Components and screens |
 
-Charts use these in this order on the paper surface: `--chart-1` … `--chart-5` are the five tones above, then `--chart-6` photo, `--chart-7` brand cyan and `--chart-8` muted ink.
+Rules, checked by `npm run lint` (`scripts/check-tokens.mjs`):
+- No hex, `rgb()`, `oklch()` or `color-mix()` outside the ramp block. A token is `var(--step)`, or `color-mix(in srgb, var(--step) N%, transparent)` when it needs to be see-through.
+- Feature code never names a step (`var(--sand-200)`, `bg-(--sand-200)`); it uses token classes. Only the color reference page and the emails read steps.
+- No shade made on the spot: no opacity modifier on a color class (`bg-accent/60`), no Tailwind palette class (`bg-red-500`, `text-white`; the default palette is switched off).
+- A new color is a new step first (here, `globals.css`, `ramps.ts`), then a token. If two steps would be closer than the next pair on the ramp, use the existing one.
+- Light and dark declare the same token names; so do tool and tool-dark.
 
-**In Spark (the tool surface) the tones point at the accent hues** (decided Dec 9, 2026): video red, audio yellow, pdf blue, text green, data violet, photo pink. Charts get eight series there (`--chart-1` … `--chart-8`: blue, orange, green, pink, violet, yellow, cyan, red). The chalky values stay as they are on graphon.ai-style marketing pages and in emails.
+Why: before this the stylesheet held 116 opaque colors and 25 see-through ones, 19 pairs of neutrals a person could not tell apart, and components kept minting more with hex and `color-mix`. Naming the steps is what stops that (audit and reviews on `/notes`).
 
-### Accent hues (Spark only, decided Dec 9, 2026)
-Eight hues that say **what kind of thing this is**: a source, a file type, a category, a series in a chart. Why: with only cyan and four chalky tones, every connected source, file and chart series looked the same. The pattern comes from shipped products (Dovetail, Jasper, Canva, hilos, Plane; references on `/notes`): chrome stays neutral, and color arrives with content as a soft tile under a saturated glyph.
+### The ramps
 
-Each hue has three steps. **Solid** is a fill or a mark (a chart bar, a file chip's square, a sticker). **Soft** is a tinted ground (`color-mix` of the solid into the page: 16% in light, 22% in dark). **Strong** is an icon on the soft ground.
+**sand** · the warm neutral, one ramp for both themes. Paper is sand-100, ink is sand-950, and dark mode swaps them.
 
-| Hue | Light solid / strong | Dark solid / strong | Means |
+| Step | Value | Light | Dark |
 |---|---|---|---|
-| `red` | `#F0473C` / `#B3261E` | `#FF5C52` / `#FF9A93` | video, health |
-| `orange` | `#FF7A1A` / `#A84A08` | `#FF8A33` / `#FFB27A` | rides and runs, series 2 |
-| `yellow` | `#FFB800` / `#7A5800` | `#FFC533` / `#FFD970` | audio, warning |
-| `green` | `#1FB25F` / `#13733D` | `#34C773` / `#74E0A3` | text, sheets, success |
-| `cyan` | `#08C6CA` / `#06777A` | `#1FD3D7` / `#6FE6E8` | Spark itself (the brand cyan) |
-| `blue` | `#2F6BFF` / `#1E49BF` | `#5285FF` / `#94B3FF` | pdf, watch, info |
-| `violet` | `#8757F5` / `#5A34BA` | `#9B72FF` / `#BEA6FF` | data, mail |
-| `pink` | `#F0489B` / `#AD226C` | `#FF5FAB` / `#FF9CCB` | photos |
+| `sand-50` | `#FDFCFA` | card, control (tool) | |
+| `sand-100` | `#F2F0EB` | background | foreground |
+| `sand-150` | `#E6E3DC` | muted · accent (paper) | |
+| `sand-200` | `#DCD9D2` | border (paper) · accent (tool) | |
+| `sand-250` | `#CCC8BF` | border (tool) | primary-hover |
+| `sand-300` | `#BDB9B0` | input (paper) | muted text (tool) |
+| `sand-400` | `#A29E95` | edge (tool) | subtle text (tool) |
+| `sand-500` | `#8D8A83` | subtle text (paper) · input (tool) | muted text (paper) |
+| `sand-600` | `#6B6862` | muted text (paper) · subtle text (tool) | input (tool) · subtle text (paper) |
+| `sand-700` | `#4A4843` | muted text (tool) | edge (tool) · input (paper) |
+| `sand-800` | `#33322F` | primary-hover | border, accent (tool) |
+| `sand-850` | `#262624` | | muted · control · border, accent (paper) |
+| `sand-900` | `#1A1917` | | card |
+| `sand-950` | `#111111` | foreground | background |
 
-Classes: `bg-hue-blue`, `bg-hue-blue-soft`, `text-hue-blue-strong` (and the literal maps `hueSolid`, `hueSoft`, `hueText` in `ui/icon-tile.tsx`). Checked: strong on soft is at least 4.2:1 in light and 7.1:1 in dark; ink on soft is at least 10:1.
+`black` `#000000` is the one extra value: scrims and shadows in dark mode, where ink would not show on ink. There is no white: sheens and the label on a delete button are sand-50.
+
+**Hues** · eight ramps with the same five steps, each step with one job.
+
+| Ramp | 50 · soft ground, light | 300 · icon, dark | 500 · solid, both themes | 700 · icon, light | 950 · soft ground, dark |
+|---|---|---|---|---|---|
+| `red` | `#F2D5CF` | `#FF9A93` | `#F0473C` | `#B3261E` | `#421D1A` |
+| `orange` | `#F4DDCA` | `#FFB27A` | `#FF7A1A` | `#A84A08` | `#452813` |
+| `yellow` | `#F4E7C5` | `#FFD970` | `#FFB800` | `#7A5800` | `#45360D` |
+| `green` | `#D0E6D5` | `#74E0A3` | `#1FB25F` | `#13733D` | `#143422` |
+| `cyan` | `#CDE9E6` | `#6FE6E8` | `#08C6CA` | `#06777A` | `#0F393A` |
+| `blue` | `#D3DBEE` | `#9AAEFF` | `#2F6BFF` | `#2A3FB8` | `#182545` |
+| `violet` | `#E1D8ED` | `#BEA6FF` | `#8757F5` | `#5A34BA` | `#2B2043` |
+| `pink` | `#F2D5DE` | `#FF9CCB` | `#F0489B` | `#AD226C` | `#421D2F` |
+
+Plus `red-600` `#DC2626`: "stop" (`--destructive`) only, a step deeper than the hue so a label reads on it (sand-50 on red-600 is 4.7:1). `blue-700` is graphon.ai's pen blue and `cyan-500` is the brand cyan: they are steps on these ramps, not separate colors.
+
+**Fenced sets** · named and closed. Not ramps, not Spark's palette, and nothing may be added to them.
+
+| Set | Steps | For |
+|---|---|---|
+| `chalk` | `chalk-red` `#D98C78` · `chalk-yellow` `#D4B160` · `chalk-blue` `#9DB8C9` · `chalk-green` `#9FB096` · `chalk-violet` `#B3A5C4` · `chalk-pink` `#CFA0AC` | graphon.ai's illustration pastels: file types on marketing pages and in emails |
+| `paint` | `paint-1` `#00ECF0` · `paint-2` `#0BD3D8` · `paint-3` `#10B4BB` · `paint-4` `#16A0A8` · `paint-shade` `#003C42` | The stops of graphon.ai's cyan paint texture (`--brand-paint`, `.bg-paint`). Only the 6px stripe on paper-surface menus and sheets |
+| `mail` | `mail-chrome` `#DEE1E6` · `mail-field` `#EEF1F5` · `mail-canvas` `#F6F8FC` · `mail-surface` `#FFFFFF` · `mail-text` `#1F1F1F` · `mail-muted` `#5F6368` · `mail-shadow` `#3C4043` · `mail-close` `#FF5F57` · `mail-zoom` `#28C840` | Someone else's software: the inbox preview around an email (the `--stage-*` tokens) |
+
+### Tokens: which step does which job
+
+| Token | Paper (light) | Tool light | Tool dark | Use |
+|---|---|---|---|---|
+| `--background` | sand-100 | sand-100 | sand-950 | Page ground |
+| `--foreground` | sand-950 | sand-950 | sand-100 | Text, icons |
+| `--card` | sand-50 | sand-50 | sand-900 | Cards, side nav, panels |
+| `--control` | none | sand-50 | sand-850 | Outline buttons, option chips, the composer |
+| `--muted` (= `--secondary`) | sand-150 | sand-150 | sand-850 | Meter tracks, skeletons, quiet tags, a quiet row state |
+| `--accent` | sand-150 | sand-200 | sand-800 | Hover and selected rows |
+| `--border` | sand-200 | sand-250 | sand-800 | Dividers, card edges |
+| `--edge` | ink | sand-400 | sand-700 | Outline of buttons, menus, framed things |
+| `--input` | sand-300 | sand-500 | sand-600 | Form fields, check boxes, radios (3:1 in the tool) |
+| `--muted-foreground` | sand-600 | sand-700 | sand-300 | Secondary text, labels |
+| `--subtle-foreground` | sand-500 | sand-600 | sand-400 | Placeholders only |
+| `--primary-hover` | sand-800 | sand-800 | sand-250 | The ink button, hovered (`hover:bg-primary-hover`) |
+| `--brand` | cyan-500 | cyan-500 | cyan-500 | Cyan, flat. `--brand-foreground` is sand-950 |
+| `--success` / `--warning` | green-500 / yellow-500 | same | same | Status fills |
+| `--destructive` | red-600 | same | same | Stop. `--destructive-foreground` sand-50, `--destructive-hover` red-700 |
+| `--info` | blue-700 (pen) | blue-500 | blue-500 | Neutral notes |
+| `--scrim` | sand-950 at 40% | same | black at 60% | Behind a dialog or sheet. Always dark |
+| `--veil` | sand-100 at 90% | same | sand-950 at 90% | A sticky bar the page shows through (`bg-veil`) |
+
+Names for the same thing, so they never drift: `--popover` and `--primary-foreground` are `--background`; `--primary`, `--ring` and every `*-foreground` are `--foreground`; `--sidebar` is `--background` on paper and `--card` in the tool. The paper surface has a dark set too (background sand-950, card sand-900, border sand-850) but no page renders it: marketing pages and emails are always light.
+
+Removed on Dec 10, 2026, with what replaced them: `--brand-strong` (links stay ink and thicken their underline; the plan check is `text-hue-cyan-strong`), `--pen` (`blue-700`, through `--info`), `--dark` (`sand-900`), `--brand-edge` (`--edge`), `--brand-paint-pressed`, the seven unused `--sidebar-*`, the dark chalk tones, and the lighter dark-theme hue solids (a hue's solid is now one step in both themes).
+
+Contrast, measured on `/design-system/color`: tool light · text 16.6:1, muted text 8.0, placeholder 4.9 (5.4 in the composer), border 1.5, edge 2.3, field outline 3.0. Tool dark · text 16.6, muted text 9.6, placeholder 7.1 (5.7 in the composer), border 1.5, edge 2.1, field outline 3.4. Paper · muted text 4.9, border 1.24, field outline 1.7 (fine on an editorial page). This reverses one Dec 8 number: placeholder text in light was 5.9:1 and is now 4.9:1. It is used for placeholders only, and it bought one fewer gray.
+
+### Accent hues (Spark, decided Dec 9, 2026)
+Eight hues that say **what kind of thing this is**: a source, a file type, a category, a series in a chart. Why: with only cyan and four chalky tones, every connected source, file and chart series looked the same. The pattern comes from shipped products (Dovetail, Jasper, Canva, hilos, Plane; references on `/notes`): chrome stays neutral, and color arrives with content.
+
+Each hue has three jobs, each a step on its ramp. **Solid** (`--hue-blue`, step 500) is a fill or a mark: a chart bar, a file chip's square, a sticker. **Soft** (`--hue-blue-soft`, step 50 in light and 950 in dark) is a tinted ground. **Strong** (`--hue-blue-strong`, step 700 in light and 300 in dark) is an icon on the soft ground.
+
+| Hue | Means |
+|---|---|
+| `red` | video, health |
+| `orange` | rides and runs, series 2 |
+| `yellow` | audio, warning |
+| `green` | text, sheets, success |
+| `cyan` | Spark itself (the brand cyan) |
+| `blue` | pdf, watch, info |
+| `violet` | data, mail |
+| `pink` | photos |
+
+Classes: `bg-hue-blue`, `bg-hue-blue-soft`, `text-hue-blue-strong` (and the literal maps `hueSolid`, `hueSoft`, `hueText` in `ui/icon-tile.tsx`). Checked: strong on soft is at least 4.2:1 in light and 7:1 in dark; ink on soft is at least 10:1.
 
 Rules:
 - **A hue belongs to a thing, not to a screen.** Photos are pink in the nav, on the home panel, on the source's own page and in a chart.
@@ -125,37 +172,43 @@ Rules:
 - **Destructive is not a hue.** Red as a hue means video or health; "stop" stays `--destructive`.
 - Sources: photos pink, health red, watch blue, rides orange, mail violet, sheets green (`sourceHues` in `spark/connect-sources.tsx`).
 
-### Stage **(derived)**
-Neutral software around Graphon: browser chrome and a Gmail-style mail client, used only to show Graphon's emails or app inside someone else's product (the inbox preview). Never for Graphon's own UI. Always light.
+### File types and charts
+`--tone-video`, `-audio`, `-pdf`, `-text`, `-data`, `-photo`. On the paper surface and in emails they are the chalk set (red, yellow, blue, green, violet, pink). **In Spark they point at the hues** (decided Dec 9, 2026): video red, audio yellow, pdf blue, text green, data violet, photo pink. Never for status.
 
-| Token | Value | Use |
-|---|---|---|
-| `--stage-chrome` | `#DEE1E6` | Tab strip, selected folder, compose button |
-| `--stage-field` | `#EEF1F5` | Search, address bar, icon-button hover, label chip |
-| `--stage-canvas` | `#F6F8FC` | Mail app background, read rows |
-| `--stage-surface` | `#FFFFFF` | Message list and message panel, unread rows |
-| `--stage-text` / `--stage-muted` / `--stage-rule` | `#1F1F1F` / `#5F6368` / `#E3E6EA` | Text and the active tab, secondary text, row rules |
-| `--stage-close` / `-minimize` / `-zoom` | `#FF5F57` / `#FEBC2E` / `#28C840` | Window buttons |
-
-One gray per job (decided Dec 8, 2026): selected and compose share chrome, hover shares field, the active tab is text. Plus `font-stage` (the system UI stack, nothing loaded), `rounded-stage` 8px, `rounded-stage-window` 12px, `rounded-stage-pill`, and `shadow-stage` for the window. Letter avatars reuse the file-type tones; the Spark sender's avatar is ink.
+Charts: `--chart-1` … `--chart-8` are the hues in this order on every surface: blue, orange, green, pink, violet, yellow, cyan, red. Neighbors never share a hue family.
 
 ### Status: the functional palette (decided Dec 8, 2026)
-Plain traffic-light meanings, the same everywhere (app, pricing, emails). **One color per meaning** (decided Dec 8, 2026): bars, dots, edges, icons, alert and banner edges. There are no "strong" shades: they existed for colored text, and text is never colored (the dark-brown "strong warning" didn't read as a warning anyway).
+Plain traffic-light meanings, the same everywhere (app, pricing, emails). **One color per meaning**: bars, dots, edges, icons, alert and banner edges. There are no "strong" shades: they existed for colored text, and text is never colored.
 
-**Don't color text (decided Dec 8, 2026).** Text is ink or muted, always: counts, percentages, tag labels, alert titles, menu items, form errors. Status shows in the fill next to it (the bar, the tag's border, the banner's edge, a small icon).
+**Don't color text (decided Dec 8, 2026).** Text is ink or muted, always: counts, percentages, tag labels, alert titles, menu items, form errors, link hovers. Status shows in the fill next to it (the bar, the tag's dot, the banner's edge, a small icon).
 
-| Meaning | Token | Light | Dark | Use |
-|---|---|---|---|---|
-| **Go** (green) | `--success` | `#16A34A` | `#22C55E` | Plenty left, paid, topped up, connected |
-| **Slow down** (yellow) | `--warning` | `#EAB308` | `#EAB308` | 80% used, getting close, needs attention soon |
-| **Stop** (red) | `--destructive` | `#DC2626` | `#EF4444` | Out of credits, failed payment, errors, can't |
-| **Info** (blue) | `--info` = `--pen` | `#2A3FB8` | `#9AAEFF` | Neutral notes, tips. On the paper surface pen is the only blue: no second, almost-the-same blue for status, and the email stage is neutral gray (decided Dec 8, 2026) |
+| Meaning | Token | Step | Use |
+|---|---|---|---|
+| **Go** (green) | `--success` | green-500 | Plenty left, paid, topped up, connected |
+| **Slow down** (yellow) | `--warning` | yellow-500 | 80% used, getting close, needs attention soon |
+| **Stop** (red) | `--destructive` | red-600 | Out of credits, failed payment, errors, can't |
+| **Info** (blue) | `--info` | blue-700 on paper, blue-500 in Spark | Neutral notes, tips |
 
-**In Spark, status rides the hues** (decided Dec 9, 2026): `--success` is `--hue-green`, `--warning` is `--hue-yellow`, `--info` is `--hue-blue`. `--destructive` keeps its own red. The table above is still what the paper surface and the emails use.
+Green, yellow and info are the hue ramps' own steps, so a status color and its hue are the same value on every surface and in emails.
 
-**Scrim** (decided Dec 9, 2026): `--scrim` dims the page behind a dialog or sheet (`bg-scrim`). It is always dark: ink at 40% in light, black at 60% in dark. Before this the dim was ink in both themes, which lightened a dark page.
+Usage meter and credit bar: green below 80%, yellow 80–99%, red at 100%; the percentage and counts stay ink. Credit just added (a top-up) is a flat `--brand` cyan segment. Emails read the same steps by name (`src/lib/email-tokens.ts`).
 
-Usage meter and credit bar: green below 80%, yellow 80–99%, red at 100%; the percentage and counts stay ink. Credit just added (a top-up) is a flat `--brand` cyan segment. Emails use the same values (`src/lib/email-tokens.ts`).
+### Disabled and dimmed
+Two element opacities, and no others: **45%** for anything disabled (`opacity-45`), **60%** for something deliberately quiet (a count inside a chip, a step not yet reached). Never an opacity to make a new color.
+
+### Stage **(derived)**
+Neutral software around Graphon: browser chrome and a Gmail-style mail client, used only to show Graphon's emails or app inside someone else's product (the inbox preview). Never for Graphon's own UI. Always light. Values are the `mail` set above.
+
+| Token | Step | Use |
+|---|---|---|
+| `--stage-chrome` · `--stage-rule` | mail-chrome | Tab strip, selected folder, compose button, row rules |
+| `--stage-field` | mail-field | Search, address bar, icon-button hover, label chip |
+| `--stage-canvas` | mail-canvas | Mail app background, read rows |
+| `--stage-surface` | mail-surface | Message list and message panel, unread rows |
+| `--stage-text` / `--stage-muted` | mail-text / mail-muted | Text and the active tab, secondary text |
+| `--stage-close` / `-minimize` / `-zoom` | mail-close / yellow-500 / mail-zoom | Window buttons |
+
+One gray per job (decided Dec 8, 2026): selected and compose share chrome, hover shares field, the active tab is text. Plus `font-stage` (the system UI stack, nothing loaded), `rounded-stage` 8px, `rounded-stage-window` 12px, `rounded-stage-pill`, and three shadows built from mail-shadow: `shadow-stage` (the window), `shadow-stage-row` (a hovered row), `shadow-stage-raised` (compose). Letter avatars reuse the file-type tones; the Spark sender's avatar is ink.
 
 ## 3. Typography
 
@@ -214,13 +267,13 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 - Radius: `--radius` (0 on paper, 6px in the tool); components use `rounded-xs` … `rounded-xl`, which scale from it. Borders: 1px `--border` default, 1px `--edge` for emphasis and control outlines, 1.5px `--edge` for featured, 1px dashed `--muted-foreground` for "lesser / optional" (the Free plan row).
 - Shadows: `shadow-featured` reads `--featured-shadow` (paper `6px 6px 0` ink; tool a 3px ring); `shadow-float` reads `--float-shadow` (paper `0 18px 40px` at 10%; tool `0 8px 24px` at 8% plus a contact shadow; darker in dark mode). `shadow-control` / `shadow-control-primary` read the button shadows (none on paper).
 - Section rhythm: a 1px ink rule on top, a 240px label column + content column on wide screens.
-- App shell widths (from 1024 up; 640–1023 is always the 56px rail): side nav 240 open or a 56px rail collapsed (no dragging, as in Perplexity); the conversation never narrower than `--chat-min` (480); right panes 320 up to whatever leaves the conversation 480. Widths are kept between visits.
+- App shell widths (from 1100 up; 640–1099 is always the 56px rail): side nav 240 open or a 56px rail collapsed (no dragging, as in Perplexity); the conversation never narrower than `--chat-min` (480); right panes 320 up to whatever leaves the conversation 480. Widths are kept between visits.
 
 ## 5. Components
 
 | Component | Spec |
 |---|---|
-| **Button** | h40, px16, 14/500 sans, 1px `--edge`, corners from `--radius`. `default` ink fill / paper text; hover darkens it a little. `outline` `--control` fill (transparent on paper, raised near-white in the tool) / ink text, `--control-shadow`; hover `--accent` fill. `brand` = the one recommended action in a view; it looks like `default` (solid ink), so it reads at a glance. In the tool the ink button also carries `--control-sheen` and `--control-primary-shadow`, and every filled button presses 1px. `secondary` muted fill. `ghost` no border, accent fill on hover: only for icon buttons and tertiary moves ("Back"), never for an action people need to find. `link` underlined text. `destructive` `--destructive` fill. Sizes: `sm` h32 px12 13px, `lg` h44 px20 15px, `display` h44 px20 Fraunces 17 (hero and footer CTAs). Disabled: 45% opacity. No cyan paint. |
+| **Button** | h40, px16, 14/500 sans, 1px `--edge`, corners from `--radius`. `default` ink fill / paper text; hover is `--primary-hover`. `outline` `--control` fill (transparent on paper, raised near-white in the tool) / ink text, `--control-shadow`; hover `--accent` fill. `brand` = the one recommended action in a view; it looks like `default` (solid ink), so it reads at a glance. In the tool the ink button also carries `--control-sheen` and `--control-primary-shadow`, and every filled button presses 1px. `secondary` muted fill. `ghost` no border, accent fill on hover: only for icon buttons and tertiary moves ("Back"), never for an action people need to find. `link` underlined text. `destructive` `--destructive` fill. Sizes: `sm` h32 px12 13px, `lg` h44 px20 15px, `display` h44 px20 Fraunces 17 (hero and footer CTAs). Disabled: 45% opacity. No cyan paint. |
 | **Segmented toggle** | Inline-flex, 1px ink border, items h38 px18 14/500. Selected: ink fill, paper text. Optional small note ("2 months free"): a green tint behind text in the segment's own color. |
 | **Tag / badge** | 12/500 sans, px10 py4, square. `brand`: ink fill, paper text ("Most popular", "Recommended"). `default`: ink fill. `secondary`: muted fill. `outline`: 1px `--border`, label 12 muted. `success` / `warning` / `destructive`: 1px status border, ink text. `tone`: no border, tone color at 32% on paper, label 12 ink, 6px tone square. |
 | **Input / select / textarea** | h40, px12, 15px sans, paper bg, 1px `--input`, square. Focus: border ink, no glow. Error: border `--destructive` + `type-caption` message in `--destructive`. Field label above: `type-label`. Inline option labels (beside a switch, checkbox or radio) are sans `type-body-sm` in ink, not a label. |
@@ -229,7 +282,7 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | **Credit pack card** | Marketing component. Card + credits (`type-display-md` + "credits" 14 muted) + 1px `--border` rule + price (`type-heading-lg`) with the per-credit rate right-aligned in `type-label`. Optional ink tag on the top edge ("Best rate"). No button on the pricing page: packs are bought in the app. |
 | **Meter** **(derived)** | Track h8 `--muted`, fill square. Label row above: `type-key` left, "480 / 500" tabular right, in ink. Ticks at 50 / 80 optional. |
 | **Alert / banner** **(derived)** | Boxed: paper bg, 1px ink border, 4px left bar in the status color (info blue, success green, warning yellow, destructive red; flat cyan for a recommendation). Title `type-heading-sm`, body `type-body-sm` muted, one primary action + optional text link. Used inside a panel or a conversation (the credit panel, the out-of-credits message in the chat). For page-wide usage warnings use the page banner. |
-| **Page banner** **(derived)** | Full-width strip at the top of the main column (beside the side nav, under the top bar). From 1024 up it stays put and the page scrolls beneath it; on phones it scrolls with the page. Paper bg, 1px ink bottom rule, the same 4px status bar on the left. One sentence in `type-body-sm`: a short ink title ("Running low on credits.") then what happens next in muted; it never repeats the percentage, which the credit bar already shows. One action on the right (wraps under the text on phones); an optional close button (32px, muted X). **Usage levels** (signed-in only, and only when there is something to do): no banner below 80% (the credit bar carries it); 80% `warning`, stays, brand button; 100% `destructive`, stays, ink button (the out-of-credits message in the chat carries the brand one, so a view never has two). The button is whatever the top-up-or-upgrade advice recommends ("Top up" or "Upgrade to Team") and opens Get more credits with it chosen. |
+| **Page banner** **(derived)** | Full-width strip at the top of the main column (beside the side nav, under the top bar). From 1100 up it stays put and the page scrolls beneath it; on phones it scrolls with the page. Paper bg, 1px ink bottom rule, the same 4px status bar on the left. One sentence in `type-body-sm`: a short ink title ("Running low on credits.") then what happens next in muted; it never repeats the percentage, which the credit bar already shows. One action on the right (wraps under the text on phones); an optional close button (32px, muted X). **Usage levels** (signed-in only, and only when there is something to do): no banner below 80% (the credit bar carries it); 80% `warning`, stays, brand button; 100% `destructive`, stays, ink button (the out-of-credits message in the chat carries the brand one, so a view never has two). The button is whatever the top-up-or-upgrade advice recommends ("Top up" or "Upgrade to Team") and opens Get more credits with it chosen. |
 | **Table** | Header `type-key` (12 uppercase 0.06em), 1px ink bottom rule. Rows 1px `--border`, 12×14 padding, numbers tabular and right-aligned. |
 | **Menu / popover / dialog** | Paper bg, 1px ink border, a 6px stripe on top (cyan paint between two 1px ink lines, as on the site's nav menus), `--shadow-float`. Item hover: `--accent` fill. Dialog: max-width 512 (600 for Get more credits), padding 28, header always left-aligned: optional `type-label` line, `type-heading-lg` title, `type-body-sm` muted description. Scrolls inside when taller than the window. |
 | **Accordion** | 1px ink rule on top of the list, 1px `--border` under each item. Trigger: `type-heading-md`, 20px vertical padding, underline on hover, a 16px plus on the right that turns 45° into a cross when open. Content: `type-body` muted, max-width 640, 24px bottom padding. One item open at a time. |
@@ -241,11 +294,11 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | **Credit bar** **(derived)** | Lives in the top bar on every screen size. h36, 1px `--input` border (ink on hover), three parts: a key ("Credits", or "Free tries" for a visitor), a 96×6 meter, and the share used as a percentage in sans 13 tabular ("80%"); the exact count is one click away, in the credit panel. Fill and percentage follow the meter rule (ink, `--warning` from 80%, `--destructive` at 100%); unused top-up credits show as a cyan segment on the right (monthly credits are spent first, so the segment shrinks as they run out). Click opens the credit panel. On phones: no key, a 32px meter, 8px gaps, so the percentage still fits beside the menu, the logo and Pricing at 375px. |
 | **Credit panel** **(derived)** | The side panel opened by the credit bar. Member: remaining credits in `type-stat`, in ink at every level (the meter beside it carries the status), the period meter with the projected run-out date, a warning or out-of-credits banner when it applies, "Where they went" (three rows with 6px bars), "Recent" (last five queries, −1 each), storage meter. Footer: "Top up" + "Upgrade plan", both opening Get more credits; from 80% the one the advice recommends is brand, the other outline (both outline before 80%). Then a small link "How credits work". The warning banner names the advice in one line. Visitor: free tries left, what a free account adds; footer "Sign up free" (ink, brand once none are left) and a small line "No card needed. See plans". |
 | **Get more credits** **(derived)** | The one dialog for buying credits, opened from the credit panel, the usage banners and the out-of-credits gate (preselecting what was clicked). Three steps. **Choose:** `type-label` plan line, title, one sentence on usage so far and the projected run-out; a brand callout "Our suggestion: …" with the reason in numbers; a choice list of Top up (pack sizes as a full-width segmented control on phones, an auto top-up checkbox with its monthly cap), next plan monthly, next plan yearly, with "Recommended" on one; footer `type-label` "Top-up prices are placeholders" + ink "Continue · $15". **Review:** key/value rows (Order, Due today, After that, Credits) and a muted block that stands in for Stripe Checkout; ghost "Back" + brand "Continue to checkout (Stripe)". **Receipt:** green check + "Payment confirmed", title says what changed ("250 credits added", "You're on Team"), the period meter with the new total (top-up in cyan), receipt rows, ink "Back to work". Each step's footer is pinned under a 1px ink rule, so the main button stays on screen when the dialog scrolls (phones, short windows); on phones the button is full width. An upgrade starts the new plan's period at once: usage restarts and only unused top-up credits carry over. No card fields anywhere. |
-| **Side nav** **(derived)** | For your work, as in ChatGPT and Claude: plan, pricing and credits live in the top bar. A column on the left from 1024 up, full height, sticky, `--sidebar` ground (`--card` in the tool), 1px `--border` right rule. Top: a 56px logo row (the Spark logo, and a collapse button on the right) whose bottom rule lines up with the top bar's; then, as in Claude, **"New Spark" is home** (`/spark`: where you start something new and where the sample data lives; there is no Home or Explore item). It is the first nav row, followed by **Sample data** (grid icon; the full gallery at `/spark/explore`): a 24px ink circle with a plus (`shadow-control-primary`, grows 5% on hover) + "New Spark" in 14/500 (a chat is a Spark). Like Claude's "New chat" it's an action, so it never wears the selected fill, only the hover one. Then **Your data** (decided Dec 9, 2026): one item per connected personal source, its kind's icon + its name ("Apple Photos", "Apple Health"), opening that source's page, where you prompt it; the rail shows the same icons. With nothing connected the group holds one muted line, "Connect your photos or health data and it shows up here." The nav holds no developer pages (decided Dec 9, 2026): Data sources, Connections and API are on the home panel's Developer tab and, for a member, under a "Developer" label in the account menu. Then **Projects** (folder icon), **Pinned** (pin icon, members only) and **Recent** (your recent Sparks, text only, truncated); for a visitor or a new account, Projects and Recent each show one muted line instead ("Projects keep related Sparks and files together.", "Your Sparks show up here as you ask."). There is no Workspace group any more (see above). Your chats come before settings-like places, as in Claude and ChatGPT. Each group title is a button with a 16px chevron, in the title's color at full strength (ink on hover), that folds the group away (kept on the device). Rows: 16px line icon + 13/500 sans, h32 px10, 6px corners in the tool, `leading-normal` so truncated labels keep their descenders; hover and current: `--accent` fill. Everything under New Spark scrolls as one. Foot, under a hairline: the account row for a member (its menu holds Appearance); for a visitor, one muted line and an outline "Sign up free". No concept line (removed Dec 9, 2026). **Collapse** to a 56px **rail**: the same destinations as 36px ink icon squares (`--accent` fill on hover and when current) with their names in tooltips (right), the New Spark square with an `--edge` outline, **Projects** (folder) and **Recent Sparks** (history) icons that open their lists to the right in a 280px menu (pinned first; the empty line when there are none), and the avatar at the foot. **Open and collapse, as in Perplexity** (decided Dec 8, 2026; replaces drag-to-resize): one click either way, animated 200ms. Open, the collapse button sits at the right of the logo row; collapsed, the Spark mark at the top of the rail turns into the open button on hover. The nav is a fixed 240 and always pushes the page; it never goes over it and can't be dragged. **From 640 to 1023** the nav is always the rail (no resize; there isn't room for the full nav), so it never disappears; the mark at its top opens the full nav in a 280px sheet from the left, over the page; in the sheet, Close (X) takes the collapse button's place in the logo row. **Phones (under 640)** have no rail: the same sheet opens from the top bar's menu button. |
-| **Top bar** **(derived)** | Over the page column on every screen, h56, paper bg, 1px ink bottom rule. Plan and account things only: on the right, a ghost `sm` "Pricing" link, the credit bar, and for a visitor a ghost "Sign in" (from 768) and an ink `sm` "Sign up free" (from 640). Left is empty from 640 up, where the side nav or its rail is always there (pages keep their own headers below); on phones it holds the menu button and the logo. The ChatGPT / Claude pattern: "Get Plus" / "Free plan · Upgrade" up top, chats in the side nav. |
+| **Side nav** **(derived)** | For your work, as in ChatGPT and Claude: plan, pricing and credits live in the top bar. A column on the left from 1100 up, full height, sticky, `--sidebar` ground (`--card` in the tool), 1px `--border` right rule. Top: a 56px logo row (the Spark logo, and a collapse button on the right) whose bottom rule lines up with the top bar's; then, as in Claude, **"New Spark" is home** (`/spark`: where you start something new and where the sample data lives; there is no Home or Explore item). It is the first nav row, followed by **Sample data** (grid icon; the full gallery at `/spark/explore`): a 24px ink circle with a plus (`shadow-control-primary`, grows 5% on hover) + "New Spark" in 14/500 (a chat is a Spark). Like Claude's "New chat" it's an action, so it never wears the selected fill, only the hover one. Then **Your data** (decided Dec 9, 2026): one item per connected personal source, its kind's icon + its name ("Apple Photos", "Apple Health"), opening that source's page, where you prompt it; the rail shows the same icons. With nothing connected the group holds one muted line, "Connect your photos or health data and it shows up here." The nav holds no developer pages (decided Dec 9, 2026): Data sources, Connections and API are on the home panel's Developer tab and, for a member, under a "Developer" label in the account menu. Then **Projects** (folder icon), **Pinned** (pin icon, members only) and **Recent** (your recent Sparks, text only, truncated); for a visitor or a new account, Projects and Recent each show one muted line instead ("Projects keep related Sparks and files together.", "Your Sparks show up here as you ask."). There is no Workspace group any more (see above). Your chats come before settings-like places, as in Claude and ChatGPT. Each group title is a button with a 16px chevron, in the title's color at full strength (ink on hover), that folds the group away (kept on the device). Rows: 16px line icon + 13/500 sans, h32 px10, 6px corners in the tool, `leading-normal` so truncated labels keep their descenders; hover and current: `--accent` fill. Everything under New Spark scrolls as one. Foot, under a hairline: the account row for a member (its menu holds Appearance); for a visitor, one muted line and an outline "Sign up free". No concept line (removed Dec 9, 2026). **Collapse** to a 56px **rail**: the same destinations as 36px ink icon squares (`--accent` fill on hover and when current) with their names in tooltips (right), the New Spark square with an `--edge` outline, **Projects** (folder) and **Recent Sparks** (history) icons that open their lists to the right in a 280px menu (pinned first; the empty line when there are none), and the avatar at the foot. **Open and collapse, as in Perplexity** (decided Dec 8, 2026; replaces drag-to-resize): one click either way, animated 200ms. Open, the collapse button sits at the right of the logo row; collapsed, the Spark mark at the top of the rail turns into the open button on hover. The nav is a fixed 240 and always pushes the page; it never goes over it and can't be dragged. **From 640 to 1099** the nav is always the rail (no resize; there isn't room for the full nav), so it never disappears; the mark at its top opens the full nav in a 280px sheet from the left, over the page; in the sheet, Close (X) takes the collapse button's place in the logo row. **Phones (under 640)** have no rail: the same sheet opens from the top bar's menu button. |
+| **Top bar** **(derived)** | Over the page column on every screen, h56, paper bg, 1px ink bottom rule. Plan and account things only: on the right, a ghost `sm` "Pricing" link, the credit bar, and for a visitor a ghost "Sign in" (from 900) and an ink `sm` "Sign up free" (from 640). Left is empty from 640 up, where the side nav or its rail is always there (pages keep their own headers below); on phones it holds the menu button and the logo. The ChatGPT / Claude pattern: "Get Plus" / "Free plan · Upgrade" up top, chats in the side nav. |
 | **Resize handle** **(derived)** | A pane's resize edge. 8px hit area centred on the pane's 1px rule, `col-resize` cursor; on hover, focus or drag a 3px ink bar shows. A `separator` with its width as the value: arrow keys move it 16px (Shift 64), Home and End go to the limits; double-click resets. Used on each right pane's left edge (Sources in an example, Community on the home). |
 | **Page shell** **(derived)** | The frame for the app's own pages (Billing, Data sources, Connections, API): max 1040, a `type-label` line (the workspace, or "Spark · no account yet"), a `type-heading-xl` title, an optional lede and actions on the right; then settings sections (1px ink rule, 240px label column). A visitor gets a "needs an account" section with Sign up free and "Show a signed-in account". |
-| **Data sources page** **(derived)** | `/spark/data`. Actions: outline "Connect a source", ink "Upload files". **Storage:** the meter against the plan's storage. **Your sources:** a table of Source (name linking to its project, file-mix bar, "Updated"), Files (from 640), Size, From (from 768), Status (success "Indexed" or warning "Indexing · 64%", just the percentage on phones). **From Graphon:** curated public datasets (US case law), using none of your storage. |
+| **Data sources page** **(derived)** | `/spark/data`. Actions: outline "Connect a source", ink "Upload files". **Storage:** the meter against the plan's storage. **Your sources:** a table of Source (name linking to its project, file-mix bar, "Updated"), Files (from 640), Size, From (from 900), Status (success "Indexed" or warning "Indexing · 64%", just the percentage on phones). **From Graphon:** curated public datasets (US case law), using none of your storage. |
 | **Connections page** **(derived)** | `/spark/connections`. Tag chips: All, Connected (members), Files and storage, Apps, Public web. Each group is a section with a two-column grid of cards: a 40px ink-edged tile with two letters (no borrowed logos), the name, an outline **Concept** tag when Graphon's docs don't describe it, one line; under a rule, "Connected · feeds Turbine service" with a success check, or a note and an outline Connect. Files and storage (Amazon S3 with the CLI, upload, the S3-compatible API) are real; apps (Drive, Dropbox, OneDrive, Box, Zoom) and the web (a YouTube channel, a website) are concepts. |
 | **API page** **(derived)** | `/spark/api`. Lede: every call spends the same credits as the app. **API keys:** a table (name, masked key "•••• 3f9a", role, created, last used), ink "Create key", and a note that workspace keys, roles and webhooks come with Team. **Connect an agent:** cards for the plugin, the MCP server and the CLI, each with a plan tag and, where there is one, a copy line (Instrument Sans in a 1px box with a copy button; no mono). **Endpoints:** the base URL as a copy line and the four APIs with doc links. **Usage:** the credits meter and a link to Billing. |
 | **Tag chips** | A single-choice filter row over a gallery (All, Operations, Finance…). h32, px12, 13/500 sans, square, 1px `--input` edge, ink edge on hover, ink fill + paper text when chosen. Optional count in `type-label` at 60%. 6px apart, one line that scrolls sideways (no wrapping, no scrollbar). Built on Radix ToggleGroup, so arrow keys move between chips. Only chips with something behind them are shown. |
@@ -256,7 +309,7 @@ The plan card is a marketing component (it mirrors graphon.ai/pricing), so its p
 | **Example card** | A sample dataset: a sandbox of real files to try Spark on, and an idea of what to do with your own (not a community feed). `--card` bg, 1px `--border` (gray edge on hover). A 16:9 photographic cover on top (`public/examples/<slug>.jpg`, made with Higgsfield, no text or logos), then the **file-mix bar** (6px, one segment per file type sized by its share, file-type tones, 1px gaps), then: `type-key` (field) and `type-label` file count on one row, `type-heading-md` title, the first question to try in quotes (`type-body-sm` muted), file-type chips, and a footer row under a hairline: "Free to try · no account" in `type-label` on the left, an always-visible "Try it →" (14/500, the arrow nudges on hover) on the right. `compact` (in the right pane): no file chips (the file-mix bar shows the mix). |
 | **Example cover + file-mix bar** | Each sample dataset has a photographic 16:9 cover in `public/examples/<slug>.jpg` (decided Dec 8, 2026: real-looking thumbnails, so a sample reads as real files, not an idea): a documentary-style photo of what the files show, no text or logos (made with Higgsfield, GPT Image 2.6; `coverSrc(slug)` in `src/lib/spark-examples.ts`). Under it, the file-mix bar: 6px tall, one segment per file type sized by its share of the files, in the file-type tones, 1px gaps. Emails draw the bar as a one-row table under the image. |
 | **Answer** (a result) | The prompt as a `type-heading-md` line, no label (Spark isn't pitched as question-and-answer; dropped "Your question" Dec 8). Result: `type-body` with a 2px ink rule on the left; sources are 18px numbered squares inline, repeated below as citation chips ("1 · Tunnel oven manual · p. 87"); a `type-label` line states the cost and how many sources across which file types. Suggested next questions are outline `sm` buttons that grow in height to fit a wrapped question, under a `type-key` "Keep going". The cost line reads "Saved result · free" on the prepared first result. Searches inside photos and video show **Moments** instead of a paragraph and chips. At 0 credits they give way to a boxed destructive banner, "Add credits to keep going", that names the recommended option with its price and carries the view's brand button (the page banner above already says what is paused and what is safe). |
-| **Spark home** **(derived)** | `/spark`. As in Perplexity (decided Dec 9, 2026; replaces the three-column home with a right pane): one centred column, max 720, scrolling as one, starting ~14vh down from 1024 up. The Spark mark (32px), then a centred `type-heading-lg` heading ("Good afternoon, Maya"; a visitor gets "What are you working on?"), no pitch line (only a new account gets one muted line, "Your workspace is ready…"). Then the **Connect sources** row, centred, and the prompt box (placeholder "Describe what you're looking for", no hint line). Under it, **suggestions**: three sample prompts as round outline `sm` buttons, each with a 20px round crop of the sample's cover and its `starter` text ("Why is the bread dry?"), laid out like the Connect sources row so the two line up (decided Dec 10, 2026; the old single row cut the third prompt off mid-word): centred and wrapping from 640, and on phones one line that scrolls sideways edge to edge. A 32px round shuffle button for the next three is the last item in the row. Then **Made with Spark** (decided Dec 9, 2026; replaces the featured sample card): what people made, shown as the videos themselves, so a visitor who doesn't know what to ask sees real output first. A `type-key` title with a "See all sample data" link at the right, then two columns of 16:9 video stills (8px corners, 1px `--edge`), each with a 40px paper play disc, the length in an ink tag at the bottom right, the title (`type-body-sm` 500) and "@handle · from Photo Library" (`type-label`). A tile opens the sample it was made from. Sample data and connections live in the **Home side panel**. **While you type** (2+ characters) the suggestions and gallery give way to the closest samples (up to four) in one bordered list under the box, like a search box's suggestions: a 48px cover crop, the title and first prompt; the first row is marked "Enter", and Enter opens it. A pasted link adds the "Build a dataset from this" info banner (concept). **Sample data** (`/spark/explore`, in the nav under New Spark) is the full gallery: a `type-heading-lg` title, a muted line, field chips and full example cards, up to four columns. |
+| **Spark home** **(derived)** | `/spark`. As in Perplexity (decided Dec 9, 2026; replaces the three-column home with a right pane): one centred column, max 720, scrolling as one, starting ~14vh down from 1100 up. The Spark mark (32px), then a centred `type-heading-lg` heading ("Good afternoon, Maya"; a visitor gets "What are you working on?"), no pitch line (only a new account gets one muted line, "Your workspace is ready…"). Then the **Connect sources** row, centred, and the prompt box (placeholder "Describe what you're looking for", no hint line). Under it, **suggestions**: three sample prompts as round outline `sm` buttons, each with a 20px round crop of the sample's cover and its `starter` text ("Why is the bread dry?"), laid out like the Connect sources row so the two line up (decided Dec 10, 2026; the old single row cut the third prompt off mid-word): centred and wrapping from 640, and on phones one line that scrolls sideways edge to edge. A 32px round shuffle button for the next three is the last item in the row. Then **Made with Spark** (decided Dec 9, 2026; replaces the featured sample card): what people made, shown as the videos themselves, so a visitor who doesn't know what to ask sees real output first. A `type-key` title with a "See all sample data" link at the right, then two columns of 16:9 video stills (8px corners, 1px `--edge`), each with a 40px paper play disc, the length in an ink tag at the bottom right, the title (`type-body-sm` 500) and "@handle · from Photo Library" (`type-label`). A tile opens the sample it was made from. Sample data and connections live in the **Home side panel**. **While you type** (2+ characters) the suggestions and gallery give way to the closest samples (up to four) in one bordered list under the box, like a search box's suggestions: a 48px cover crop, the title and first prompt; the first row is marked "Enter", and Enter opens it. A pasted link adds the "Build a dataset from this" info banner (concept). **Sample data** (`/spark/explore`, in the nav under New Spark) is the full gallery: a `type-heading-lg` title, a muted line, field chips and full example cards, up to four columns. |
 | **Home side panel** **(derived)** | `src/components/spark/home-panel.tsx`. After Claude Code's side panel (decided Dec 9, 2026). A 320px column on the right of the home from 1280 up, `--sidebar` ground, 1px left rule, scrolls on its own; a 36px panel button at the top right of the page hides and shows it (kept on the device). On top, a two-way **Segmented** for the two kinds of user: Personal / Developer. Under it, **sections**: a `type-ui` 500 title with a 16px chevron that folds it, then compact **rows** (40px: a 24px icon or cover crop, the name in `type-body-sm`, and on the right either a `type-label` status like "8,412 items" or a small outlined action, 1px `--input` edge, ink on hover). Hairlines between sections. **An action is always the verb for the thing ("Connect", "Create", "Install", "Set up"), never "Sign up"**. **Personal** (the same for everyone): **Your data** first, every personal source by name: "Connect" opens the **Source dialog**, a connected one shows its item count and opens its page, one not yet built shows "Soon" in muted text. Then Sample data (four samples with cover crops + "All sample data"). **Developer:** Workspace first (Data sources, Connections, API: the developer pages, moved here from the side nav on Dec 9, 2026, each with a count for a member: "3 sources", "2 connected", "2 keys"), then Usage (credits or free tries with a 40px meter in the status colors), API keys, Agents and tools (plugin, MCP server, CLI; the MCP server shows "Personal" until the plan includes it), Storage (S3, the S3-compatible API). Text stays ink or muted; only the meter fill carries color. Made with Spark moved to the home's centre column. **Below 1280** the same panel opens as a 320px sheet from the right, from the panel button at the top right of the home, under a `type-heading-sm` title "Your data and tools". |
 | **Source dialog** **(derived)** | `src/components/spark/source-dialog.tsx`. Connecting a personal source: **free, and no account** (decided Dec 9, 2026: people try it on their own data and see the value before anyone asks them to sign up). The standard **Dialog** at 440px. Title "Connect your photo library" ("Connect Garmin" for a named service), one muted line on what it lets you do. A bordered box, `type-key` label "Free to try", three lines with 16px checks: what you can bring ("One album, up to 100 photos and videos"; for data sources "Your Health export, up to 5 GB"), "5 free tries to see what it finds", "No account and no card". A member's box reads "On your Personal plan" with the plan's storage and credits. Sources that can come from more than one place add a **Select**, `type-key` label "Connect from": a photo library lists devices and services (iPhone or iPad, Android phone, Mac, Windows PC, Google Photos) and starts on the device you're using, with a `type-label` line "Picked for the device you're on."; Health lists Apple Health, Google Health, Samsung Health, Oura. Photo libraries add a **radio list of albums** (40px rows in one bordered box: radio, name, item count at the right). Then one muted line on what an account adds ("Want all of it, kept up to date? A free account adds 100 GB storage and 100 credits a month."). Footer: a `type-label` note that the source's own permission step is skipped in the demo, outline "See plans", primary "Connect" ("Connecting…" for a second). It then opens the **Connected source page**. No credentials are ever asked for. |
 | **Connect dialog** **(derived)** | `src/components/spark/connect-dialog.tsx`. For developer tools only (the side panel's Developer tab: Create a key, Install the plugin or CLI, Set up storage), which need an account because a key belongs to one. The standard **Dialog** at 440px: title, one muted line on what it does, a bordered box with a `type-key` label ("On the Free plan" / "On your Personal plan") listing the plan's API features with 16px checks, one muted line on the next plan up, then outline "See plans" and the primary ("Create a free account" for a visitor, "Continue" for a member). When the plan doesn't include the thing (the MCP server on Free), the line says which plan does and the only button is "See plans". |
@@ -298,7 +351,7 @@ Six layouts cover every page in Spark. Each is drawn to scale, and shown as the 
 **Cover page and PRD (decided Dec 9, 2026).** `/` is the way in to the whole concept and `/prd` is the full product requirements. Both wear the tool surface and the sans scale (no display type: they are part of the product's world, not graphon.ai). Shared frame: a sticky 56 bar (`CoverNav`: the lockup, "A concept for Graphon Labs", four links: Product demo, Brand, Design system, PRD) and a one-line footer (`CoverFooter`: made for, by, date, concept label). The name, client, date and time spent live in `src/lib/concept.ts`.
 - **Cover.** Sections sit in the 1280 wrap, each opened by a 1px rule and a `type-heading-lg` title. Order: what it is (a `type-stat` headline, one `type-body-lg` paragraph, four `lg` buttons (the demo as primary; Brand, Design system and PRD as outline, no icons so they fit one line), a made for / by / date / time spent row) beside the film player; four live previews (`LiveFrame`) of the demo, the brand, the design system and the PRD; **Walk the demo**, four numbered groups of direct links into the product in the order a person meets it (first visit, becoming a user, credits and paying, for developers), each group a bordered list of rows (`type-heading-sm` title, one `type-body-sm` line, an arrow) whose links carry the account state (`?demo=`); the plan in short (objective, eight decision cards, the six-stage path, the one success measure, "Learn more"); the brand in short (the idea at `type-heading-xl`, one paragraph, the four story beats as cards, read from `src/lib/brand-story.ts`); a grid of link cards with an Icon tile each; six numbers on how it was made.
 - **Film player** (`src/components/cover/film-player.tsx`). One 16:9 screen with a still and a 64px round play button (paper fill, `--shadow-float`), and under it a list of the films (thumb 64, title, one line, length). Picking a row plays it; the playing row reads "Playing". Native controls appear once it starts.
-- **PRD.** A 220 sticky contents column (from 1024) and a 760 text column. The body is `README.md`, read when the site is built and drawn with the system: sections `type-heading-xl` over a rule, sub-heads `type-heading-md`, `type-body` text, tables in a bordered card with `type-label` headers. The open questions are the system's accordion drawn as native `<details>` (ink rule on top, hairlines between, `type-heading-md` question, a plus that turns to a cross), written as `<details>` in the README so they also fold on GitHub.
+- **PRD.** A 220 sticky contents column (from 1100) and a 760 text column. The body is `README.md`, read when the site is built and drawn with the system: sections `type-heading-xl` over a rule, sub-heads `type-heading-md`, `type-body` text, tables in a bordered card with `type-label` headers. The open questions are the system's accordion drawn as native `<details>` (ink rule on top, hairlines between, `type-heading-md` question, a plus that turns to a cross), written as `<details>` in the README so they also fold on GitHub.
 
 **Brand story (decided Dec 9, 2026).** `/brand` is the brand in words; the copy lives in `src/lib/brand-story.ts` and the cover page reads the same file. The idea: "You already have the answer." The shorthand, in Chris's words (Dec 9, 2026): Google plus ChatGPT for your own stuff, whether that is a photo library, a client list, blueprints, user data or anything else. **Sell the outcome, not the mechanism** (Chris, Dec 9, 2026): a line says what people get and would pay for (the answer, in seconds, from what they already have), never how it works ("describe it", "one sentence away", "search by…"). Beside Graphon: "Graphon keeps. Spark finds." (Graphon's promise is that nothing is lost; Spark's is that all of it can be found.) Sections, in order: the idea (a `type-stat` line in a card), the story in four numbered beats, the name and the mark, a Graphon Labs / Spark table whose right column finishes the left, four personality traits in priority order (smart, exact, warm, open), voice as do and don't lines, what is true underneath (the only technology claims a writer may make unchecked), and the lines to use. Spark is described by what it gets you out of your own things; never as "memories" as a product name, and never with AGI talk.
 
@@ -320,7 +373,9 @@ Six layouts cover every page in Spark. Each is drawn to scale, and shown as the 
 ## 7. Code map
 | Thing | File |
 |---|---|
-| Tokens, utilities (`bg-paint`, `type-label`, `type-key`, `wrap`, `paint-top`), the tool surface | `src/app/globals.css` |
+| Color ramps (the only place a value is written), tokens, utilities (`bg-paint`, `type-label`, `type-key`, `wrap`, `paint-top`), the tool surface | `src/app/globals.css` |
+| The ramps as data, for emails and the color reference | `src/lib/ramps.ts` (must match `globals.css`; the lint check compares them) |
+| The color rule, enforced | `scripts/check-tokens.mjs`, run by `npm run lint` |
 | Tool surface + appearance | `src/components/spark/appearance.tsx` (`ToolSurface`, `useTheme`), the pre-paint script in `src/lib/appearance-script.ts`, inlined by `src/app/layout.tsx` |
 | Sign-up flow, onboarding answers | `src/components/spark/signup-flow.tsx`, `src/lib/profile.ts` (questions, plan suggestion, `useProfile`), `src/app/signup/page.tsx` |
 | Options (multi-select chips and cards) | `src/components/ui/option.tsx` |
