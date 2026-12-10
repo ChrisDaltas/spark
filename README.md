@@ -1,36 +1,476 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spark: product requirements
 
-## Getting Started
+**A self-serve, consumer-facing product built on Graphon's technology.**
 
-First, run the development server:
+| | |
+|---|---|
+| Status | Working concept, built in code. Not an official Graphon project. |
+| Written by | Product and design, together |
+| Last updated | December 9, 2026 |
+| Stack | Next.js 16, React 19, TypeScript, Tailwind 4, shadcn/ui. All data is mocked. |
+
+Spark lets a person search inside their own photos, videos, health data, email and files by describing what they are looking for. It is free to try with no account. This document says what we built, what we assumed in order to build it, why we made the main decisions, and how we would know whether it is working.
+
+Everything below is marked one of three ways:
+
+- **Built**: it exists in this repo and can be clicked through.
+- **Decided**: we have made the call, but it is not in the build yet.
+- **Assumed**: we needed an answer to keep building and picked one. It needs to be checked.
+
+---
+
+## Contents
+
+1. [What we don't know yet](#1-what-we-dont-know-yet)
+2. [The research we would have done](#2-the-research-we-would-have-done)
+3. [Objective](#3-objective)
+4. [Who it is for](#4-who-it-is-for)
+5. [Key decisions and why](#5-key-decisions-and-why)
+6. [The interface](#6-the-interface)
+7. [The free-to-paid path](#7-the-free-to-paid-path)
+8. [Credits, running out, and paying](#8-credits-running-out-and-paying)
+9. [How we measure success](#9-how-we-measure-success)
+10. [What we would test](#10-what-we-would-test)
+11. [Assumptions we made to finish the build](#11-assumptions-we-made-to-finish-the-build)
+12. [Risks](#12-risks)
+13. [Not in scope](#13-not-in-scope)
+14. [Rollout](#14-rollout)
+15. [What is in this repo](#15-what-is-in-this-repo)
+
+---
+
+## 1. What we don't know yet
+
+We built this without access to users or usage data. These are the questions we would want answered first, in rough order of how much the answer would change the product.
+
+**Who shows up**
+
+1. Who uses the self-serve product today, and how did they find it? Developers testing an API, people from a team evaluating Enterprise, or curious individuals?
+2. What share of visitors have their own data ready to bring, and what share only want to see what it does?
+3. Which matters more to a first-time visitor: their photos and videos, their health and fitness data, or their work files?
+
+**What they are trying to do**
+
+4. What is the first question people ask? Is it a search ("find the clip where…"), a question ("how has my resting heart rate changed?") or a task ("make a summary for my doctor")?
+5. How often does someone come back with a real need? Daily, weekly, or once a year when they want one photo?
+6. What do they do with an answer: read it, share it, export it, or ask a follow-up?
+
+**Where they get stuck**
+
+7. Where do people leave today: before the first question, at sign-up, while connecting data, or after a weak answer?
+8. When someone runs out of credits, what do they do next? Do they know what a credit is?
+9. How long does a person wait for their own data to be indexed before giving up?
+
+**Trust**
+
+10. Will people connect a photo library or health export to a product they met two minutes ago? What would they need to see first?
+11. Do they understand where their data goes, who can see it, and how to remove it?
+
+**Money**
+
+12. What is a search inside your own memories worth to a person, compared with what it costs to serve?
+13. Is there a middle group who need more than 500 credits a month but far fewer than 25,000?
+14. Do paying self-serve users ever turn into team or Enterprise accounts?
+
+## 2. The research we would have done
+
+| Method | What it would tell us | Effort |
+|---|---|---|
+| **Usage data review**: every query, by plan, source and outcome | What people use it for today, and where usage stops | Days |
+| **Funnel analysis**: visit → first question → sign-up → day-7 return → paid | Which step loses the most people | Days |
+| **8 to 10 interviews** with current self-serve users | Why they came, what they expected, what they did instead | 2 weeks |
+| **8 to 10 interviews** with people who signed up and left | The reason behind the drop-off numbers | 2 weeks |
+| **Support and sales inbox review** | The words people use for credits, limits and plans | Days |
+| **Unmoderated usability test** of this build, 5 to 8 people per audience | Whether the home, the sandbox and the connect step are understood without help | 1 week |
+| **Trust test**: show the connect dialog cold, ask what happens to the data | Whether people will connect personal data, and what copy they need | 1 week |
+| **Pricing survey** (Van Westendorp or a simple willingness-to-pay ladder) | A starting price for top-ups and whether Personal is priced right | 2 weeks |
+| **Competitor teardown**: NotebookLM, Perplexity, Google Photos and Apple Photos search, Dropbox Dash, Rewind-style memory tools | What people already get for free, and what Spark does that they don't | Days |
+| **Cost model** with engineering: cost per query, per GB indexed, per anonymous visitor | Whether "free by default" is affordable, and where to cap it | Days |
+
+What we did instead: read Graphon's public site, docs and pricing closely, and looked at how shipped products handle each pattern (home and first run, credit limits, top-ups, upgrade prompts, usage emails, onboarding, billing). Those references are listed on the `/notes` page of the build.
+
+## 3. Objective
+
+**Create a growth path for Graphon's technology, and test whether consumer-facing experiences are viable.**
+
+Two things follow from that.
+
+- **Growth path.** Someone should be able to arrive, get value, and pay without talking to anyone. Today the route from the marketing site to a working product is hard to find.
+- **Viability test.** We do not yet know which everyday problem this technology is best at. A free, open product is the fastest way to find out, because every question a person asks is evidence. Spark is a revenue channel second and a learning instrument first.
+
+So the design optimises for two things in this order: **how much we learn per visitor**, then **how many of them convert**.
+
+## 4. Who it is for
+
+Two audiences use the same product. We keep them apart in the interface (see decision 5).
+
+| | Personal | Developer and business |
+|---|---|---|
+| Who | Anyone with years of photos, videos, workouts or email | Engineers and technical teams building on the APIs |
+| Wants | "Find the thing I remember" and "show me what my data says" | Keys, an MCP server, a CLI, storage and predictable usage |
+| Brings | Apple or Google Photos, Apple or Google Health, Garmin, Strava, Gmail, Sheets | Files, buckets, their own apps and agents |
+| Language | Photos, moments, rides, rounds | Endpoints, tokens, buckets, roles |
+| First win | One answer from their own library within a few minutes | First successful API call |
+| Pays for | More searches, all of their data kept in sync | Volume, seats, roles, support |
+
+## 5. Key decisions and why
+
+### 1. Free is the default, and no sign-up is required
+**Built.** A visitor lands in the working product and can ask questions straight away. They get five free tries.
+
+*Why.* A sign-up wall hides the most useful data we could collect: what people try to do before they commit. Without the wall, we see far more first questions, from a wider range of people. It also matches what people now expect from products like this: use first, account later.
+
+*Trade-off.* Anonymous use costs money and invites abuse. We limit it with a small number of tries, saved answers on the examples (decision 8), and size limits on what can be connected without an account.
+
+### 2. Sign-up is asked for only when the free tries run out
+**Built.** The request to sign up arrives at the moment the person wants to keep going, and the offer is to keep using it for free: 100 credits a month, all of their data, no card.
+
+*Why.* Asking at the point of demonstrated interest converts better than asking at the door, and it tells us something: anyone who signs up has already had at least one useful answer.
+
+### 3. After the free allowance, three more days with a daily allowance
+**Decided, not yet built.** When a signed-up user finishes their free credits, they are not stopped cold. They get a small daily allowance for three more days.
+
+*Why.* The hard stop is where we lose both the user and the data. Three more days keeps a motivated person in the product long enough for us to see what they were trying to finish, and gives the upgrade prompt three chances to be relevant instead of one.
+
+*Open.* The size of the daily allowance, whether it applies once per account or every month, and how it sits next to the monthly Free plan. See section 7.
+
+### 4. The free tier exists to teach us what people use it for
+**Decided.** Decisions 1 to 3 are one decision: keep people in the product, and watch. What we record and how we read it is in section 9.
+
+### 5. Separate tabs for Personal and Developer
+**Built.** The home panel has two tabs. *Personal* shows your data and sample data. *Developer* shows API keys, the plugin, the MCP server, the CLI and storage.
+
+*Why.* The two audiences need different words. A person looking for a birthday video should never see "S3-compatible endpoint", and an engineer should not have to dig through photo albums to find their key. Splitting them keeps the consumer side free of jargon and gives the technical side the tools, options and workflows they need in one place.
+
+*Trade-off.* A tab is a choice the visitor has to make. Personal is the default, so nobody has to choose in order to start.
+
+### 6. A new brand and product: Spark, by Graphon Labs
+**Built** (logo, design system, brand kit, two short films).
+
+*Why.*
+- **Focus.** Graphon Labs can stay a research company, and Spark can stay a customer product. Each gets its own voice. Spark's messaging can be simple ("relive every moment") without diluting the research story.
+- **Cleaner messaging.** The consumer product does not need to explain graphs, benchmarks or enterprise deployment.
+- **Separation of risk.** Consumer terms, privacy commitments and support sit under their own name, apart from the research and enterprise business.
+
+*Assumed.* A brand name by itself does not limit legal liability; that depends on how the company is structured. Whether Spark should be a separate legal entity is a question for counsel, not a design decision. Naming and brand are also the founders' call. This is a proposal.
+
+### 7. Connections are named up front
+**Built.** The home screen offers named sources (Apple Photos, Apple Health, Garmin, Strava, Google Photos, Google Health, Gmail, Google Sheets) instead of a generic "upload files" box. Each connected source gets its own item in the left navigation, and that is where you search it.
+
+*Why.* See section 6. In short: people recognise where their stuff lives much faster than they understand an abstract capability, and which source they pick is the cleanest demand signal we can get.
+
+### 8. Sample data as a sandbox
+**Built.** Thirteen sample datasets with scripted, cited answers, covering personal use (a photo library, health, golf, cycling) and work use (a bakery line, a deal room, a NASA spacewalk, studio dailies, game film, lectures, customer calls, a wind farm, a podcast archive).
+
+*Why.* See section 6. The sandbox shows the product working before the visitor has given us anything.
+
+### 9. One composer, no modes
+**Built.** There is one input. People are never asked to choose between Search, Answer and Research.
+
+*Why.* Those are API names. A person describes what they want; the product should decide how to get it.
+
+### 10. One unit: credits
+**Built.** The live pricing page says "queries". We use "credits" everywhere and explain once that one credit is one question.
+
+*Why.* People need one word for the thing they are running out of. "Credits" also leaves room for actions that cost more than one.
+
+### 11. Running out never loses anything
+**Built.** At zero credits, files and past answers stay and can be opened. New questions pause. The screen says exactly that, and offers one action.
+
+*Why.* The fear behind "I'm out of credits" is "have I lost my work?" Answering that first makes the upgrade a calm decision instead of a forced one.
+
+### 12. Top-ups, to fill the gap between plans
+**Built as a proposal.** One-time packs of 250, 500 and 1,000 credits. Prices are placeholders.
+
+*Why.* Personal gives 500 credits for $25. The next plan gives 25,000 for $100. Someone who needs 1,500 has no sensible option today. A top-up is that option, and it is also a lower-commitment first purchase than a subscription.
+
+### 13. Show the math, then recommend one thing
+**Built.** The upgrade screen compares a top-up, the next plan and yearly billing using the person's own usage, picks one, and says why in a line.
+
+*Why.* "Upgrade" with no reason reads as a sales push. "You used 480 of 500 credits in 18 days, so a pack is cheaper than Team this month" reads as help.
+
+### 14. Warn at 80% and at zero, nowhere else
+**Built.** In-product banners appear at 80% used and when credits run out. There is no banner at 50%: the credit bar already shows that, and a banner that only repeats the bar trains people to ignore banners.
+
+### 15. Checkout is a placeholder
+**Built.** No card form, no real payment, no real sign-in. The flow stops at "Continue to checkout (Stripe)".
+
+*Why.* This is a concept. It should never collect real payment details or credentials.
+
+### 16. One design system, in code
+**Built.** Every screen is made from the same tokens and components, documented at `/design-system`, in the same stack as the existing app (React, Tailwind, shadcn/ui) so engineering could lift it.
+
+*Why.* A self-serve product is judged in its first minute. The marketing site and the app currently look like two different companies, and the jump between them is part of that first minute.
+
+## 6. The interface
+
+### The shape
+
+Three regions, the same on every screen.
+
+| Region | What it holds | Why |
+|---|---|---|
+| **Left navigation** | Home, Explore, *Your data* (one item per connected source), Projects, Pinned, Recent, and the account menu | Your sources are the product's main objects, so they are the main navigation |
+| **Centre** | The composer and the answer | The one thing the visitor came to do is in the middle and already working |
+| **Right panel** | Personal and Developer tabs: sources to connect, sample data, developer tools | Shows what is possible without getting in the way; folds away |
+
+On a phone the left navigation becomes a drawer and the right panel opens as a sheet from a button in the corner.
+
+### The home screen
+
+The first screen is the product, not a page about the product. It has a composer, the named sources you can connect, and sample data you can open in one click. There is no hero, no feature list and no "start free trial" button, because the trial has already started.
+
+### Why there is sandbox data
+
+The sample datasets do four jobs.
+
+1. **Proof before trust.** Connecting a photo library is a big ask. The sandbox lets someone see a real answer, with sources, before they hand over anything.
+2. **It shows the one thing that is hard to describe.** A single answer that draws on a video, a PDF and a spreadsheet at once is the product's best moment. It is far easier to show than to explain, so every scripted answer cites at least three sources of different types.
+3. **It costs almost nothing.** The first answer on each example can be saved and replayed, so opening one does not spend compute. Anonymous visitors can explore widely for close to zero cost.
+4. **It is a signal.** Which example a visitor opens tells us what they hoped the product was for: personal memories, operations, finance, research, media or sport. That is the market-discovery question, answered by a click.
+
+The sandbox also doubles as a set of demos for each industry Graphon already talks about, so the same content serves marketing and sales.
+
+### Why connections are exposed up front
+
+Most products of this kind open with a blank box and "upload files". We lead with named sources for five reasons.
+
+1. **Recognition beats explanation.** "Apple Photos" needs no explaining. "Multimodal retrieval over your personal corpus" does.
+2. **The source sets the expectation.** If you connect Strava, you already know roughly what you can ask. A blank upload box leaves people wondering what to put in it.
+3. **It is the strongest demand signal we have.** Which sources people click, including the ones we have not built, tells engineering what to build next. Each connector is a cheap test.
+4. **It makes the product feel like yours.** Each connected source becomes a place in the navigation with its own search. People come back to "my photos", not to "a chat".
+5. **Try before sign-up applies here too.** Connecting your own data is free and needs no account, within limits: one album of up to 100 photos and videos, a health or activity export up to 5 GB, one Gmail label up to 1,000 messages, up to 10 spreadsheets. Signing up removes the limits and keeps the data in sync.
+
+**Assumed.** Graphon's public docs describe upload, an S3-compatible API and copying a bucket with the CLI. Every consumer connector in this build is a concept. Which are feasible, and in what order, is an engineering question.
+
+### Answers
+
+Every answer cites its sources. Each citation shows the file type and jumps to the exact place: a timestamp in a video, a page in a PDF, a row in a spreadsheet. Citations are what make an answer checkable, and being checkable is what makes it trustworthy.
+
+### Personal and Developer
+
+The Developer tab holds API keys, the plugin for coding agents, the MCP server, the CLI and S3 storage. All of it draws on the same credit pool as the Personal side, so a developer who prototypes in the interface and then moves to the API sees one balance.
+
+## 7. The free-to-paid path
+
+| Stage | What the person gets | What we ask for | Status |
+|---|---|---|---|
+| **1. Visitor** | Five free tries, the full sandbox, and their own data within size limits | Nothing | Built |
+| **2. Free tries used** | An offer to keep going for free | Sign up (no card) | Built |
+| **3. Free account** | 100 credits a month, 100 GB, all of their data | A short onboarding: field, what they want to do, where their files are | Built |
+| **4. Free credits used** | A daily allowance for three more days | Nothing; the upgrade offer is shown each day | Decided |
+| **5. Allowance over** | Files and past answers stay; new questions pause | Top up, or move to Personal | Built (pause, top-up, upgrade) |
+| **6. Paying** | Personal, Team or Business, plus top-ups and optional auto top-up | A card, through Stripe | Built as placeholder |
+
+**Open questions on stage 4**
+
+- How large is the daily allowance? We would test 3, 5 and 10 a day.
+- Is the three-day window once per account, or does it return each month?
+- Does unused daily allowance carry over? We would say no, to keep it simple.
+
+## 8. Credits, running out, and paying
+
+**Built**, all with mocked data.
+
+- **Credit bar and panel.** Always visible. Shows credits used and left, the reset date, where they went, and a projected run-out date at the current pace.
+- **Banners.** At 80%: what is left, when it will run out, one action. At zero: what still works, what is paused, one action.
+- **Out of credits.** Files, past answers and the sandbox still open. New questions pause until a top-up, an upgrade, or the monthly reset.
+- **Get credits.** One dialog that compares a top-up, the next plan and yearly billing against the person's own usage, and recommends one.
+- **Top-up flow.** Pick a pack, confirm, placeholder checkout, receipt.
+- **Auto top-up.** Off by default. Buys the chosen pack only when credits run out, up to a monthly cap the user sets.
+- **Billing and plan.** Current plan, usage history, invoices, change plan, payment (links out to Stripe's portal in production).
+- **Emails.** Usage at each 20%, a top-up receipt, an upgrade receipt, and two team versions: the admin gets "your team has used 80%", the member gets "your team is out, your admins know".
+- **Teams.** The admin is told and can act. The member who hits the limit is told who to ask and that their work is safe.
+
+**Plans** (from the live pricing page, December 2026)
+
+| Plan | Monthly | Credits | Storage | Users |
+|---|---|---|---|---|
+| Free | $0 | 100 | 100 GB | 1 |
+| Personal | $25 | 500 | 100 GB | 3 |
+| Team | $100 | 25,000 | 1 TB | 10 |
+| Business | $500 | 100,000 | 5 TB | Unlimited |
+| Enterprise | Contact | Custom | Custom | Custom |
+
+## 9. How we measure success
+
+There are no baselines yet. The first two weeks of real traffic set them. Until then, the numbers we would watch, and what each tells us:
+
+### The one number
+
+**Weekly people who get an answer from their own data.** It counts only real use (not the sandbox), only success (an answer was returned and not immediately abandoned), and it moves when either growth or the product improves.
+
+### Learning metrics (the viability test)
+
+These answer "what is this for?" They matter most in the first three months.
+
+| Metric | What it tells us |
+|---|---|
+| First questions, grouped by intent (find a moment, ask about a trend, make something, check one thing against another) | What people believe the product does |
+| Source mix: which connectors are clicked, connected and searched, including ones not yet built | What to build next |
+| Sample datasets opened, by category | Which markets are curious |
+| Share of answers with a citation opened | Whether people trust or check the answer |
+| Questions with no good answer, by reason | Where the technology falls short |
+| Repeat rate by source (do photo users return more than health users?) | Where the habit is |
+
+**How we would know the consumer bet is viable:** one or two use cases show up without prompting, repeat week after week, and are worth more to the person than they cost to serve. If after a fair run the questions stay scattered and nobody returns, that is also an answer.
+
+### Funnel metrics (the growth path)
+
+| Step | Measure |
+|---|---|
+| Arrive → first question | Share of visitors who ask anything; time to first answer |
+| First question → connects own data | Share who connect a source; time to connect; drop-off inside the connect dialog |
+| Free tries used → sign-up | Share who sign up when asked |
+| Sign-up → week-two return | Share of new accounts that search again in days 8 to 14 |
+| Free credits used → grace days used | Share who come back on each of the three days |
+| Hit the limit → paid | Share who top up or upgrade within 7 days; which one they choose |
+| Paid → retained | Share still paying after 1 and 3 months; second purchase rate for top-ups |
+| Self-serve → team or Enterprise | Accounts that add seats or ask for sales |
+
+### Experience metrics (is it any good?)
+
+- Answer rating (thumbs up or down) and the reason given.
+- Share of sessions that end on a paused state without a purchase or a return.
+- Support contacts about credits, limits or billing, per 1,000 active users. The credits work should push this toward zero.
+- Share of users who reach zero credits without having seen the 80% warning.
+
+### Guardrails (what must not get worse)
+
+- **Cost per anonymous visitor** and per free account, against a ceiling agreed with engineering.
+- **Abuse:** repeated anonymous sessions from one device, automated traffic.
+- **Trust:** data-deletion requests, disconnect rate within a day of connecting, complaints.
+- **Email:** unsubscribe and spam-report rate on usage emails.
+- **Enterprise:** no drop in demo requests from the marketing site.
+
+### What we would instrument on day one
+
+Every event carries an anonymous visitor id, account id if any, plan, referral source and which tab (Personal or Developer). Events: page opened, example opened, question asked (with intent label, not raw personal content), answer returned, citation opened, answer rated, source clicked, source connected, sign-up prompt shown and taken, banner shown and acted on, credits dialog opened, option chosen, purchase completed, credits paused, returned after pause.
+
+**Assumed.** Recording what people ask is the point of the free tier, and it is also personal data. We would store an intent label and the source type by default, keep raw question text only with clear consent, and say so in plain words at the point of asking.
+
+## 10. What we would test
+
+| Test | Hypothesis | Decides |
+|---|---|---|
+| **Landing content by referral source** | A visitor from a cycling forum who sees the Strava example first asks a first question more often than one who sees the generic home | Whether to build per-source landing pages, and for which sources |
+| **Number of free tries** (3, 5, 10) | More tries raises sign-up quality but lowers sign-up rate | The anonymous allowance |
+| **Grace period** (none, 3 days, 7 days; 3, 5 or 10 a day) | A grace period raises paid conversion and gives us more late-funnel data | Decision 3 |
+| **Sign-up timing** (at the door, after the first answer, when tries run out) | Later is better for both volume and learning | Decision 2 |
+| **Sandbox first or connections first** on the home screen | Leading with the visitor's own sources raises connection rate; leading with examples raises first-question rate | Home layout |
+| **Top-up or plan as the default recommendation** | A pack is an easier first purchase and leads to more upgrades later | Decision 13 |
+| **Pack sizes and prices** | There is a price where packs sell without undercutting Personal | Decision 12 |
+| **80% warning: banner only, or banner and email** | The email brings back people who are not in the product that day | Email volume |
+| **Personal or Developer as the default tab**, by referral source | Visitors from docs or GitHub should land on Developer | Decision 5 |
+
+One test at a time per funnel step, with the guardrails in section 9 checked for each.
+
+## 11. Assumptions we made to finish the build
+
+Each of these is a guess we needed in order to keep going. The full list, with detail, is on the `/notes` page.
+
+**Product and positioning**
+- A consumer audience exists for searching your own media and data, and it is large enough to matter.
+- Spark is a product under Graphon Labs, with its own name and look.
+- People will connect personal sources without an account if the limits and the data handling are stated plainly.
+
+**Technology**
+- A visitor can query read-only sample data without an account. (Today every API route needs a workspace key.)
+- The first answer on each example can be saved and replayed at no cost.
+- Consumer connectors (photo libraries, health exports, Garmin, Strava, Gmail, Sheets) are feasible. The docs only describe upload and S3-style storage.
+- One request can decide between search, answer and research without asking the user.
+- Usage can be reported by type, by member and by month.
+
+**Credits and pricing**
+- One credit is one question. (The Enterprise API weights actions differently: research costs more than an answer.)
+- New questions pause at 100% of the plan. (The API currently stops hard at 200%.)
+- At zero credits, files, past answers and the sandbox still work.
+- Top-ups can exist, can be bought on any plan, and last 12 months. Sizes and prices are placeholders.
+- Yearly billing is ten times the monthly price.
+- Upgrading mid-month starts the new plan that day and credits the unused days.
+- Team and Business would need their own, larger packs.
+
+**Accounts and billing**
+- Free needs no card.
+- Stripe handles checkout, cards, tax and invoices.
+- Free tries used as a visitor can carry into the new account.
+- Auto top-up can use a saved card with a monthly cap.
+
+**Free tier**
+- Five anonymous tries is affordable.
+- A three-day daily allowance after the free credits is affordable and does not teach people to wait instead of pay.
+
+**Communication**
+- A usage email at each 20% is not too many. (It may be, for heavy users.)
+- An email service and a sending domain exist.
+
+## 12. Risks
+
+| Risk | Why it matters | What we would do |
+|---|---|---|
+| **Free costs more than it teaches** | Anonymous compute with no ceiling | Saved answers on examples, small try count, size limits, a cost ceiling per visitor, rate limits per device |
+| **People will not connect personal data** | The product has no value without it | The sandbox first; one album instead of the whole library; plain statements of what is read, where it is kept and how to remove it |
+| **Privacy and regulation** | Photos, health data and email are sensitive; health data in particular carries legal duties in some places | Legal review before any health connector ships; data minimisation; deletion that works; consent for analytics |
+| **Connectors are harder than they look** | Each one is an integration, an approval process and ongoing upkeep | Use connector clicks as a demand test first; build the top two |
+| **The grace period teaches people to wait** | Free forever, three days at a time | Once per account to start; measure conversion against a control |
+| **Two brands confuse people** | Spark and Graphon Labs, two looks | Clear "by Graphon Labs" line; one shared system underneath |
+| **Self-serve undercuts Enterprise** | Cheap plans used by teams who would have bought more | Team features (roles, SSO, audit) stay on higher plans; watch demo requests |
+| **No clear use case emerges** | The viability test returns "not yet" | That is a valid result. Set the review date before launch. |
+| **Abuse of anonymous access** | Scraping, automated use | Device limits, bot detection, a kill switch for anonymous use |
+
+## 13. Not in scope
+
+- Real payments, real sign-in and real data. Everything is mocked.
+- The Enterprise product, on-premise deployment and anything sales-led.
+- Native mobile apps. The web build works on a phone.
+- Sharing, publishing or collaborating on answers.
+- Building the connectors themselves.
+- Changes to Graphon Labs' own brand, site or app.
+
+## 14. Rollout
+
+| Phase | What ships | What we learn | Moves on when |
+|---|---|---|---|
+| **0. Check** | Answers to section 1 and the engineering questions; a cost model | Whether the plan is affordable and feasible | Cost per visitor and the first two connectors are agreed |
+| **1. Sandbox** | Home, sample data, free tries, sign-up, events | What people ask, which examples they open | Enough first questions to see patterns |
+| **2. Your data** | Upload and the first two connectors; Free plan; credit bar | Whether people connect and return | Week-two return is measurable |
+| **3. Paying** | Banners, top-ups, upgrade advice, emails, billing | Whether the path to paid works | First paid cohort reaches month two |
+| **4. Tuning** | The tests in section 10 | The right allowance, prices and landing content | Ongoing |
+
+## 15. What is in this repo
+
+A working build of the product described above. All data is local and scripted.
+
+| Route | What it is |
+|---|---|
+| `/spark` | The home screen: composer, sources, sample data, Personal and Developer tabs |
+| `/spark/photo-library` and other examples | A sample dataset with scripted, cited answers |
+| `/spark/my/garmin` and other sources | A connected source and its search |
+| `/spark/explore` | The gallery of examples |
+| `/spark/billing` | Plan, usage history, auto top-up, invoices |
+| `/spark/data`, `/spark/connections`, `/spark/api` | Storage and sources, connectors, developer access |
+| `/signup` | Sign-up and onboarding |
+| `/pricing` | Plans, credits and top-ups |
+| `/emails`, `/emails/inbox` | Every email, alone and in an inbox |
+| `/design-system` | Brand, color, type, components with every state, page templates for web and mobile |
+| `/notes` | Rationale, references, questions for engineering, build log |
+
+A demo switch in the product jumps between states: visitor, last free try, new account on each plan, 20% to 100% used, topped up, and heavy use.
+
+**Run it**
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Also in the repo:** `DESIGN.md`, the written spec for the design system.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Spark is a concept. Graphon and Graphon Labs are the property of their owners; this project is not affiliated with or endorsed by them. Plans and prices are taken from the public pricing page as of December 2026; top-up prices are placeholders.*

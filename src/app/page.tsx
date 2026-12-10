@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
 
-// Placeholder index while the challenge prompt is pending. Routes fill in as they are built.
+// Index of the concept's routes.
 const routes = [
   { href: "/design-system", name: "Design system", note: "Tokens and components every screen is built from", ready: true },
   { href: "/spark", name: "Spark · try without signing up", note: "A Perplexity-style home: connect your photos, videos or health data, describe what you're looking for, or try a sample. Results come back as moments, cued to the second", ready: true },
