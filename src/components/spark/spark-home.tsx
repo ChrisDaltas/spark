@@ -3,10 +3,9 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, FolderUp, Link2, LayoutGrid, PanelRightClose, PanelRightOpen } from "lucide-react"
+import Image from "next/image"
+import { ArrowRight, Shuffle } from "lucide-react"
 import { cn } from "cn"
-import { PANE_MIN, usePaneWidth } from "@/components/spark/shell"
-import { ResizeHandle } from "@/components/ui/resize-handle"
 import { ExampleCard } from "@/components/spark/example-card"
 import { SparkMark } from "@/components/brand/spark-logo"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -16,7 +15,7 @@ import { ConnectKinds } from "@/components/spark/connect-kinds"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
 import { preferredCategories, useProfile } from "@/lib/profile"
-import { exampleCategories, examples, type Example, type ExampleCategory } from "@/lib/spark-examples"
+import { coverSrc, exampleCategories, examples, type Example, type ExampleCategory } from "@/lib/spark-examples"
 
 // ── Matching ─────────────────────────────────────────────────────────────────
 // What the right pane does with what you type: score each sample dataset on its title,
@@ -46,45 +45,9 @@ const looksLikeSource = (s: string) => /https?:\/\/|www\.|\.com|\.org|youtube|@\
 
 // ── Pieces ───────────────────────────────────────────────────────────────────
 
-function GetStarted({ onLink, member }: { onLink: () => void; member: boolean }) {
-  const row = "group flex w-full cursor-pointer items-center gap-4 rounded-md border bg-card px-4 py-3.5 text-left hover:border-edge"
-  const icon = "size-5 shrink-0"
-  return (
-    <section aria-labelledby="start-title" className="grid gap-3">
-      <h2 id="start-title" className="type-heading-md">Get started</h2>
-      <div className="grid gap-2">
-        <a href="#samples-title" className={row}>
-          <LayoutGrid className={icon} />
-          <span className="grid flex-1">
-            <span className="type-heading-sm">Try a sample dataset</span>
-            <span className="type-label">Nine sandboxes of real files · no account · first answer free</span>
-          </span>
-          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" />
-        </a>
-        <button type="button" onClick={onLink} className={row}>
-          <Link2 className={icon} />
-          <span className="grid flex-1">
-            <span className="type-heading-sm">Build from a link</span>
-            <span className="type-label">A YouTube channel, a ticker, a website · concept</span>
-          </span>
-          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" />
-        </button>
-        <Link href={member ? "/spark/data" : "/signup?plan=free"} className={row}>
-          <FolderUp className={icon} />
-          <span className="grid flex-1">
-            <span className="type-heading-sm">Bring your own files</span>
-            <span className="type-label">Video, audio, PDFs, spreadsheets{member ? " · upload or connect" : " · free account"}</span>
-          </span>
-          <ArrowRight className="size-4 opacity-0 group-hover:opacity-100" />
-        </Link>
-      </div>
-    </section>
-  )
-}
-
 /**
  * The sample data: sandboxes of real files to try Spark on, and ideas for what to do with your own.
- * Lives on Home (the right pane on wide screens, under the composer on phones), filtered by field.
+ * The full gallery on /spark/explore ("Sample data" in the nav), filtered by field.
  */
 export function SampleGallery({
   query = "",
@@ -136,77 +99,139 @@ export function SampleGallery({
   )
 }
 
-/** What the right pane shows while you type: the closest examples, or the link idea. */
-function Matches({ query, onClear }: { query: string; onClear: () => void }) {
-  const found = matchExamples(query)
-  const source = looksLikeSource(query)
-  return (
-    <div className="grid grid-cols-1 gap-6">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="min-w-0 truncate type-heading-md">
-          {found.length > 0 ? `${found.length} ${found.length === 1 ? "example matches" : "examples match"}` : "No example matches yet"}
-          <span className="text-muted-foreground"> “{query.trim()}”</span>
-        </p>
-        <button type="button" onClick={onClear} className="shrink-0 cursor-pointer type-label underline underline-offset-[3px] hover:text-foreground">
-          Clear
-        </button>
-      </div>
-      {source && (
-        <Alert variant="info">
-          <AlertTitle>Build a dataset from this</AlertTitle>
-          <AlertDescription>
-            <p>
-              Spark would pull in the videos, filings or pages behind it so you can work across all of them. A concept: not wired up
-              in this demo.
-            </p>
-          </AlertDescription>
-        </Alert>
-      )}
-      {found.length > 0 ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          {found.map((e) => (
-            <ExampleCard key={e.slug} example={e} compact />
-          ))}
-        </div>
-      ) : (
-        !source && (
-          <p className="type-body-sm text-muted-foreground">
-            Try a word like birthdays, bread, margins or turbines.
-          </p>
-        )
-      )}
-    </div>
-  )
-}
-
 // ── The home ─────────────────────────────────────────────────────────────────
 
-/**
- * The Spark home, Mindtrip-style: the greeting and the prompt box in the middle, and a right pane
- * that starts as the sample data and turns into matches as you type. Enter opens the
- * closest example. On phones the pane's content follows the composer.
- */
 /** "Good morning" etc., from the reader's clock. Server render has none, so it fills in after hydration. */
 const partOfDay = () => {
   const h = new Date().getHours()
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"
 }
 const noSubscribe = () => () => {}
+const fmt = (n: number) => n.toLocaleString("en-US")
 
+/** A small square of a sample's cover, as the icon in a suggestion or a match. */
+function Thumb({ slug, className }: { slug: string; className?: string }) {
+  return (
+    <span className={cn("relative block shrink-0 overflow-hidden rounded-xs bg-muted", className)}>
+      <Image src={coverSrc(slug)} alt="" fill sizes="64px" className="object-cover" />
+    </span>
+  )
+}
+
+/** Three sample prompts at a time under the prompt box, and a shuffle for the next three. */
+function Suggestions({ pool }: { pool: Example[] }) {
+  const [page, setPage] = React.useState(0)
+  const per = 3
+  const pages = Math.max(1, Math.ceil(pool.length / per))
+  const shown = pool.slice((page % pages) * per, (page % pages) * per + per)
+  return (
+    <div className="flex items-center gap-2">
+      <ul aria-label="Try one" className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none]">
+        {shown.map((e) => (
+          <li key={e.slug} className="shrink-0">
+            <Button asChild variant="outline" size="sm" className="rounded-full pl-1.5">
+              <Link href={`/spark/${e.slug}`}>
+                <Thumb slug={e.slug} className="size-5 rounded-full" />
+                {e.starter}
+              </Link>
+            </Button>
+          </li>
+        ))}
+      </ul>
+      {pages > 1 && (
+        <button
+          type="button"
+          onClick={() => setPage((p) => p + 1)}
+          aria-label="Show other suggestions"
+          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-accent"
+        >
+          <Shuffle className="size-4" />
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** One featured sample, like Perplexity's single card under its prompt box. */
+function Featured({ example, visitor }: { example: Example; visitor: boolean }) {
+  return (
+    <Link
+      href={`/spark/${example.slug}`}
+      className="group flex items-center gap-4 rounded-lg border bg-card p-3 pr-4 hover:border-edge"
+    >
+      <span className="relative block aspect-video w-24 shrink-0 overflow-hidden rounded-md bg-muted sm:w-28">
+        <Image src={coverSrc(example.slug)} alt="" fill sizes="112px" className="object-cover" />
+      </span>
+      <span className="grid min-w-0 flex-1 gap-0.5">
+        <span className="type-heading-sm">Try it on {example.title}</span>
+        <span className="type-body-sm text-muted-foreground">
+          “{example.primary.q}”, across {fmt(example.fileCount)} files. Free{visitor ? ", no account" : ""}.
+        </span>
+      </span>
+      <span className="hidden shrink-0 items-center gap-1.5 text-sm font-medium sm:inline-flex">
+        Try it <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
+  )
+}
+
+/** What shows under the box while you type: the closest samples, like a search box's suggestions. */
+function Matches({ query }: { query: string }) {
+  const found = matchExamples(query).slice(0, 4)
+  const source = looksLikeSource(query)
+  return (
+    <div className="grid gap-3">
+      {source && (
+        <Alert variant="info">
+          <AlertTitle>Build a dataset from this</AlertTitle>
+          <AlertDescription>
+            <p>Spark would pull in the videos, filings or pages behind it so you can work across all of them. A concept: not wired up in this demo.</p>
+          </AlertDescription>
+        </Alert>
+      )}
+      {found.length > 0 ? (
+        <ul aria-label="Matching sample data" className="grid overflow-hidden rounded-lg border bg-card">
+          {found.map((e, i) => (
+            <li key={e.slug} className={cn(i > 0 && "border-t")}>
+              <Link href={`/spark/${e.slug}`} className="flex items-center gap-3 px-3 py-2.5 hover:bg-accent">
+                <Thumb slug={e.slug} className="aspect-video w-12 rounded-xs" />
+                <span className="grid min-w-0 flex-1">
+                  <span className="truncate type-body-sm font-medium">{e.title}</span>
+                  <span className="truncate type-label">“{e.primary.q}”</span>
+                </span>
+                {i === 0 && <span className="hidden shrink-0 type-label sm:inline">Enter</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        !source && <p className="text-center type-body-sm text-muted-foreground">No sample matches yet. Try a word like birthdays, bread, margins or turbines.</p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * The Spark home, as in Perplexity (decided Dec 9, 2026): one centred column. The mark and a
+ * heading, the connect buttons over the prompt box, a row of sample prompts with a shuffle, and one
+ * featured sample. While you type, the closest samples list under the box and Enter opens the first.
+ * The full gallery is "Sample data" in the nav (/spark/explore).
+ */
 export function SparkHome() {
   const router = useRouter()
   const { preset } = useDemo()
   const member = preset.mode === "member"
+  const visitor = preset.mode === "anonymous"
   const profile = useProfile()
   const prefer = member ? preferredCategories(profile) : []
   const greeting = React.useSyncExternalStore(noSubscribe, partOfDay, () => null)
   const [draft, setDraft] = React.useState("")
-  const [paneOpen, setPaneOpen] = React.useState(true)
-  const { width: paneWidth, resize: resizePane, reset: resetPane, rowRef: paneRowRef, max: paneMax } = usePaneWidth("spark.pane.community", 560)
   const [notice, setNotice] = React.useState(false)
-  const input = React.useRef<HTMLTextAreaElement>(null)
   const typing = draft.trim().length >= 2
   const best = typing ? matchExamples(draft)[0] : undefined
+  const rank = (e: Example) => (prefer.includes(e.category) ? prefer.indexOf(e.category) : prefer.length)
+  const ranked = [...examples].sort((a, b) => rank(a) - rank(b))
+  const [featured, ...rest] = ranked
 
   function submit() {
     if (!draft.trim()) return
@@ -214,42 +239,19 @@ export function SparkHome() {
     else setNotice(true)
   }
 
-  function focusForLink() {
-    setPaneOpen(true)
-    input.current?.focus()
-    if (!draft) setDraft("youtube.com/@")
-  }
-
   return (
-    <div ref={paneRowRef} className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
-      {/* Middle: the question */}
-      <div className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
-        {!paneOpen && (
-          <div className="hidden justify-end px-6 pt-4 lg:flex">
-            <Button type="button" variant="outline" size="sm" onClick={() => setPaneOpen(true)}>
-              <PanelRightOpen /> Show sample data
-            </Button>
-          </div>
+    <div className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
+      <div className="mx-auto w-full max-w-[720px] px-5 pt-12 pb-16 sm:px-8 lg:pt-[14vh]">
+        <SparkMark className="mx-auto size-8" />
+        <h1 className="mt-4 text-center type-heading-lg">{member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}</h1>
+        {/* Like Perplexity's, Claude's and ChatGPT's home: no pitch under the heading. Only a new account gets a line. */}
+        {member && preset.used === 0 && (
+          <p className="mt-2 text-center type-body-sm text-muted-foreground">Your workspace is ready. Connect your data, or start with sample data.</p>
         )}
-        <div className="flex flex-1 flex-col justify-center px-5 pt-10 pb-10 sm:px-8 lg:pb-16">
-          <div className="mx-auto w-full max-w-[680px]">
-            <h1 className="flex items-center gap-3 type-heading-lg">
-              <SparkMark className="size-6" />
-              {member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}
-            </h1>
-            {/* Like Claude's and ChatGPT's home: no pitch under the greeting. Only a new account gets a line. */}
-            {member && preset.used === 0 && (
-              <p className="mt-2 max-w-[540px] type-body-sm text-muted-foreground">
-                Your workspace is ready. Connect your data, or start with sample data.
-              </p>
-            )}
-            {/* The prompt box sits right under the greeting, as on Claude's and ChatGPT's home, with
-                a button for each kind of data you can connect over it. */}
-            <div className="mt-8 grid gap-3">
-              <ConnectKinds />
+        <div className="mt-8 grid grid-cols-1 gap-3">
+          <ConnectKinds className="sm:justify-center" />
           <Composer
             id="spark-composer"
-            inputRef={input}
             rows={2}
             label="What you're working on"
             placeholder="Describe what you're looking for"
@@ -257,25 +259,10 @@ export function SparkHome() {
             onValueChange={(v) => {
               setDraft(v)
               setNotice(false)
-              setPaneOpen(true)
             }}
             onSubmit={submit}
             cost="1 credit"
             sendLabel={best ? `Open ${best.title}` : "Send"}
-            hint={
-              best ? (
-                <>
-                  Enter opens <span className="text-foreground">{best.title}</span>, the closest example
-                </>
-              ) : typing ? (
-                "No close example. Enter to try it anyway."
-              ) : (
-                <>
-                  Matching examples show <span className="lg:hidden">below</span>
-                  <span className="hidden lg:inline">on the right</span> as you type
-                </>
-              )
-            }
             className="w-full"
           />
           {notice && (
@@ -284,49 +271,29 @@ export function SparkHome() {
               <AlertDescription>
                 <p>
                   {looksLikeSource(draft)
-                    ? "It isn't wired up in this demo. Open an example to see a real answer, with its sources."
+                    ? "It isn't wired up in this demo. Open a sample to see a real result, with its sources."
                     : "Spark works from your files. Start with sample data, or sign up free to bring your own."}
                 </p>
               </AlertDescription>
             </Alert>
           )}
-            </div>
-          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-1 gap-6">
+          {typing ? (
+            <Matches query={draft} />
+          ) : (
+            <>
+              <Suggestions pool={rest} />
+              <div className="grid grid-cols-1 gap-2">
+                <Featured example={featured} visitor={visitor} />
+                <Link href="/spark/explore" className="justify-self-center type-label underline underline-offset-[3px] hover:text-foreground">
+                  See all sample data
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
-
-      {/* Right: the sample data, or what matches what you're typing */}
-      {paneOpen && (
-        <div className="relative hidden w-0 shrink-0 lg:block">
-          <ResizeHandle edge="left" value={paneWidth} min={PANE_MIN} max={paneMax} label="Resize sample data pane" onResize={resizePane} onReset={resetPane} />
-        </div>
-      )}
-      {paneOpen && (
-        <aside
-          aria-label={typing ? "Matching sample data" : "Sample data"}
-          style={{ "--pane-w": `${paneWidth}px` } as React.CSSProperties}
-          className="border-t bg-card lg:w-[min(var(--pane-w),calc(100%_-_var(--chat-min)))] lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l"
-        >
-          <div className="grid gap-10 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
-            <button
-              type="button"
-              onClick={() => setPaneOpen(false)}
-              aria-label="Hide this pane"
-              className="-mb-8 hidden size-8 cursor-pointer items-center justify-center justify-self-end hover:bg-accent lg:inline-flex"
-            >
-              <PanelRightClose className="size-4" />
-            </button>
-            {typing ? (
-              <Matches query={draft} onClear={() => setDraft("")} />
-            ) : (
-              <>
-                <SampleGallery prefer={prefer} member={member} title={prefer.length ? `Sample data for ${prefer.slice(0, 2).join(" and ").toLowerCase()}` : undefined} />
-                <GetStarted onLink={focusForLink} member={member} />
-              </>
-            )}
-          </div>
-        </aside>
-      )}
     </div>
   )
 }

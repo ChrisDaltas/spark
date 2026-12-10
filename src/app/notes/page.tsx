@@ -462,6 +462,11 @@ const shellReferences = [
     took: "Add files lives inside the prompt box's toolbar row, and a quiet line under the box explains what happens.",
   },
   {
+    name: "Perplexity · home with suggestions",
+    href: mobbin("screens", "c6aa333c-fa93-4120-8cb7-d9fc11bcf6a2"),
+    took: "The whole home is a centred heading, the prompt box, one row of short prompts with a shuffle, and a single card. Spark's home follows it, with sample data as the prompts and the featured card.",
+  },
+  {
     name: "Perplexity · nav open and collapsed",
     href: mobbin("screens", "e2f12dd6-645c-4903-86f8-f92d428acfc4"),
     took: "One click between the full nav and the rail, the logo standing in for the open button, and no dragging. Spark's nav now works the same way (open: mobbin.com/screens/34fd3fc0).",
@@ -702,6 +707,7 @@ const buildLog = [
   { date: "Dec 8", what: "Spark speaks for itself in the product: the visitor home asks \"What are you working on?\" (was \"What do you want Graphon to remember?\"), with no pitch line under it: Spark isn't about remembering things, and it isn't question-and-answer, and Data sources, Connections and the link notice say Spark, not Graphon. Graphon stays where it's the company: its docs, its plugin, its curated datasets." },
   { date: "Dec 8", what: "Spark as the consumer product. New first sample, Family Library (a fictional camera roll of 8,412 photos and videos), whose search returns the moments themselves: six stills cued to when the candles go out, each opening the clip at that second. Added a Health and fitness connect button (Apple Health, Garmin Connect, Strava, golf-shot CSV exports), a photo file type with its own tone, and photographic covers for every sample in place of the paintings (all made with Higgsfield). Results drop the question-and-answer labels: no \"Your question\", \"Saved result\", \"Keep going\"." },
   { date: "Dec 8", what: "The side nav opens and collapses the way Perplexity's does: one click either way between the full nav (240) and the icon rail, the Spark mark turning into the open button on hover. Dropped drag-to-resize and the nav sliding over the page. In the drawer (tablet and phone) the X now sits in the logo row, centred with the logo, instead of floating below it." },
+  { date: "Dec 9", what: "Reworked the Spark home after Perplexity's: one centred column with the mark, the heading, the connect buttons (one-word names so they fit one row) and the prompt box; under it a row of three sample prompts with a shuffle, and one featured sample. While you type, the closest samples list under the box and Enter opens the first. The right-hand sample pane is gone; the full gallery is Sample data in the nav. Removed the \"concept, not an official page\" line from the nav and sign-up." },
 ]
 
 export default function NotesPage() {

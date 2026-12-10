@@ -5,7 +5,7 @@ import { Logo } from "@/components/brand/logo"
 // Placeholder index while the challenge prompt is pending. Routes fill in as they are built.
 const routes = [
   { href: "/design-system", name: "Design system", note: "Tokens and components every screen is built from", ready: true },
-  { href: "/spark", name: "Spark · try without signing up", note: "Side nav for asking (Ask, Search, Research, saved, recent), a top bar with pricing and credits, community examples that narrow as you type, and cited answers with a Sources pane", ready: true },
+  { href: "/spark", name: "Spark · try without signing up", note: "A Perplexity-style home: connect your photos, videos or health data, describe what you're looking for, or try a sample. Results come back as moments, cued to the second", ready: true },
   { href: "/pricing", name: "Pricing", note: "Plans, credits, top-ups and what happens when you run out", ready: true },
   { href: "/spark/billing?demo=heavy", name: "Billing and plan", note: "Plan with usage-based advice, usage history, auto top-up, payment and invoices", ready: true },
   { href: "/spark/data?demo=p80", name: "Data sources", note: "Storage, your sources and their indexing, Graphon's curated datasets", ready: true },

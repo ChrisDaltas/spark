@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Braces, ChevronDown, Database, Folder, History, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus, X } from "lucide-react"
+import { Braces, ChevronDown, Database, Folder, History, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plug, Plus, UserPlus, X } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
@@ -226,17 +226,23 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
       <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-x-hidden overflow-y-auto px-3 pt-4 pb-4">
         {/* As in Claude: "New Spark" is home. It's where you start something new, and the sample data lives there.
             Like Claude's "New chat" it's an action, so it never wears the selected fill. */}
-        <Link
-          href="/spark"
-          onClick={onNavigate}
-          aria-current={path === "/spark" ? "page" : undefined}
-          className="group/new flex h-9 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent"
-        >
-          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
-            <Plus className="size-3.5" strokeWidth={2} />
-          </span>
-          New Spark
-        </Link>
+        <div className="grid gap-0.5">
+          <Link
+            href="/spark"
+            onClick={onNavigate}
+            aria-current={path === "/spark" ? "page" : undefined}
+            className="group/new flex h-9 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent"
+          >
+            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
+              <Plus className="size-3.5" strokeWidth={2} />
+            </span>
+            New Spark
+          </Link>
+          {/* The full gallery; the home shows a few as suggestions under the prompt box. */}
+          <NavItem href="/spark/explore" icon={LayoutGrid} active={path === "/spark/explore"} onNavigate={onNavigate}>
+            Sample data
+          </NavItem>
+        </div>
 
         {/* Projects are their own group; Recent is your recent Sparks (pinned ones sit above it). */}
         <Group title="Projects">
@@ -297,7 +303,6 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         ) : (
           <AccountMenu />
         )}
-        <p className="px-1 type-label">Spark by Graphon Labs · concept, not an official page</p>
       </div>
     </div>
   )
@@ -393,6 +398,7 @@ function NavRail({ narrow }: { narrow?: boolean }) {
           </TooltipTrigger>
           <TooltipContent side="right">New Spark</TooltipContent>
         </Tooltip>
+        <RailItem href="/spark/explore" icon={LayoutGrid} label="Sample data" active={path === "/spark/explore"} />
         <RailMenu
           icon={Folder}
           label="Projects"

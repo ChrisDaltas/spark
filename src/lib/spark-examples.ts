@@ -20,6 +20,8 @@ export type ExampleCategory = (typeof exampleCategories)[number]
 export type Example = {
   slug: string
   title: string
+  /** A short prompt for the suggestion chips under the home's prompt box (Perplexity-style). */
+  starter: string
   category: ExampleCategory
   /** Who shared it. "Graphon" for the house examples. */
   by: string
@@ -43,6 +45,7 @@ export const examples: Example[] = [
   {
     slug: "family-library",
     title: "Family Library",
+    starter: "Birthday candles, every year",
     category: "Personal",
     by: "Graphon",
     opens: 6240,
@@ -101,6 +104,7 @@ export const examples: Example[] = [
   {
     slug: "bakery-line",
     title: "Bakery Line",
+    starter: "Why is the bread dry?",
     category: "Operations",
     by: "Graphon",
     opens: 4210,
@@ -155,6 +159,7 @@ export const examples: Example[] = [
   {
     slug: "deal-room",
     title: "Deal Room",
+    starter: "Check the margin guidance",
     category: "Finance",
     by: "Graphon",
     opens: 3865,
@@ -208,6 +213,7 @@ export const examples: Example[] = [
   {
     slug: "nasa-spacewalk",
     title: "NASA Spacewalk",
+    starter: "Find the robotic arm repair",
     category: "Research",
     by: "Graphon",
     opens: 9120,
@@ -262,6 +268,7 @@ export const examples: Example[] = [
   {
     slug: "studio-dailies",
     title: "Studio Dailies",
+    starter: "Takes cleared for the trailer",
     category: "Media",
     by: "Graphon",
     opens: 2740,
@@ -313,6 +320,7 @@ export const examples: Example[] = [
   {
     slug: "game-film",
     title: "Game Film",
+    starter: "#22 after first contact",
     category: "Sports",
     by: "Graphon",
     opens: 3380,
@@ -366,6 +374,7 @@ export const examples: Example[] = [
   {
     slug: "lecture-hall",
     title: "Lecture Hall",
+    starter: "Where eigenvectors come up",
     category: "Learning",
     by: "@priya.k",
     opens: 1960,
@@ -419,6 +428,7 @@ export const examples: Example[] = [
   {
     slug: "customer-calls",
     title: "Customer Calls",
+    starter: "What customers say about onboarding",
     category: "Research",
     by: "@tomas.ux",
     opens: 2215,
@@ -472,6 +482,7 @@ export const examples: Example[] = [
   {
     slug: "wind-farm",
     title: "Wind Farm Service",
+    starter: "Gearbox trouble before failure",
     category: "Operations",
     by: "@northfield.ops",
     opens: 1430,
@@ -526,6 +537,7 @@ export const examples: Example[] = [
   {
     slug: "podcast-archive",
     title: "Podcast Archive",
+    starter: "Every pricing conversation",
     category: "Media",
     by: "@lowfreq",
     opens: 1875,
