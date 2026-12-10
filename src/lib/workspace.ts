@@ -151,3 +151,26 @@ export const agentSetups = [
   { name: "MCP server", what: "One remote server for any MCP client. Sign in with OAuth, or send an API key.", line: "https://api.graphon.ai/mcp", href: "https://docs.graphon.ai/mcp", plan: "Personal" },
   { name: "CLI", what: "Upload, sync, search and ask from a terminal.", line: "curl -fsSL https://get.graphon.ai/install.sh | sh", href: "https://docs.graphon.ai/cli", plan: "Free" },
 ]
+
+// ── The home's right panel ───────────────────────────────────────────────────
+
+/** Maya's personal connections, for the Personal tab. `items` when connected; otherwise not yet. */
+export const personalConnections: { kind: ConnectKind["id"]; name: string; items?: string }[] = [
+  { kind: "photos", name: "iCloud Photos", items: "8,412 items" },
+  { kind: "videos", name: "YouTube channel", items: "214 videos" },
+  { kind: "docs", name: "Google Drive", items: "38 files" },
+  { kind: "health", name: "Apple Health" },
+  { kind: "health", name: "Garmin Connect" },
+  { kind: "sheets", name: "Google Sheets" },
+]
+
+/**
+ * Things people made with Spark, for "Made with Spark" (scripted for the concept). Videos cut from
+ * the moments a search found. Placeholders until real walkthrough videos replace them.
+ */
+export const madeWithSpark: { title: string; by: string; length: string; thumb: string; slug: string }[] = [
+  { title: "Birthday candles, 2019 to 2026", by: "@nora.and.theo", length: "0:58", thumb: "/examples/moments/candles-4.jpg", slug: "family-library" },
+  { title: "The arm repair in 90 seconds", by: "@orbitnotes", length: "1:30", thumb: "/examples/nasa-spacewalk.jpg", slug: "nasa-spacewalk" },
+  { title: "Every pricing take, two minutes", by: "@lowfreq", length: "2:04", thumb: "/examples/podcast-archive.jpg", slug: "podcast-archive" },
+  { title: "#22 after first contact, all season", by: "@filmroom", length: "3:12", thumb: "/examples/game-film.jpg", slug: "game-film" },
+]

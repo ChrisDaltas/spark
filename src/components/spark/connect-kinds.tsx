@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { connectKinds, type ConnectKind } from "@/lib/workspace"
 
-const icons: Record<ConnectKind["id"], React.ComponentType<{ className?: string }>> = {
+export const connectIcons: Record<ConnectKind["id"], React.ComponentType<{ className?: string }>> = {
   photos: Images,
   videos: Clapperboard,
   health: Activity,
@@ -38,7 +38,7 @@ export function ConnectKinds({ className }: { className?: string }) {
     // On phones the row scrolls sideways, edge to edge, instead of wrapping into three rows.
     <div role="group" aria-label="Connect your data" className={cn("-mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:my-0 sm:py-0 sm:flex-wrap sm:overflow-visible sm:px-0", className)}>
       {connectKinds.map((k) => {
-        const Icon = icons[k.id]
+        const Icon = connectIcons[k.id]
         return (
           <DropdownMenu key={k.id}>
             <DropdownMenuTrigger asChild>

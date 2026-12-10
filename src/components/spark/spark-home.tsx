@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
-import { ArrowRight, Shuffle } from "lucide-react"
+import { ArrowRight, PanelRightClose, PanelRightOpen, Shuffle } from "lucide-react"
 import { cn } from "cn"
 import { ExampleCard } from "@/components/spark/example-card"
 import { SparkMark } from "@/components/brand/spark-logo"
@@ -12,6 +12,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Composer } from "@/components/ui/composer"
 import { ConnectKinds } from "@/components/spark/connect-kinds"
+import { HomePanel } from "@/components/spark/home-panel"
+import { useStoredNumber } from "@/components/spark/shell"
 import { Chip, ChipGroup } from "@/components/ui/chip"
 import { useDemo } from "@/components/spark/demo-provider"
 import { preferredCategories, useProfile } from "@/lib/profile"
@@ -239,8 +241,23 @@ export function SparkHome() {
     else setNotice(true)
   }
 
+  const [panelN, setPanelN] = useStoredNumber("spark.home.panel", 1)
+  const panel = panelN === 1
+  const PanelIcon = panel ? PanelRightClose : PanelRightOpen
+
   return (
-    <div className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
+    <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+    <div className="relative flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
+      {/* The right panel's toggle, top right as in Claude Code. The panel shows from 1280. */}
+      <button
+        type="button"
+        onClick={() => setPanelN(panel ? 2 : 1)}
+        aria-label={panel ? "Hide the side panel" : "Show the side panel"}
+        aria-pressed={panel}
+        className="absolute top-3 right-3 hidden size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent xl:inline-flex"
+      >
+        <PanelIcon className="size-4" />
+      </button>
       <div className="mx-auto w-full max-w-[720px] px-5 pt-12 pb-16 sm:px-8 lg:pt-[14vh]">
         <SparkMark className="mx-auto size-8" />
         <h1 className="mt-4 text-center type-heading-lg">{member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}</h1>
@@ -294,6 +311,12 @@ export function SparkHome() {
           )}
         </div>
       </div>
+    </div>
+      {panel && (
+        <aside aria-label="Side panel" className="hidden w-[320px] shrink-0 overflow-y-auto border-l bg-sidebar xl:block">
+          <HomePanel />
+        </aside>
+      )}
     </div>
   )
 }
