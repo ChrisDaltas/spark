@@ -43,8 +43,8 @@ export type Example = {
 
 export const examples: Example[] = [
   {
-    slug: "family-library",
-    title: "Family Library",
+    slug: "photo-library",
+    title: "Photo Library",
     starter: "Birthday candles, every year",
     category: "Personal",
     by: "Graphon",

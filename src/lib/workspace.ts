@@ -169,7 +169,7 @@ export const personalConnections: { kind: ConnectKind["id"]; name: string; items
  * the moments a search found. Placeholders until real walkthrough videos replace them.
  */
 export const madeWithSpark: { title: string; by: string; length: string; thumb: string; slug: string }[] = [
-  { title: "Birthday candles, 2019 to 2026", by: "@nora.and.theo", length: "0:58", thumb: "/examples/moments/candles-4.jpg", slug: "family-library" },
+  { title: "Birthday candles, 2019 to 2026", by: "@nora.and.theo", length: "0:58", thumb: "/examples/moments/candles-4.jpg", slug: "photo-library" },
   { title: "The arm repair in 90 seconds", by: "@orbitnotes", length: "1:30", thumb: "/examples/nasa-spacewalk.jpg", slug: "nasa-spacewalk" },
   { title: "Every pricing take, two minutes", by: "@lowfreq", length: "2:04", thumb: "/examples/podcast-archive.jpg", slug: "podcast-archive" },
   { title: "#22 after first contact, all season", by: "@filmroom", length: "3:12", thumb: "/examples/game-film.jpg", slug: "game-film" },
