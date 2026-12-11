@@ -6,7 +6,7 @@ import { EmailViewer } from "@/components/email/email-viewer"
 import { emailMeta, FROM, type EmailGroup, type EmailMeta } from "@/components/email/emails"
 import { Button } from "@/components/ui/button"
 
-const groups: EmailGroup[] = ["Usage, every 20%", "Receipts", "Team"]
+const groups: EmailGroup[] = ["Usage, every 20%", "Receipts", "Billing", "Team"]
 
 const rules = [
   "Opens with “thanks for trying Spark by Graphon” (“using” once they pay).",
@@ -14,7 +14,8 @@ const rules = [
   "One button to go try something (or, from 80%, to top up), plus at most one text link.",
   "Three community examples, each with what it cost to make, and one line that puts the reader's balance next to those costs.",
   "A feedback line: reply, or one click to a short form.",
-  "Says why you got it and what you can turn off. 80%, 100% and receipts can't be turned off.",
+  "Says why you got it and what you can turn off. 80%, 100%, receipts and price changes can't be turned off.",
+  "A billing notice is the exception: no meter and no examples. The date, the price before and after, what stays the same, and one way to pay less.",
 ]
 
 // Who gets which email. Members of a team are only emailed when they are stopped.
@@ -23,6 +24,7 @@ const audience: [string, string, string, string][] = [
   ["80% used", "Owner", "Admins, with usage by member", "No"],
   ["100% · out of credits", "Owner", "Admins", "Only if they try to ask, once"],
   ["Receipts", "Owner", "All admins", "No"],
+  ["Price change, 30 days ahead", "Owner", "All admins", "No"],
 ]
 
 /** The email previews: a list on the left, the email as sent on the right, the rules underneath. */

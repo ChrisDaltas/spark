@@ -23,13 +23,14 @@ import {
 } from "@/components/email/parts"
 import { creditAdvice, getPreset, PERIOD_DAYS, projection, RESET_LABEL, runOutDay, type DemoPresetId } from "@/lib/demo"
 import { getPlan, INTRO_TERMS, priceNow, usd, type PlanId } from "@/lib/plans"
+import { priceChange } from "@/components/email/price-change"
 import { getExample, type Example } from "@/lib/spark-examples"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const pick = (...slugs: string[]) => slugs.map((s) => getExample(s)!)
 
-export type EmailGroup = "Usage, every 20%" | "Receipts" | "Team"
+export type EmailGroup = "Usage, every 20%" | "Receipts" | "Billing" | "Team"
 
 export type EmailMeta = {
   id: string
@@ -44,7 +45,7 @@ export type EmailMeta = {
   app: string
 }
 
-type Email = EmailMeta & { render: (base: string) => React.ReactElement }
+export type Email = EmailMeta & { render: (base: string) => React.ReactElement }
 
 /** One line that puts the reader's balance next to what the examples cost. */
 function reference(left: number, examples: Example[]) {
@@ -472,7 +473,7 @@ const teamMemberOut: Email = (() => {
   }
 })()
 
-export const emails: Email[] = [...steps.map(usageEmail), topUpReceipt, upgradeReceipt, teamAdmin80, teamMemberOut]
+export const emails: Email[] = [...steps.map(usageEmail), topUpReceipt, upgradeReceipt, priceChange, teamAdmin80, teamMemberOut]
 
 export const emailMeta: EmailMeta[] = emails.map(({ id, group, name, subject, preheader, to, when, app }) => ({ id, group, name, subject, preheader, to, when, app }))
 export const getEmail = (id: string) => emails.find((e) => e.id === id)

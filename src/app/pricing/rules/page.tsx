@@ -52,7 +52,7 @@ const notes = [
   },
   {
     title: "What happens when it ends",
-    text: `New sign-ups pay list prices from that day. Someone already subscribed gets an email ${INTRO_NOTICE_DAYS} days before their price changes, with the new price and the date. This is a recommendation, not a policy.`,
+    text: `New sign-ups pay list prices from that day. Someone already subscribed gets an email ${INTRO_NOTICE_DAYS} days before their price changes: the date, the price before and after, and yearly as the way to pay less. It is drawn at /emails/price-change. This is a recommendation, not a policy.`,
   },
   {
     title: "Where it lives in code",
