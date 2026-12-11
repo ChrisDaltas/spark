@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input"
 import { OptionCard, OptionChip, OptionGroup } from "@/components/ui/option"
 import { Segmented, SegmentedItem, SegmentedNote } from "@/components/ui/segmented"
 import { fieldOptions, saveProfile, sourceOptions, suggestPlan, useOptions } from "@/lib/profile"
-import { getPlan, INTRO_NOTICE_DAYS, INTRO_YEARLY_BONUS, usd, YEARLY_MONTHS_FREE, type BillingInterval, type PlanId } from "@/lib/plans"
+import { getPlan, INTRO_TERMS, INTRO_YEARLY_BONUS, usd, YEARLY_MONTHS_FREE, type BillingInterval, type PlanId } from "@/lib/plans"
 
 // Sign-up, Perplexity-style: one full screen, one question at a time, earlier answers stacked
 // faded above the current one, then a plan. Nothing is collected: the account buttons are
@@ -319,7 +319,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
                       title={p.name}
                       badge={id === suggestion.plan ? <Badge variant="brand">Suggested</Badge> : null}
                       description={`${p.creditsLabel} · ${p.storage} · ${p.users}`}
-                      aside={<ChoicePrice amount={usd(price.price ?? 0)} was={price.was !== undefined ? usd(price.was) : undefined} note={price.off ? `${price.period} · ${price.off}% off` : price.period} />}
+                      aside={<ChoicePrice amount={usd(price.price ?? 0)} was={price.was !== undefined ? usd(price.was) : undefined} note={price.period} off={price.off ? `${price.off}% off` : undefined} />}
                     />
                   )
                 })}
@@ -362,7 +362,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
                 {planPricing(plan, interval, intro).off ? (
                   <p className="mt-2 border-t pt-3 type-body-sm text-muted-foreground">
                     <span className="text-foreground">Introductory price: {planPricing(plan, interval, intro).off}% off</span> the{" "}
-                    {usd(planPricing(plan, interval, intro).was ?? 0)} list price. It can end at any time. We email you {INTRO_NOTICE_DAYS} days before your price changes.
+                    {usd(planPricing(plan, interval, intro).was ?? 0)} list price. {INTRO_TERMS}
                   </p>
                 ) : null}
               </div>

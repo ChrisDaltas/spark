@@ -127,6 +127,16 @@ export const introPercent = (plan: Plan, interval: BillingInterval) => {
   return base === undefined ? 0 : base + (interval === "yearly" ? INTRO_YEARLY_BONUS : 0)
 }
 
+/**
+ * Is introductory pricing running? One switch. The app (the upgrade dialog, the billing page, the
+ * top-up-or-upgrade advice) and the emails follow it. /pricing always shows it on and /pricing/list
+ * always shows it off, so the two can be compared whichever way this is set.
+ */
+export const INTRO_LIVE = true
+
+/** The terms that go wherever an introductory price is charged. */
+export const INTRO_TERMS = `It can end at any time. We email you ${INTRO_NOTICE_DAYS} days before your price changes.`
+
 const cents = (n: number) => Math.round(n * 100) / 100
 
 /**
@@ -142,6 +152,9 @@ export function quote(plan: Plan, interval: BillingInterval, intro = false) {
   const charged = off > 0 ? cents(list * (1 - off / 100)) : interval === "yearly" ? yearlyTotal(m) : m
   return { charged, list, off, saved: cents(list - charged), perMonth: cents(charged / months) }
 }
+
+/** What a plan costs today: the introductory price while it runs, the list price when it doesn't. */
+export const priceNow = (plan: Plan, interval: BillingInterval = "monthly") => quote(plan, interval, INTRO_LIVE)
 
 // One-time credit packs. PROPOSED: Graphon has no top-ups today, and these prices are placeholders.
 // Sized for the Free and Personal gap (Personal is 500 credits; Team jumps to 25,000).

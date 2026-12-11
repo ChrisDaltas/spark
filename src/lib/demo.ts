@@ -1,7 +1,7 @@
 // Mock account states for the concept. No real usage data: every number here is invented
 // so the same screens can be shown empty, half used, nearly out, out, and topped up.
 
-import { getPlan, topUps, usd, type Plan, type PlanId, type TopUp } from "@/lib/plans"
+import { getPlan, priceNow, topUps, usd, type Plan, type PlanId, type TopUp } from "@/lib/plans"
 
 export const FREE_QUESTIONS = 5
 /** The demo billing period: Dec 1 to Dec 31. */
@@ -103,10 +103,11 @@ export function usageHistory(id: DemoPresetId): MonthUsage[] {
 
 export type Invoice = { id: string; date: string; description: string; amount: number; status: "Paid" }
 
-/** Past invoices for a preset: the monthly plan, plus the top-ups its story includes. */
+/** Past invoices for a preset: the monthly plan at today's price, plus the top-ups its story includes. */
 export function pastInvoices(id: DemoPresetId): Invoice[] {
   if (id.startsWith("new-")) return []
-  const plan = (date: string, period: string): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}`, date, description: `Personal, monthly · ${period}`, amount: 25, status: "Paid" })
+  const personal = priceNow(getPlan("personal")).charged
+  const plan = (date: string, period: string): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}`, date, description: `Personal, monthly · ${period}`, amount: personal, status: "Paid" })
   const pack = (date: string, credits: number, amount: number): Invoice => ({ id: `INV-${date.replace(/\W/g, "")}-T`, date, description: `Top-up · ${credits.toLocaleString("en-US")} credits`, amount, status: "Paid" })
   const list: Invoice[] = []
   if (id === "topped") list.push(pack("Dec 22", 250, 15))
@@ -145,6 +146,8 @@ export type CreditAdvice = {
   /** The smallest pack that covers the shortfall. */
   pack: TopUp
   next: Plan
+  /** What the next plan costs a month today (the introductory price while it runs). */
+  nextMonthly: number
   /** Monthly credits above which the next plan costs less than this plan plus packs. Rounded to 50. */
   breakEven: number
   pick: CreditPick
@@ -164,26 +167,30 @@ export function creditAdvice(planId: PlanId, used: number, total: number, day: n
 
   // Packs at the best rate: when does "this plan + packs" cost more than the next plan?
   const best = topUps.reduce((a, b) => (b.price / b.credits < a.price / a.credits ? b : a))
-  const gap = (next.monthly ?? 0) - (plan.monthly ?? 0)
+  // Both plans at what they cost today, so the advice moves when introductory pricing does.
+  const now = priceNow(plan)
+  const nextNow = priceNow(next)
+  const nextMonthly = nextNow.charged
+  const gap = nextMonthly - now.charged
   const breakEven = round(monthly + gap / (best.price / best.credits), 50)
 
   if (projected > breakEven && next.monthly !== null) {
     const packCost = Math.ceil((projected - monthly) / best.credits) * best.price
     return {
-      projected, shortfall, pack, next, breakEven,
+      projected, shortfall, pack, next, nextMonthly, breakEven,
       pick: "monthly",
-      reason: `You're on pace for about ${fmt(projected)} credits a month. ${plan.name} plus top-ups would cost about ${usd((plan.monthly ?? 0) + packCost)} a month. ${next.name} is ${usd(next.monthly)} and includes ${fmt(next.credits ?? 0)}.`,
+      reason: `You're on pace for about ${fmt(projected)} credits a month. ${plan.name} plus top-ups would cost about ${usd(now.charged + packCost)} a month. ${next.name} is ${usd(nextMonthly)}${nextNow.off ? " on introductory pricing" : ""} and includes ${fmt(next.credits ?? 0)}.`,
     }
   }
   if (shortfall === 0) {
     return {
-      projected, shortfall, pack, next, breakEven,
+      projected, shortfall, pack, next, nextMonthly, breakEven,
       pick: "topup",
       reason: `At this pace your credits last until they reset on ${RESET_LABEL}. A pack is a safety net: it keeps for 12 months and is only used once your monthly credits run out.`,
     }
   }
   return {
-    projected, shortfall, pack, next, breakEven,
+    projected, shortfall, pack, next, nextMonthly, breakEven,
     pick: "topup",
     reason: `You're on pace for about ${fmt(projected)} credits this month, ${fmt(shortfall)} more than you have. A ${fmt(pack.credits)}-credit pack covers that for ${usd(pack.price)}. ${next.name} only costs less once you need about ${fmt(breakEven)} a month.`,
   }

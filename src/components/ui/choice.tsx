@@ -86,7 +86,19 @@ function ChoiceItem({
 }
 
 /** Price in the aside: amount on top, small label under it. */
-function ChoicePrice({ amount, note, was }: { amount: React.ReactNode; note?: React.ReactNode; /** The list price this one replaces, struck through before it. */ was?: React.ReactNode }) {
+function ChoicePrice({
+  amount,
+  note,
+  was,
+  off,
+}: {
+  amount: React.ReactNode
+  note?: React.ReactNode
+  /** The list price this one replaces, struck through before it. */
+  was?: React.ReactNode
+  /** What is off the list price ("20% off"). Follows the note; on phones it takes its own line, so the price column stays narrow. */
+  off?: React.ReactNode
+}) {
   return (
     <>
       {was ? (
@@ -100,7 +112,17 @@ function ChoicePrice({ amount, note, was }: { amount: React.ReactNode; note?: Re
       ) : (
         <span className="type-heading-sm tabular-nums">{amount}</span>
       )}
-      {note && <span className="type-label">{note}</span>}
+      {(note || off) && (
+        <span className="type-label">
+          {note}
+          {off && (
+            <span className="max-sm:block">
+              {note && <span className="max-sm:hidden"> · </span>}
+              {off}
+            </span>
+          )}
+        </span>
+      )}
     </>
   )
 }

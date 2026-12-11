@@ -22,10 +22,11 @@ import {
   Usage,
 } from "@/components/email/parts"
 import { creditAdvice, getPreset, PERIOD_DAYS, projection, RESET_LABEL, runOutDay, type DemoPresetId } from "@/lib/demo"
-import { getPlan, usd, type PlanId } from "@/lib/plans"
+import { getPlan, INTRO_TERMS, priceNow, usd, type PlanId } from "@/lib/plans"
 import { getExample, type Example } from "@/lib/spark-examples"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const pick = (...slugs: string[]) => slugs.map((s) => getExample(s)!)
 
 export type EmailGroup = "Usage, every 20%" | "Receipts" | "Team"
@@ -299,8 +300,10 @@ const upgradeReceipt: Email = (() => {
   const team = getPlan("team")
   const carried = heavy.total - heavy.used // unused top-up credits come along
   const total = (team.credits ?? 0) + carried
-  const credit = Math.round(((getPlan("personal").monthly ?? 0) * (31 - heavy.day)) / 31 * 100) / 100
-  const paid = (team.monthly ?? 0) - credit
+  // Both plans at what they cost today, as the upgrade dialog charges them.
+  const price = priceNow(team)
+  const credit = Math.round((priceNow(getPlan("personal")).charged * (PERIOD_DAYS - heavy.day)) / PERIOD_DAYS * 100) / 100
+  const paid = Math.round((price.charged - credit) * 100) / 100
   const examples = pick("studio-dailies", "wind-farm", "customer-calls")
   const receipt = `GR-12${heavy.day}-${String(1000 + heavy.used).slice(-4)}`
   const subject = `You're on Team. Receipt for ${usd(paid)}`
@@ -331,8 +334,9 @@ const upgradeReceipt: Email = (() => {
           <Rows
             rows={[
               ["Plan", "Team, monthly"],
-              ["Paid today", `${usd(paid)}: $100.00 less ${usd(credit)} for the unused days of Personal`],
-              ["Next charge", "$100.00 on Jan 14"],
+              ["Paid today", `${usd(paid)}: ${money(price.charged)} less ${usd(credit)} for the unused days of Personal`],
+              ["Next charge", `${money(price.charged)} on Jan 14`],
+              ...(price.off ? ([["Introductory price", `${price.off}% off the ${usd(price.list)} list price. ${INTRO_TERMS}`]] as [string, string][]) : []),
               ["Date", `Dec ${heavy.day}, 2026`],
               ["Receipt", receipt],
             ]}

@@ -191,8 +191,8 @@ export function OutOfCredits() {
       <AlertDescription>
         <p>
           {topUpFirst
-            ? `A ${fmt(advice.pack.credits)}-credit top-up is ${usd(advice.pack.price)} and keeps for 12 months. Or move to ${advice.next.name}: ${fmt(advice.next.credits ?? 0)} credits a month for ${usd(advice.next.monthly ?? 0)}.`
-            : `${advice.next.name} is ${usd(advice.next.monthly ?? 0)} a month for ${fmt(advice.next.credits ?? 0)} credits, less than topping up at your pace. Or add a one-time pack.`}{" "}
+            ? `A ${fmt(advice.pack.credits)}-credit top-up is ${usd(advice.pack.price)} and keeps for 12 months. Or move to ${advice.next.name}: ${fmt(advice.next.credits ?? 0)} credits a month for ${usd(advice.nextMonthly)}.`
+            : `${advice.next.name} is ${usd(advice.nextMonthly)} a month for ${fmt(advice.next.credits ?? 0)} credits, less than topping up at your pace. Or add a one-time pack.`}{" "}
           Otherwise questions return on {RESET_LABEL}.
         </p>
       </AlertDescription>

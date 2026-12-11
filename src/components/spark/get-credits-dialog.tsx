@@ -21,7 +21,7 @@ import {
 import { Meter } from "@/components/ui/meter"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { creditAdvice, PERIOD_DAYS, projection, RESET_LABEL, type CreditPick } from "@/lib/demo"
-import { AUTO_TOPUP_CAP as AUTO_CAP, getPlan, topUps, usd, yearlyMonthly, yearlyTotal, type Plan, type TopUp } from "@/lib/plans"
+import { AUTO_TOPUP_CAP as AUTO_CAP, getPlan, INTRO_TERMS, priceNow, topUps, usd, type Plan, type TopUp } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -33,14 +33,21 @@ type Order =
   | { kind: "topup"; pack: TopUp; auto: boolean }
   | { kind: "plan"; plan: Plan; interval: "monthly" | "yearly"; from: Plan }
 
-const listPrice = (o: Order) =>
-  o.kind === "topup" ? o.pack.price : o.interval === "yearly" ? yearlyTotal(o.plan.monthly ?? 0) : (o.plan.monthly ?? 0)
+/** What the order costs each period, at today's prices (introductory while that runs). */
+const orderPrice = (o: Order) => (o.kind === "topup" ? o.pack.price : priceNow(o.plan, o.interval).charged)
 
-/** Unused days of the old plan, credited against an upgrade (simple day proration; to confirm with billing). */
+/** Unused days of the old plan at what it costs today, credited against an upgrade (simple day proration; to confirm with billing). */
 const proration = (o: Order, day: number) =>
-  o.kind === "topup" ? 0 : Math.round((o.from.monthly ?? 0) * ((PERIOD_DAYS - day) / PERIOD_DAYS) * 100) / 100
+  o.kind === "topup" ? 0 : Math.round(priceNow(o.from).charged * ((PERIOD_DAYS - day) / PERIOD_DAYS) * 100) / 100
 
-const orderToday = (o: Order, day: number) => listPrice(o) - proration(o, day)
+const orderToday = (o: Order, day: number) => Math.round((orderPrice(o) - proration(o, day)) * 100) / 100
+
+/** The row that says a plan's price is introductory: how much is off, and that it can end. Empty at list prices. */
+function introRow(o: Order): [string, React.ReactNode][] {
+  if (o.kind === "topup") return []
+  const q = priceNow(o.plan, o.interval)
+  return q.off ? [["Introductory price", `${q.off}% off the ${usd(q.list)} list price. ${INTRO_TERMS}`]] : []
+}
 
 /** Review and receipt rows: small key on the left, value on the right, hairline between. */
 function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
@@ -94,6 +101,8 @@ export function GetCreditsDialog() {
 
   const pack = topUps.find((t) => t.id === packId) ?? advice.pack
   const next = advice.next
+  const nextMonth = priceNow(next, "monthly")
+  const nextYear = priceNow(next, "yearly")
   const recommended = (p: CreditPick) =>
     advice.pick === p ? <Badge variant="brand">Recommended</Badge> : null
   const suggestion =
@@ -175,14 +184,28 @@ export function GetCreditsDialog() {
                     title={`${next.name}, monthly`}
                     badge={recommended("monthly")}
                     description={`${fmt(next.credits ?? 0)} credits a month · ${next.storage} · ${next.users}`}
-                    aside={<ChoicePrice amount={usd(next.monthly ?? 0)} note="per month" />}
+                    aside={
+                      <ChoicePrice
+                        amount={usd(nextMonth.charged)}
+                        was={nextMonth.off ? usd(nextMonth.list) : undefined}
+                        note="per month"
+                        off={nextMonth.off ? `${nextMonth.off}% off` : undefined}
+                      />
+                    }
                   />
                   <ChoiceItem
                     value="yearly"
                     title={`${next.name}, yearly`}
                     badge={recommended("yearly")}
-                    description={`${usd(yearlyMonthly(next.monthly ?? 0))} a month with two months free. Credits still arrive monthly.`}
-                    aside={<ChoicePrice amount={usd(yearlyTotal(next.monthly ?? 0))} note="per year" />}
+                    description={`${usd(nextYear.perMonth)} a month${nextYear.off ? "" : " with two months free"}. Credits still arrive monthly.`}
+                    aside={
+                      <ChoicePrice
+                        amount={usd(nextYear.charged)}
+                        was={nextYear.off ? usd(nextYear.list) : undefined}
+                        note="per year"
+                        off={nextYear.off ? `${nextYear.off}% off` : undefined}
+                      />
+                    }
                   />
                 </>
               )}
@@ -192,9 +215,7 @@ export function GetCreditsDialog() {
               <p className="type-label">Top-up prices are placeholders.</p>
               <Button onClick={confirm}>
                 Continue ·{" "}
-                {pick === "topup"
-                  ? usd(pack.price)
-                  : usd(pick === "yearly" ? yearlyTotal(next.monthly ?? 0) : (next.monthly ?? 0))}
+                {pick === "topup" ? usd(pack.price) : usd((pick === "yearly" ? nextYear : nextMonth).charged)}
               </Button>
             </DialogFooter>
           </>
@@ -228,14 +249,10 @@ export function GetCreditsDialog() {
                       ["Order", `${order.plan.name} plan, billed ${order.interval}`],
                       [
                         "Due today",
-                        `${money(orderToday(order, preset.day))}: ${money(listPrice(order))} less ${money(proration(order, preset.day))} for the unused days of ${order.from.name}`,
+                        `${money(orderToday(order, preset.day))}: ${money(orderPrice(order))} less ${money(proration(order, preset.day))} for the unused days of ${order.from.name}`,
                       ],
-                      [
-                        "After that",
-                        order.interval === "yearly"
-                          ? `${usd(listPrice(order))} a year, from today`
-                          : `${usd(order.plan.monthly ?? 0)} a month, from today`,
-                      ],
+                      ["After that", `${usd(orderPrice(order))} a ${order.interval === "yearly" ? "year" : "month"}, from today`],
+                      ...introRow(order),
                       ["Credits", `${fmt(order.plan.credits ?? 0)} a month, starting now. Unused top-up credits come with you.`],
                     ]
               }

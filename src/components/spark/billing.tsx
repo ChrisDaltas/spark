@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { creditAdvice, pastInvoices, projection, RESET_LABEL, usageHistory } from "@/lib/demo"
-import { AUTO_TOPUP_CAP, autoTopUpCaps, getPlan, topUps, usd, yearlyTotal } from "@/lib/plans"
+import { AUTO_TOPUP_CAP, autoTopUpCaps, getPlan, INTRO_TERMS, priceNow, topUps, usd } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -90,9 +90,12 @@ export function Billing() {
   const upgraded = planId !== preset.plan
   const advice = creditAdvice(planId, used, total, preset.day)
   const canUpgrade = advice.next.monthly !== null && advice.next.id !== plan.id
-  const price = interval === "yearly" ? `${usd(yearlyTotal(plan.monthly ?? 0))} a year` : `${usd(plan.monthly ?? 0)} a month`
+  // What the plan costs today. On introductory pricing the list price gets its own row, with the terms.
+  const now = priceNow(plan, interval)
+  const per = interval === "yearly" ? "year" : "month"
+  const price = `${usd(now.charged)} a ${per}`
   const renews = upgraded ? (interval === "yearly" ? `Dec ${preset.day}, 2027` : `Jan ${preset.day}`) : RESET_LABEL
-  const nextBill = interval === "yearly" ? yearlyTotal(plan.monthly ?? 0) : (plan.monthly ?? 0)
+  const nextBill = now.charged
   const basePlan = getPlan(preset.plan)
   const pack = topUps.find((t) => t.id === autoTopUp?.packId) ?? topUps[0]
   const cap = autoTopUp?.cap ?? AUTO_TOPUP_CAP
@@ -114,7 +117,17 @@ export function Billing() {
           </div>
           <Facts
             rows={[
-              ["Price", price],
+              [
+                "Price",
+                now.off ? (
+                  <span key="p" className="flex flex-wrap items-center gap-2">
+                    {price} <Badge variant="offer" className="-my-px">{now.off}% off</Badge>
+                  </span>
+                ) : (
+                  price
+                ),
+              ],
+              ...(now.off ? ([["List price", `${usd(now.list)} a ${per}. This is an introductory price. ${INTRO_TERMS}`]] as [string, React.ReactNode][]) : []),
               ["Includes", `${plan.creditsLabel} · ${plan.storage} · ${plan.users}`],
               ["Renews", `${renews} · ${usd(nextBill)}${upgraded ? "" : " to Visa ending 4242"}`],
             ]}
