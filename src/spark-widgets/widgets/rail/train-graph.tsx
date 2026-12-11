@@ -1,5 +1,5 @@
 import { Checkmark16Filled, VehicleSubway20Filled, Warning16Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -88,7 +88,7 @@ function split(pts: Pt[], at: number): [Pt[], Pt[]] {
 
 /** Rail · large. A time-distance train graph with a creeping NOW line, each train's run drawn solid and its forecast dashed; a late stopper sets up a headway conflict at Earlswood Jn that you clear by holding the fast behind it. */
 export function TrainGraphWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [now, setNow] = useState(START);
   const [sel, setSel] = useState("1A47");
   const [held, setHeld] = useState(false);

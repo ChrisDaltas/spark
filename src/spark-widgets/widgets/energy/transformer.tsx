@@ -1,5 +1,5 @@
 import { Add12Filled, FlashSettings20Filled, Subtract12Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -79,7 +79,7 @@ function TempRow({ t, v, delay }: { t: Temp; v: number; delay: number }) {
 
 /** Energy · medium. A grid transformer with its fan banks, oil and hot-spot temperatures on H/HH bars and a locked-out tap changer; the hot spot creeps up live, and ± raises or lowers the tap. */
 export function TransformerWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [oil, setOil] = useState(78.2);
   const [hot, setHot] = useState(104.1);
   const [tap, setTap] = useState(NOMINAL_TAP - 1);

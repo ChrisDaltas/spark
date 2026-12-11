@@ -1,5 +1,5 @@
 import { Airplane20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -44,7 +44,7 @@ const DOOR_L1 = { x: NOSE.x - 2 * S, y: NOSE.y + 4.5 * S };
 
 /** Airport · large. A turnaround on stand: ground vehicles drive in and out around a top-down A320 as the milestone Gantt runs toward TOBT, late catering flags the TOBT at risk, and tapping a task highlights its vehicle. */
 export function TurnaroundWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [t, setT] = useState(START_T);
   const [sel, setSel] = useState<TaskId>("catering");
   const delay = enterDelay(index);
@@ -323,7 +323,7 @@ function Vehicle({
   parts: [number, number, number, number][];
   children?: ReactNode;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   return (
     <AnimatePresence>
       {show ? (

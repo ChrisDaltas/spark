@@ -21,7 +21,7 @@ import {
   TwoLists,
   Usage,
 } from "@/components/email/parts"
-import { creditAdvice, getPreset, PERIOD_DAYS, projection, RESET_LABEL, runOutDay, type DemoPresetId } from "@/lib/demo"
+import { BILL_DAYS, creditAdvice, dateOf, dayName, daysToReset, getPreset, monthDay, projection, RESET_LABEL, runOutDay, WEEK_DAYS, type DemoPresetId } from "@/lib/demo"
 import { getPlan, INTRO_TERMS, priceNow, usd, type PlanId } from "@/lib/plans"
 import { priceChange } from "@/components/email/price-change"
 import { getExample, type Example } from "@/lib/spark-examples"
@@ -62,8 +62,10 @@ function personalFooter(base: string, canTurnOff: boolean) {
     <Footer
       why={
         <>
-          You&apos;re getting this because you own Maya&apos;s workspace on the Personal plan. We email at every 20% of your
-          monthly credits.{canTurnOff ? "" : " The 80% and 100% emails can't be turned off."}
+          You&apos;re getting this because you own Maya&apos;s workspace on the Personal plan.{" "}
+          {canTurnOff
+            ? "The 20, 40 and 60% emails are sent once each, the first time you get there, not every week."
+            : "We email at 80% of your weekly credits and when they run out. These two can't be turned off."}
         </>
       }
       manage={[
@@ -107,8 +109,8 @@ function usageEmail(step: Step): Email {
   }[step.pct]
 
   const preheader = {
-    20: "Thanks for trying Spark. 400 credits left, and three examples worth a look.",
-    40: "300 credits left, on pace to last the month. Here's what people are asking.",
+    20: `Thanks for trying Spark. ${left} credits left this week, and three examples worth a look.`,
+    40: `${left} credits left, on pace to last the week. Here's what people are asking.`,
     60: `${pace} A ${advice.pack.credits}-credit top-up is ${usd(advice.pack.price)} if you need it.`,
     80: `${pace} A ${advice.pack.credits}-credit top-up is ${usd(advice.pack.price)}.`,
     100: `Your files are safe. Add ${advice.pack.credits} credits for ${usd(advice.pack.price)} to keep going today.`,
@@ -125,10 +127,10 @@ function usageEmail(step: Step): Email {
     to: "Maya Ortiz <maya@example.com>",
     when:
       step.pct < 80
-        ? `When a workspace passes ${step.pct}% of its monthly credits, once per period. Owner only. Can be turned off.`
+        ? `The first time a workspace passes ${step.pct}% of its weekly credits. Sent once, not every week. Owner only. Can be turned off.`
         : step.pct === 80
-          ? "When a workspace passes 80% of its monthly credits, once per period. Owner only. Always sent."
-          : "The moment the last credit is used. Owner only. Always sent.",
+          ? "When a workspace passes 80% of its weekly credits, at most once a week. Owner only. Always sent."
+          : "The moment the week's last credit is used, at most once a week. Owner only. Always sent.",
     app: app(step.pct >= 80 ? `&credits=${advice.pick}` : ""),
     render: (base) => {
       const href = (path: string) => `${base}${path}`
@@ -138,18 +140,18 @@ function usageEmail(step: Step): Email {
           <Header base={base} tag={`Spark · ${plan.name} plan`} />
           <Thanks name="Maya" />
           <Usage
-            label={`This month · ${plan.name}`}
+            label={`This week · ${plan.name}`}
             used={p.used}
             total={p.total}
             reset={`Resets ${RESET_LABEL}`}
-            note={left <= 0 ? `Used up on Dec ${p.day}, ${PERIOD_DAYS - p.day} days before they reset.` : pace}
+            note={left <= 0 ? `Used up on ${dayName(p.day)}, ${daysToReset(p.day)} days before they reset.` : pace}
           />
           <Row bottom={32}>
             {step.pct === 20 && (
               <>
-                <Headline kicker="20% used · Dec 7">You&apos;re off to a good start.</Headline>
+                <Headline kicker={`20% used · ${dateOf(p.day)}`}>You&apos;re off to a good start.</Headline>
                 <P>
-                  {fmt(p.used)} credits in your first week, with plenty of room left to try something new.
+                  {fmt(p.used)} credits so far this week, with plenty of room left to try something new.
                 </P>
                 <Callout tone="info" title="Try a research run">
                   It reads across every file at once and writes up what it finds. Good for a question you&apos;d normally spend an
@@ -162,10 +164,10 @@ function usageEmail(step: Step): Email {
             )}
             {step.pct === 40 && (
               <>
-                <Headline kicker="40% used · Dec 13">Right on pace.</Headline>
+                <Headline kicker={`40% used · ${dateOf(p.day)}`}>Right on pace.</Headline>
                 <P>
-                  {fmt(left)} credits left with {PERIOD_DAYS - p.day} days to go: about {Math.floor(left / (PERIOD_DAYS - p.day))} a
-                  day, and you&apos;ve been using {Math.round(p.used / p.day)}.
+                  {fmt(left)} credits left with {WEEK_DAYS - p.day} days to go: about {Math.floor(left / (WEEK_DAYS - p.day))} a
+                  day, and you&apos;ve been using {Math.round(p.used / p.day)}. They reset on {RESET_LABEL}.
                 </P>
                 <Callout tone="info" title="One answer, every file type">
                   The best answers pull from a video, a PDF and a spreadsheet at once, with a source for every claim. It still
@@ -178,10 +180,10 @@ function usageEmail(step: Step): Email {
             )}
             {step.pct === 60 && (
               <>
-                <Headline kicker="60% used · Dec 15">Past halfway, and picking up.</Headline>
+                <Headline kicker={`60% used · ${dateOf(p.day)}`}>Past halfway, and picking up.</Headline>
                 <P>
-                  If the pace holds, you&apos;ll run out {PERIOD_DAYS - (runOutDay(p.used, p.total, p.day) ?? PERIOD_DAYS)} days
-                  before your credits reset. Nothing to do yet: if it happens, a {advice.pack.credits}-credit top-up is{" "}
+                  If the pace holds, you&apos;ll run out on {dayName(runOutDay(p.used, p.total, p.day) ?? WEEK_DAYS)},{" "}
+                  {daysToReset(runOutDay(p.used, p.total, p.day) ?? WEEK_DAYS)} days before your credits reset. Nothing to do yet: if it happens, a {advice.pack.credits}-credit top-up is{" "}
                   {usd(advice.pack.price)}, or turn on auto top-up and never be stopped.
                 </P>
                 <Actions>
@@ -192,7 +194,7 @@ function usageEmail(step: Step): Email {
             )}
             {step.pct === 80 && (
               <>
-                <Headline kicker="80% used · Dec 18">{left} credits left.</Headline>
+                <Headline kicker={`80% used · ${dateOf(p.day)}`}>{left} credits left.</Headline>
                 <P>
                   When they run out, new questions pause until {RESET_LABEL}. Your files and answers stay.
                 </P>
@@ -209,8 +211,8 @@ function usageEmail(step: Step): Email {
             )}
             {step.pct === 100 && (
               <>
-                <Headline kicker={`Out of credits · Dec ${p.day}`}>You&apos;re out of credits until {RESET_LABEL}.</Headline>
-                <P>You used all {fmt(p.total)} of this month&apos;s credits. Nothing is lost.</P>
+                <Headline kicker={`Out of credits · ${dateOf(p.day)}`}>You&apos;re out of credits until {RESET_LABEL}.</Headline>
+                <P>You used all {fmt(p.total)} of this week&apos;s credits. Nothing is lost, and they come back on {RESET_LABEL}.</P>
                 <TwoLists
                   left={{ title: "Still works", items: ["Your files and storage", "Past answers and their sources", "Uploading new files", "Community examples (saved answers)"] }}
                   right={{ title: `Paused until ${RESET_LABEL}`, items: ["New answers", "New searches", "Research runs"] }}
@@ -243,10 +245,10 @@ function usageEmail(step: Step): Email {
 // ── Receipts ─────────────────────────────────────────────────────────────────
 
 const topUpReceipt: Email = (() => {
-  const p = getPreset("topped") // out of credits on Dec 22, then a 250-credit top-up
+  const p = getPreset("topped") // out of credits on Thursday, then a 250-credit top-up
   const left = p.total - p.used
   const examples = pick("game-film", "lecture-hall", "bakery-line")
-  const receipt = `GR-12${p.day}-${String(1000 + p.used).slice(-4)}`
+  const receipt = `GR-12${monthDay(p.day)}-${String(1000 + p.used).slice(-4)}`
   const subject = `Receipt: ${p.added} credits added`
   return {
     id: "receipt-topup",
@@ -262,12 +264,12 @@ const topUpReceipt: Email = (() => {
         <Header base={base} tag="Spark · Receipt" />
         <Thanks verb="using" name="Maya" />
         <Usage
-          label="This month · Personal"
+          label="This week · Personal"
           used={p.used}
           total={p.total}
           added={p.added}
           reset={`Resets ${RESET_LABEL}`}
-          note="Top-up credits are used after your monthly ones run out, and keep for 12 months."
+          note="Top-up credits are used after your weekly ones run out, and keep for 12 months."
         />
         <Row bottom={32}>
           <Headline kicker={`Receipt ${receipt}`}>{p.added} credits added.</Headline>
@@ -276,7 +278,7 @@ const topUpReceipt: Email = (() => {
             rows={[
               ["Item", `${p.added}-credit top-up, one-time`],
               ["Paid", "$15.00 with the card on file"],
-              ["Date", `Dec ${p.day}, 2026`],
+              ["Date", `${dateOf(p.day)}, 2026`],
               ["Receipt", receipt],
               ["Auto top-up", "Off. Turn it on in Billing to never be stopped (you set the monthly cap)."],
             ]}
@@ -297,48 +299,48 @@ const topUpReceipt: Email = (() => {
 })()
 
 const upgradeReceipt: Email = (() => {
-  const heavy = getPreset("heavy") // 1,400 of 1,500 on Dec 14, then Personal → Team
+  const heavy = getPreset("heavy") // 350 of 375 by Wednesday, then Personal → Team
   const team = getPlan("team")
   const carried = heavy.total - heavy.used // unused top-up credits come along
   const total = (team.credits ?? 0) + carried
   // Both plans at what they cost today, as the upgrade dialog charges them.
   const price = priceNow(team)
-  const credit = Math.round((priceNow(getPlan("personal")).charged * (PERIOD_DAYS - heavy.day)) / PERIOD_DAYS * 100) / 100
+  const credit = Math.round((priceNow(getPlan("personal")).charged * (BILL_DAYS - monthDay(heavy.day))) / BILL_DAYS * 100) / 100
   const paid = Math.round((price.charged - credit) * 100) / 100
   const examples = pick("studio-dailies", "wind-farm", "customer-calls")
-  const receipt = `GR-12${heavy.day}-${String(1000 + heavy.used).slice(-4)}`
+  const receipt = `GR-12${String(monthDay(heavy.day)).padStart(2, "0")}-${String(1000 + heavy.used).slice(-4)}`
   const subject = `You're on Team. Receipt for ${usd(paid)}`
   return {
     id: "receipt-upgrade",
     group: "Receipts",
     name: "Upgrade receipt",
     subject,
-    preheader: `${fmt(team.credits ?? 0)} credits a month and room for 10 people, starting today.`,
+    preheader: `${fmt(team.credits ?? 0)} credits a week and room for 10 people, starting today.`,
     to: "Maya Ortiz <maya@example.com>",
     when: "Straight after a plan change is paid. Owner (and Team admins). Always sent.",
     app: "/spark?demo=heavy&credits=monthly",
     render: (base) => (
-      <EmailDoc title={subject} preheader={`${fmt(team.credits ?? 0)} credits a month, starting today.`}>
+      <EmailDoc title={subject} preheader={`${fmt(team.credits ?? 0)} credits a week, starting today.`}>
         <Header base={base} tag="Spark · Receipt" />
         <Thanks verb="using" name="Maya" />
         <Usage
-          label="This month · Team"
+          label="This week · Team"
           used={0}
           total={total}
           added={carried}
-          reset="Resets Jan 14"
-          note={`A fresh start: ${fmt(team.credits ?? 0)} credits for this month, plus your ${carried} unused top-up credits.`}
+          reset={`Resets ${RESET_LABEL}`}
+          note={`A fresh start: ${fmt(team.credits ?? 0)} credits for this week, plus your ${carried} unused top-up credits.`}
         />
         <Row bottom={32}>
           <Headline kicker={`Receipt ${receipt}`}>You&apos;re on Team.</Headline>
-          <P>{fmt(team.credits ?? 0)} credits a month, 1 TB of storage and room for 10 people, starting today.</P>
+          <P>{fmt(team.credits ?? 0)} credits a week, 1 TB of storage and room for 10 people, starting today. Credits reset every {RESET_LABEL}; you&apos;re billed once a month.</P>
           <Rows
             rows={[
               ["Plan", "Team, monthly"],
               ["Paid today", `${usd(paid)}: ${money(price.charged)} less ${usd(credit)} for the unused days of Personal`],
-              ["Next charge", `${money(price.charged)} on Jan 14`],
+              ["Next charge", `${money(price.charged)} on Jan ${monthDay(heavy.day)}`],
               ...(price.off ? ([["Introductory price", `${price.off}% off the ${usd(price.list)} list price. ${INTRO_TERMS}`]] as [string, string][]) : []),
-              ["Date", `Dec ${heavy.day}, 2026`],
+              ["Date", `${dateOf(heavy.day)}, 2026`],
               ["Receipt", receipt],
             ]}
           />
@@ -366,17 +368,17 @@ const upgradeReceipt: Email = (() => {
 // ── Team ─────────────────────────────────────────────────────────────────────
 // Admins hear about usage; members only hear when they're stopped, and are told the admins know.
 
-const TEAM = { name: "Northside Ops", plan: "team" as PlanId, total: 25_000 }
+const TEAM = { name: "Northside Ops", plan: "team" as PlanId, total: 6_250 }
 const members = [
-  { label: "Sam Lee", note: "member", count: 8420 },
-  { label: "Priya Nair", note: "member", count: 6180 },
-  { label: "Maya Ortiz", note: "admin · you", count: 3900 },
-  { label: "Jonah Weiss", note: "admin", count: 1500 },
+  { label: "Sam Lee", note: "member", count: 2105 },
+  { label: "Priya Nair", note: "member", count: 1545 },
+  { label: "Maya Ortiz", note: "admin · you", count: 975 },
+  { label: "Jonah Weiss", note: "admin", count: 375 },
 ]
 
 const teamAdmin80: Email = (() => {
-  const used = members.reduce((n, m) => n + m.count, 0) // 20,000
-  const day = 18
+  const used = members.reduce((n, m) => n + m.count, 0) // 5,000
+  const day = 4 // Thursday
   const left = TEAM.total - used
   const advice = creditAdvice(TEAM.plan, used, TEAM.total, day)
   const pace = projection(used, TEAM.total, day)
@@ -389,7 +391,7 @@ const teamAdmin80: Email = (() => {
     subject,
     preheader: `${fmt(left)} credits left. ${pace}`,
     to: "Maya Ortiz, Jonah Weiss (admins)",
-    when: "At 20% steps, like Personal, but only to admins. This one: 80%, with who used what. Always sent.",
+    when: "At 80% of the week's credits and when they run out, like Personal, but only to admins. This one: 80%, with who used what. Always sent.",
     app: "/pricing",
     render: (base) => (
       <EmailDoc title={subject} preheader={`${fmt(left)} credits left. ${pace}`}>
@@ -397,10 +399,10 @@ const teamAdmin80: Email = (() => {
         <Thanks verb="using" name="Maya" />
         <Usage label={`${TEAM.name} · Team`} used={used} total={TEAM.total} reset={`Resets ${RESET_LABEL}`} note={pace} />
         <Row bottom={32}>
-          <Headline kicker="80% used · Dec 18">Your team has {fmt(left)} credits left.</Headline>
+          <Headline kicker={`80% used · ${dateOf(day)}`}>Your team has {fmt(left)} credits left.</Headline>
           <P>
             When they run out, new questions pause for everyone until {RESET_LABEL}. Here&apos;s who has been using them this
-            month.
+            week.
           </P>
           <Bars rows={members} />
           <Callout title={`Our suggestion: ${advice.pick === "topup" ? `a ${fmt(advice.pack.credits)}-credit top-up` : `${advice.next.name}, monthly`}`}>
@@ -440,7 +442,7 @@ const teamMemberOut: Email = (() => {
     subject,
     preheader: "Your admins know. Your files and past answers are safe.",
     to: "Sam Lee <sam@example.com> (member)",
-    when: "Only to a member who tries to ask after the team runs out, once per period. Admins get their own email.",
+    when: "Only to a member who tries to ask after the team runs out, at most once a week. Admins get their own email.",
     app: "/spark?demo=p100",
     render: (base) => (
       <EmailDoc title={subject} preheader="Your admins know. Your files and past answers are safe.">
@@ -448,7 +450,7 @@ const teamMemberOut: Email = (() => {
         <Thanks verb="using" name="Sam" />
         <Usage label={`${TEAM.name} · Team`} used={TEAM.total} total={TEAM.total} reset={`Resets ${RESET_LABEL}`} note={`New questions return on ${RESET_LABEL}, or as soon as an admin adds credits.`} />
         <Row bottom={32}>
-          <Headline kicker="Out of credits · Dec 21">Your team is out of credits.</Headline>
+          <Headline kicker={`Out of credits · ${dateOf(5)}`}>Your team is out of credits.</Headline>
           <P>
             New questions are paused for everyone in {TEAM.name}. Your files and past answers are safe, and you can still open
             them.

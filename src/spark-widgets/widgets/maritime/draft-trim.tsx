@@ -1,5 +1,5 @@
 import { Ruler20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -20,7 +20,7 @@ const MARK_X: Record<Mark, number> = { aft: 14, mid: 83, fwd: 152 };
 
 /** Maritime · small. A container ship sinks and trims by the stern as it loads (heights exaggerated); hover the stern, midships or bow to read that draft mark. */
 export function DraftTrimWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [d, setD] = useState(START);
   const [mark, setMark] = useState<Mark | null>(null);
   const delay = enterDelay(index);

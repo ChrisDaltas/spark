@@ -1,5 +1,5 @@
 import { BoxMultiple20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -25,7 +25,7 @@ const BOX_ON_TRUCK = [0, 0, 0, 0, 1, 1, 0, 0];
 
 /** Maritime · small. A ship-to-shore crane lifting boxes off the vessel on loop while its gross moves per hour roll; tap to page through the berth's cranes. */
 export function CraneMovesWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [cranes, setCranes] = useState(SEED);
   const [page, setPage] = useState(1);
   const delay = enterDelay(index);

@@ -1,6 +1,6 @@
 /* Shared helpers for the water widgets added in the second batch: ISA-18.2 alarm
  * marks, a cleared-on-unmount interval, sparkline paths and a hold-to-confirm button. */
-import { type AnimationPlaybackControls, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { type AnimationPlaybackControls, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/spark-widgets/kit/lib/utils";
 
@@ -28,7 +28,7 @@ export function sparkPath(points: number[], w: number, h: number, lo: number, hi
 
 /** ISA-18.2 alarm priority: P1 red diamond, P2 orange triangle, P3 yellow inverted triangle. Flashes until acknowledged. */
 export function AlarmMark({ priority, flashing = false, size = 16 }: { priority: 1 | 2 | 3; flashing?: boolean; size?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const color = priority === 1 ? "var(--ios-red)" : priority === 2 ? "var(--ios-orange)" : "var(--ios-yellow)";
   const ink = priority === 1 ? "#fff" : "#000";
   const shape =

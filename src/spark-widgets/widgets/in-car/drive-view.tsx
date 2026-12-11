@@ -1,5 +1,5 @@
 import { ChevronDown16Filled, ChevronUp16Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useAnimationFrame, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimationFrame } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget } from "@/spark-widgets/motion/widget";
@@ -201,7 +201,7 @@ const COPY: Record<Assist, { title: string; sub: string; action: string }> = {
 
 /** In-car · large. A glass-cockpit driving view: lanes stream at you, traffic drifts and the assist state lives in the dock. */
 export function DriveViewWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [assist, setAssist] = useState<Assist>("active");
   const [setSpeed, setSetSpeed] = useState(100);
   const [speed, setSpeedNow] = useState(0);

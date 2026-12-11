@@ -231,7 +231,7 @@ const CHECKBOX_CONFIG = {
     "[&_.ant-checkbox-indeterminate]:after:w-[calc(var(--ant-control-interactive-size)*0.5)]",
     "[&_.ant-checkbox-indeterminate]:after:rounded-full",
     "[&_.ant-checkbox-indeterminate]:after:transition-none [&_.ant-checkbox-indeterminate]:after:origin-top-left",
-    "motion-safe:[&_.ant-checkbox-indeterminate]:after:animate-pop-in",
+    "[&_.ant-checkbox-indeterminate]:after:animate-pop-in",
     "[&_.ant-checkbox:not(.ant-checkbox-indeterminate)]:after:top-[calc(50%-var(--ant-line-width-bold))]",
     "[&_.ant-checkbox-label]:self-center",
   ].join(" "),
@@ -247,7 +247,7 @@ const CASCADER_CHECKBOX = [
   "[&_.ant-cascader-checkbox-indeterminate]:after:w-[calc(var(--ant-control-interactive-size)*0.5)]",
   "[&_.ant-cascader-checkbox-indeterminate]:after:rounded-full",
   "[&_.ant-cascader-checkbox-indeterminate]:after:transition-none [&_.ant-cascader-checkbox-indeterminate]:after:origin-top-left",
-  "motion-safe:[&_.ant-cascader-checkbox-indeterminate]:after:animate-pop-in",
+  "[&_.ant-cascader-checkbox-indeterminate]:after:animate-pop-in",
   "[&_.ant-cascader-checkbox:not(.ant-cascader-checkbox-indeterminate)]:after:top-[calc(50%-var(--ant-line-width-bold))]",
 ].join(" ");
 
@@ -257,7 +257,7 @@ const TREE_CHECKBOX = [
   "[&_.ant-tree-checkbox-indeterminate]:after:w-[calc(var(--ant-control-interactive-size)*0.5)]",
   "[&_.ant-tree-checkbox-indeterminate]:after:rounded-full",
   "[&_.ant-tree-checkbox-indeterminate]:after:transition-none [&_.ant-tree-checkbox-indeterminate]:after:origin-top-left",
-  "motion-safe:[&_.ant-tree-checkbox-indeterminate]:after:animate-pop-in",
+  "[&_.ant-tree-checkbox-indeterminate]:after:animate-pop-in",
   "[&_.ant-tree-checkbox:not(.ant-tree-checkbox-indeterminate)]:after:top-[calc(50%-var(--ant-line-width-bold))]",
 ].join(" ");
 
@@ -267,7 +267,7 @@ const TREE_SELECT_CHECKBOX = [
   "[&_.ant-select-tree-checkbox-indeterminate]:after:w-[calc(var(--ant-control-interactive-size)*0.5)]",
   "[&_.ant-select-tree-checkbox-indeterminate]:after:rounded-full",
   "[&_.ant-select-tree-checkbox-indeterminate]:after:transition-none [&_.ant-select-tree-checkbox-indeterminate]:after:origin-top-left",
-  "motion-safe:[&_.ant-select-tree-checkbox-indeterminate]:after:animate-pop-in",
+  "[&_.ant-select-tree-checkbox-indeterminate]:after:animate-pop-in",
   "[&_.ant-select-tree-checkbox:not(.ant-select-tree-checkbox-indeterminate)]:after:top-[calc(50%-var(--ant-line-width-bold))]",
 ].join(" ");
 
@@ -288,7 +288,7 @@ const IMAGE_ICONS = {
 const CASCADER_ICONS = {
   suffixIcon: <Icon name="chevron-down" />,
   expandIcon: <Icon name="chevron-right" className="rtl:-scale-x-100" />,
-  loadingIcon: <Icon name="loading" className="motion-safe:animate-spin" />,
+  loadingIcon: <Icon name="loading" className="animate-spin" />,
   clearIcon: <Icon name="close" />,
   removeIcon: <Icon name="close" />,
   searchIcon: <Icon name="search" />,

@@ -1,5 +1,5 @@
 import { BranchFork20Filled, Checkmark12Filled, LockClosed12Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
 import { cn } from "@/spark-widgets/kit/lib/utils";
@@ -76,7 +76,7 @@ function Signal({ x, y, below, aspect, label, selected }: { x: number; y: number
 
 /** Rail · medium. A signalling panel with live track circuits and signal aspects; tap SG12 to set a route (the main is locked out by a failed track circuit), confirm, watch the points throw, the signal clear and the train run into the loop. */
 export function InterlockingWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [phase, setPhase] = useState<Phase>("idle");
   const [reverse, setReverse] = useState(false);
   const [moving, setMoving] = useState(false);

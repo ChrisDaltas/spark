@@ -1,5 +1,5 @@
 import { Add16Regular, Drop20Filled, Subtract16Regular } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -19,7 +19,7 @@ const SP_MAX = 3.0;
 const feedOf = (sp: number, mld: number) => (sp * ((mld * 1e6) / 24)) / CONC;
 
 function Pump({ spm }: { spm: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const period = 60 / Math.max(1, spm);
   return (
     <svg viewBox="0 0 52 52" className="size-[52px] shrink-0" aria-hidden>

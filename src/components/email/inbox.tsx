@@ -103,7 +103,7 @@ function MessageFrame({ id, title }: { id: string; title: string }) {
 
 const subjectOf = (m: InboxMessage, meta: SparkMeta) => (m.spark ? meta[m.spark]?.subject : m.subject) ?? ""
 const snippetOf = (m: InboxMessage, meta: SparkMeta) => (m.spark ? meta[m.spark]?.preheader : m.snippet) ?? ""
-const listDate = (m: InboxMessage) => (m.date === INBOX_TODAY ? m.time : m.date)
+const listDate = (m: InboxMessage) => (m.date === INBOX_TODAY[m.account] ? m.time : m.date)
 
 /** The message list: desktop rows (sender · subject – snippet · date) and phone rows (avatar, three lines). */
 function MessageList({ items, meta, read, onOpen }: { items: InboxMessage[]; meta: SparkMeta; read: Set<string>; onOpen: (id: string) => void }) {

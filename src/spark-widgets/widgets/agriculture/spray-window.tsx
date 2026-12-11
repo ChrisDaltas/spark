@@ -1,5 +1,5 @@
 import { WeatherSqualls20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -38,7 +38,7 @@ const hh = (h: number) => `${String(h % 24).padStart(2, "0")}:00`;
 
 /** Agriculture · small. The next 12 hours of spray conditions as wind bars coloured good, marginal or poor; the current hour breathes and its wind ticks live, and hovering or tapping an hour previews its window. */
 export function SprayWindowWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [sel, setSel] = useState<number | null>(null);
   const [windNow, setWindNow] = useState(HOURS[0].wind);
   const delay = 0.3 + (index ?? 0) * 0.06;

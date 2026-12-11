@@ -117,3 +117,32 @@ export function HueRamps() {
     </div>
   )
 }
+
+/** Every ramp as bare strips of color: the whole palette at a glance (the overview page). */
+export function RampStrips() {
+  const sand = rampGroups[0]
+  return (
+    <div className="grid gap-4">
+      <div className="grid gap-1.5">
+        <div className="flex h-16 overflow-hidden rounded-md border">
+          {sand.steps.map((step) => (
+            <i key={step} title={step} className="flex-1" style={chip(step)} />
+          ))}
+        </div>
+        <span className="type-label">sand · paper to ink, {sand.steps.length} steps</span>
+      </div>
+      <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
+        {hueNames.map((hue) => (
+          <div key={hue} className="grid gap-1.5">
+            <div className="flex h-16 flex-col overflow-hidden rounded-md border">
+              {(["50", "300", "500", "700", "950"] as const).map((n) => (
+                <i key={n} title={`${hue}-${n}`} className="flex-1" style={chip(`${hue}-${n}` as Step)} />
+              ))}
+            </div>
+            <span className="type-label">{hue}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

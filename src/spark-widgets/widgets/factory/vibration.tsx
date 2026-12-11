@@ -1,5 +1,5 @@
 import { Pulse20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -30,7 +30,7 @@ const y = (v: number) => H - (v / MAX) * H;
 
 /** Factory · medium. A pump bearing's vibration trend over ISO zone bands; the zone pointer settles with a damped wobble, scrub the trend to read any sample. */
 export function VibrationWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [data, setData] = useState(SEED);
   const [hover, setHover] = useState<number | null>(null);
   const delay = enterDelay(index);

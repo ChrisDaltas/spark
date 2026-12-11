@@ -1,120 +1,137 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, BookOpen, Clapperboard, Code, Component, LayoutTemplate, Mail, Shirt } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Clapperboard } from "lucide-react"
 import { CoverFooter, CoverNav } from "@/components/cover/cover-nav"
 import { FilmPlayer } from "@/components/cover/film-player"
-import { LiveFrame } from "@/components/design-system/templates"
+import { Dials, FreeToPaidChart, LearnList, TheMoment } from "@/components/cover/free-to-paid"
+import { WorkRow, type Work } from "@/components/cover/work-row"
 import { ToolSurface } from "@/components/spark/appearance"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { IconTile, type Hue } from "@/components/ui/icon-tile"
-import { idea, ideaNote, pair, story } from "@/lib/brand-story"
+import { idea } from "@/lib/brand-story"
 import { concept } from "@/lib/concept"
+import { objective } from "@/lib/free-path"
 
 export const metadata: Metadata = {
   title: { absolute: "Spark · a concept for Graphon Labs" },
-  description: "Spark is a self-serve product concept for Graphon Labs by Chris Daltas: a working product demo, the plan behind it, a brand, a design system and two short films.",
+  description: "Spark is a self-serve product concept for Graphon Labs by Chris Daltas: the objective, then all the work in one place. Brand, onboarding, the workspace, pricing and credits, emails and the design system.",
 }
 
-// The four ways in. Each card shows the real page, live.
-const doors = [
-  { href: "/spark", title: "Product demo", what: "The working product. Ask, open sample data, connect a source, run out of credits and top up.", action: "Open the demo" },
-  { href: "/brand", title: "Brand", what: "The story, the name and the voice, then the logo, two films and the kit.", action: "Open the brand" },
-  { href: "/design-system", title: "Design system", what: "Colors, type, every component in every state, and page templates for web and mobile.", action: "Open the design system" },
-  { href: "/prd", title: "The plan", what: "The product requirements: the open questions, the decisions and why, how we measure success.", action: "Read the PRD" },
-]
+const KIT = "/brand/spark/kit"
 
-// The demo, in the order a person meets it. Each link opens the real screen in that state
-// (?demo= sets the account state; see src/lib/demo.ts).
-const walk: { title: string; links: { href: string; title: string; what: string }[] }[] = [
-  {
-    title: "First visit, no account",
-    links: [
-      { href: "/spark?demo=anonymous", title: "Home, as a visitor", what: "One prompt box, five free tries, nothing to sign." },
-      { href: "/spark/explore", title: "Sample data", what: "Sandboxes of real files to try first." },
-      { href: "/spark/photo-library?demo=anonymous", title: "A workspace", what: "The main space: prompt, results, sources." },
-      { href: "/spark/connections", title: "Connections", what: "Bring your own from where it already lives." },
-    ],
-  },
-  {
-    title: "Becoming a user",
-    links: [
-      { href: "/signup", title: "Sign-up questions", what: "Why are you here? One question at a time." },
-      { href: "/spark?demo=new-free", title: "Home, new account", what: "Where sign-up lands: 100 credits, none used." },
-      { href: "/pricing", title: "Pricing", what: "Plans, credits and top-ups on one page." },
-    ],
-  },
-  {
-    title: "Credits and paying",
-    links: [
-      { href: "/spark?demo=p80", title: "80% used", what: "A heads-up with a date, and one action." },
-      { href: "/spark/photo-library?demo=p100", title: "Out of credits", what: "What still works, what is paused, what next." },
-      { href: "/spark?demo=topped", title: "Topped up", what: "Back to work after adding 250 credits." },
-      { href: "/spark/billing?demo=heavy", title: "Billing and plan", what: "Advice from your own usage, and history." },
-      { href: "/emails/inbox", title: "Emails in an inbox", what: "The warning, the receipt, the team emails." },
-    ],
-  },
-  {
-    title: "For developers",
-    links: [
-      { href: "/spark/api", title: "API", what: "Everything Spark does, as an API on the same credits." },
-      { href: "/spark/data", title: "Data sources", what: "Every connected source and its files." },
-      { href: "/spark/feedback", title: "Feedback", what: "One question back to the team." },
-    ],
-  },
-]
+// The work, one row per part, in the order a reviewer should meet it. Every snapshot is the real
+// page, live, and opens it; `?demo=` puts the product in the account state the snapshot is about
+// (see src/lib/demo.ts).
+const brand: Work = {
+  id: "brand",
+  title: "Brand",
+  note: `Spark is a product of Graphon Labs with its own name, voice and story: “${idea}”`,
+  open: { href: "/brand", label: "Open the brand" },
+  shots: [
+    { href: "/brand", title: "The story", what: "The idea, in four beats, and how Spark sits beside Graphon." },
+    { href: "/brand/logo", title: "The logo", what: "The mark, the wordmark, clear space and sizes." },
+    { href: "/brand/in-use", title: "Films and the kit", what: "Two short films, then everything the logo goes on." },
+    { href: "/brand/in-use#items", title: "The kit", what: "Seven pieces, shot the same way.", img: `${KIT}/kit.jpg` },
+    { href: "/brand/in-use#items", title: "Tee", what: "Paper and ink carry every object.", img: `${KIT}/tee.jpg` },
+    { href: "/brand/in-use#items", title: "Mug", what: "Cyan appears once: inside.", img: `${KIT}/mug.jpg` },
+    { href: "/brand/in-use#items", title: "Cards", what: "The card’s edge is the one cyan.", img: `${KIT}/cards.jpg` },
+    { href: "/brand/in-use#items", title: "Tote", what: "The mark alone, large.", img: `${KIT}/tote.jpg` },
+  ],
+}
 
-// The PRD in short (README.md sections 3 and 5). Keep the wording in step with it.
-const decisions: { title: string; why: string; next?: boolean }[] = [
-  { title: "Free is the default, with no sign-up", why: "A sign-up wall hides what people try first. Without it we learn from every visitor." },
-  { title: "Sign-up only when the free tries run out", why: "Asked at the moment someone wants to keep going, and the offer is to keep using it free." },
-  { title: "Three more days, with a daily allowance", why: "No hard stop after the free credits, so we see what people were trying to finish.", next: true },
-  { title: "Personal and Developer tabs", why: "Jargon stays out of the consumer side. The technical side gets its keys, tools and workflows." },
-  { title: "A new brand, Spark", why: "Graphon Labs stays focused on research. Spark stays focused on customers, with simpler messaging." },
-  { title: "Connections up front", why: "People recognise where their photos and data live. Each source they pick tells us what to build." },
-  { title: "Sample data as a sandbox", why: "A real, cited answer before anyone hands over their own data, at almost no cost to serve." },
-  { title: "Running out is never a dead end", why: "A warning at 80%, nothing lost at zero, and a top-up or an upgrade with the math shown." },
-]
+const onboarding: Work = {
+  id: "onboarding",
+  title: "Onboarding",
+  note: "From first visit to a free account. The product comes first; the sign-up comes when it has earned it.",
+  open: { href: "/spark?demo=anonymous", label: "Start as a visitor" },
+  shots: [
+    { href: "/spark?demo=anonymous", title: "Land in the product", what: "One prompt box and five free tries. Nothing to sign." },
+    { href: "/spark/explore?demo=anonymous", title: "Try sample data", what: "Real files to ask before you bring your own." },
+    { href: "/spark/connections?demo=anonymous", title: "Connect a source", what: "Photo Library, Health and the rest, by name. No account needed." },
+    { href: "/spark?demo=last", title: "The last free try", what: "The ask to sign up arrives only when the tries run out." },
+    { href: "/signup", title: "Sign up", what: "A few questions, one at a time, and no card." },
+    { href: "/spark?demo=new-free", title: "A new account", what: "Where sign-up lands: free credits, none used yet." },
+  ],
+}
 
-const path = [
-  { stage: "Visitor", gets: "5 free tries, no account" },
-  { stage: "Sign up", gets: "Asked once the tries are used" },
-  { stage: "Free account", gets: "100 credits a month, no card" },
-  { stage: "Three more days", gets: "A daily allowance" },
-  { stage: "Paused", gets: "Nothing lost; top up or upgrade" },
-  { stage: "Paying", gets: "Personal, Team or Business" },
-]
+const consumer: Work = {
+  id: "workspace",
+  title: "Workspace, for everyone",
+  note: "The consumer side. Ask your own photos and health data in plain words, and keep what you find as a dashboard.",
+  open: { href: "/spark/photo-library?demo=new-free", label: "Open a workspace" },
+  shots: [
+    { href: "/spark/photo-library?demo=new-free", title: "Ask your photo library", what: "Describe the moment. Get every clip, opened at the second it happens." },
+    { href: "/spark/my/health?demo=new-free&connect=health", title: "Your health, as a dashboard", what: "Steps, sleep and heart rate from one connected source." },
+    { href: "/spark/my/health/chat?demo=new-free&connect=health", title: "Ask it anything", what: "Questions about your own numbers, answered with charts." },
+    { href: "/spark/my/health/alerts?demo=new-free&connect=health", title: "Alerts", what: "Say what to watch for. Spark tells you when it happens." },
+    { href: "/spark/board/new?demo=new-free&connect=health,watch,food", title: "A dashboard from a sentence", what: "Say what you want to see across several sources." },
+    { href: "/spark/templates/birthdays?demo=new-free", title: "Templates", what: "Seventeen dashboards on sample data, ready to make yours." },
+    { href: "/spark/widgets?demo=new-free", title: "Widgets", what: "366 live widgets that fill in from what you connect." },
+  ],
+}
 
-const more: { href: string; title: string; what: string; icon: typeof Mail; hue: Hue; external?: boolean }[] = [
-  { href: "/brand/in-use", title: "Brand kit", what: "The tee, mug, cards and the rest, with print specs.", icon: Shirt, hue: "pink" },
-  { href: "/design-system/components", title: "Components", what: "All 38, with what each one is for.", icon: Component, hue: "green" },
-  { href: "/design-system/templates/web", title: "Page templates", what: "Six layouts, each drawn to scale and shown live.", icon: LayoutTemplate, hue: "cyan" },
-  { href: "/emails", title: "All nine emails", what: "Usage, receipts and team emails, one by one.", icon: Mail, hue: "violet" },
-  { href: "/notes", title: "Notes and build log", what: "Rationale, references and questions for engineering.", icon: BookOpen, hue: "red" },
-  { href: concept.repo, title: "Source on GitHub", what: "Next.js, React, Tailwind and shadcn/ui.", icon: Code, hue: "blue", external: true },
-]
+const developer: Work = {
+  id: "developers",
+  title: "Workspace, for developers",
+  note: "The technical side. The same product as an API, with keys, tools for coding agents, storage and work data.",
+  open: { href: "/spark/api?demo=new-personal", label: "Open the API" },
+  shots: [
+    { href: "/spark/api?demo=new-personal", title: "API and keys", what: "Everything Spark does, as an API on the same credits." },
+    { href: "/spark/data?demo=new-personal", title: "Data sources", what: "Every connected source and its files, in one list." },
+    { href: "/spark/bakery-line?demo=new-personal", title: "Work data: a bakery line", what: "A manual, a training video and a temperature log, asked together." },
+    { href: "/spark/deal-room?demo=new-personal", title: "Work data: a deal room", what: "An earnings call, a 10-K and a model, checked against each other." },
+    { href: "/spark/connections?demo=new-personal", title: "Storage and apps", what: "S3, uploads, Drive and the rest of where work files live." },
+    { href: "/spark/feedback?demo=new-personal", title: "Feedback", what: "One question back to the team." },
+  ],
+}
 
-const facts = [
-  ["3h 15m", "time spent, Dec 4 to Dec 9"],
-  ["33", "pages of working code"],
-  ["38", "components, every state drawn"],
-  ["13", "sample datasets with cited answers"],
-  ["9", "emails: usage, receipts, team"],
-  ["2", "films, and a brand kit"],
-]
+const pricing: Work = {
+  id: "pricing",
+  title: "Pricing and credits",
+  note: "What a credit is, what happens as they run low, and what to do when they run out. Never a dead end.",
+  open: { href: "/pricing", label: "Open pricing" },
+  shots: [
+    { href: "/pricing", title: "Pricing", what: "Plans, credits and top-ups, on introductory pricing." },
+    { href: "/pricing/list", title: "Pricing, at list prices", what: "The same page with no discount running." },
+    { href: "/pricing/rules", title: "The pricing rules", what: "Bigger plan, bigger discount. 20 points more on yearly. No end date." },
+    { href: "/spark?demo=p80", title: "80% used", what: "A heads-up with a day, and one action." },
+    { href: "/spark/photo-library?demo=p100", title: "Out of credits", what: "What still works, what is paused, what to do next." },
+    { href: "/spark?demo=p100&credits=topup", title: "Top up or upgrade", what: "The math from your own usage, and one recommendation." },
+    { href: "/spark?demo=topped", title: "Topped up", what: "Back to work after adding 250 credits." },
+    { href: "/spark/billing?demo=heavy", title: "Billing and plan", what: "Usage history, invoices and auto top-up with a cap." },
+  ],
+}
 
-function SectionHead({ id, title, note, children }: { id: string; title: string; note?: string; children?: React.ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-      <div className="grid gap-1">
-        <h2 id={`${id}-title`} className="type-heading-lg">
-          {title}
-        </h2>
-        {note && <p className="max-w-measure type-body-sm text-muted-foreground">{note}</p>}
-      </div>
-      {children}
-    </div>
-  )
+const emails: Work = {
+  id: "emails",
+  title: "Emails",
+  note: "The credit system when you are not in the product: a warning before the limit, a receipt after, and the team versions.",
+  open: { href: "/emails/inbox", label: "See them in an inbox" },
+  shape: "letter",
+  shots: [
+    { href: "/emails/usage-80", src: "/emails/usage-80/html", title: "80% used", what: "The day you will run out, and one action." },
+    { href: "/emails/usage-100", src: "/emails/usage-100/html", title: "Out of credits", what: "What still works, and how to keep going." },
+    { href: "/emails/receipt-topup", src: "/emails/receipt-topup/html", title: "Top-up receipt", what: "What was added and what it cost." },
+    { href: "/emails/receipt-upgrade", src: "/emails/receipt-upgrade/html", title: "Upgrade receipt", what: "The new plan, from today." },
+    { href: "/emails/team-admin-80", src: "/emails/team-admin-80/html", title: "Team admin", what: "Your team has used 80%." },
+    { href: "/emails/team-member-out", src: "/emails/team-member-out/html", title: "Team member", what: "Your team is out. Your admins know." },
+    { href: "/emails/usage-20", src: "/emails/usage-20/html", title: "20% used", what: "The first of five usage emails." },
+  ],
+}
+
+const system: Work = {
+  id: "design-system",
+  title: "Design system",
+  note: "What every screen above is made from, in code: colors, type, components in every state, and page templates.",
+  open: { href: "/design-system", label: "Open the design system" },
+  shots: [
+    { href: "/design-system", title: "Highlights", what: "The system at a glance." },
+    { href: "/design-system/color", title: "Colors", what: "Named ramps, and the tokens that point at them." },
+    { href: "/design-system/typography", title: "Typography", what: "One family, ten sizes." },
+    { href: "/design-system/components/buttons", title: "Buttons", what: "Buttons, toggles, chips, tags and menus." },
+    { href: "/design-system/components/forms", title: "Forms", what: "Fields, choices and the prompt box." },
+    { href: "/design-system/components/spark", title: "Spark parts", what: "Credit bar, sources, sample cards, citations." },
+    { href: "/design-system/templates/web", title: "Page templates", what: "Six layouts, drawn to scale and shown live." },
+  ],
 }
 
 export default function CoverPage() {
@@ -133,8 +150,7 @@ export default function CoverPage() {
                   Spark, a self-serve product for Graphon Labs.
                 </h1>
                 <p className="max-w-130 type-body-lg text-muted-foreground">
-                  Get the answer that is already in your own stuff: a photo library, a client list, blueprints, user data. Google plus ChatGPT, for what’s yours. Free to try, with no account. Everything here is working
-                  code: the product, the plan behind it, the brand, the design system and two short films.
+                  Get the answer that is already in your own stuff: a photo library, a client list, blueprints, user data. Google plus ChatGPT, for what’s yours. Free to try, with no account. Everything here is working code.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -144,19 +160,7 @@ export default function CoverPage() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/brand">
-                    Brand
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/design-system">
-                    Design system
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/prd">
-                    PRD
-                  </Link>
+                  <Link href="/prd">Read the plan</Link>
                 </Button>
               </div>
               <dl className="flex flex-wrap gap-x-8 gap-y-3 border-t pt-4">
@@ -181,244 +185,81 @@ export default function CoverPage() {
             </div>
           </section>
 
-          {/* The four ways in */}
-          <section aria-labelledby="open-title" className="border-t">
-            <div className="wrap grid gap-6 pt-8 pb-14">
-              <SectionHead id="open" title="Open the work" note="Four places to start. Each preview is the real page, not a picture of it." />
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {doors.map((d) => (
-                  <li key={d.href} className="min-w-0">
-                    <Link
-                      href={d.href}
-                      className="group grid h-full content-start gap-4 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                    >
-                      <LiveFrame src={d.href} width={1440} height={900} title={`${d.title}, live preview`} className="rounded-md" />
-                      <span className="grid gap-1 px-1 pb-1">
-                        <span className="type-heading-md">{d.title}</span>
-                        <span className="type-body-sm text-muted-foreground">{d.what}</span>
-                        <span className="mt-2 flex items-center gap-1.5 type-ui leading-normal">
-                          {d.action} <ArrowRight className="size-4 translate-y-px transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-                        </span>
-                      </span>
+          {/* Why this exists, before any of the work */}
+          <section id="objective" aria-labelledby="objective-title" className="scroll-mt-14 border-t bg-card">
+            <div className="wrap grid gap-x-12 gap-y-8 pt-10 pb-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+              <div className="grid content-start gap-4">
+                <h2 id="objective-title" className="type-label">
+                  Project objective
+                </h2>
+                <p className="type-statement text-balance">{objective.title}</p>
+                <p className="max-w-130 type-body-lg text-muted-foreground">{objective.body}</p>
+                <div>
+                  <Button asChild variant="outline">
+                    <Link href="/prd">
+                      See the plan <ArrowRight className="translate-y-px" />
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* Straight into any part of the demo */}
-          <section aria-labelledby="walk-title" className="border-t">
-            <div className="wrap grid gap-6 pt-8 pb-14">
-              <SectionHead id="walk" title="Walk the demo" note="The product in the order a person meets it. Each link opens the real screen, already in that state.">
-                <Button asChild variant="outline">
-                  <Link href="/spark">
-                    Start at the beginning <ArrowRight className="translate-y-px" />
-                  </Link>
-                </Button>
-              </SectionHead>
-              <div className="grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-                {walk.map((group, i) => (
-                  <div key={group.title} className="grid content-start gap-3">
-                    <p className="type-label">
-                      <span className="tabular-nums">{i + 1}</span> · {group.title}
-                    </p>
-                    <ul className="divide-y overflow-hidden rounded-lg border bg-card">
-                      {group.links.map((l) => (
-                        <li key={l.href}>
-                          <Link href={l.href} className="group grid gap-0.5 px-4 py-3 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground">
-                            <span className="flex items-center justify-between gap-3 type-heading-sm">
-                              {l.title}
-                              <ArrowRight className="size-4 shrink-0 translate-y-px text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" />
-                            </span>
-                            <span className="type-body-sm text-muted-foreground">{l.what}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                  </Button>
+                </div>
+              </div>
+              <div className="grid content-start gap-3">
+                <p className="type-label">Three things the free product is built to tell us</p>
+                <LearnList />
               </div>
             </div>
           </section>
 
-          {/* The PRD in short */}
-          <section aria-labelledby="plan-title" className="border-t">
-            <div className="wrap grid gap-8 pt-8 pb-14">
-              <SectionHead id="plan" title="The plan, in short" note="A two-minute version of the product requirements.">
-                <Button asChild variant="outline">
-                  <Link href="/prd">
-                    Learn more <ArrowRight className="translate-y-px" />
-                  </Link>
-                </Button>
-              </SectionHead>
+          {/* The work, one row each */}
+          <WorkRow work={brand} />
+          <WorkRow work={onboarding} />
+          <WorkRow work={consumer} />
+          <WorkRow work={developer} />
+          <WorkRow work={pricing} />
 
-              <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-                <div className="grid content-start gap-2">
-                  <p className="type-label">Objective</p>
-                  <p className="type-heading-lg font-medium text-balance">
-                    Create a growth path for Graphon&apos;s technology, and test whether consumer-facing experiences are viable.
-                  </p>
-                </div>
-                <dl className="grid content-start gap-4 sm:grid-cols-2">
-                  <div className="grid content-start gap-1">
-                    <dt className="type-heading-sm">A growth path</dt>
-                    <dd className="type-body-sm text-muted-foreground">Arrive, get value and pay without talking to anyone.</dd>
-                  </div>
-                  <div className="grid content-start gap-1">
-                    <dt className="type-heading-sm">A viability test</dt>
-                    <dd className="type-body-sm text-muted-foreground">
-                      Every question a person asks is evidence of what this technology is best at. Spark is a learning instrument first and a revenue
-                      channel second.
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="grid gap-3">
-                <p className="type-label">Key decisions</p>
-                <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {decisions.map((d, i) => (
-                    <li key={d.title} className="grid content-start gap-1 rounded-lg border bg-card p-4">
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                        {d.next && <Badge variant="outline">Next to build</Badge>}
-                      </span>
-                      <span className="type-heading-sm">{d.title}</span>
-                      <span className="type-body-sm text-muted-foreground">{d.why}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="grid gap-3">
-                <p className="type-label">From first visit to paying</p>
-                <ol className="grid overflow-hidden rounded-lg border bg-card sm:grid-cols-3 lg:grid-cols-6">
-                  {path.map((p, i) => (
-                    <li key={p.stage} className="-mr-px -mb-px grid content-start gap-1 border-r border-b p-4">
-                      <span className="type-label tabular-nums">{i + 1}</span>
-                      <span className="type-heading-sm">{p.stage}</span>
-                      <span className="type-body-sm text-muted-foreground">{p.gets}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="grid gap-x-12 gap-y-4 rounded-lg border bg-card p-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-                <div className="grid content-start gap-1">
-                  <p className="type-label">How we measure success</p>
-                  <p className="type-heading-md">Weekly people who get an answer from their own data.</p>
-                </div>
-                <p className="type-body-sm text-muted-foreground">
-                  One number that only moves with real use. Behind it: what people ask first and which sources they pick (the viability test), the
-                  share who sign up, return and pay (the growth path), and guardrails on cost, abuse and trust. The PRD lists every measure and the
-                  tests we would run.
+          {/* The credit system as a path from free to paid */}
+          <section id="free-to-paid" aria-labelledby="free-to-paid-title" className="scroll-mt-14 border-t bg-card">
+            <div className="wrap grid gap-8 pt-10 pb-14">
+              <div className="grid gap-2">
+                <p className="type-label">The credit system</p>
+                <h2 id="free-to-paid-title" className="max-w-180 type-statement text-balance">
+                  Free, then more free, then free every week. Then paid.
+                </h2>
+                <p className="max-w-measure type-body-lg text-muted-foreground">
+                  We give access away in three steps because each one teaches us something the last could not. The goal is to find how much free it takes before someone pays, and what they were doing when they did.
                 </p>
               </div>
-
-              <div>
-                <Button asChild size="lg">
-                  <Link href="/prd">
-                    Read the full PRD <ArrowRight className="translate-y-px" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </section>
-
-          {/* The brand in short */}
-          <section aria-labelledby="brand-title" className="border-t">
-            <div className="wrap grid gap-8 pt-8 pb-14">
-              <SectionHead id="brand" title="The brand, in short" note="Spark is a product of Graphon Labs, with its own name, voice and story.">
-                <Button asChild variant="outline">
-                  <Link href="/brand">
-                    Read the story <ArrowRight className="translate-y-px" />
-                  </Link>
-                </Button>
-              </SectionHead>
-
-              <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-                <div className="grid content-start gap-2">
-                  <p className="type-label">The idea</p>
-                  <p className="type-heading-xl text-balance">{idea}</p>
+              <FreeToPaidChart />
+              <TheMoment className="bg-background" />
+              <div className="grid gap-4 border-t pt-6">
+                <div className="grid gap-1">
+                  <h3 className="type-heading-md">What we turn to find the answer</h3>
+                  <p className="type-body-sm text-muted-foreground">Three dials. Where each one starts is filled in. One changes at a time.</p>
                 </div>
-                <div className="grid content-start gap-3">
-                  <p className="type-body text-muted-foreground">{ideaNote}</p>
-                  <p className="type-heading-sm">{pair}</p>
-                </div>
-              </div>
-
-              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {story.map((beat, i) => (
-                  <li key={beat.title} className="grid content-start gap-1 rounded-lg border bg-card p-4">
-                    <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="type-heading-sm">{beat.title}</span>
-                    <span className="type-body-sm text-muted-foreground">{beat.body}</span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="flex flex-wrap gap-2">
-                <Button asChild variant="outline">
-                  <Link href="/brand/logo">Logo</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href="/brand/in-use">Films and the kit</Link>
-                </Button>
+                <Dials />
               </div>
             </div>
           </section>
 
-          {/* Everything else */}
-          <section aria-labelledby="more-title" className="border-t">
-            <div className="wrap grid gap-6 pt-8 pb-14">
-              <SectionHead id="more" title="Also in the build" note="Screens and states worth opening directly." />
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {more.map((m) => {
-                  const Icon = m.icon
-                  const inner = (
-                    <>
-                      <IconTile hue={m.hue}>
-                        <Icon />
-                      </IconTile>
-                      <span className="grid min-w-0 flex-1 gap-0.5">
-                        <span className="type-heading-sm">{m.title}</span>
-                        <span className="type-body-sm text-muted-foreground">{m.what}</span>
-                      </span>
-                      {m.external ? <ArrowUpRight className="mt-0.75 size-4 shrink-0 text-muted-foreground group-hover:text-foreground" /> : <ArrowRight className="mt-0.75 size-4 shrink-0 text-muted-foreground group-hover:text-foreground" />}
-                    </>
-                  )
-                  const cls = "group flex h-full items-start gap-3 rounded-lg border bg-card p-4 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                  return (
-                    <li key={m.href}>
-                      {m.external ? (
-                        <a href={m.href} target="_blank" rel="noreferrer" className={cls}>
-                          {inner}
-                        </a>
-                      ) : (
-                        <Link href={m.href} className={cls}>
-                          {inner}
-                        </Link>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </section>
+          <WorkRow work={emails} />
+          <WorkRow work={system} />
 
-          {/* What one designer shipped */}
-          <section aria-labelledby="made-title" className="border-t">
-            <div className="wrap grid gap-6 pt-8 pb-16">
-              <SectionHead id="made" title="How it was made" note={`Designed and built by ${concept.author}, working with AI: Claude Code for the code, Paper for the design file, and Higgsfield for the films and product photos.`} />
-              <dl className="grid grid-cols-2 overflow-hidden rounded-lg border bg-card sm:grid-cols-3 lg:grid-cols-6">
-                {facts.map(([n, what]) => (
-                  <div key={n} className="-mr-px -mb-px grid content-start gap-1 border-r border-b p-4">
-                    <dt className="type-heading-xl whitespace-nowrap tabular-nums sm:type-stat">{n}</dt>
-                    <dd className="type-body-sm text-muted-foreground">{what}</dd>
-                  </div>
-                ))}
-              </dl>
+          {/* The rest */}
+          <section aria-label="More" className="border-t">
+            <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-8">
+              <Button asChild size="lg">
+                <Link href="/spark">
+                  Open the demo <ArrowRight className="translate-y-px" />
+                </Link>
+              </Button>
+              <Link href="/prd" className="type-ui leading-normal underline hover:decoration-2">
+                The plan
+              </Link>
+              <Link href="/notes" className="type-ui leading-normal underline hover:decoration-2">
+                Notes and build log
+              </Link>
+              <a href={concept.repo} target="_blank" rel="noreferrer" className="flex items-center gap-1 type-ui leading-normal underline hover:decoration-2">
+                Source on GitHub <ArrowUpRight className="size-3.5" />
+              </a>
             </div>
           </section>
         </main>

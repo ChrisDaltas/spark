@@ -133,8 +133,7 @@ type BadgePulse = "ring" | "fade" | false;
 
 /** antd's own ring on the processing dot, hidden: always, or under reduced motion. */
 const HIDE_ANTD_RING = "[&.ant-badge-status-processing]:after:hidden";
-const HIDE_ANTD_RING_REDUCED =
-  "motion-reduce:[&.ant-badge-status-processing]:after:hidden";
+const HIDE_ANTD_RING_REDUCED = ""; // Spark: reduced motion is not respected
 
 /** antd's ring rebuilt on a `::after`, for dots antd draws no ring on. */
 const RING = [
@@ -146,8 +145,7 @@ const RING = [
   "[&:is(.ant-badge-dot,.ant-badge-status-dot)]:after:border-[length:var(--ant-line-width)]",
   "[&:is(.ant-badge-dot,.ant-badge-status-dot)]:after:border-(--antuikit-badge-pulse)",
   "[&:is(.ant-badge-dot,.ant-badge-status-dot)]:after:content-['']",
-  "motion-safe:[&:is(.ant-badge-dot,.ant-badge-status-dot)]:after:animate-ring",
-  "motion-reduce:[&:is(.ant-badge-dot,.ant-badge-status-dot)]:after:hidden",
+  "[&:is(.ant-badge-dot,.ant-badge-status-dot)]:after:animate-ring",
 ].join(" ");
 
 /** The indicator classes for a resolved `pulse`. Every class is scoped to a dot, so a count never animates. */
@@ -155,7 +153,7 @@ const pulseClasses = (pulse: BadgePulse, processing: boolean): string => {
   if (pulse === "fade") {
     return cn(
       processing && HIDE_ANTD_RING,
-      "motion-safe:[&:is(.ant-badge-dot,.ant-badge-status-dot)]:animate-fade-pulse",
+      "[&:is(.ant-badge-dot,.ant-badge-status-dot)]:animate-fade-pulse",
     );
   }
   if (pulse === "ring") {

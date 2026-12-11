@@ -22,7 +22,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         info: <Info className="size-4 text-info" />,
         warning: <TriangleAlert className="size-4 text-warning" />,
         error: <OctagonX className="size-4 text-destructive" />,
-        loading: <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" />,
+        loading: <LoaderCircle className="size-4 animate-spin" />,
       }}
       toastOptions={{
         classNames: {

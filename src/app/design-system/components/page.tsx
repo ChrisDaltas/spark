@@ -8,8 +8,8 @@ type Item = { name: string; file: string; what: string; href: string }
 
 const groups: { title: string; href: string; items: Item[] }[] = [
   {
-    title: "Actions",
-    href: "/design-system/components/actions",
+    title: "Buttons",
+    href: "/design-system/components/buttons",
     items: [
       { name: "Button", file: "ui/button", what: "Do something. Seven looks, four sizes, icon sizes.", href: "#button" },
       { name: "Toggle, Toggle group", file: "ui/toggle, ui/toggle-group", what: "Turn one thing on or off.", href: "#toggle" },
@@ -61,6 +61,7 @@ const groups: { title: string; href: string; items: Item[] }[] = [
       { name: "Tabs", file: "ui/tabs", what: "Views of one thing.", href: "#tabs" },
       { name: "Accordion", file: "ui/accordion", what: "Fold away detail.", href: "#tabs" },
       { name: "Table", file: "ui/table", what: "Rows of the same kind of thing.", href: "#table" },
+      { name: "Carousel", file: "ui/carousel", what: "A row that scrolls sideways.", href: "#carousel" },
       { name: "Avatar", file: "ui/avatar", what: "A person, by initials.", href: "#small" },
       { name: "Icon tile", file: "ui/icon-tile", what: "A kind of thing, by hue.", href: "/design-system/color#in-use" },
       { name: "Separator", file: "ui/separator", what: "A hairline.", href: "#small" },

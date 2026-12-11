@@ -1,5 +1,5 @@
 import { TopSpeed20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -48,7 +48,7 @@ const SAMPLES = Array.from({ length: LEN * 20 + 1 }, (_, i) => i / 20);
 
 /** Rail · medium. A train's speed against the line limit, a temporary restriction and its braking curve, drawn as it runs; it warns when the driver brakes late, and scrubbing reads limit and speed at any kilometre. */
 export function SpeedProfileWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [pos, setPos] = useState(0.4);
   const [scrub, setScrub] = useState<number | null>(null);
   const delay = enterDelay(index);

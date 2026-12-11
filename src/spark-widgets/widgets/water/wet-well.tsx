@@ -1,5 +1,5 @@
 import { ArrowDown12Filled, ArrowUp12Filled, Water20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -27,7 +27,7 @@ const Y1 = 112;
 const yOf = (m: number) => Y1 - (m / DEPTH) * (Y1 - Y0);
 
 function Impeller({ running }: { running: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   return (
     <motion.svg
       viewBox="0 0 16 16"

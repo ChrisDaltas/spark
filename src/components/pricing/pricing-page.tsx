@@ -14,28 +14,28 @@ import { getPlan, INTRO_NOTICE_DAYS, INTRO_YEARLY_BONUS, quote, topUps, usd } fr
 const topUpFacts = [
   { key: "One-time", text: "Pay once. Your plan stays as it is." },
   { key: "Instant", text: "Credits land the moment you pay." },
-  { key: "Used last", text: "Monthly credits go first. Top-up credits keep for 12 months." },
+  { key: "Used last", text: "Weekly credits go first. Top-up credits keep for 12 months." },
 ]
 
 // The three moments of running low, drawn with the same meter the app uses.
 const runOut = [
   {
     key: "At 80%",
-    meter: { used: 400, total: 500 },
-    title: "A heads-up, with a date",
-    text: "An email and a banner in the app tell you when you'll run out at your current pace.",
+    meter: { used: 100, total: 125 },
+    title: "A heads-up, with a day",
+    text: "An email and a banner in the app tell you which day you'll run out at your current pace.",
   },
   {
     key: "At 100%",
-    meter: { used: 500, total: 500 },
+    meter: { used: 125, total: 125 },
     title: "Queries pause. Nothing is lost.",
-    text: "New searches, answers and research runs wait. Your files and past answers stay where they are.",
+    text: "New searches, answers and research runs wait until Monday. Your files and past answers stay where they are.",
   },
   {
     key: "Your call",
-    meter: { used: 500, total: 750, added: 250 },
+    meter: { used: 125, total: 375, added: 250 },
     title: "Top up or upgrade",
-    text: "Add credits for this month, or move up a plan for every month. We show what each one costs.",
+    text: "Wait for Monday, add credits now, or move up a plan for every week. We show what each one costs.",
   },
 ]
 
@@ -56,8 +56,8 @@ const introFaqs: Faq[] = [
 const yearlyFaq = (intro: boolean): Faq => ({
   q: "How does yearly billing work?",
   a: intro
-    ? `You pay once for the year. On introductory pricing a yearly plan takes another ${INTRO_YEARLY_BONUS}% off; at list prices it's two months free. Your credits still arrive every month.`
-    : "You pay for ten months and get twelve. Your credits still arrive every month.",
+    ? `You pay once for the year. On introductory pricing a yearly plan takes another ${INTRO_YEARLY_BONUS}% off; at list prices it's two months free. Your credits still reset every week.`
+    : "You pay for ten months and get twelve. Your credits still reset every week.",
 })
 
 const baseFaqs: Faq[] = [
@@ -66,20 +66,24 @@ const baseFaqs: Faq[] = [
     a: "One credit is one query: a search, an answer or a research run. Uploading, storing and browsing your files doesn't use credits.",
   },
   {
+    q: "When do credits reset, and when am I billed?",
+    a: "They are two separate clocks. Credits reset every Monday, on every plan, paid ones included. Billing is once a month, or once a year. A bigger plan raises how much you can use each week; it doesn't change the day it resets.",
+  },
+  {
     q: "What happens when I run out?",
-    a: "New searches, answers and research runs pause until your credits reset or you add more. Nothing is deleted: your files, your graph and your past answers stay where they are. We warn you at 80% with the date you're likely to run out, so it shouldn't come as a surprise.",
+    a: "New searches, answers and research runs pause until your credits reset on Monday, or until you add more. This can happen on a paid plan too. Nothing is deleted: your files, your graph and your past answers stay where they are. We warn you at 80% with the day you're likely to run out, so it shouldn't come as a surprise.",
   },
   {
     q: "How do top-ups work?",
-    a: "A top-up is a one-time pack of credits. It lands the moment you pay and doesn't change your plan. Your monthly credits are used first. Top-up credits are used after that and keep for 12 months.",
+    a: "A top-up is a one-time pack of credits. It lands the moment you pay and doesn't change your plan. Your weekly credits are used first. Top-up credits are used after that and keep for 12 months.",
   },
   {
     q: "Should I top up or upgrade?",
-    a: "Top up if you ran short once. Upgrade if it happens most months. In the app we put both costs next to your real usage and recommend one, with the math.",
+    a: "Top up if you ran short once. Upgrade if it happens most weeks. In the app we put both costs next to your real usage and recommend one, with the math.",
   },
   {
     q: "Do unused credits roll over?",
-    a: "Monthly credits reset on your billing date and don't roll over. Top-up credits do carry over, for 12 months.",
+    a: "Weekly credits reset every Monday and don't roll over. Top-up credits do carry over, for 12 months.",
   },
   {
     q: "Can I switch plans or cancel?",
@@ -91,7 +95,7 @@ const baseFaqs: Faq[] = [
   },
   {
     q: "Do I need a card to start?",
-    a: "No. Free is 100 credits a month and 100 GB of storage, with no card and no trial clock.",
+    a: "No. Free is 25 credits a week and 100 GB of storage, with no card and no trial clock.",
   },
 ]
 
@@ -103,7 +107,7 @@ export function PricingPage({ intro = false }: { intro?: boolean }) {
   const team = getPlan("team")
   const largest = topUps[topUps.length - 1]
   // Yearly billing sits after "Do unused credits roll over?", where it was; the offer's questions come first.
-  const faqs = [...(intro ? introFaqs : []), ...baseFaqs.slice(0, 5), yearlyFaq(intro), ...baseFaqs.slice(5)]
+  const faqs = [...(intro ? introFaqs : []), ...baseFaqs.slice(0, 6), yearlyFaq(intro), ...baseFaqs.slice(6)]
 
   return (
     <div className="flex flex-1 flex-col">
@@ -128,7 +132,7 @@ export function PricingPage({ intro = false }: { intro?: boolean }) {
         >
           <SiteSectionTitle id="top-ups">Run short? Top up.</SiteSectionTitle>
           <p className="mt-5 max-w-140 type-body-lg">
-            A busy month shouldn&apos;t force a bigger plan. Add a pack of credits and carry on.
+            A busy week shouldn&apos;t force a bigger plan, or a wait until Monday. Add a pack of credits and carry on.
           </p>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -147,11 +151,11 @@ export function PricingPage({ intro = false }: { intro?: boolean }) {
           </dl>
 
           <Alert variant="brand" className="mt-10">
-            <AlertTitle>Topping up every month? Upgrading is cheaper.</AlertTitle>
+            <AlertTitle>Topping up every week? Upgrading is cheaper.</AlertTitle>
             <AlertDescription>
               <p>
                 {largest.credits.toLocaleString("en-US")} extra credits is {usd(largest.price)}. Team is{" "}
-                {usd(quote(team, "monthly", intro).charged)} a month for {team.credits!.toLocaleString("en-US")}, with 10 users and 1 TB. In
+                {usd(quote(team, "monthly", intro).charged)} a month for {team.credits!.toLocaleString("en-US")} a week, with 10 users and 1 TB. In
                 the app we tell you when the switch pays for itself.
               </p>
             </AlertDescription>
@@ -176,7 +180,7 @@ export function PricingPage({ intro = false }: { intro?: boolean }) {
 
         <SiteSection id="faq" label="04 · FAQ">
           <SiteSectionTitle id="faq">Questions.</SiteSectionTitle>
-          <Accordion type="single" collapsible defaultValue={intro ? "q-0" : "q-1"} className="mt-10">
+          <Accordion type="single" collapsible defaultValue={intro ? "q-0" : "q-2"} className="mt-10">
             {faqs.map((f, i) => (
               <AccordionItem key={f.q} value={`q-${i}`}>
                 <AccordionTrigger>{f.q}</AccordionTrigger>
@@ -190,7 +194,7 @@ export function PricingPage({ intro = false }: { intro?: boolean }) {
           <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pt-16 pb-20">
             <div>
               <h2 id="start-title" className="type-display-xl">
-                Start with 100 free credits.
+                Start with {getPlan("free").credits} free credits a week.
               </h2>
               <p className="mt-4 type-body-lg">No card needed. Your files stay yours.</p>
             </div>

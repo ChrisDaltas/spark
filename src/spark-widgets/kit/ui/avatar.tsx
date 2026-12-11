@@ -432,8 +432,8 @@ const avatarGroupVariants = cva(AVATAR_GROUP, {
       true: [
         "hover:[&>:is(.ant-avatar,:has(>.ant-avatar)):not(:first-child)]:ms-1",
         "focus-within:[&>:is(.ant-avatar,:has(>.ant-avatar)):not(:first-child)]:ms-1",
-        "motion-safe:[&>:is(.ant-avatar,:has(>.ant-avatar))]:transition-[margin-inline-start]",
-        "motion-safe:[&>:is(.ant-avatar,:has(>.ant-avatar))]:duration-mid",
+        "[&>:is(.ant-avatar,:has(>.ant-avatar))]:transition-[margin-inline-start]",
+        "[&>:is(.ant-avatar,:has(>.ant-avatar))]:duration-mid",
       ].join(" "),
       false: "",
     },

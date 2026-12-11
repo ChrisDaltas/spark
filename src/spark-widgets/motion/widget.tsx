@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import { cn } from "cn";
 import { IconTile, type Hue } from "@/components/ui/icon-tile";
@@ -55,7 +55,6 @@ export function Widget({
   beam,
   children,
 }: WidgetProps) {
-  const reduce = useReducedMotion();
   // The stagger belongs to the entrance alone; a press settles at once.
   const [landed, setLanded] = useState(false);
   const live = Boolean(glowActive || beam);
@@ -65,7 +64,7 @@ export function Widget({
       aria-label={label}
       data-slot="spark-widget"
       className={cn("relative isolate min-h-0 min-w-0", SPAN[size], className)}
-      initial={reduce ? false : { opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{
         opacity: 1,
         y: 0,
@@ -73,7 +72,7 @@ export function Widget({
       }}
       onAnimationComplete={() => setLanded(true)}
       transition={{ type: "spring", stiffness: 420, damping: 30 }}
-      whileTap={pressable && !reduce ? { scale: 0.98 } : undefined}
+      whileTap={pressable ? { scale: 0.98 } : undefined}
       onClick={onPress}
       style={{ cursor: pressable ? "pointer" : undefined }}
     >

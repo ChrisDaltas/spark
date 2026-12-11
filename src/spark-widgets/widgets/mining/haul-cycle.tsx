@@ -1,5 +1,5 @@
 import { VehicleTruckProfile20Filled } from "@fluentui/react-icons";
-import { motion, useAnimationFrame, useReducedMotion } from "motion/react";
+import { motion, useAnimationFrame } from "motion/react";
 import { useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -70,7 +70,7 @@ const transformOf = (p: { x: number; y: number; dx: number; dy: number }) => {
 
 /** Mining · medium. A pit section with seven haul trucks cycling between the shovel and the crusher, one broken down on the ramp; tonnes roll up as each truck tips, and hovering a phase of the cycle bar lights that stretch of road. */
 export function HaulCycleWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [hauled, setHauled] = useState(31_420);
   const [hover, setHover] = useState<Phase | null>(null);
   const refs = useRef<(SVGGElement | null)[]>([]);

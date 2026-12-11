@@ -1,5 +1,5 @@
 import { Water20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useId, useMemo, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -33,7 +33,7 @@ const SW = 132;
 const SH = 30;
 
 function Notch({ hmm, cloudy }: { hmm: number; cloudy: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const clip = `seep-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const top = 26 - hmm * H_PX;
   const half = (26 - top) * (12 / 18);

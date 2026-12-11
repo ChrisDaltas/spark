@@ -936,6 +936,14 @@
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
+@utility type-statement {
+  /* 56 · one statement on a presentation page: the cover and the plan. Never in the product. */
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
 @utility type-body-lg {
   /* 19 · lede */
   font-family: var(--font-instrument-sans), system-ui, sans-serif;
@@ -990,7 +998,5 @@
 
 @utility spark-thinking {
   transform-origin: 50% 50%;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: spark-thinking 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
+  animation: spark-thinking 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }

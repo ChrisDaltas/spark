@@ -1,5 +1,5 @@
 import { AlertUrgent20Filled, Checkmark16Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -19,7 +19,7 @@ const SEGMENTS = [
 
 /** Factory · small. A press's stack light: the red segment flashes at 1 Hz until acknowledged, a technician is paged, then the tower clears to green. */
 export function StackLightWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [phase, setPhase] = useState<Phase>("fault");
   const [down, setDown] = useState(402);
   const [spm, setSpm] = useState(0);

@@ -1,5 +1,5 @@
 import { Drop20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -179,7 +179,7 @@ function StageShape({ id, x, reduce }: { id: string; x: number; reduce: boolean 
 
 /** Water · medium. A treatment train with flow running between stages; tap a stage to read its live KPIs. */
 export function TreatmentTrainWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [sel, setSel] = useState(3);
   const [live, setLive] = useState<Live>({ flow: 186, raw: 4.8, cl: 1.12, level: 4.21 });
 

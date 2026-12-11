@@ -30,7 +30,7 @@ export default function InboxPage() {
         <div className="grid gap-2 px-2 sm:px-0">
           <h1 className="type-heading-xl">In a customer&apos;s inbox</h1>
           <p className="max-w-measure type-body-sm text-muted-foreground">
-            The Spark emails as sent, among ordinary mail, in a Gmail-style inbox. Maya runs out of credits on Dec 22 and tops up; Sam
+            The Spark emails as sent, among ordinary mail, in a Gmail-style inbox. Maya runs out of credits on a Thursday and tops up; Sam
             is on her team. Open any message to read it.
           </p>
         </div>

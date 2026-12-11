@@ -1,5 +1,5 @@
 import { Warning12Filled, Water20Filled } from "@fluentui/react-icons";
-import { animate, AnimatePresence, motion, useAnimate, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
+import { animate, AnimatePresence, motion, useAnimate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -39,7 +39,7 @@ type Phase = "idle" | "hold" | "travel";
 
 /** Water · large. A dam cross-section with the pool in its flood zone; step a gate target and hold to raise the spillway gates. */
 export function DamSectionWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [level, setLevel] = useState(518.62);
   const [inflow, setInflow] = useState(3240);
   const [opening, setOpening] = useState(1.5);

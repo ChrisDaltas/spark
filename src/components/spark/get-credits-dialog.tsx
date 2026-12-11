@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dialog"
 import { Meter } from "@/components/ui/meter"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
-import { creditAdvice, PERIOD_DAYS, projection, RESET_LABEL, type CreditPick } from "@/lib/demo"
+import { BILL_DAYS, creditAdvice, dateOf, dayName, monthDay, projection, RESET_LABEL, sinceReset, type CreditPick } from "@/lib/demo"
 import { AUTO_TOPUP_CAP as AUTO_CAP, getPlan, INTRO_TERMS, priceNow, topUps, usd, type Plan, type TopUp } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -36,9 +36,9 @@ type Order =
 /** What the order costs each period, at today's prices (introductory while that runs). */
 const orderPrice = (o: Order) => (o.kind === "topup" ? o.pack.price : priceNow(o.plan, o.interval).charged)
 
-/** Unused days of the old plan at what it costs today, credited against an upgrade (simple day proration; to confirm with billing). */
+/** Unused days of the old plan's billing month at what it costs today, credited against an upgrade (simple day proration; to confirm with billing). `day` is the day of the demo week. */
 const proration = (o: Order, day: number) =>
-  o.kind === "topup" ? 0 : Math.round(priceNow(o.from).charged * ((PERIOD_DAYS - day) / PERIOD_DAYS) * 100) / 100
+  o.kind === "topup" ? 0 : Math.round(priceNow(o.from).charged * ((BILL_DAYS - monthDay(day)) / BILL_DAYS) * 100) / 100
 
 const orderToday = (o: Order, day: number) => Math.round((orderPrice(o) - proration(o, day)) * 100) / 100
 
@@ -123,7 +123,7 @@ export function GetCreditsDialog() {
       demo.topUp(order.pack.credits, order.pack.price)
       if (order.auto) demo.setAutoTopUp({ packId: order.pack.id, cap: AUTO_CAP })
     } else demo.upgrade(order.plan.id, order.interval, orderToday(order, preset.day))
-    setReceiptNo(`GR-12${String(preset.day).padStart(2, "0")}-${String(1000 + used).slice(-4)}`)
+    setReceiptNo(`GR-12${String(monthDay(preset.day)).padStart(2, "0")}-${String(1000 + used).slice(-4)}`)
     setStep("done")
   }
 
@@ -139,8 +139,8 @@ export function GetCreditsDialog() {
               <DialogTitle>Get more credits</DialogTitle>
               <DialogDescription>
                 {remaining === 0
-                  ? `You used all ${fmt(total)} credits in ${preset.day} days. Your files and answers are safe; new questions are paused until you add credits.`
-                  : `You've used ${fmt(used)} of ${fmt(total)} credits in ${preset.day} days. ${projection(used, total, preset.day)}`}
+                  ? `You used all ${fmt(total)} credits by ${dayName(preset.day)}. Your files and answers are safe; new questions are paused until ${RESET_LABEL}, or until you add credits.`
+                  : `You've used ${fmt(used)} of ${fmt(total)} credits ${sinceReset(preset.day)}. ${projection(used, total, preset.day)}`}
               </DialogDescription>
             </DialogHeader>
 
@@ -183,7 +183,7 @@ export function GetCreditsDialog() {
                     value="monthly"
                     title={`${next.name}, monthly`}
                     badge={recommended("monthly")}
-                    description={`${fmt(next.credits ?? 0)} credits a month · ${next.storage} · ${next.users}`}
+                    description={`${fmt(next.credits ?? 0)} credits a week · ${next.storage} · ${next.users}`}
                     aside={
                       <ChoicePrice
                         amount={usd(nextMonth.charged)}
@@ -197,7 +197,7 @@ export function GetCreditsDialog() {
                     value="yearly"
                     title={`${next.name}, yearly`}
                     badge={recommended("yearly")}
-                    description={`${usd(nextYear.perMonth)} a month${nextYear.off ? "" : " with two months free"}. Credits still arrive monthly.`}
+                    description={`${usd(nextYear.perMonth)} a month${nextYear.off ? "" : " with two months free"}. Credits still reset every week.`}
                     aside={
                       <ChoicePrice
                         amount={usd(nextYear.charged)}
@@ -243,7 +243,7 @@ export function GetCreditsDialog() {
                           ? `The same pack whenever you run out, up to ${usd(AUTO_CAP)} a month`
                           : "Nothing. Your plan doesn't change.",
                       ],
-                      ["Credits", `Added right away. Used after your monthly credits, and keep for 12 months.`],
+                      ["Credits", `Added right away. Used after your weekly credits, and keep for 12 months.`],
                     ]
                   : [
                       ["Order", `${order.plan.name} plan, billed ${order.interval}`],
@@ -253,7 +253,7 @@ export function GetCreditsDialog() {
                       ],
                       ["After that", `${usd(orderPrice(order))} a ${order.interval === "yearly" ? "year" : "month"}, from today`],
                       ...introRow(order),
-                      ["Credits", `${fmt(order.plan.credits ?? 0)} a month, starting now. Unused top-up credits come with you.`],
+                      ["Credits", `${fmt(order.plan.credits ?? 0)} a week, starting now. They reset every ${RESET_LABEL}. Unused top-up credits come with you.`],
                     ]
               }
             />
@@ -295,7 +295,7 @@ export function GetCreditsDialog() {
             </DialogHeader>
 
             <Meter
-              label="This period"
+              label="This week"
               used={used}
               total={total}
               added={demo.added}
@@ -311,7 +311,7 @@ export function GetCreditsDialog() {
                     ? `${money(order.pack.price)} · ${fmt(order.pack.credits)} credits`
                     : `${money(orderToday(order, preset.day))} · ${order.plan.name}, ${order.interval}`,
                 ],
-                ["Date", `Dec ${preset.day}, 2026`],
+                ["Date", `${dateOf(preset.day)}, 2026`],
                 ...(order.kind === "topup" && order.auto
                   ? ([["Auto top-up", `On. The same pack when you run out, up to ${usd(AUTO_CAP)} a month.`]] as [string, string][])
                   : []),

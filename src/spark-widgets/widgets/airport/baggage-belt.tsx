@@ -1,5 +1,5 @@
 import { Checkmark12Filled, Luggage20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -38,7 +38,7 @@ const BAG_TINT = ["var(--ios-indigo)", "var(--ant-color-text-secondary)", "var(-
 
 /** Airport · medium. A reclaim carousel drawn top-down with bags riding the belt while delivered counts roll against first- and last-bag targets; switch belts, and the flight past its last-bag target shows orange. */
 export function BaggageBeltWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [belts, setBelts] = useState(SEED);
   const [now, setNow] = useState(T0);
   const [sel, setSel] = useState("4");

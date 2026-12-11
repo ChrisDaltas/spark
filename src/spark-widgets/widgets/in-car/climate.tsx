@@ -1,5 +1,5 @@
 import { ChevronDown16Filled, ChevronUp16Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -33,7 +33,7 @@ const DEFROST = [
 
 /** In-car · medium. Cabin climate for the driver's profile: ± the set point, tap the fan ring and seats to cycle levels, defrost wipes amber to red. */
 export function ClimateWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [temp, setTemp] = useState(21.5);
   const [cabin, setCabin] = useState(18.6);
   const [fan, setFan] = useState(AUTO_FAN);

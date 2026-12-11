@@ -1,5 +1,5 @@
 import { Dismiss16Regular, ShieldLock20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -14,7 +14,7 @@ const TRAVEL_MS = 6000;
 
 /** Oil & gas · small. A mainline block valve under select-before-operate: arm, confirm within 5 s, then watch the bowtie fill and the flow stop as it travels. */
 export function EsdValveWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [pos, setPos] = useState<Pos>("open");
   const [phase, setPhase] = useState<Phase>("idle");
   const [arm, setArm] = useState(ARM_S);

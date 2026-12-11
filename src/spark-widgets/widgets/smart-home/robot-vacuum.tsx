@@ -1,5 +1,5 @@
 import { Home16Regular, Pause16Filled, Play16Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -41,7 +41,7 @@ const at = (p: number) => {
 
 /** Smart home · small. A robot vacuum painting its lanes across a live room map with area, time left and battery rolling; pause, resume or send it home to the dock. */
 export function RobotVacuumWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const delay = 0.3 + (index ?? 0) * 0.06;
   const [phase, setPhase] = useState<Phase>("cleaning");
   const [p, setP] = useState(START);

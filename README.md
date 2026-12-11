@@ -6,10 +6,12 @@
 |---|---|
 | Status | Working concept, built in code. Not an official Graphon project. |
 | Written by | Product and design, together |
-| Last updated | December 9, 2026 |
+| Last updated | December 10, 2026 |
 | Stack | Next.js 16, React 19, TypeScript, Tailwind 4, shadcn/ui. All data is mocked. |
 
 Spark gets a person the answer that is already somewhere in their own stuff: photos, videos, health data, email, files. Think Google plus ChatGPT, for what is yours. It is free to try with no account. This document says what we built, what we assumed in order to build it, why we made the main decisions, and how we would know whether it is working.
+
+**Short on time?** The same plan is told in nine screens, with pictures and live previews, at `/prd` in the running build. This document is the long written version behind it.
 
 Everything below is marked one of three ways:
 
@@ -100,7 +102,7 @@ We built this without access to users or usage data. These are the eight questio
 
 **Why it matters.** Running out with no clear next step is the known pain. But we don't know whether people grasp what a credit is, whether they see the limit coming, or what they do when they hit it: leave, wait for the reset, or look for a way to pay.
 
-**What we assumed.** One credit is one question. People want a warning before the limit, reassurance that nothing is lost at the limit, and one obvious action. We also assume a group exists who need more than 500 credits a month and far fewer than 25,000.
+**What we assumed.** One credit is one question. People want a warning before the limit, reassurance that nothing is lost at the limit, and one obvious action. We also assume a group exists who need more than 125 credits a week and far fewer than 6,250.
 
 **How we would find out.** Support and sales messages about limits; what people do in the hour after reaching zero; the distribution of monthly usage per account, to see whether the middle group is real.
 
@@ -130,7 +132,7 @@ We built this without access to users or usage data. These are the eight questio
 
 **How we would find out.** A cost model with engineering: per question, per GB indexed, per anonymous visitor. A simple willingness-to-pay survey for packs and for Personal.
 
-**What it would change.** The number of free tries, the size of the daily allowance, the connect limits, and every price on the page.
+**What it would change.** The number of free tries, the size of the weekly free amount, the connect limits, and every price on the page.
 
 </details>
 
@@ -166,12 +168,20 @@ What we did instead: read Graphon's public site, docs and pricing closely, and l
 
 ## 3. Objective
 
-**Create a growth path for Graphon's technology, and test whether consumer-facing experiences are viable.**
+**First, learn what's working. Then charge for it.**
+
+Graphon's technology can answer almost anything. Nobody knows yet which everyday problem people will pay it to solve. So Spark starts free and open, and every step on the way in is built to tell us something. It is a learning instrument first and a revenue channel second.
+
+The free product is built to answer three questions:
+
+1. **How much free does it take?** How many free weeks, and how many credits, before someone pays for the first time.
+2. **What do people who pay use most?** The sources, searches, dashboards and tools that paying people use and everyone else doesn't.
+3. **What do they do just before they pay?** The actions that keep showing up in the days before a first purchase.
 
 Two things follow from that.
 
-- **Growth path.** Someone should be able to arrive, get value, and pay without talking to anyone. Today the route from the marketing site to a working product is hard to find.
-- **Viability test.** We do not yet know which everyday problem this technology is best at. A free, open product is the fastest way to find out, because every question a person asks is evidence. Spark is a revenue channel second and a learning instrument first.
+- **A growth path.** Someone should be able to arrive, get value, and pay without talking to anyone. Today the route from the marketing site to a working product is hard to find.
+- **A viability test.** A free, open product is the fastest way to find out what this is for, because every question a person asks is evidence.
 
 So the design optimises for two things in this order: **how much we learn per visitor**, then **how many of them convert**.
 
@@ -198,16 +208,18 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 *Trade-off.* Anonymous use costs money and invites abuse. We limit it with a small number of tries, saved answers on the examples (decision 8), and size limits on what can be connected without an account.
 
 ### 2. Sign-up is asked for only when the free tries run out
-**Built.** The request to sign up arrives at the moment the person wants to keep going, and the offer is to keep using it for free: 100 credits a month, all of their data, no card.
+**Built.** The request to sign up arrives at the moment the person wants to keep going, and the offer is to keep using it for free: free credits, all of their data, no card.
 
 *Why.* Asking at the point of demonstrated interest converts better than asking at the door, and it tells us something: anyone who signs up has already had at least one useful answer.
 
-### 3. After the free allowance, three more days with a daily allowance
-**Decided, not yet built.** When a signed-up user finishes their free credits, they are not stopped cold. They get a small daily allowance for three more days.
+### 3. Credits reset every week. Billing is monthly.
+**Built.** These are two separate clocks. Credits reset every Monday on every plan, paid ones included. Billing is once a month, or once a year. Signing up gives 25 free credits, and every Monday a free account is back at 25. A paid plan works the same way with a higher limit: 125 a week on Personal, 6,250 on Team, 25,000 on Business. Each is a quarter of the monthly number on graphon.ai today, given a week at a time. Anyone, free or paid, who runs out on a Thursday has the same choice: wait for Monday, or keep going now with a top-up or a bigger plan.
 
-*Why.* The hard stop is where we lose both the user and the data. Three more days keeps a motivated person in the product long enough for us to see what they were trying to finish, and gives the upgrade prompt three chances to be relevant instead of one.
+*Why.* A monthly allowance gives a person one reason to come back a month, and gives us one reading a month. A weekly one gives four of each. It also means a heavy day costs someone the rest of a week, never the rest of a month. And keeping one clock for everyone means upgrading changes one thing only: how much you can use each week. It also turns the first question in section 3 into something we can count: the number of free weeks, and credits, before a first purchase. The moment someone chooses between waiting and paying is the most useful thing we can watch, and a weekly reset makes it happen often.
 
-*Open.* The size of the daily allowance, whether it applies once per account or every month, and how it sits next to the monthly Free plan. See section 7.
+*This replaces* an earlier idea: three more days with a small daily allowance after the free credits ran out. A weekly reset does the same job (nobody is stopped cold for long) with one rule instead of two.
+
+*Open.* The size of the weekly amount (on Free we would test 10, 25 and 50), whether a quarter of the monthly number is right for paid plans, and when credits come back (every Monday for everyone, or seven days from each person's start). See sections 7 and 10. Every number here is a starting point to test.
 
 ### 4. The free tier exists to teach us what people use it for
 **Decided.** Decisions 1 to 3 are one decision: keep people in the product, and watch. What we record and how we read it is in section 9.
@@ -257,12 +269,12 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 ### 12. Top-ups, to fill the gap between plans
 **Built as a proposal.** One-time packs of 250, 500 and 1,000 credits. Prices are placeholders.
 
-*Why.* Personal gives 500 credits for $25. The next plan gives 25,000 for $100. Someone who needs 1,500 has no sensible option today. A top-up is that option, and it is also a lower-commitment first purchase than a subscription.
+*Why.* Personal gives 125 credits a week for $25 a month. The next plan gives 6,250 a week for $100. Someone who needs 350 in a busy week has no sensible option today. A top-up is that option, and it is also a lower-commitment first purchase than a subscription.
 
 ### 13. Show the math, then recommend one thing
 **Built.** The upgrade screen compares a top-up, the next plan and yearly billing using the person's own usage, picks one, and says why in a line.
 
-*Why.* "Upgrade" with no reason reads as a sales push. "You used 480 of 500 credits in 18 days, so a pack is cheaper than Team this month" reads as help.
+*Why.* "Upgrade" with no reason reads as a sales push. "You're on pace for 175 credits this week, 50 more than you have, so a $15 pack is cheaper than Team" reads as help.
 
 ### 14. Warn at 80% and at zero, nowhere else
 **Built.** In-product banners appear at 80% used and when credits run out. There is no banner at 50%: the credit bar already shows that, and a banner that only repeats the bar trains people to ignore banners.
@@ -332,40 +344,49 @@ The Developer tab holds API keys, the plugin for coding agents, the MCP server, 
 |---|---|---|---|
 | **1. Visitor** | Five free tries, the full sandbox, and their own data within size limits | Nothing | Built |
 | **2. Free tries used** | An offer to keep going for free | Sign up (no card) | Built |
-| **3. Free account** | 100 credits a month, 100 GB, all of their data | A short onboarding: field, what they want to do, where their files are | Built |
-| **4. Free credits used** | A daily allowance for three more days | Nothing; the upgrade offer is shown each day | Decided |
-| **5. Allowance over** | Files and past answers stay; new questions pause | Top up, or move to Personal | Built (pause, top-up, upgrade) |
+| **3. Free account** | 25 free credits, 100 GB, all of their data | A short onboarding: field, what they want to do, where their files are | Built |
+| **4. Comes back** | 25 more free credits every Monday | Nothing. At zero, the choice is shown: wait for Monday, or keep going now | Built |
+| **5. Out before Monday** | Files and past answers stay; new questions pause until the reset | Top up, or move to Personal | Built (pause, top-up, upgrade) |
 | **6. Paying** | Personal, Team or Business, plus top-ups and optional auto top-up | A card, through Stripe | Built as placeholder |
+
+**What each stage teaches us**
+
+| Stage | We learn |
+|---|---|
+| Visitor | What people ask first, and which sample or source they open |
+| Free account | Who they are, what they came to do, and what they connect |
+| Comes back | Who returns, how often, and how many free weeks it takes |
+| Paying | What paying people use most, and what they did just before |
 
 **Open questions on stage 4**
 
-- How large is the daily allowance? We would test 3, 5 and 10 a day.
-- Is the three-day window once per account, or does it return each month?
-- Does unused daily allowance carry over? We would say no, to keep it simple.
+- How many credits a week? We would test 10, 25 and 50.
+- When do they come back: every Monday for everyone, or seven days from each person's start?
+- Do unused free credits carry over? We would say no, to keep it simple.
 
 ## 8. Credits, running out, and paying
 
 **Built**, all with mocked data.
 
-- **Credit bar and panel.** Always visible. Shows credits used and left, the reset date, where they went, and a projected run-out date at the current pace.
+- **Credit bar and panel.** Always visible. Shows credits used and left this week, the reset day (Monday), where they went, and the day they will run out at the current pace.
 - **Banners.** At 80%: what is left, when it will run out, one action. At zero: what still works, what is paused, one action.
-- **Out of credits.** Files, past answers and the sandbox still open. New questions pause until a top-up, an upgrade, or the monthly reset.
+- **Out of credits.** Files, past answers and the sandbox still open. New questions pause until a top-up, an upgrade, or Monday's reset. This applies on paid plans too.
 - **Get credits.** One dialog that compares a top-up, the next plan and yearly billing against the person's own usage, and recommends one.
 - **Top-up flow.** Pick a pack, confirm, placeholder checkout, receipt.
 - **Auto top-up.** Off by default. Buys the chosen pack only when credits run out, up to a monthly cap the user sets.
-- **Billing and plan.** Current plan, usage history, invoices, change plan, payment (links out to Stripe's portal in production).
-- **Emails.** Usage at each 20%, a top-up receipt, an upgrade receipt, and two team versions: the admin gets "your team has used 80%", the member gets "your team is out, your admins know".
+- **Billing and plan.** Current plan, the next bill and the credit reset as two separate rows, usage history by the week, invoices, change plan, payment (links out to Stripe's portal in production).
+- **Emails.** Usage at each 20% (80% and 100% at most once a week; the earlier ones once each), a top-up receipt, an upgrade receipt, and two team versions: the admin gets "your team has used 80%", the member gets "your team is out, your admins know".
 - **Teams.** The admin is told and can act. The member who hits the limit is told who to ask and that their work is safe.
 
-**Plans** (from the live pricing page, December 2026)
+**Plans** (prices, storage and users from the live pricing page, December 2026; weekly credits are a quarter of its monthly queries)
 
-| Plan | Monthly | Credits | Storage | Users |
-|---|---|---|---|---|
-| Free | $0 | 100 | 100 GB | 1 |
-| Personal | $25 | 500 | 100 GB | 3 |
-| Team | $100 | 25,000 | 1 TB | 10 |
-| Business | $500 | 100,000 | 5 TB | Unlimited |
-| Enterprise | Contact | Custom | Custom | Custom |
+| Plan | Billed monthly | Credits a week | On graphon.ai today | Storage | Users |
+|---|---|---|---|---|---|
+| Free | $0 | 25 | 100 a month | 100 GB | 1 |
+| Personal | $25 | 125 | 500 a month | 100 GB | 3 |
+| Team | $100 | 6,250 | 25,000 a month | 1 TB | 10 |
+| Business | $500 | 25,000 | 100,000 a month | 5 TB | Unlimited |
+| Enterprise | Contact | Custom | Custom | Custom | Custom |
 
 ### Introductory pricing
 
@@ -388,9 +409,9 @@ Three rules:
 - **What it does not touch.** Free stays free, Enterprise stays a conversation, and top-ups cost the same for everyone.
 - **Why tiered.** A flat discount is worth the most dollars where it is needed least. A rising one makes the next plan up the better deal, which is the move we want people to consider: at list prices Team is four times Personal, on introductory pricing it is about three and a half.
 - **How it is shown.** The list price stays on the card, struck through, with the percent off beside it in a tag. The yearly toggle says "Extra 20% off". Prices are never colored and nothing counts down.
-- **What happens when it ends.** New sign-ups pay list prices from that day. Someone already subscribed gets an email 30 days before their price changes. This is a recommendation, and a decision for the founders.
-- **One place in code.** The percentages, the yearly bonus and the notice period are three values in `src/lib/plans.ts`. Every price on the pricing page and in sign-up is worked out from them.
-- **Not built yet.** The upgrade dialog, the billing page and the emails still show list prices.
+- **What happens when it ends.** New sign-ups pay list prices from that day. Someone already subscribed gets an email 30 days before their price changes (drawn at `/emails/price-change`). This is a recommendation, and a decision for the founders.
+- **One place in code.** The percentages, the yearly bonus and the notice period are three values in `src/lib/plans.ts`. Every price is worked out from them. One switch beside them (`INTRO_LIVE`) turns it off for the app and the emails; `/pricing` and `/pricing/list` stay as they are so the two can be compared.
+- **Where it shows.** The pricing page, sign-up, the upgrade dialog, the billing page, invoices and the receipt email. The top-up or upgrade advice uses the same prices, so the point where the next plan pays off comes sooner: about 420 credits a week for Team, not 510.
 
 Open questions for the founders: the percentages themselves; whether yearly adds 20 points (as built) or multiplies the discount by 1.2 (12%, 24%, 36%); whether a subscriber keeps the introductory price for a set time after it ends; and whether 50% off a yearly Business plan is a price they would honor at volume.
 
@@ -404,7 +425,15 @@ There are no baselines yet. The first two weeks of real traffic set them. Until 
 
 ### Learning metrics (the viability test)
 
-These answer "what is this for?" They matter most in the first three months.
+These answer "what is this for?" They matter most in the first three months. Three of them are the questions in section 3, and they come first:
+
+| Question | Measure |
+|---|---|
+| How much free does it take? | Free weeks and free credits used before a first purchase, per person |
+| What do people who pay use most? | Sources, searches, dashboards and tools used by paying accounts, against free ones |
+| What do they do just before they pay? | The actions in the seven days before a first purchase, against the same days for people who did not pay |
+
+The rest describe what people think the product is for:
 
 | Metric | What it tells us |
 |---|---|
@@ -425,7 +454,7 @@ These answer "what is this for?" They matter most in the first three months.
 | First question → connects own data | Share who connect a source; time to connect; drop-off inside the connect dialog |
 | Free tries used → sign-up | Share who sign up when asked |
 | Sign-up → week-two return | Share of new accounts that search again in days 8 to 14 |
-| Free credits used → grace days used | Share who come back on each of the three days |
+| Free credits used → next free week | Share who come back after the reset; free weeks used before a first purchase |
 | Hit the limit → paid | Share who top up or upgrade within 7 days; which one they choose |
 | Paid → retained | Share still paying after 1 and 3 months; second purchase rate for top-ups |
 | Self-serve → team or Enterprise | Accounts that add seats or ask for sales |
@@ -457,7 +486,7 @@ Every event carries an anonymous visitor id, account id if any, plan, referral s
 |---|---|---|
 | **Landing content by referral source** | A visitor from a cycling forum who sees the Strava example first asks a first question more often than one who sees the generic home | Whether to build per-source landing pages, and for which sources |
 | **Number of free tries** (3, 5, 10) | More tries raises sign-up quality but lowers sign-up rate | The anonymous allowance |
-| **Grace period** (none, 3 days, 7 days; 3, 5 or 10 a day) | A grace period raises paid conversion and gives us more late-funnel data | Decision 3 |
+| **Weekly free credits** (10, 25 or 50; every Monday, seven days after running out, or monthly) | A weekly reset brings more people back and raises paid conversion over a monthly one | Decision 3 |
 | **Sign-up timing** (at the door, after the first answer, when tries run out) | Later is better for both volume and learning | Decision 2 |
 | **Sandbox first or connections first** on the home screen | Leading with the visitor's own sources raises connection rate; leading with examples raises first-question rate | Home layout |
 | **Top-up or plan as the default recommendation** | A pack is an easier first purchase and leads to more upgrades later | Decision 13 |
@@ -500,7 +529,7 @@ Each of these is a guess we needed in order to keep going. The full list, with d
 
 **Free tier**
 - Five anonymous tries is affordable.
-- A three-day daily allowance after the free credits is affordable and does not teach people to wait instead of pay.
+- Free credits that come back every week are affordable, and do not teach people to wait instead of pay.
 
 **Communication**
 - A usage email at each 20% is not too many. (It may be, for heavy users.)
@@ -514,7 +543,7 @@ Each of these is a guess we needed in order to keep going. The full list, with d
 | **People will not connect personal data** | The product has no value without it | The sandbox first; one album instead of the whole library; plain statements of what is read, where it is kept and how to remove it |
 | **Privacy and regulation** | Photos, health data and email are sensitive; health data in particular carries legal duties in some places | Legal review before any health connector ships; data minimisation; deletion that works; consent for analytics |
 | **Connectors are harder than they look** | Each one is an integration, an approval process and ongoing upkeep | Use connector clicks as a demand test first; build the top two |
-| **The grace period teaches people to wait** | Free forever, three days at a time | Once per account to start; measure conversion against a control |
+| **The weekly reset teaches people to wait** | Free forever, a week at a time | Keep the weekly amount small enough that real use outgrows it; measure conversion against a monthly control |
 | **Two brands confuse people** | Spark and Graphon Labs, two looks | Clear "by Graphon Labs" line; one shared system underneath |
 | **Self-serve undercuts Enterprise** | Cheap plans used by teams who would have bought more | Team features (roles, SSO, audit) stay on higher plans; watch demo requests |
 | **No clear use case emerges** | The viability test returns "not yet" | That is a valid result. Set the review date before launch. |
@@ -545,6 +574,8 @@ A working build of the product described above. All data is local and scripted.
 
 | Route | What it is |
 |---|---|
+| `/` | The cover page: the objective, then every part of the work in side-scrolling rows of live screens |
+| `/prd` | This plan as a presentation: nine screens, one headline and one picture each |
 | `/spark` | The home screen: composer, sources, sample data, Personal and Developer tabs |
 | `/spark/photo-library` and other examples | A sample dataset with scripted, cited answers |
 | `/spark/my/garmin` and other sources | A connected source and its search |
@@ -558,7 +589,7 @@ A working build of the product described above. All data is local and scripted.
 | `/design-system` | Color, type, components with every state, page templates for web and mobile |
 | `/notes` | Rationale, references, questions for engineering, build log |
 
-A demo switch in the product jumps between states: visitor, last free try, new account on each plan, 20% to 100% used, topped up, and heavy use.
+A demo switch in the product jumps between states: visitor, last free try, new account on each plan, 20% to 100% used, topped up, and heavy use. Links can carry a state too: `?demo=p80` sets the account, and `?connect=health` opens a source as connected.
 
 **Run it**
 

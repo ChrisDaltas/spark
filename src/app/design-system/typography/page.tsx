@@ -4,16 +4,16 @@ import { DsPage, DsSection, Rules, Spec } from "@/components/design-system/kit"
 export const metadata: Metadata = { title: "Typography" }
 
 const scale = [
-  { cls: "type-stat", size: "40 / 40", weight: "600", track: "-0.025em", use: "The one big number on a page", text: "480 of 500" },
+  { cls: "type-stat", size: "40 / 40", weight: "600", track: "-0.025em", use: "The one big number on a page", text: "120 of 125" },
   { cls: "type-heading-xl", size: "32 / 37", weight: "600", track: "-0.02em", use: "Page title", text: "Billing and plan" },
   { cls: "type-heading-lg", size: "24 / 29", weight: "600", track: "-0.015em", use: "Section title, dialog title, home heading", text: "What are you working on?" },
   { cls: "type-heading-md", size: "19 / 25", weight: "600", track: "-0.01em", use: "Card title, result title", text: "First day of school" },
-  { cls: "type-heading-sm", size: "15 / 21", weight: "600", track: "-0.005em", use: "Banner title, list group, row title", text: "You've used 80% of this month's credits" },
+  { cls: "type-heading-sm", size: "15 / 21", weight: "600", track: "-0.005em", use: "Banner title, list group, row title", text: "You've used 80% of this week's credits" },
   { cls: "type-body-lg", size: "19 / 28.5", weight: "400", track: "0", use: "A lede under a page title", text: "Find the moment in ten years of photos." },
   { cls: "type-body", size: "16 / 25", weight: "400", track: "0", use: "Results, long text", text: "Three first days of school, from 2021 to 2025, found by sight." },
   { cls: "type-body-sm", size: "14 / 21", weight: "400", track: "0", use: "Secondary text, rows, table cells", text: "One album, up to 100 photos and videos." },
   { cls: "type-ui", size: "14 / 14", weight: "500", track: "0", use: "Buttons, nav items, tabs, controls", text: "Connect your photo library" },
-  { cls: "type-caption", size: "13 / 19", weight: "400", track: "0", use: "Help text, errors, fine print", text: "Top-up credits are used after your monthly credits." },
+  { cls: "type-caption", size: "13 / 19", weight: "400", track: "0", use: "Help text, errors, fine print", text: "Top-up credits are used after your weekly credits." },
 ]
 
 const labels = [
@@ -75,6 +75,13 @@ export default function TypographyPage() {
         <ScaleRows rows={labels} />
       </DsSection>
 
+      <DsSection id="statement" title="Statement" note="One more size, outside the product: the single line a presentation screen is making. Used on the cover page and the plan, once a screen. It grows with the screen, from 32 to 56.">
+        <div className="grid gap-3 rounded-lg border bg-background p-6">
+          <p className="type-statement">First, learn what’s working. Then charge for it.</p>
+          <p className="type-label">type-statement · 32 to 56 / 1.05 · 600 · -0.03em</p>
+        </div>
+      </DsSection>
+
       <DsSection id="pairing" title="How sizes go together" note="A page uses three or four sizes at most. These are the pairings the product repeats.">
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="grid content-start gap-3 rounded-lg border bg-background p-6">
@@ -112,6 +119,7 @@ export default function TypographyPage() {
         <Spec
           rows={[
             ["Measure", "Reading text is held to 640px wide; results to 720px."],
+            ["Statement", "Never in the app. A product screen’s largest text is its page title, or one number."],
             ["Marketing", "Pages on the paper surface add Fraunces for headlines only (type-display-*). It never appears in Spark."],
             ["Code", <>Shown in the same family, not monospace: <code>type-body-sm</code>.</>],
           ]}

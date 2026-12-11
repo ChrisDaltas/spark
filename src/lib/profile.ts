@@ -103,10 +103,10 @@ export function preferredCategories(p: Profile | null): ExampleCategory[] {
 /** The plan to suggest, and why, from the answers. Only what the person told us; no tracking. */
 export function suggestPlan(uses: string[]): { plan: PlanId; reason: string } {
   if (uses.includes("team"))
-    return { plan: "team", reason: "You want to share a workspace: Team is 10 people on 25,000 credits a month, with roles." }
+    return { plan: "team", reason: "You want to share a workspace: Team is 10 people on 6,250 credits a week, with roles." }
   if (uses.includes("build"))
     return { plan: "personal", reason: "You want to build on it: the MCP server for coding agents starts on Personal." }
   if (uses.includes("research"))
-    return { plan: "personal", reason: "Research reports read a lot: Personal's 500 credits a month give them room." }
-  return { plan: "free", reason: "Free is enough to find out: 100 credits a month, about 100 answers. Upgrade when you need more." }
+    return { plan: "personal", reason: "Research reports read a lot: Personal's 125 credits a week give them room." }
+  return { plan: "free", reason: "Free is enough to find out: 25 credits a week, about 25 answers. Upgrade when you need more." }
 }

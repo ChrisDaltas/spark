@@ -19,10 +19,10 @@ export const dsNav: { title: string; items: DsLink[] }[] = [
     title: "Components",
     items: [
       { href: "/design-system/components", label: "All components", what: "The full list, with what each one is for." },
-      { href: "/design-system/components/actions", label: "Actions", what: "Buttons, toggles, chips, tags, menus." },
+      { href: "/design-system/components/buttons", label: "Buttons", what: "Buttons, toggles, chips, tags, menus." },
       { href: "/design-system/components/forms", label: "Forms", what: "Fields, selects, checks, choices, the prompt box." },
       { href: "/design-system/components/feedback", label: "Feedback", what: "Alerts, banners, toasts, meters, loading, empty." },
-      { href: "/design-system/components/surfaces", label: "Surfaces", what: "Cards, dialogs, sheets, tabs, tables." },
+      { href: "/design-system/components/surfaces", label: "Surfaces", what: "Cards, dialogs, sheets, tabs, tables, carousels." },
       { href: "/design-system/components/spark", label: "Spark parts", what: "Credit bar, sources, sample cards, citations, plans." },
     ],
   },

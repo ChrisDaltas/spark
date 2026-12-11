@@ -1,5 +1,5 @@
 import { ArrowSync20Filled, Checkmark16Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -25,7 +25,7 @@ const RESET_MS = 9000;
 
 /** Factory · small. A mold change against its 25:00 standard: the step track fills live, turns amber once late, and Done checks off each step. */
 export function ChangeoverWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [run, setRun] = useState(SEED);
   const delay = enterDelay(index);
 

@@ -1,6 +1,8 @@
 "use client"
 
+import * as React from "react"
 import { cn } from "cn"
+import { Skeleton } from "@/components/ui/skeleton"
 
 // Page templates, shown two ways: a blueprint (the regions and their measurements, drawn to
 // scale) and the real page in a frame at its true size, scaled to fit.
@@ -9,33 +11,53 @@ import { cn } from "cn"
  * The real route in a frame of the given size, scaled down to the column it sits in. The scale is
  * written by a ResizeObserver (no React state), so the frame is always a true picture of the
  * page at 1440 or 375, not a responsive reflow of it.
+ *
+ * The page inside only loads once the frame is on screen or about to be, and then stays. A row of
+ * frames that runs off the side (a carousel) or a long page of them would otherwise open every
+ * route at once, which is slow and can run a browser out of connections.
  */
 export function LiveFrame({ src, width, height, title, className }: { src: string; width: number; height: number; title: string; className?: string }) {
-  return (
-    <div
-      ref={(el) => {
-        if (!el) return
-        const fit = () => {
-          const scale = Math.min(1, el.clientWidth / width)
-          el.style.setProperty("--scale", String(scale))
-          el.style.height = `${height * scale}px`
+  const box = React.useRef<HTMLDivElement>(null)
+  const [near, setNear] = React.useState(false)
+  React.useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = () => {
+      const scale = Math.min(1, el.clientWidth / width)
+      el.style.setProperty("--scale", String(scale))
+      el.style.height = `${height * scale}px`
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true)
+          io.disconnect()
         }
-        fit()
-        const ro = new ResizeObserver(fit)
-        ro.observe(el)
-        return () => ro.disconnect()
-      }}
-      className={cn("relative overflow-hidden rounded-lg border bg-background", className)}
-      style={{ maxWidth: width }}
-    >
-      <iframe
-        src={src}
-        title={title}
-        loading="lazy"
-        tabIndex={-1}
-        className="pointer-events-none absolute top-0 left-0 origin-top-left border-0 [transform:scale(var(--scale,0.5))]"
-        style={{ width, height }}
-      />
+      },
+      { rootMargin: "50% 0px" }
+    )
+    io.observe(el)
+    return () => {
+      ro.disconnect()
+      io.disconnect()
+    }
+  }, [width, height])
+  return (
+    <div ref={box} className={cn("relative overflow-hidden rounded-lg border bg-background", className)} style={{ maxWidth: width }}>
+      {near ? (
+        <iframe
+          src={src}
+          title={title}
+          tabIndex={-1}
+          className="pointer-events-none absolute top-0 left-0 origin-top-left border-0 [transform:scale(var(--scale,0.5))]"
+          style={{ width, height }}
+        />
+      ) : (
+        <Skeleton className="absolute inset-0 rounded-none" />
+      )}
     </div>
   )
 }

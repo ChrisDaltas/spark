@@ -163,10 +163,10 @@ export function ApiAccess() {
 
       <PageSection id="usage" title="Usage" description="The app, the API, the CLI and your agents all draw from one pool of credits.">
         {visitor ? (
-          <p className="type-body text-muted-foreground">With an account you&apos;d see this month&apos;s credits here.</p>
+          <p className="type-body text-muted-foreground">With an account you&apos;d see this week&apos;s credits here.</p>
         ) : (
           <>
-            <Meter label="Credits this month" used={used} total={total} unit="credits" />
+            <Meter label="Credits this week" used={used} total={total} unit="credits" />
             <Button asChild variant="outline" className="w-fit">
               <Link href="/spark/billing">Billing and plan</Link>
             </Button>

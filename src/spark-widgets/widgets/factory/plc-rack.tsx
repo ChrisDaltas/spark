@@ -1,5 +1,5 @@
 import { Checkmark12Filled, DeveloperBoard20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -31,7 +31,7 @@ const bits = (n: number) => Array.from({ length: n }, () => Math.random() > 0.45
 
 /** Factory · small. A PLC rack drawn slot by slot, channel LEDs flickering with the I/O; the faulted analog card flashes until tapped, and hovering a card names it. */
 export function PlcRackWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [io, setIo] = useState(() => SLOTS.map((s) => bits(CHANNELS[s.kind] ?? 0)));
   const [scan, setScan] = useState(12.4);
   const [cpu, setCpu] = useState(41);

@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Carousel, CarouselControls, CarouselItem, CarouselTrack } from "@/components/ui/carousel"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty } from "@/components/ui/empty"
 import { Separator } from "@/components/ui/separator"
@@ -39,7 +40,7 @@ export default function SurfacesPage() {
     <DsPage
       group="Components"
       title="Surfaces"
-      lede="What content sits on and in: cards, dialogs, sheets, tabs, accordions and tables. Structure comes from 1px lines; only layers that float get a shadow."
+      lede="What content sits on and in: cards, dialogs, sheets, tabs, accordions, tables and rows that scroll sideways. Structure comes from 1px lines; only layers that float get a shadow."
     >
       <DsSection id="card" title="Card" note="card.tsx. Four looks. A card groups one thing; don't put cards inside cards.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -61,13 +62,13 @@ export default function SurfacesPage() {
           <Card>
             <CardHeader>
               <CardTitle>Personal</CardTitle>
-              <CardDescription>500 credits a month · 100 GB</CardDescription>
+              <CardDescription>125 credits a week · 100 GB</CardDescription>
               <CardAction>
                 <Badge variant="secondary">Current plan</Badge>
               </CardAction>
             </CardHeader>
             <CardContent>
-              <p className="type-body-sm text-muted-foreground">You used 480 of 500 credits in 18 days. A top-up covers the rest of the month.</p>
+              <p className="type-body-sm text-muted-foreground">You used 120 of 125 credits by Thursday. A top-up covers the rest of the week.</p>
             </CardContent>
             <CardFooter className="gap-2">
               <Button size="sm">Top up</Button>
@@ -142,7 +143,7 @@ export default function SurfacesPage() {
                 <TabsTrigger value="members">Members</TabsTrigger>
                 <TabsTrigger value="audit" disabled>Audit log</TabsTrigger>
               </TabsList>
-              <TabsContent value="usage" className="type-body-sm text-muted-foreground">480 of 500 credits used this month.</TabsContent>
+              <TabsContent value="usage" className="type-body-sm text-muted-foreground">120 of 125 credits used this week.</TabsContent>
               <TabsContent value="invoices" className="type-body-sm text-muted-foreground">Three invoices, all paid.</TabsContent>
               <TabsContent value="members" className="type-body-sm text-muted-foreground">Three people share this plan.</TabsContent>
             </Tabs>
@@ -221,6 +222,51 @@ export default function SurfacesPage() {
         </div>
       </DsSection>
 
+      <DsSection id="carousel" title="Carousel" note="carousel.tsx. A row that scrolls sideways when there are more things than fit. The cover page uses one for each part of the work.">
+        <Specimen title="A row of cards" note="the last card in view is cut by the edge; the left arrow is quiet at the start" className="overflow-hidden">
+          <Carousel label="Sources">
+            <div className="flex items-end justify-between gap-4">
+              <div className="grid gap-1">
+                <h3 className="type-heading-md">Sources</h3>
+                <p className="type-body-sm text-muted-foreground">Title on the left, the controls on the right.</p>
+              </div>
+              <CarouselControls />
+            </div>
+            <CarouselTrack>
+              {[
+                ["Photo Library", "86 items"],
+                ["Health", "4.2M records"],
+                ["Garmin", "312 rides"],
+                ["Recipes", "214 videos"],
+                ["Client list", "1,840 rows"],
+                ["Blueprints", "62 drawings"],
+                ["Voice notes", "97 recordings"],
+              ].map(([name, meta]) => (
+                <CarouselItem key={name} className="w-56">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>{name}</CardTitle>
+                      <CardDescription>{meta}</CardDescription>
+                    </CardHeader>
+                  </Card>
+                </CarouselItem>
+              ))}
+            </CarouselTrack>
+          </Carousel>
+        </Specimen>
+        <Spec
+          first={120}
+          rows={[
+            ["Header", "The title on the left. On the right, any Open button, then previous and next: outline icon buttons, 32px."],
+            ["Items", "A fixed width each, 16px apart. They snap to the left edge. Size them so the last one in view is cut off."],
+            ["Moving", "Touch, trackpad, or the arrow keys once the row has focus. A button moves it by 90% of its width."],
+            ["Ends", "The button for a direction with nothing left is disabled. The row does not loop."],
+            ["Phone", "The row runs to both screen edges; the first item lines up with the page margin."],
+            ["Never", "No autoplay, no dots, no fade on the edge. Under reduced motion the buttons jump instead of glide."],
+          ]}
+        />
+      </DsSection>
+
       <DsSection id="small" title="Avatar, list row and divider" note="avatar.tsx, separator.tsx. The small parts lists are made of.">
         <div className="grid gap-4 lg:grid-cols-3">
           <Specimen title="Avatar" note="initials; ink for you, muted for others" className="grid content-start gap-4">
@@ -254,7 +300,7 @@ export default function SurfacesPage() {
             ))}
           </Specimen>
           <Specimen title="Divider" note="1px border color; horizontal and vertical" className="grid content-start gap-4">
-            <p className="type-body-sm">Monthly credits</p>
+            <p className="type-body-sm">Weekly credits</p>
             <Separator />
             <div className="flex h-5 items-center gap-3 type-body-sm">
               <span>Docs</span>

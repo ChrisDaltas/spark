@@ -1,5 +1,5 @@
 import { Checkmark12Filled, HeartPulse20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -40,7 +40,7 @@ function spark(points: number[]) {
 
 /** Agriculture · medium. Collar alerts for cows in heat or off-feed with a 48 h activity or rumination sparkline; a new heat slides in live, and marking a cow bred or sorted clears its row down to an empty state. */
 export function HerdAlertsWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [view, setView] = useState<View>("Heat");
   const [heat, setHeat] = useState(HEAT);
   const [health, setHealth] = useState(HEALTH);

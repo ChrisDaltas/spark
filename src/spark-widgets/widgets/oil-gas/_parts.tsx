@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 
 /** Entrance delay shared by every oil & gas widget: lands just after the card does. */
@@ -51,7 +51,7 @@ export function AlarmMark({
   flashing?: boolean;
   size?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const p = PRIORITY[priority];
   const shape =
     priority === 1 ? (

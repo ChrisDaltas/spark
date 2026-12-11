@@ -12,7 +12,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-export const metadata: Metadata = { title: "Actions" }
+export const metadata: Metadata = { title: "Buttons" }
 
 const buttonStates = ["Rest", "Hover", "Focus", "Pressed", "Disabled", "Working"]
 const variants = [
@@ -26,11 +26,11 @@ const variants = [
 
 const one = (...cells: React.ReactNode[]) => cells
 
-export default function ActionsPage() {
+export default function ButtonsPage() {
   return (
     <DsPage
       group="Components"
-      title="Actions"
+      title="Buttons"
       lede="Things a person presses: buttons, toggles, filter chips, tags and menus. Every state is drawn from the real component, pinned in place with data-show so it can be inspected without a mouse."
     >
       <DsSection id="button" title="Button" note="src/components/ui/button.tsx. One primary button per view; the rest are outline or ghost. The label says what happens.">
@@ -207,6 +207,7 @@ export default function ActionsPage() {
               { name: "default", el: <Badge>Recommended</Badge>, use: "The one pick" },
               { name: "secondary", el: <Badge variant="secondary">Current plan</Badge>, use: "A neutral fact" },
               { name: "outline", el: <Badge variant="outline">Admin</Badge>, use: "Roles, metadata" },
+              { name: "offer", el: <Badge variant="offer">20% off</Badge>, use: "What a price has off it" },
               { name: "success", el: <Badge variant="success"><Check /> Connected</Badge>, use: "Done, healthy" },
               { name: "warning", el: <Badge variant="warning">80% used</Badge>, use: "Getting close" },
               { name: "destructive", el: <Badge variant="destructive">Out of credits</Badge>, use: "Stopped, failed" },

@@ -269,7 +269,9 @@ function checkSrc() {
         if (/class(Name)?=|\bcn\(|\bcva\(/.test(line)) for (const m of line.matchAll(FILTER)) report("filter", file, n, m[0])
         for (const m of line.matchAll(SHADOW)) if (!SHADOWS.has(m[1]) && !themeColors.has(m[1])) report("shadow", file, n, m[0])
       }
-      if (/from\s+["'](?:@\/lib\/ramps|.*\/ramps)["']/.test(line) && /\bramps\b|\bstepOf\b|\brampGroups\b|\bfencedGroups\b|\bhueNames\b/.test(line) && !hit(RAMPS_IMPORT_OK, file)) report("ramps-import", file, n, line)
+      // The names imported are what count, not the word "ramps" in the path: a component from the
+      // ramps file (RampStrips) is fine anywhere; the ramp data is not.
+      if (/from\s+["'](?:@\/lib\/ramps|.*\/ramps)["']/.test(line) && /\bramps\b|\bstepOf\b|\brampGroups\b|\bfencedGroups\b|\bhueNames\b/.test(line.replace(/from\s+["'][^"']*["']/, "")) && !hit(RAMPS_IMPORT_OK, file)) report("ramps-import", file, n, line)
       if (!hit(SPECIMEN_OK, file) && !hit(PROSE_OK, file)) {
         for (const m of line.matchAll(SIZE_LITERAL)) report("size-literal", file, n, m[0])
         for (const m of line.matchAll(/(?<![\w-])underline-offset-[\w.\[\]]+/g)) report("size-literal", file, n, m[0])

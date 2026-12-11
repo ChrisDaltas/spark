@@ -1,5 +1,5 @@
 import { Checkmark12Filled, Temperature20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -40,7 +40,7 @@ const t1 = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFi
 
 /** Maritime · medium. A reefer block's 72 plugs with three alarms pulsing; pick an alarm to see its supply-air drift and dispatch a technician through a confirm step. */
 export function ReeferPlugsWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [alarms, setAlarms] = useState(SEED);
   const [sel, setSel] = useState(SEED[0].cell);
   const [phase, setPhase] = useState<Record<number, Phase>>({});

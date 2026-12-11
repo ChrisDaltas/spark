@@ -1,5 +1,5 @@
 import { Elevator20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { useCallback, useEffect, useId, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -43,7 +43,7 @@ const initialStatus = (c: CarDef): Status =>
 
 /** Elevators · large. A four-car bank drawn as shafts: cars travel between floors, doors slide open at each stop, hall calls light up, and car D sits hatched in inspection; tap a car to read it. */
 export function ShaftViewWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const delay = 0.3 + (index ?? 0) * 0.06;
   const [sel, setSel] = useState<string | null>(null);
   const [status, setStatus] = useState<Record<string, Status>>(() =>

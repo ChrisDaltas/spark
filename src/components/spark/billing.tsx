@@ -12,7 +12,7 @@ import { Meter } from "@/components/ui/meter"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { creditAdvice, pastInvoices, projection, RESET_LABEL, usageHistory } from "@/lib/demo"
+import { creditAdvice, dateOf, monthDay, NEXT_BILL, pastInvoices, projection, RESET_LABEL, THIS_WEEK, usageHistory } from "@/lib/demo"
 import { AUTO_TOPUP_CAP, autoTopUpCaps, getPlan, INTRO_TERMS, priceNow, topUps, usd } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -20,33 +20,34 @@ const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigi
 
 /** A settings section: 1px ink rule on top, a 240px label column beside the content on wide screens. */
 /**
- * Credits used per month. Ink up to the plan's monthly credits, cyan for what came from top-ups,
- * and this month drawn as used so far plus a dashed outline to where the pace leads.
+ * Credits used per week. Ink up to the plan's weekly credits, cyan for what came from top-ups,
+ * and this week drawn as used so far plus a dashed outline to where the pace leads. Each bar is
+ * named for the Monday its week started on.
  */
-function UsageChart({ months, current, projected, monthly, planName }: {
-  months: { month: string; used: number; fromTopUps: number }[]
+function UsageChart({ weeks, current, projected, weekly, planName }: {
+  weeks: { week: string; used: number; fromTopUps: number }[]
   current: number
   projected: number
-  monthly: number
+  weekly: number
   planName: string
 }) {
-  const max = Math.max(monthly, projected, current, ...months.map((m) => m.used)) * 1.12
+  const max = Math.max(weekly, projected, current, ...weeks.map((w) => w.used)) * 1.12
   const h = (n: number) => `${(n / max) * 100}%`
   const bars = [
-    ...months.map((m) => ({ ...m, now: false, ahead: 0 })),
-    { month: "Dec", used: current, fromTopUps: Math.max(0, current - monthly), now: true, ahead: Math.max(0, projected - current) },
+    ...weeks.map((w) => ({ ...w, now: false, ahead: 0 })),
+    { week: THIS_WEEK, used: current, fromTopUps: Math.max(0, current - weekly), now: true, ahead: Math.max(0, projected - current) },
   ]
   return (
     <figure className="grid gap-3">
-      <div className="relative h-48 border-b border-edge" role="img" aria-label={`Credits used per month, July to December. ${planName} includes ${fmt(monthly)} a month. This month: ${fmt(current)} so far, about ${fmt(projected)} at this pace.`}>
-        <div className="absolute inset-x-0 z-10 border-t border-dashed border-edge" style={{ bottom: h(monthly) }}>
+      <div className="relative h-48 border-b border-edge" role="img" aria-label={`Credits used per week, the last six weeks. ${planName} includes ${fmt(weekly)} a week. This week: ${fmt(current)} so far, about ${fmt(projected)} at this pace.`}>
+        <div className="absolute inset-x-0 z-10 border-t border-dashed border-edge" style={{ bottom: h(weekly) }}>
           <span className="type-label absolute left-0 -top-5 bg-background pr-2">
-            {fmt(monthly)} a month<span className="hidden sm:inline"> on {planName}</span>
+            {fmt(weekly)} a week<span className="hidden sm:inline"> on {planName}</span>
           </span>
         </div>
         <div className="absolute inset-0 grid grid-cols-6 items-end gap-2 px-1 sm:gap-4 sm:px-2">
           {bars.map((b) => (
-            <div key={b.month} className="flex h-full flex-col justify-end">
+            <div key={b.week} className="flex h-full flex-col justify-end">
               {b.ahead > 0 && <div className="border border-b-0 border-dashed border-muted-foreground" style={{ height: h(b.ahead) }} />}
               {b.fromTopUps > 0 && <div className="bg-brand" style={{ height: h(b.fromTopUps) }} />}
               <div className={cn("bg-foreground", b.now && "opacity-100")} style={{ height: h(b.used - b.fromTopUps) }} />
@@ -56,8 +57,8 @@ function UsageChart({ months, current, projected, monthly, planName }: {
       </div>
       <div className="grid grid-cols-6 gap-2 px-1 sm:gap-4 sm:px-2">
         {bars.map((b) => (
-          <div key={b.month} className="grid gap-0.5 text-center">
-            <span className={cn("type-key", b.now && "text-foreground")}>{b.month}</span>
+          <div key={b.week} className="grid gap-0.5 text-center">
+            <span className={cn("type-key", b.now && "text-foreground")}>{b.week}</span>
             <span className="text-[length:var(--text-caption)] tabular-nums">{fmt(b.used)}</span>
           </div>
         ))}
@@ -65,7 +66,7 @@ function UsageChart({ months, current, projected, monthly, planName }: {
       <figcaption className="flex flex-wrap gap-x-5 gap-y-1.5 type-label">
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-foreground" />Plan credits</span>
         <span className="inline-flex items-center gap-1.5"><i className="size-2.5 bg-brand" />Top-up credits</span>
-        <span className="inline-flex items-center gap-1.5"><i className="size-2.5 border border-dashed border-muted-foreground" />Rest of December at this pace</span>
+        <span className="inline-flex items-center gap-1.5"><i className="size-2.5 border border-dashed border-muted-foreground" />Rest of this week at this pace</span>
       </figcaption>
     </figure>
   )
@@ -79,7 +80,7 @@ export function Billing() {
     return (
       <PageShell title="Billing and plan">
         <NeedsAccount title="No plan yet">
-          Sign up free for 100 credits a month and 100 GB for your own files. No card needed. Your plan, credits and invoices live
+          Sign up free for 25 credits a week and 100 GB for your own files. No card needed. Your plan, credits and invoices live
           here once you have an account.
         </NeedsAccount>
       </PageShell>
@@ -94,13 +95,13 @@ export function Billing() {
   const now = priceNow(plan, interval)
   const per = interval === "yearly" ? "year" : "month"
   const price = `${usd(now.charged)} a ${per}`
-  const renews = upgraded ? (interval === "yearly" ? `Dec ${preset.day}, 2027` : `Jan ${preset.day}`) : RESET_LABEL
+  const renews = upgraded ? (interval === "yearly" ? `${dateOf(preset.day)}, 2027` : `Jan ${monthDay(preset.day)}`) : NEXT_BILL
   const nextBill = now.charged
   const basePlan = getPlan(preset.plan)
   const pack = topUps.find((t) => t.id === autoTopUp?.packId) ?? topUps[0]
   const cap = autoTopUp?.cap ?? AUTO_TOPUP_CAP
   const packsPerMonth = Math.floor(cap / pack.price)
-  const today = `Dec ${preset.day}`
+  const today = dateOf(preset.day)
   const invoices = [
     ...purchases.map((p) => ({ id: p.id, date: today, description: p.description, amount: p.amount, status: "Paid" as const })),
     ...pastInvoices(preset.id),
@@ -109,11 +110,11 @@ export function Billing() {
   return (
     <PageShell title="Billing and plan">
       {/* 01 · Plan */}
-      <PageSection id="plan" title="Plan" description="What you pay for, and when it renews.">
+      <PageSection id="plan" title="Plan" description="What you pay for, and when you pay. Credits reset every week; billing is by the month.">
         <div className="grid gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <p className="type-heading-lg">{plan.name}</p>
-            <Badge variant="outline">{interval === "yearly" ? "Yearly" : "Monthly"}</Badge>
+            <Badge variant="outline">{interval === "yearly" ? "Billed yearly" : "Billed monthly"}</Badge>
           </div>
           <Facts
             rows={[
@@ -129,7 +130,8 @@ export function Billing() {
               ],
               ...(now.off ? ([["List price", `${usd(now.list)} a ${per}. This is an introductory price. ${INTRO_TERMS}`]] as [string, React.ReactNode][]) : []),
               ["Includes", `${plan.creditsLabel} · ${plan.storage} · ${plan.users}`],
-              ["Renews", `${renews} · ${usd(nextBill)}${upgraded ? "" : " to Visa ending 4242"}`],
+              ["Next bill", `${renews} · ${usd(nextBill)}${upgraded ? "" : " to Visa ending 4242"}`],
+              ["Credits reset", `Every ${RESET_LABEL}, whatever day you're billed`],
             ]}
           />
         </div>
@@ -153,8 +155,8 @@ export function Billing() {
         </div>
       </PageSection>
 
-      {/* 02 · Usage this period */}
-      <PageSection id="usage" title="This period" description={`Credits and storage. Credits reset ${upgraded ? renews : RESET_LABEL}; top-up credits keep for 12 months.`}>
+      {/* 02 · Usage this week */}
+      <PageSection id="usage" title="This week" description={`Credits and storage. Credits reset every ${RESET_LABEL}; top-up credits keep for 12 months.`}>
         <div className="grid gap-2">
           <p className="flex items-baseline gap-2.5">
             <span className="type-stat">
@@ -169,7 +171,7 @@ export function Billing() {
           total={total}
           added={added}
           ticks={added === 0}
-          hint={upgraded ? `New period on ${plan.name} started ${today}.` : projection(used, total, preset.day)}
+          hint={upgraded ? `${plan.name} credits started ${today}. They reset on ${RESET_LABEL}.` : projection(used, total, preset.day)}
         />
         <Meter label="Storage" used={38} total={plan.id === "personal" || plan.id === "free" ? 100 : plan.id === "team" ? 1000 : 5000} unit="GB" />
         <div className="flex flex-wrap items-center gap-3">
@@ -181,12 +183,12 @@ export function Billing() {
       </PageSection>
 
       {/* 03 · History */}
-      <PageSection id="history" title="Usage history" description="Credits used each month. Anything above the dashed line came from top-ups.">
+      <PageSection id="history" title="Usage history" description="Credits used each week, by the Monday it started. Anything above the dashed line came from top-ups.">
         <UsageChart
-          months={usageHistory(preset.id)}
+          weeks={usageHistory(preset.id)}
           current={upgraded ? preset.used : used}
           projected={upgraded ? preset.used : Math.max(used, advice.projected)}
-          monthly={basePlan.credits ?? 0}
+          weekly={basePlan.credits ?? 0}
           planName={basePlan.name}
         />
       </PageSection>

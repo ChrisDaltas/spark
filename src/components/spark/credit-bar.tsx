@@ -53,7 +53,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             <span className="type-body-sm text-muted-foreground">credits left</span>
           </p>
           <Meter
-            label="This period"
+            label="This week"
             used={used}
             total={total}
             added={added}
@@ -83,8 +83,8 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             <AlertDescription>
               <p>
                 {advice.pick === "topup"
-                  ? `On pace for about ${fmt(advice.projected)} this month. A ${fmt(advice.pack.credits)}-credit top-up covers it.`
-                  : `On pace for about ${fmt(advice.projected)} a month. ${advice.next.name} costs less than topping up.`}
+                  ? `On pace for about ${fmt(advice.projected)} this week. A ${fmt(advice.pack.credits)}-credit top-up covers it.`
+                  : `On pace for about ${fmt(advice.projected)} a week. ${advice.next.name} costs less than topping up.`}
               </p>
             </AlertDescription>
           </Alert>
@@ -164,7 +164,7 @@ function VisitorPanel() {
         <section className="grid gap-3">
           <PanelHeading>With a free account</PanelHeading>
           <ul className="grid gap-2 type-body-sm">
-            <li>100 credits every month</li>
+            <li>{getPlan("free").credits} credits every week</li>
             <li>100 GB for your own video, audio, PDFs and spreadsheets</li>
             <li>Your questions and answers saved</li>
           </ul>

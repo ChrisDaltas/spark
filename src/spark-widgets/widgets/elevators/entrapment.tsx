@@ -1,5 +1,5 @@
 import { AlertUrgent20Filled, CheckmarkCircle20Filled, Dismiss16Regular } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -16,7 +16,7 @@ const TWO = { minimumIntegerDigits: 2 } as const;
 
 /** Elevators · small. A live entrapment: the clock counts, the card pulses red, and a guarded two-step rescue levels the car to L7 and opens the doors. */
 export function EntrapmentWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [phase, setPhase] = useState<Phase>("trapped");
   const [secs, setSecs] = useState(START);
   const released = phase === "released";

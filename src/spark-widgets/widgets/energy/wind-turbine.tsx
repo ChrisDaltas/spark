@@ -1,5 +1,5 @@
 import { Warning12Filled, WeatherSqualls20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useAnimationFrame, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimationFrame } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -35,7 +35,7 @@ const rpmAt = (ws: number) => {
 export function WindTurbineWidget({ index }: { index?: number }) {
   const [page, setPage] = useState(0);
   const [gust, setGust] = useState([0, 0, 0]);
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
 
   useEffect(() => {
     const t = window.setInterval(() => {

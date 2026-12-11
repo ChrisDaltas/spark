@@ -6,7 +6,7 @@ import {
   WeatherMoon20Filled,
   WeatherSunnyLow20Filled,
 } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ComponentType, useId, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -133,7 +133,7 @@ const WALLS = [
 
 /** Smart home · large. A floor plan where room lights glow, blinds tilt, the bedroom fan spins and the family's memoji move between rooms; tap a room to switch its light, run a scene to restage the house, and the open kitchen window keeps flagging. */
 export function FloorPlanWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const delay = 0.3 + (index ?? 0) * 0.06;
   const [state, setState] = useState<HomeState>(EVENING);

@@ -195,7 +195,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
         <div
           key={step}
           className={cn(
-            "w-full animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none",
+            "w-full animate-in fade-in slide-in-from-bottom-2 duration-300",
             step === "welcome" ? "max-w-chat" : "max-w-155"
           )}
         >
@@ -301,7 +301,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
 
           {step === "plan" && (
             <>
-              <StepTitle lead="Change it any time. Credits reset monthly; 1 credit = 1 question.">Pick a plan</StepTitle>
+              <StepTitle lead="Change it any time. Credits reset every Monday; 1 credit = 1 question.">Pick a plan</StepTitle>
               <Segmented value={interval} onValueChange={(v) => setInterval(v as BillingInterval)} aria-label="Billing" className="mt-6">
                 <SegmentedItem value="monthly">Monthly</SegmentedItem>
                 <SegmentedItem value="yearly">

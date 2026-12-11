@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -23,7 +23,7 @@ const FAINT = "var(--ant-color-text-tertiary)";
 
 /** Building · medium. AHU-2 drawn as a duct: the fan spins at its VFD speed, air dashes through, the damper swings to position, and the dirty filter flashes amber; hover a component to read it. */
 export function AhuSchematicWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [sel, setSel] = useState<PartId | null>(null);
   const [v, setV] = useState<Live>({ hz: 44.1, sat: 13.1, dp: 266, ccv: 42, oa: 8.4, sp: 375, damper: 35 });
 

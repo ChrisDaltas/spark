@@ -1,5 +1,5 @@
 import { PeopleQueue20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -42,7 +42,7 @@ function pointAt(t: number): [number, number] {
 
 /** Airport · small. A checkpoint's wait against the 15-minute target, with passengers walking the belt-barrier serpentine to the lanes; tap to page through checkpoints. */
 export function SecurityQueueWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [page, setPage] = useState(0);
   const [waits, setWaits] = useState(() => POINTS.map((p) => p.wait));
 

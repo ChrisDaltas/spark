@@ -60,7 +60,7 @@ const notes = [
   },
   {
     title: "Where it shows",
-    text: "The pricing page, sign-up, the upgrade dialog, the billing page, invoices and the receipt email. The top-up or upgrade advice uses the same prices, so the point where the next plan pays off comes sooner: about 1,800 credits a month for Team, not 2,150.",
+    text: "The pricing page, sign-up, the upgrade dialog, the billing page, invoices and the receipt email. The top-up or upgrade advice uses the same prices, so the point where the next plan pays off comes sooner: about 420 credits a week for Team, not 510.",
   },
 ]
 

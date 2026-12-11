@@ -8,7 +8,7 @@ import {
   Speaker220Filled,
   Temperature16Regular,
 } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimationControls } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { cn } from "@/spark-widgets/kit/lib/utils";
 import { Widget } from "@/spark-widgets/motion/widget";
@@ -100,7 +100,7 @@ function AccessoryTile({
   delay: number;
   onTap: () => void;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const shake = useAnimationControls();
   const [retrying, setRetrying] = useState(false);
   const isLock = tile.kind === "lock";

@@ -23,11 +23,11 @@ export function ConnectDialog({ target, onClose }: { target: ConnectTarget | nul
   const visitor = preset.mode === "anonymous"
   const plan = getPlan(visitor ? "free" : planId)
   const next = plans[plans.findIndex((p) => p.id === plan.id) + 1]
-  const includes = [...plan.features, plan.credits ? `${plan.credits.toLocaleString("en-US")} credits a month` : plan.creditsLabel]
+  const includes = [...plan.features, plan.credits ? `${plan.credits.toLocaleString("en-US")} credits a week` : plan.creditsLabel]
   const more =
     target?.note ??
     (next?.monthly != null && next.credits
-      ? `Need more? ${next.name} is ${usd(next.monthly)} a month for ${next.credits.toLocaleString("en-US")} credits.`
+      ? `Need more? ${next.name} is ${usd(next.monthly)} a month for ${next.credits.toLocaleString("en-US")} credits a week.`
       : "Need more? Talk to us about Enterprise.")
   const plansHref = visitor ? "/pricing" : "/spark/billing"
   return (

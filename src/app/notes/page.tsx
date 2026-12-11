@@ -35,7 +35,7 @@ const pricingChanges = [
   },
   {
     change: "New section: one-time credit top-ups (proposed, placeholder prices).",
-    why: "Personal is 500 credits; Team is 25,000. There is nothing for someone who needs 1,500 this month.",
+    why: "Personal is 125 credits a week; Team is 6,250. There is nothing for someone who needs 350 this week.",
   },
   {
     change: "New section: what happens at 80% and 100%.",
@@ -163,7 +163,7 @@ const sparkDecisions = [
   },
   {
     change: "A credit bar sits in the top bar at all times, next to Pricing, showing the percentage used. The exact count is in the panel it opens.",
-    why: "The named pain is running out without warning. If where you stand is always visible, there is no surprise to manage. A percentage reads at a glance on any plan; \"250 / 500\" made you do the sum.",
+    why: "The named pain is running out without warning. If where you stand is always visible, there is no surprise to manage. A percentage reads at a glance on any plan; \"63 / 125\" made you do the sum.",
   },
   {
     change: "Clicking the credit bar slides a panel in from the right: credits left, projected run-out date, where they went, top up or upgrade.",
@@ -175,11 +175,11 @@ const sparkDecisions = [
   },
   {
     change: "The dialog puts a top-up, the next plan and the next plan yearly side by side, recommends one, and gives the reason in numbers.",
-    why: "Upgrade options based on usage, as asked: \"You're on pace for about 690 this month, 190 more than you have. A $15 pack covers it. Team only costs less once you need about 2,150 a month.\"",
+    why: "Upgrade options based on usage, as asked: \"You're on pace for about 175 credits this week, 50 more than you have. A 250-credit pack covers that for $15. Team only costs less once you need about 420 a week.\"",
   },
   {
     change: "The advice is honest. Someone 190 credits short is told to top up; Team is recommended only when the maths says so.",
-    why: "Pushing a $100 plan on a $15 problem wins once and costs trust. A heavy user on pace for 3,100 a month is told Team is cheaper than topping up ($100 against about $160).",
+    why: "Pushing a $100 plan on a $15 problem wins once and costs trust. A heavy user on pace for 815 a week is told Team is cheaper than topping up ($80 a month on introductory pricing against about $157.50).",
   },
   {
     change: "Auto top-up is a checkbox on the top-up option, with its monthly cap written next to it.",
@@ -246,7 +246,7 @@ const signupReferences = [
 
 const emailDecisions = [
   {
-    change: "A usage email at every 20%: 20, 40, 60, 80 and 100%.",
+    change: "A usage email at every 20%: 20, 40, 60, 80 and 100%. With credits resetting every week, the first three are sent once each (the first time someone gets there); 80% and 100% go out at most once a week.",
     why: "The early ones are about what to try next, not about money; by 80% the same email carries the top-up. Nobody hears about credits for the first time when they hit zero.",
   },
   {
@@ -281,7 +281,7 @@ const emailDecisions = [
 
 const billingDecisions = [
   {
-    change: "One page, six sections, each under an ink rule with its title on the left: plan, this period, usage history, auto top-up, payment, invoices.",
+    change: "One page, six sections, each under an ink rule with its title on the left: plan, this week, usage history, auto top-up, payment, invoices.",
     why: "Every billing page on Mobbin answers the same questions in roughly this order: what am I on, how much is left, what did it cost. The rule-and-label layout is the site's own section rhythm.",
   },
   {
@@ -289,8 +289,8 @@ const billingDecisions = [
     why: "Advice on usage belongs where the plan is chosen, not only in a dialog. Below that point the page stays quiet: \"Change plan\" and \"Compare plans\".",
   },
   {
-    change: "Usage history: five months and this one, ink up to the plan's monthly credits, cyan above it for credits that came from top-ups, and the rest of December dashed at the current pace.",
-    why: "A heavy user sees at a glance that they've topped up every month since September, which is the case for Team without a sales line.",
+    change: "Usage history: five weeks and this one, ink up to the plan's weekly credits, cyan above it for credits that came from top-ups, and the rest of this week dashed at the current pace.",
+    why: "A heavy user sees at a glance that they've needed top-ups every week for a month, which is the case for Team without a sales line.",
   },
   {
     change: "Auto top-up: a switch, a pack, a monthly limit, and one sentence that says exactly what will be charged and how often.",
@@ -447,6 +447,26 @@ const references = [
     name: "Higgsfield · pricing",
     href: mobbin("screens", "fe7c5bed-bdf9-4e60-a62d-be8205db191c"),
     took: "Introductory pricing: the yearly toggle carries its own, larger percent. Left behind: colored prices, a timer and a tag on everything.",
+  },
+  {
+    name: "Google Workspace · subscription",
+    href: mobbin("screens", "a6aa5f98-baea-4b79-af5a-694f3565c21f"),
+    took: "Price-change email: the price on each side of the date as two dated rows, with the discount named on the first.",
+  },
+  {
+    name: "Square · pricing and subscriptions",
+    href: mobbin("screens", "5ec0979f-e866-407f-81c9-9b31078f39ac"),
+    took: "Price-change email: one sentence carries the date and what changes, before any numbers.",
+  },
+  {
+    name: "WeTransfer · manage plan",
+    href: mobbin("screens", "5f29ed16-1c1a-4071-b050-8c9d609cd786"),
+    took: "Price-change email: yearly offered beside the monthly price as the way to pay less. Left behind: the colored save tag.",
+  },
+  {
+    name: "Headspace · renewal offer",
+    href: mobbin("screens", "1859d4ce-969e-45cb-a302-41e2f34d195b"),
+    took: "Price-change email, left behind: red and green prices and a headline that hurries you. Ours says you don't need to do anything.",
   },
 ]
 
@@ -729,12 +749,12 @@ const questions = [
   "Usage data for the credit panel: is there an endpoint for credits used by type and recent queries? The docs show none, and question text is not stored.",
   "Upgrading mid-period: this concept starts the new plan today and credits the unused days of the old one (simple day proration). How is Stripe set up to prorate?",
   "Auto top-up needs a saved card for self-serve workspaces. Is there one, and what monthly cap should be the default?",
-  "Emails: five usage emails a month (every 20%) may be a lot for a heavy user. Should 20, 40 and 60% be off by default for anyone who has had them once, and is there an email service and a sending domain (spark@graphon.ai is a placeholder)?",
+  "Emails: with a weekly reset, an email at every 20% would be up to five a week. The concept sends 20, 40 and 60% once each, the first time, and 80% and 100% at most once a week. Is that the right amount, and is there an email service and a sending domain (spark@graphon.ai is a placeholder)?",
   "At 0 credits the out-of-credits email promises that files, past answers, uploads and community examples still work. Confirm that's what the API does (it hard-stops at 200% today).",
   "\"Made with N credits\" needs per-dataset usage counts for community examples, and an author's OK to show them. Is that data kept?",
   "Usage banners: should the 50% / 80% / 100% thresholds be the same for every plan, and can a workspace change them (as OpenAI and Intercom let you)? The same thresholds would drive the emails.",
   "Billing: is Stripe's customer portal the plan for cards, addresses, tax IDs and invoice PDFs? This concept links out to it and builds none of them.",
-  "Usage history needs monthly credit totals per workspace, split into plan credits and top-up credits. Is that kept, and for how long?",
+  "Usage history needs weekly credit totals per workspace, split into plan credits and top-up credits. Is that kept, and for how long?",
   "Connectors: the docs describe upload, the S3-compatible API and copying a bucket with the CLI (S3, R2, GCS, MinIO). Google Drive, Dropbox, OneDrive, Box, Zoom, YouTube and websites are marked Concept. Which, if any, are planned, and would they sync or copy once?",
   "API keys: what do keys look like (prefix, length), are they shown only once, and do roles (Editor, Viewer) exist for keys on Personal, or only with Team's RBAC?",
   "The MCP server: the pricing page lists it from Personal, the docs offer it to any workspace with an API key. Which is right? The API page here says Personal and up.",
@@ -744,7 +764,7 @@ const questions = [
   "Health and fitness: Apple Health has no web API (an app on the phone, or the export.zip), Garmin's Health API needs a partner agreement, Strava's API is open. Golf shot trackers mostly export CSV. Which would launch first, and does CSV upload cover the rest?",
   "Connecting with no account: can a visitor connect a small slice of their own data (one album of 100 photos, a health export up to 5 GB) before signing up? It needs a temporary workspace, a cost limit (indexing 100 photos and 5 prompts per visitor) and a rule for how long it's kept and how it moves to an account. Are there limits per connection on Free (how many sources, how often they sync)?",
   "Personal connectors: Apple Photos and Apple Health have no web API, so they need an app on the phone or an export. Google Photos' API only reaches photos the app itself added or the user picks. Which sources are realistic first?",
-  "The top-up-or-upgrade advice uses only credits used and the day of the period. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
+  "The top-up-or-upgrade advice uses only credits used and the day of the week. Daily usage history would make the run-out date and the advice more accurate. Is it stored?",
   "Widgets: every widget shows sample data today. Which sources can feed them for real (Health, Smart home, Car, Spreadsheets, Email, your location), and does Graphon keep a time series per source that a widget can read, or would each widget call the source itself?",
   "Projects: connecting a source makes a project with a dashboard, alerts, a chat and a data table. That needs each source as a time series (a number, a time, a device), not only files. Does Graphon's graph hold readings like that today, or is a dashboard a second store beside it?",
   "Which health sources can be read at all? Apple Health has no web API: it needs an iPhone app with HealthKit permission. Oura, Garmin, Fitbit and Whoop have cloud APIs. A water bottle (HidrateSpark) and a food-photo app (Cal AI) may only reach Spark through Apple Health. The concept shows each as its own connection.",
@@ -752,6 +772,9 @@ const questions = [
   "A widget or a dashboard built from a prompt costs one credit in the concept; a ready-made widget is free, and so is looking at a dashboard. Is a dashboard refresh a query? If every widget re-asks on open, a ten-widget dashboard would use ten credits a visit.",
   "Alerts need something watching the data when nobody is asking: a job per rule each time a source syncs. How often can each source sync, and how late can an alert be? The concept promises once a day at most, when the number crosses the line. Push needs a phone app or web push; email works today.",
   "Projects, their widgets, alerts and chosen pictures are kept in the browser in this concept. In the product they belong to the workspace. A picture would go to the workspace's storage; is a visitor with no account allowed to upload one?",
+  "Two clocks (decided Dec 10): credits reset every Monday on every plan, paid ones included, and billing stays monthly or yearly. So a paid person can hit the weekly limit, and the choice is the same for everyone: wait for Monday, top up, or move up a plan. The weekly amounts are a quarter of the monthly numbers on graphon.ai today (25, 125, 6,250 and 25,000 against 100, 500, 25,000 and 100,000). Can usage be metered by the week while Stripe bills by the month? Is a quarter the right amount (a month is about 4.3 weeks, so this gives slightly more)? Should the reset be the same Monday for everyone, or seven days from each person's sign-up?",
+  "Learning what converts: the three questions (how much free it takes, what paying people use most, what they do just before paying) need events tied to one person from first visit to first payment: tries used with no account, sign-up, sources connected, each search, each time credits run out, each wait for the reset, each purchase. What is recorded today, and can a visitor's tries be joined to the account they later create?",
+  "Testing the dials: can the free tries (3, 5 or 10), the weekly credits (10, 25 or 50) and the reset (every Monday, seven days after running out, or seven days from sign-up) be set per group of new accounts, so they can be compared?",
 ]
 
 const projectReferences = [
@@ -989,6 +1012,52 @@ const coverReferences = [
   },
 ]
 
+const carouselReferences = [
+  {
+    name: "Shop · a row of cards",
+    href: mobbin("sites/sections", "352c36a2-ddd8-48c3-ae49-8d5ffb4ce2db"),
+    took: "The row's title on the left and two arrows on the right, above the cards.",
+  },
+  {
+    name: "Webflow · a row of cards",
+    href: mobbin("sites/sections", "88d774b5-01dd-4080-9c96-1fb14eb6fb16"),
+    took: "The last card in view is cut by the edge, so it is plain there is more without a hint or a dot.",
+  },
+  {
+    name: "Zendesk · a row of cards",
+    href: mobbin("sites/sections", "9d315b53-c83f-44d1-baad-d5056bcf43ad"),
+    took: "Each card is a picture with a short caption under it.",
+  },
+  {
+    name: "Dropbox · a row of cards",
+    href: mobbin("sites/sections", "ef9dd7d5-37c7-4ac5-8125-7216b28b84d3"),
+    took: "The same four parts again: title, arrows, a cut card, a caption. A pattern this common needs no explaining.",
+  },
+]
+
+const planReferences = [
+  {
+    name: "Metalab · one large statement",
+    href: mobbin("sites/sections", "26e93485-a46d-464b-b795-f4eb9101403c"),
+    took: "One claim in very large type, with little else on the screen.",
+  },
+  {
+    name: "Ada · statement and numbered points",
+    href: mobbin("sites/sections", "4cd5f15a-ff1c-413b-ae5b-f332c13e3fb5"),
+    took: "A statement, then a few numbered points, each a short line.",
+  },
+  {
+    name: "GitHub · free and paid",
+    href: mobbin("sites/sections", "82878ecf-79fe-42dd-87f7-87f81f309866"),
+    took: "What free includes, said as plainly as what paid adds.",
+  },
+  {
+    name: "Town · at the limit",
+    href: mobbin("sites/sections", "ecb6f1a3-0e13-46af-bdf6-4a30498d3433"),
+    took: "What happens when you reach the limit gets a section of its own, in plain sentences.",
+  },
+]
+
 const buildLog = [
   { date: "Dec 4", what: "Read all 13 pages of graphon.ai and 222 docs pages into two research digests." },
   { date: "Dec 4", what: "Extracted the site's design tokens and delivered them as a shadcn/ui theme, with a living reference at /design-system and a matching Paper file." },
@@ -1050,6 +1119,9 @@ const buildLog = [
   { date: "Dec 10", what: "Projects. Connecting a source now makes something: a project named for it (Apple Health), with a dashboard as its landing page (an ask box, recent chats, widgets drawn from the data, alerts), a chat whose answers cite the numbers they used, an Alerts page with a history, and a Data page (a spreadsheet with filters, sorting, columns and CSV export). The project can be renamed and given an icon, an emoji or a picture. A new dashboard can combine sources from a prompt: tick a watch, a ring, a water bottle and a food log, ask for net calories through the day, and Spark builds it. Widgets and alerts can also be asked for in plain words. The side nav's Your data and Projects became one Projects list. Reviewed thirty dashboards, widget pickers, alert rules, data tables, icon pickers and prompt-built dashboards on Mobbin first." },
   { date: "Dec 10", what: "Templates. The prompts under the home's box are now ideas grouped by what you can connect: Media, Health, Smart home and Money, seventeen in all (family photos that aren't backlit, how my sleep changes my runs, who came to the door this week, what moves my credit score). Each opens as a finished dashboard on sample data that says what it reads and how it works. Use this template asks for your own sources in place of the sample, then builds your dashboard from Spark Widgets; the health ones become projects. Reviewed eighteen template galleries, previews and connect-to-set-up flows on Mobbin first." },
   { date: "Dec 10", what: "Introductory pricing: tiered discounts that grow with the plan, 20 points more on yearly, no end date. The rules are three values in lib/plans; /pricing shows it on and /pricing/list shows the page without it. Six shipped discount pages on Mobbin set the pattern." },
+  { date: "Dec 10", what: "Introductory prices carried into the upgrade dialog, the billing page, invoices and the receipt, and the email the terms promise: a notice 30 days before a price changes, with the date, the price before and after, what stays the same, and yearly as the way to pay less. Four billing screens on Mobbin set its shape." },
+  { date: "Dec 10", what: "Rebuilt the cover page and the plan to show, not tell. The cover opens on the project objective, then each part of the work (brand, onboarding, workspace for everyone, workspace for developers, pricing and credits, emails, design system) in a side-scrolling row of live screens, after four carousels on Mobbin. Added a chart of how free becomes paid: five tries with no account, 25 credits for signing up, 25 more every Monday, then paid, with what each step teaches us. /prd is now nine screens with one headline and one picture each, and the open questions say what we don't know and how we find out. The design system opens on highlights from every section, Actions is now Buttons, and the carousel joined the system. Live previews load only when they come on screen." },
+  { date: "Dec 10", what: "Two clocks. Credits now reset every Monday on every plan, paid ones included, and billing stays monthly: the plans read 25, 125, 6,250 and 25,000 credits a week, the pace line names the day you will run out (\"on Friday\"), the usage history is drawn by the week, and the billing page says when the next bill is and when credits reset as two separate rows. The pricing page has a question for it, and the emails follow: 80% and 100% at most once a week, the earlier ones once each. The auto top-up limit stays monthly because it is money." },
 ]
 
 export default function NotesPage() {
@@ -1313,10 +1385,60 @@ export default function NotesPage() {
           <p className="mt-3 max-w-measure type-body text-muted-foreground">
             The page at / is a way in to everything else, not an announcement. What the references share: say what it
             is in one line, put the ways in as buttons, and let the film play where it sits. The Spark cover adds who
-            made it, for whom and when, live previews of the four places to start, direct links into each part of the demo, and the plan and the brand in short.
+            made it, for whom and when. Rebuilt on Dec 10: the objective now comes first, then every part of the
+            work in its own side-scrolling row of live previews, so the page shows the work instead of linking to it.
           </p>
           <ul className="mt-8 border-t border-foreground">
             {coverReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline hover:decoration-2"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">Rows that scroll sideways</h2>
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
+            The cover shows each part of the work (brand, onboarding, the two workspaces, pricing and credits, emails,
+            the design system) as a row of live screens you can scroll. The four references agree on the parts: the
+            title on the left, two arrows on the right, a caption under each card, and the last card cut by the edge.
+            None of them needs dots or moves by itself, so ours doesn’t either. The carousel is a system component
+            now (Surfaces in the reference).
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {carouselReferences.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline hover:decoration-2"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-14 type-heading-lg">The plan, shown instead of written</h2>
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
+            /prd was a long document with a contents column. It is now nine screens, each one headline and one
+            picture: the problem, the objective, how free becomes paid, the product, who it is for, the decisions, the
+            open questions, success and rollout. The objective changed with it: first learn what’s working, then
+            charge for it. Free access comes in three steps (five tries with no account, 25 credits for signing up, 25
+            more every Monday; paid plans reset on the same Monday, with more), and each step is there to answer a question: how much free it takes before someone
+            pays, what people who pay use most, and what they do just before they pay. The open questions are never
+            folded away: each says what we don’t know, our guess today, and how we find out. The long written
+            requirements stay in the README. Every number on the chart is a starting point to test.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {planReferences.map((r) => (
               <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
                 <a
                   href={r.href}

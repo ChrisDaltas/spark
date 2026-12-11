@@ -1,5 +1,5 @@
 import { Checkmark16Filled, Cube20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber, type AnimatedNumberProps } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -29,7 +29,7 @@ const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}
 
 /** Mining · large. The primary crushing circuit in section: a truck tips into the gyratory, ore rides CV-01 and CV-02 onto the stockpile, throughput and shift tonnes tick live, a belt-drift alarm on CV-02 waits for acknowledgement, and tapping a unit shows its readings. */
 export function CrusherCircuitWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [tph, setTph] = useState(6_240);
   const [now, setNow] = useState(T0);
   const [shift, setShift] = useState(45_180);

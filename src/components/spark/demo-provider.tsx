@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { meterStatus, type MeterStatus } from "@/components/ui/meter"
 import { demoPresets, getPreset, isPresetId, type CreditPick, type DemoPreset, type DemoPresetId } from "@/lib/demo"
+import { keepLinked } from "@/lib/connected"
 import { getPlan, type BillingInterval, type PlanId } from "@/lib/plans"
 
 /** Something bought in this session (mock: nothing is charged). Shown first in the invoice list. */
@@ -60,7 +61,7 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
   const [spent, setSpent] = React.useState(0)
   const [bonus, setBonus] = React.useState(0)
   // An upgrade starts a fresh period on the new plan: usage restarts, and only the unused
-  // top-up credits come along (monthly credits are used before top-up credits).
+  // top-up credits come along (weekly credits are used before top-up credits).
   const [upgradedTo, setUpgradedTo] = React.useState<{
     plan: PlanId
     interval: BillingInterval
@@ -73,7 +74,7 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
   const record = (description: string, amount: number) =>
     setPurchases((list) => [{ id: `S-${list.length + 1}`, description, amount }, ...list])
 
-  // Links from the emails carry the account state (?demo=p80) and can open the dialog (?credits=topup).
+  // Links from the emails and the cover page carry the account state (?demo=p80) and can open the dialog (?credits=topup).
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     const demo = q.get("demo")
@@ -83,13 +84,15 @@ export function DemoProvider({ initial = "anonymous", children }: { initial?: De
     if (isPresetId(demo)) setPresetId(demo)
     if (credits === "topup" || credits === "monthly" || credits === "yearly") setCreditsDialog({ open: true, pick: credits })
     /* eslint-enable react-hooks/set-state-in-effect */
+    // A link can also name sources to open as connected (?connect=health).
+    keepLinked()
   }, [])
 
   const preset = getPreset(presetId)
   const planId = upgradedTo?.plan ?? preset.plan
   const added = (upgradedTo ? upgradedTo.carried : preset.added) + bonus
-  const monthly = upgradedTo ? (getPlan(upgradedTo.plan).credits ?? 0) : preset.total - preset.added
-  const total = monthly + added
+  const weekly = upgradedTo ? (getPlan(upgradedTo.plan).credits ?? 0) : preset.total - preset.added
+  const total = weekly + added
   const used = Math.min(total, preset.used + spent - (upgradedTo?.usedBefore ?? 0))
   const remaining = total - used
 

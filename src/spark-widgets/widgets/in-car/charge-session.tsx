@@ -6,7 +6,7 @@ import {
   Stop16Filled,
   WeatherSnowflake20Regular,
 } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -33,7 +33,7 @@ function maxPower(temp: number, soc: number) {
 
 /** In-car · medium. A glassy in-car charge card where a cold battery holds power back until preconditioning warms it; drag the limit to set where it stops. */
 export function ChargeSessionWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [sim, setSim] = useState<Sim>(START);
   const [limit, setLimit] = useState(80);
   const [running, setRunning] = useState(true);

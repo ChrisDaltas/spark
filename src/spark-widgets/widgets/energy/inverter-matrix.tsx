@@ -1,5 +1,5 @@
 import { Grid20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -34,7 +34,7 @@ const DETAIL: Record<Exclude<Kind, "ok">, string> = {
 
 /** Energy · medium. Forty solar inverters as a greyscale field of tiles that dim as a cloud shadow drifts across; hover a tile for its readings and tap the tripped one to acknowledge it. */
 export function InverterMatrixWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [cloud, setCloud] = useState(2.4);
   const [hover, setHover] = useState<number | null>(null);
   const [acked, setAcked] = useState(false);

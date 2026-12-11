@@ -48,7 +48,8 @@ export function PlansSection({ intro = false }: { intro?: boolean }) {
         <div>
           <SiteSectionTitle id="plans">Plans.</SiteSectionTitle>
           <p className="mt-4 type-body-sm text-muted-foreground">
-            1 credit = 1 query: one search, one answer or one research run.
+            1 credit = 1 query: one search, one answer or one research run. Credits reset every Monday on every plan; billing
+            is monthly or yearly.
           </p>
         </div>
         <Segmented

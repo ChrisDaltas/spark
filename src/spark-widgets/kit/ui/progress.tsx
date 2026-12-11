@@ -64,10 +64,10 @@ const withStatusIcon = (props: ProgressProps): ProgressProps["format"] => {
  * selector fires only once, and Tailwind cannot see a composed class name.
  */
 const POP_IN = [
-  "motion-safe:[&.ant-progress-status-success_.ant-progress-indicator]:animate-pop-in",
-  "motion-safe:[&.ant-progress-status-exception_.ant-progress-indicator]:animate-pop-in",
-  "motion-safe:[&.ant-progress-status-normal_.ant-progress-indicator]:animate-shrink-in",
-  "motion-safe:[&.ant-progress-status-active_.ant-progress-indicator]:animate-shrink-in",
+  "[&.ant-progress-status-success_.ant-progress-indicator]:animate-pop-in",
+  "[&.ant-progress-status-exception_.ant-progress-indicator]:animate-pop-in",
+  "[&.ant-progress-status-normal_.ant-progress-indicator]:animate-shrink-in",
+  "[&.ant-progress-status-active_.ant-progress-indicator]:animate-shrink-in",
 ];
 
 /**

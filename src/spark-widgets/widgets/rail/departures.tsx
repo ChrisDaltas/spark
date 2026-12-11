@@ -1,5 +1,5 @@
 import { VehicleSubway20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Widget } from "@/spark-widgets/motion/widget";
 import { cn } from "@/spark-widgets/kit/lib/utils";
@@ -41,7 +41,7 @@ const EVENTS: Record<number, (d: Dep[]) => Dep[]> = {
 
 /** One split-flap character: it flips over when its value changes. */
 function Flap({ ch, tile, delay, color }: { ch: string; tile?: boolean; delay: number; color: string }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   return (
     <span
       className={cn(
@@ -80,7 +80,7 @@ function FlapText({ text, tile, delay, color, step = 0.025 }: { text: string; ti
 
 /** Rail · medium. A split-flap departure board whose characters flip as expected times slip, platforms change and trains leave; tap a row to scroll its calling points along the bottom. */
 export function DeparturesWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [now, setNow] = useState(START);
   const [deps, setDeps] = useState(SEED);
   const [sel, setSel] = useState("a");

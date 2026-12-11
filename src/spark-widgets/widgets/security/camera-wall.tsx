@@ -1,5 +1,5 @@
 import { ArrowMinimize16Regular, VideoOff16Regular, VideoSecurity20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -219,7 +219,7 @@ const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
 /** A photo feed with a CCTV treatment. Fixed dark palettes: these are video surfaces, not theme surfaces. */
 function Scene({ kind, offline }: { kind: Kind; offline: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [failed, setFailed] = useState(false);
   const f = FEED[kind];
 

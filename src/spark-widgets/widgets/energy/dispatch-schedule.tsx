@@ -1,5 +1,5 @@
 import { CalendarClock20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { type PointerEvent, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -48,7 +48,7 @@ const socPath = (from: number, to: number) => {
 
 /** Energy · large. A battery's 24-hour dispatch plan as diverging charge/discharge bars with its SoC line and a price strip, the NOW line sliding live; scrub any hour to read it, and switch MW to € to see what each hour earns. */
 export function DispatchScheduleWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [mode, setMode] = useState<Mode>("MW");
   const [minute, setMinute] = useState(START_MIN);
   const [hover, setHover] = useState<number | null>(null);

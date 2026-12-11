@@ -1,5 +1,5 @@
 import { Drop20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -16,7 +16,7 @@ const RETRIP_AFTER_MS = 16000;
 
 /** Building · small. A pantry leak sensor trips: the alarm flashes until acknowledged, Close valve swings the shut-off and stops the flow, and Reset clears it once dry. */
 export function LeakAlarmWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [state, setState] = useState<State>("normal");
   const [flow, setFlow] = useState(0);
   const [cycles, setCycles] = useState(0);

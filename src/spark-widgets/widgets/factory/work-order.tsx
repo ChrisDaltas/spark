@@ -1,5 +1,5 @@
 import { ClipboardTaskListLtr20Filled, Pause16Filled, Play16Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -20,7 +20,7 @@ const hhmm = (min: number) =>
 
 /** Factory · medium. A work order's run director: parts count up live against the plan marker; Hold needs a second tap within 4 s, and a held order shows its own timer. */
 export function WorkOrderWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [state, setState] = useState<State>("execute");
   const [done, setDone] = useState(412);
   const [plan, setPlan] = useState(418);

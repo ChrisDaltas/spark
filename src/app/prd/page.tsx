@@ -1,176 +1,378 @@
-import fs from "node:fs"
-import path from "node:path"
 import type { Metadata } from "next"
 import Link from "next/link"
-import Markdown from "react-markdown"
-import rehypeRaw from "rehype-raw"
-import remarkGfm from "remark-gfm"
-import { ArrowLeft, ArrowRight, PlusIcon } from "lucide-react"
+import { ArrowRight, ArrowUpRight, OctagonX } from "lucide-react"
 import { CoverFooter, CoverNav } from "@/components/cover/cover-nav"
+import { Dials, FreeToPaidChart, LearnList, TheMoment } from "@/components/cover/free-to-paid"
+import { LiveFrame } from "@/components/design-system/templates"
 import { ToolSurface } from "@/components/spark/appearance"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { cn } from "cn"
 import { concept } from "@/lib/concept"
+import { alsoWatching, calls, objective, paths, phases, success, unknowns } from "@/lib/free-path"
 
 export const metadata: Metadata = {
-  title: { absolute: "Product requirements · Spark concept" },
-  description: "The full product requirements for Spark: open questions, decisions and why, the interface, the free-to-paid path, and how success is measured.",
+  title: { absolute: "The plan · Spark concept" },
+  description: "The plan for Spark, shown more than told: the problem, the objective, how free becomes paid, the product, what we don't know yet and how we find out.",
 }
 
-// The PRD has one source: README.md at the repo root. This page reads it when the site is built.
-const readme = fs.readFileSync(path.join(process.cwd(), "README.md"), "utf8")
+// The plan as a presentation, not a document: one idea a screen, the product shown wherever it can
+// be, and few words. The copy and numbers live in src/lib/free-path.ts (shared with the cover page).
+// The long written version, with every assumption and risk, is README.md in the repository.
 
-/** The same ids GitHub gives headings, so the README's own #links work here too. */
-const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .trim()
-    .replace(/\s/g, "-")
+const chapters = [
+  ["problem", "The problem"],
+  ["objective", "The objective"],
+  ["free-to-paid", "Free to paid"],
+  ["product", "The product"],
+  ["people", "Who it’s for"],
+  ["calls", "Decisions"],
+  ["unknowns", "What we don’t know"],
+  ["success", "Success"],
+  ["rollout", "Rollout"],
+] as const
 
-const plain = (node: React.ReactNode): string =>
-  typeof node === "string" || typeof node === "number"
-    ? String(node)
-    : Array.isArray(node)
-      ? node.map(plain).join("")
-      : node && typeof node === "object" && "props" in node
-        ? plain((node as { props: { children?: React.ReactNode } }).props.children)
-        : ""
+const people = [
+  {
+    name: "Everyone",
+    line: "Anyone with years of photos, videos, workouts or email.",
+    href: "/spark/my/health?demo=new-free&connect=health",
+    rows: [
+      ["Wants", "The thing I remember, and what my own data says."],
+      ["First win", "One answer from their own library, in minutes."],
+      ["Pays for", "More searches, and all of their data kept in sync."],
+    ],
+  },
+  {
+    name: "Developers",
+    line: "Engineers and technical teams building on the same technology.",
+    href: "/spark/api?demo=new-personal",
+    rows: [
+      ["Wants", "Keys, tools for coding agents, storage, predictable usage."],
+      ["First win", "A first successful API call."],
+      ["Pays for", "Volume, seats, roles and support."],
+    ],
+  },
+]
 
-// The page draws its own title and contents, so the README's title, meta table and contents list are left out.
-const start = readme.indexOf("Spark lets a person")
-const body = readme
-  .slice(start === -1 ? 0 : start)
-  .replace(/## Contents[\s\S]*?\n---\n/, "")
-  .replace(/\n---\n\n\*Spark is a concept\.[\s\S]*$/, "\n")
+const look = [
+  { href: "/spark/explore?demo=anonymous", title: "Sample data" },
+  { href: "/spark/photo-library?demo=new-free", title: "A workspace" },
+  { href: "/spark/photo-library?demo=p100", title: "Out of credits" },
+]
 
-const sections = [...body.matchAll(/^## (.+)$/gm)].map((m) => ({ title: m[1].replace(/^\d+\.\s*/, ""), id: slug(m[1]) }))
+function Slide({
+  id,
+  n,
+  label,
+  title,
+  lede,
+  tinted,
+  children,
+}: {
+  id: string
+  n: number
+  label: string
+  title: string
+  lede?: string
+  tinted?: boolean
+  children?: React.ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-14 border-t", tinted && "bg-card")}>
+      <div className="wrap grid gap-10 py-16 lg:py-24">
+        <div className="grid gap-3">
+          <p className="type-label">
+            <span className="tabular-nums">{String(n).padStart(2, "0")}</span> · {label}
+          </p>
+          <h2 id={`${id}-title`} className="max-w-230 type-statement text-balance">
+            {title}
+          </h2>
+          {lede && <p className="max-w-measure type-body-lg text-muted-foreground">{lede}</p>}
+        </div>
+        {children}
+      </div>
+    </section>
+  )
+}
 
-const link = "underline hover:decoration-2"
+const frameLink = "group grid content-start gap-3 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
 
-export default function PrdPage() {
+export default function PlanPage() {
   return (
     <>
       <ToolSurface />
       <div className="flex min-h-dvh flex-1 flex-col">
         <CoverNav current="/prd" />
-        <main className="wrap grid flex-1 gap-x-12 pt-10 pb-24 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <nav aria-label="Sections" className="hidden lg:block">
-            <div className="sticky top-24 grid gap-4">
-              <Link href="/" className="flex items-center gap-1.5 type-ui leading-normal text-muted-foreground hover:text-foreground">
-                <ArrowLeft className="size-4 translate-y-px" /> Overview
+        <main className="flex-1">
+          {/* The whole plan in one sentence */}
+          <section aria-labelledby="plan-title" className="wrap grid gap-8 pt-16 pb-14 lg:pt-24">
+            <div className="grid gap-4">
+              <p className="type-label">The plan · A concept for {concept.madeFor}</p>
+              <h1 id="plan-title" className="max-w-230 type-statement text-balance">
+                Spark is how Graphon finds out what people will pay for.
+              </h1>
+              <p className="max-w-measure type-body-lg text-muted-foreground">
+                A free, self-serve product that anyone can use in the next five minutes. Revenue comes second. First, it tells us what this technology is for.
+              </p>
+            </div>
+            <nav aria-label="In this plan" className="flex flex-wrap gap-1.5 border-t pt-5">
+              {chapters.map(([id, label], i) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className="flex items-center gap-1.5 rounded-sm border bg-control px-2.5 py-1.5 text-xs leading-none font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                >
+                  <span className="tabular-nums text-muted-foreground">{i + 1}</span> {label}
+                </a>
+              ))}
+            </nav>
+          </section>
+
+          <Slide
+            id="problem"
+            n={1}
+            label="The problem"
+            title="Today, you have to sign up to find out what it does."
+            lede="And when the credits run out, nothing says what to do next. This is one first-time visitor’s read of the path as it is. Spark turns it around."
+          >
+            <div className="grid gap-4">
+              {paths.map((p, pi) => (
+                <div key={p.name} className="grid gap-3 rounded-lg border bg-card p-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-6">
+                  <div className="grid gap-0.5 lg:w-44">
+                    <p className="type-heading-md">{p.name}</p>
+                    <p className="type-body-sm text-muted-foreground">{p.note}</p>
+                  </div>
+                  <ol className="grid gap-2 sm:grid-cols-5">
+                    {p.steps.map((s, i) => (
+                      <li
+                        key={s.label}
+                        className={cn(
+                          "relative flex min-h-20 items-start gap-2 rounded-md border p-3 type-body-sm",
+                          pi === 0 ? "border-dashed border-edge text-muted-foreground" : "border-edge bg-background font-medium",
+                          s.wall && "border-solid border-destructive text-foreground"
+                        )}
+                      >
+                        <span className="grid gap-1">
+                          <span className="type-label tabular-nums">{i + 1}</span>
+                          <span>{s.label}</span>
+                        </span>
+                        {s.wall && <OctagonX aria-label="People stop here" className="ml-auto size-4 shrink-0 text-destructive" />}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+              <p className="flex items-center gap-2 type-label">
+                <OctagonX aria-hidden className="size-3.5 text-destructive" /> Where people stop
+              </p>
+            </div>
+          </Slide>
+
+          <Slide id="objective" n={2} label="The objective" title={objective.title} lede={objective.body} tinted>
+            <div className="grid gap-4">
+              <p className="type-label">Three things the free product is built to tell us</p>
+              <LearnList large />
+            </div>
+          </Slide>
+
+          <Slide
+            id="free-to-paid"
+            n={3}
+            label="How free becomes paid"
+            title="Free, then more free, then free every week. Then paid."
+            lede="We give access away in three steps because each one teaches us something the last could not."
+          >
+            <FreeToPaidChart />
+            <TheMoment />
+            <div className="grid gap-4 border-t pt-6">
+              <div className="grid gap-1">
+                <h3 className="type-heading-md">What we turn to find the answer</h3>
+                <p className="type-body-sm text-muted-foreground">Three dials. Where each one starts is filled in. One changes at a time.</p>
+              </div>
+              <Dials />
+            </div>
+          </Slide>
+
+          <Slide id="product" n={4} label="The product" title="It’s already built. Click anything." lede="Every screen below is the working product, live. Nothing here is a picture." tinted>
+            <div className="grid gap-4">
+              <Link href="/spark?demo=anonymous" className={cn(frameLink, "bg-background")}>
+                <LiveFrame src="/spark?demo=anonymous" width={1440} height={900} title="The Spark home screen, live" className="mx-auto w-full rounded-md" />
+                <span className="flex items-center justify-between gap-3 px-1 pb-1 type-heading-sm">
+                  The first screen is the product. One prompt box, your sources by name, and sample data to try.
+                  <ArrowRight className="size-4 shrink-0 translate-y-px text-muted-foreground group-hover:text-foreground" />
+                </span>
               </Link>
-              <ol className="grid gap-0.5 border-l">
-                {sections.map((s, i) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`} className="-ml-px flex gap-2 border-l border-transparent py-1 pl-3 type-body-sm text-muted-foreground hover:border-foreground hover:text-foreground">
-                      <span className="w-4 shrink-0 tabular-nums">{i + 1}</span>
-                      {s.title}
-                    </a>
+              <ul className="grid gap-4 sm:grid-cols-3">
+                {look.map((l) => (
+                  <li key={l.href} className="min-w-0">
+                    <Link href={l.href} className={cn(frameLink, "bg-background")}>
+                      <LiveFrame src={l.href} width={1440} height={900} title={`${l.title}, live`} className="rounded-md" />
+                      <span className="flex items-center justify-between gap-3 px-1 pb-1 type-heading-sm">
+                        {l.title}
+                        <ArrowRight className="size-4 shrink-0 translate-y-px text-muted-foreground group-hover:text-foreground" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div>
+                <Button asChild size="lg">
+                  <Link href="/spark">
+                    Open the demo <ArrowRight className="translate-y-px" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </Slide>
+
+          <Slide id="people" n={5} label="Who it’s for" title="One product. Two kinds of people." lede="They share one account and one balance of credits. They never have to read each other’s words.">
+            <ul className="grid gap-4 lg:grid-cols-2">
+              {people.map((p) => (
+                <li key={p.name} className="min-w-0">
+                  <Link href={p.href} className={cn(frameLink, "h-full gap-4")}>
+                    <LiveFrame src={p.href} width={1440} height={900} title={`${p.name}: the workspace, live`} className="rounded-md" />
+                    <span className="grid gap-4 px-2 pb-2">
+                      <span className="grid gap-1">
+                        <span className="flex items-center justify-between gap-3 type-heading-lg">
+                          {p.name}
+                          <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground" />
+                        </span>
+                        <span className="type-body-sm text-muted-foreground">{p.line}</span>
+                      </span>
+                      <span className="grid divide-y border-t">
+                        {p.rows.map(([k, v]) => (
+                          <span key={k} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-2.5 type-body-sm">
+                            <span className="w-20 text-muted-foreground">{k}</span>
+                            <span>{v}</span>
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Slide>
+
+          <Slide id="calls" n={6} label="Decisions" title="Six calls we’ve already made." lede="Each one is in the build. Open the screen that shows it." tinted>
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {calls.map((c, i) => (
+                <li key={c.title} className="min-w-0">
+                  <Link href={c.href} className={cn(frameLink, "h-full bg-background")}>
+                    <LiveFrame src={c.href} width={1440} height={900} title={`${c.screen}, live`} className="rounded-md" />
+                    <span className="grid gap-2 px-2 pt-1 pb-2">
+                      <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="type-heading-lg text-balance">{c.title}</span>
+                      <span className="type-body-sm text-muted-foreground">{c.why}</span>
+                      <span className="mt-1 flex items-center gap-1.5 type-label text-foreground">
+                        {c.screen} <ArrowRight className="size-3.5 translate-y-px" />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </Slide>
+
+          <Slide
+            id="unknowns"
+            n={7}
+            label="Open questions"
+            title="What we don’t know. And how we’re going to change that."
+            lede="Nobody has used this yet. So these are not footnotes. They are the plan."
+          >
+            <div className="grid gap-4">
+              <ol className="grid border-t border-foreground">
+                {unknowns.map((u, i) => (
+                  <li key={u.q} className="grid gap-x-10 gap-y-4 border-b py-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+                    <div className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-5">
+                      <span className="w-10 type-stat text-muted-foreground">{i + 1}</span>
+                      <span className="grid content-start gap-2">
+                        <span className="type-label">We don’t know</span>
+                        <span className="type-heading-xl text-balance">{u.q}</span>
+                      </span>
+                    </div>
+                    <dl className="grid content-start gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                      <div className="grid content-start gap-1">
+                        <dt className="flex min-h-6 items-center type-label">Our guess today</dt>
+                        <dd className="type-body text-muted-foreground">{u.guess}</dd>
+                      </div>
+                      <div className="grid content-start gap-1">
+                        <dt className="flex min-h-6 items-center justify-between gap-2 type-label">
+                          How we find out <Badge variant="outline">{u.when}</Badge>
+                        </dt>
+                        <dd className="type-body font-medium">{u.plan}</dd>
+                      </div>
+                    </dl>
                   </li>
                 ))}
               </ol>
+              <p className="type-body-sm text-muted-foreground">{alsoWatching}</p>
             </div>
-          </nav>
+          </Slide>
 
-          <article className="min-w-0 max-w-doc">
-            <p className="type-label">Product requirements</p>
-            <h1 className="mt-1.5 type-stat leading-[1.08] text-balance">Spark: a self-serve, consumer-facing product built on Graphon&apos;s technology</h1>
-            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y py-4 sm:grid-cols-4">
-              {[
-                ["Made for", concept.madeFor],
-                ["By", concept.author],
-                ["Date", concept.date],
-                ["Status", "Working concept"],
-              ].map(([k, v]) => (
-                <div key={k} className="grid gap-0.5">
-                  <dt className="type-label">{k}</dt>
-                  <dd className="type-ui leading-normal font-semibold">{v}</dd>
-                </div>
+          <Slide id="success" n={8} label="How we’ll know it’s working" title={success.number} lede={`One number. ${success.why}`} tinted>
+            <div className="grid gap-4">
+              <p className="type-label">The four behind it</p>
+              <ol className="grid overflow-hidden rounded-lg border bg-background sm:grid-cols-2 lg:grid-cols-4">
+                {success.behind.map((b, i) => (
+                  <li key={b.name} className="-mr-px -mb-px grid content-start gap-2 border-r border-b p-5">
+                    <span className="type-label tabular-nums">{i + 1}</span>
+                    <span className="type-heading-md text-balance">{b.name}</span>
+                    <span className="type-body-sm text-muted-foreground">{b.tells}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="type-body-sm text-muted-foreground">{success.guardrail} There are no baselines yet. The first two weeks of real use set them.</p>
+            </div>
+          </Slide>
+
+          <Slide id="rollout" n={9} label="Rollout" title="Five steps. Each one has to teach us something before the next begins.">
+            <ol className="grid overflow-hidden rounded-lg border bg-card sm:grid-cols-2 lg:grid-cols-5">
+              {phases.map((p) => (
+                <li key={p.n} className="-mr-px -mb-px grid content-start gap-3 border-r border-b p-5">
+                  <span className="flex items-baseline gap-2">
+                    <span className="type-stat">{p.n}</span>
+                    <span className="type-heading-md">{p.name}</span>
+                  </span>
+                  <span className="grid gap-1">
+                    <span className="type-label">Ships</span>
+                    <span className="type-body-sm">{p.ships}</span>
+                  </span>
+                  <span className="grid gap-1 border-t pt-3">
+                    <span className="type-label">We learn</span>
+                    <span className="type-body-sm font-medium">{p.learn}</span>
+                  </span>
+                </li>
               ))}
-            </dl>
+            </ol>
+          </Slide>
 
-            <div className="mt-8">
-              <Markdown
-                remarkPlugins={[remarkGfm]}
-                // The README is our own file, so the little HTML it uses (<details> for the open questions) is drawn as written.
-                rehypePlugins={[rehypeRaw]}
-                components={{
-                  // An open question: the accordion from the system, as a native <details> so it needs no script.
-                  details: ({ children }) => (
-                    <details className="group border-b border-t-edge [&:not(details+details)]:mt-6 [&:not(details+details)]:border-t [&>p:first-of-type]:mt-0 [&>p:last-of-type]:pb-6">
-                      {children}
-                    </details>
-                  ),
-                  summary: ({ children }) => (
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 type-heading-md hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground [&::-webkit-details-marker]:hidden [&_strong]:font-semibold">
-                      <span>{children}</span>
-                      <PlusIcon aria-hidden className="pointer-events-none mt-1 size-4 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" />
-                    </summary>
-                  ),
-                  h2: ({ children }) => (
-                    <h2 id={slug(plain(children))} className="mt-14 scroll-mt-20 border-t pt-6 type-heading-xl">
-                      {children}
-                    </h2>
-                  ),
-                  h3: ({ children }) => (
-                    <h3 id={slug(plain(children))} className="mt-9 scroll-mt-20 type-heading-md">
-                      {children}
-                    </h3>
-                  ),
-                  p: ({ children }) => <p className="mt-4 type-body">{children}</p>,
-                  ul: ({ children }) => <ul className="mt-4 grid list-disc gap-2 pl-5 type-body marker:text-muted-foreground">{children}</ul>,
-                  ol: ({ children, start }) => (
-                    <ol start={start} className="mt-4 grid list-decimal gap-2 pl-5 type-body marker:text-muted-foreground marker:tabular-nums">
-                      {children}
-                    </ol>
-                  ),
-                  li: ({ children }) => <li className="pl-1 [&>p]:mt-0">{children}</li>,
-                  strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
-                  a: ({ href = "", children }) =>
-                    href.startsWith("#") || href.startsWith("/") ? (
-                      <a href={href} className={link}>
-                        {children}
-                      </a>
-                    ) : (
-                      <a href={href} target="_blank" rel="noreferrer" className={link}>
-                        {children}
-                      </a>
-                    ),
-                  // Each section already opens with a rule, so the README's own dividers are dropped.
-                  hr: () => null,
-                  code: ({ children }) => <code className="rounded-sm bg-muted px-1 py-0.5 text-[0.9em]">{children}</code>,
-                  pre: ({ children }) => <pre className="mt-4 overflow-x-auto rounded-md border bg-card p-3 type-body-sm [&_code]:bg-transparent [&_code]:p-0">{children}</pre>,
-                  table: ({ children }) => (
-                    <div className="mt-5 overflow-x-auto rounded-lg border bg-card">
-                      <table className="w-full min-w-130 border-collapse text-left type-body-sm">{children}</table>
-                    </div>
-                  ),
-                  thead: ({ children }) => <thead className="border-b">{children}</thead>,
-                  tr: ({ children }) => <tr className="border-b last:border-b-0">{children}</tr>,
-                  th: ({ children }) => <th className="px-4 py-2.5 align-bottom type-label font-normal">{children}</th>,
-                  td: ({ children }) => <td className="px-4 py-2.5 align-top">{children}</td>,
-                }}
-              >
-                {body}
-              </Markdown>
+          {/* The close */}
+          <section aria-labelledby="close-title" className="border-t bg-card">
+            <div className="wrap grid gap-6 py-16 lg:py-24">
+              <h2 id="close-title" className="max-w-230 type-statement text-balance">
+                Don’t take our word for it. Use it.
+              </h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button asChild size="lg">
+                  <Link href="/spark">
+                    Open the demo <ArrowRight className="translate-y-px" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/">See all the work</Link>
+                </Button>
+                <Button asChild size="lg" variant="ghost">
+                  <a href={`${concept.repo}#readme`} target="_blank" rel="noreferrer">
+                    The full written requirements <ArrowUpRight />
+                  </a>
+                </Button>
+              </div>
+              <p className="type-label">Every assumption, risk and test is in the written version, for anyone who wants the detail.</p>
             </div>
-
-            <div className="mt-14 flex flex-wrap items-center gap-2 border-t pt-6">
-              <Button asChild>
-                <Link href="/spark">
-                  Open the product demo <ArrowRight className="translate-y-px" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="/design-system">Design system</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/">
-                  <ArrowLeft className="translate-y-px" /> Back to the overview
-                </Link>
-              </Button>
-            </div>
-          </article>
+          </section>
         </main>
         <CoverFooter />
       </div>

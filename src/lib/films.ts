@@ -17,10 +17,3 @@ export const films: Film[] = [
     line: "“Which of Carol’s recipes use miso, and where does she add it?” Spark searches 214 episodes and opens each one at the moment.",
   },
 ]
-
-export const endSlug: Film = {
-  id: "end-slug",
-  title: "End slug",
-  length: "0:06",
-  line: "The closing six seconds, as its own file, to put on the end of any film.",
-}

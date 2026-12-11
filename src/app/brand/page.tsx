@@ -107,7 +107,7 @@ export default function BrandStoryPage() {
             { href: "/brand/in-use", label: "Brand in use" },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="group flex items-center gap-1.5 type-ui leading-normal hover:underline">
-              {l.label} <ArrowRight className="size-4 translate-y-px transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              {l.label} <ArrowRight className="size-4 translate-y-px transition-transform group-hover:translate-x-0.5" />
             </Link>
           ))}
         </div>

@@ -1,5 +1,5 @@
 import { Warning16Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -30,7 +30,7 @@ const STEP_DEPTH_M = 0.4;
 
 /** Elevators · small. An escalator in profile with steps and handrail moving at its speed and direction; tap to page through the mall's four units, one stopped on a handrail fault. */
 export function EscalatorWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const clip = `esc-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const delay = 0.3 + (index ?? 0) * 0.06;
   const [page, setPage] = useState(0);

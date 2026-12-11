@@ -56,19 +56,19 @@ export default function FeedbackPage() {
             <AlertDescription>You&apos;ll come back here when you&apos;re done.</AlertDescription>
           </Alert>
           <Alert variant="info">
-            <AlertTitle>Your credits reset on Dec 31</AlertTitle>
-            <AlertDescription>Top-up credits carry over; monthly credits don&apos;t.</AlertDescription>
+            <AlertTitle>Your credits reset on Monday</AlertTitle>
+            <AlertDescription>Top-up credits carry over; weekly credits don&apos;t.</AlertDescription>
           </Alert>
           <Alert variant="success">
             <AlertTitle>250 credits added</AlertTitle>
-            <AlertDescription>They&apos;re used after your monthly credits run out.</AlertDescription>
+            <AlertDescription>They&apos;re used after your weekly credits run out.</AlertDescription>
             <AlertActions>
               <Button size="sm" variant="outline">View receipt</Button>
             </AlertActions>
           </Alert>
           <Alert variant="warning">
-            <AlertTitle>You&apos;ve used 80% of this month&apos;s credits</AlertTitle>
-            <AlertDescription>At this pace you&apos;ll run out in about 6 days.</AlertDescription>
+            <AlertTitle>You&apos;ve used 80% of this week&apos;s credits</AlertTitle>
+            <AlertDescription>At this pace you&apos;ll run out on Friday.</AlertDescription>
             <AlertActions>
               <Button size="sm">Top up</Button>
               <Button size="sm" variant="link">Compare plans</Button>
@@ -76,7 +76,7 @@ export default function FeedbackPage() {
           </Alert>
           <Alert variant="destructive">
             <AlertTitle>You&apos;re out of credits</AlertTitle>
-            <AlertDescription>Your files and past results are safe. New Sparks are paused until Dec 31.</AlertDescription>
+            <AlertDescription>Your files and past results are safe. New Sparks are paused until Monday.</AlertDescription>
             <AlertActions>
               <Button size="sm">Top up 250 credits</Button>
               <Button size="sm" variant="link">Upgrade</Button>
@@ -96,7 +96,7 @@ export default function FeedbackPage() {
       <DsSection id="banner" title="Banner" note="banner.tsx. A full-width strip under the top bar. One sentence and one action. A note can be dismissed; a warning stays until it is resolved.">
         <Specimen flush className="overflow-hidden">
           <Banner dismissible>
-            <BannerText title="Your monthly credits reset on Dec 31.">Top-up credits carry over.</BannerText>
+            <BannerText title="Your weekly credits reset on Monday.">Top-up credits carry over.</BannerText>
           </Banner>
           <Banner variant="info" dismissible>
             <BannerText title="Photo Library finished reading.">86 items are ready to search.</BannerText>
@@ -105,19 +105,19 @@ export default function FeedbackPage() {
             </BannerActions>
           </Banner>
           <Banner variant="warning">
-            <BannerText title="You've used 80% of your credits.">At this pace you&apos;ll run out in about 6 days.</BannerText>
+            <BannerText title="You've used 80% of your credits.">At this pace you&apos;ll run out on Friday.</BannerText>
             <BannerActions>
               <Button size="sm">Top up</Button>
             </BannerActions>
           </Banner>
           <Banner variant="destructive">
-            <BannerText title="You're out of credits.">Your data is safe. New Sparks are paused until Dec 31.</BannerText>
+            <BannerText title="You're out of credits.">Your data is safe. New Sparks are paused until Monday.</BannerText>
             <BannerActions>
               <Button size="sm">Get credits</Button>
             </BannerActions>
           </Banner>
           <Banner variant="brand" className="border-b-0">
-            <BannerText title="250 credits added.">Used after your monthly credits.</BannerText>
+            <BannerText title="250 credits added.">Used after your weekly credits.</BannerText>
           </Banner>
         </Specimen>
         <p className="type-label">default (dismissible) · info · warning · destructive · brand. On a phone the action wraps under the sentence.</p>
@@ -128,8 +128,8 @@ export default function FeedbackPage() {
           <Specimen title="Kinds" note="held still for reference" className="grid justify-items-start gap-3 bg-card">
             <ToastStill title="Link copied" />
             <ToastStill icon={<CircleCheck className="size-4 text-success" />} title="Photo Library connected" description="86 items from Favorites." />
-            <ToastStill icon={<Info className="size-4 text-info" />} title="Credits reset on Dec 31" />
-            <ToastStill icon={<TriangleAlert className="size-4 text-warning" />} title="5 credits left this month" action="Top up" />
+            <ToastStill icon={<Info className="size-4 text-info" />} title="Credits reset on Monday" />
+            <ToastStill icon={<TriangleAlert className="size-4 text-warning" />} title="5 credits left this week" action="Top up" />
             <ToastStill icon={<OctagonX className="size-4 text-destructive" />} title="Couldn't reach Garmin" description="Try again in a minute." action="Retry" />
             <ToastStill icon={<Spinner />} title="Reading 86 items…" />
           </Specimen>
@@ -152,10 +152,10 @@ export default function FeedbackPage() {
       <DsSection id="meter" title="Meter and progress" note="meter.tsx and progress.tsx. The meter is green, turns mustard at 80% and red at the limit. Credit just added is drawn in cyan at the end.">
         <div className="grid gap-4 lg:grid-cols-2">
           <Specimen title="Meter by level" className="grid gap-6">
-            <Meter label="Credits" used={100} total={500} hint="Resets Dec 31" />
-            <Meter label="Credits" used={400} total={500} hint="At this pace you'll run out in about 6 days" />
-            <Meter label="Credits" used={500} total={500} hint="New Sparks are paused until Dec 31" />
-            <Meter label="Credits" used={500} total={750} added={250} hint="250 added today" />
+            <Meter label="Credits" used={25} total={125} hint="Resets Monday" />
+            <Meter label="Credits" used={100} total={125} hint="At this pace you'll run out on Friday" />
+            <Meter label="Credits" used={125} total={125} hint="New Sparks are paused until Monday" />
+            <Meter label="Credits" used={125} total={375} added={250} hint="250 added today" />
           </Specimen>
           <div className="grid content-start gap-4">
             <Specimen title="Other units" className="grid gap-6">

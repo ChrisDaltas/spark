@@ -169,7 +169,7 @@ export function OutOfCredits() {
       <Alert variant="brand">
         <AlertTitle>That was your last free try</AlertTitle>
         <AlertDescription>
-          <p>Sign up free to keep going: 100 credits a month, all of your data, no card.</p>
+          <p>Sign up free to keep going: 25 credits a week, all of your data, no card.</p>
         </AlertDescription>
         <AlertActions>
           <Button asChild variant="brand" size="sm">
@@ -191,8 +191,8 @@ export function OutOfCredits() {
       <AlertDescription>
         <p>
           {topUpFirst
-            ? `A ${fmt(advice.pack.credits)}-credit top-up is ${usd(advice.pack.price)} and keeps for 12 months. Or move to ${advice.next.name}: ${fmt(advice.next.credits ?? 0)} credits a month for ${usd(advice.nextMonthly)}.`
-            : `${advice.next.name} is ${usd(advice.nextMonthly)} a month for ${fmt(advice.next.credits ?? 0)} credits, less than topping up at your pace. Or add a one-time pack.`}{" "}
+            ? `A ${fmt(advice.pack.credits)}-credit top-up is ${usd(advice.pack.price)} and keeps for 12 months. Or move to ${advice.next.name}: ${fmt(advice.next.credits ?? 0)} credits a week for ${usd(advice.nextMonthly)} a month.`
+            : `${advice.next.name} is ${usd(advice.nextMonthly)} a month for ${fmt(advice.next.credits ?? 0)} credits a week, less than topping up at your pace. Or add a one-time pack.`}{" "}
           Otherwise questions return on {RESET_LABEL}.
         </p>
       </AlertDescription>

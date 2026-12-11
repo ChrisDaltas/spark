@@ -1,5 +1,5 @@
 import { Checkmark12Filled, Flow20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -192,7 +192,7 @@ function LineDrawing({
   onStatus: (s: Status) => void;
   delay: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const sim = useRef<Sim | null>(null);
   if (!sim.current) {
     const s = makeSim();

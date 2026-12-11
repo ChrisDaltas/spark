@@ -1,5 +1,10 @@
 // Graphon's published plans (graphon.ai/pricing, captured Dec 4, 2026).
 // "Queries" on the live page; this concept calls them credits (1 credit = 1 query).
+//
+// Two clocks, kept apart (decided Dec 10, 2026):
+//   - Credits reset every week, on every plan, paid ones included. A paid person can hit the weekly limit.
+//   - Billing is monthly (or yearly). Money, invoices and the auto top-up cap all count by the month.
+// Graphon publishes queries per month (100, 500, 25,000, 100,000). PROPOSED: a quarter of that each week.
 
 export type PlanId = "free" | "personal" | "team" | "business" | "enterprise"
 
@@ -11,6 +16,7 @@ export type Plan = {
   /** USD per month on monthly billing; null = contact sales. */
   monthly: number | null
   storage: string
+  /** Credits a week. They reset every Monday; null = no limit to show. */
   credits: number | null
   creditsLabel: string
   users: string
@@ -28,8 +34,8 @@ export const plans: Plan[] = [
     blurb: "Try Graphon on your own files.",
     monthly: 0,
     storage: "100 GB storage",
-    credits: 100,
-    creditsLabel: "100 credits / mo",
+    credits: 25,
+    creditsLabel: "25 credits / week",
     users: "1 user",
     features: ["S3 compatible API", "Search / Answer / Research API", "Claude / Codex / Grok plugin"],
     cta: "Start free",
@@ -40,8 +46,8 @@ export const plans: Plan[] = [
     blurb: "For solo work and small projects.",
     monthly: 25,
     storage: "100 GB storage",
-    credits: 500,
-    creditsLabel: "500 credits / mo",
+    credits: 125,
+    creditsLabel: "125 credits / week",
     users: "3 users",
     features: ["S3 compatible API", "Search", "Answers", "Research", "MCP server for coding agents"],
     cta: "Get started",
@@ -52,8 +58,8 @@ export const plans: Plan[] = [
     blurb: "For a team sharing one workspace.",
     monthly: 100,
     storage: "1 TB storage",
-    credits: 25_000,
-    creditsLabel: "25K credits / mo",
+    credits: 6_250,
+    creditsLabel: "6,250 credits / week",
     users: "10 users",
     features: ["Everything in Personal", "Role based access control", "Workspace API keys and webhooks", "Email support"],
     cta: "Get started",
@@ -64,8 +70,8 @@ export const plans: Plan[] = [
     blurb: "For companies that run on Graphon every day.",
     monthly: 500,
     storage: "5 TB storage",
-    credits: 100_000,
-    creditsLabel: "100K credits / mo",
+    credits: 25_000,
+    creditsLabel: "25K credits / week",
     users: "Unlimited users",
     features: ["Everything in Team", "Security and compliance documents", "Onboarding help for your team", "Priority support"],
     cta: "Get started",
@@ -157,7 +163,7 @@ export function quote(plan: Plan, interval: BillingInterval, intro = false) {
 export const priceNow = (plan: Plan, interval: BillingInterval = "monthly") => quote(plan, interval, INTRO_LIVE)
 
 // One-time credit packs. PROPOSED: Graphon has no top-ups today, and these prices are placeholders.
-// Sized for the Free and Personal gap (Personal is 500 credits; Team jumps to 25,000).
+// Sized for the Free and Personal gap (Personal is 125 credits a week; Team jumps to 6,250).
 export type TopUp = { id: string; credits: number; price: number; tag?: string }
 
 export const topUps: TopUp[] = [

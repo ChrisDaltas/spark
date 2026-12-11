@@ -43,7 +43,7 @@ function Body({ source, onClose, onConnected }: { source: Source; onClose: () =>
     ? [source.tryLimit, `${FREE_QUESTIONS} free tries to see what it finds`, "No account and no card"]
     : [
         `${plan.storage} for everything you connect`,
-        plan.credits ? `${plan.credits.toLocaleString("en-US")} credits a month. A search or a thing you make is 1 credit.` : plan.creditsLabel,
+        plan.credits ? `${plan.credits.toLocaleString("en-US")} credits a week. A search or a thing you make is 1 credit.` : plan.creditsLabel,
       ]
   const go = () => {
     setBusy(true)
@@ -109,7 +109,7 @@ function Body({ source, onClose, onConnected }: { source: Source; onClose: () =>
       )}
       <p className="type-body-sm text-muted-foreground">
         {visitor
-          ? `Want all of it, kept up to date? A free account adds ${free.storage} and ${free.credits} credits a month.`
+          ? `Want all of it, kept up to date? A free account adds ${free.storage} and ${free.credits} credits a week.`
           : `It shows up in the left menu${source.dashboard ? ` as a project named ${from ?? source.name}` : ` as ${source.name}`}.`}
       </p>
       <DialogFooter className="sm:items-center">

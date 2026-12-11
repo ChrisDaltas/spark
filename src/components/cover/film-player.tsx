@@ -4,9 +4,9 @@ import * as React from "react"
 import Image from "next/image"
 import { Play } from "lucide-react"
 import { cn } from "cn"
-import { FILMS, endSlug, films } from "@/lib/films"
+import { FILMS, films } from "@/lib/films"
 
-const all = [...films, endSlug]
+const all = films
 
 /**
  * The films, watchable in place: one screen and a short playlist under it. The screen shows a
@@ -43,7 +43,7 @@ export function FilmPlayer() {
             }}
             className="group absolute inset-0 grid cursor-pointer place-items-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground"
           >
-            <span className="grid size-16 place-items-center rounded-full border bg-background text-foreground shadow-float transition-transform group-hover:scale-105 motion-reduce:transition-none">
+            <span className="grid size-16 place-items-center rounded-full border bg-background text-foreground shadow-float transition-transform group-hover:scale-105">
               <Play className="size-6 translate-x-0.5 fill-current" />
             </span>
           </button>

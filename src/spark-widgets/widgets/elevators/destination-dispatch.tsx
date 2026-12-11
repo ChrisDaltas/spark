@@ -1,5 +1,5 @@
 import { Keyboard20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { MemojiAvatar } from "@/spark-widgets/lib/memoji";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
@@ -26,7 +26,7 @@ type Assign = { floor: number; car: CarId; eta: number };
 
 /** Elevators · medium. A destination-dispatch lobby kiosk: tap a floor and a car is assigned with its walk side, ETA countdown and the riders grouped with you; car F is out of service. */
 export function DestinationDispatchWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const delay = 0.3 + (index ?? 0) * 0.06;
   const [a, setA] = useState<Assign | null>({ floor: 9, car: "D", eta: 14 });
   const [wait, setWait] = useState(21);

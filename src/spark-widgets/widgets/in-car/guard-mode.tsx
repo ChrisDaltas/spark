@@ -1,5 +1,5 @@
 import { CameraDome20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -31,7 +31,7 @@ const blip = (deg: number, r: number) => {
 
 /** In-car · small. A guard-mode radar that sweeps while armed and drops a pulsing blip for each motion event. */
 export function GuardModeWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [armed, setArmed] = useState(true);
   const [events, setEvents] = useState<Event[]>(SEED);
   const last = events[events.length - 1];

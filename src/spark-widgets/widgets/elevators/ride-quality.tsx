@@ -1,5 +1,5 @@
 import { Pulse20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -49,7 +49,7 @@ const yOf = (mg: number) => H / 2 - (mg / SCALE) * (H / 2);
 
 /** Elevators · small. Horizontal vibration A95 for each car's latest run against the 25 mg limit; a new run traces in every few seconds with a scan line, and tapping a car chip switches to it, car C knocking on worn guide rollers. */
 export function RideQualityWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [car, setCar] = useState(0);
   const [run, setRun] = useState(0);
   const delay = 0.3 + (index ?? 0) * 0.06;

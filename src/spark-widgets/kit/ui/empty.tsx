@@ -108,7 +108,7 @@ const BACKDROP_CSS = `@layer components{
 .antuikit-empty-backdrop{--antuikit-empty-backdrop-line:color-mix(in srgb,var(--ant-color-text-base) 7%,${SURFACE});--antuikit-empty-backdrop-cell:color-mix(in srgb,var(--ant-color-text-base) 3%,${SURFACE})}
 .antuikit-empty-backdrop-cell{opacity:var(--o)}
 .antuikit-empty-backdrop-ring{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:no-preference){
+@media all{
 .antuikit-empty-backdrop-cell{animation:antuikit-empty-backdrop-blink 5s ease-in-out infinite}
 .antuikit-empty-backdrop-ring{animation:antuikit-empty-backdrop-wave 3.2s cubic-bezier(.45,0,.55,1) infinite}
 }

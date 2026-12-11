@@ -1,5 +1,5 @@
 import { ArrowCounterclockwise16Regular, Dismiss16Regular, Map20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -82,7 +82,7 @@ function Valve({ x, y, closed, highlight }: { x: number; y: number; closed: bool
 
 /** Water · large. A distribution network map where a main bursts live, pressures sag into P1 and P2 alarms and inlet flow jumps; tap a sensor to read it, then hold to close two valves and isolate the break. */
 export function PressureZonesWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const delay = enterDelay(index);
   const [phase, setPhase] = useState<Phase>("normal");
   const [acked, setAcked] = useState(false);

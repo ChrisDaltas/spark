@@ -1,5 +1,5 @@
 import { Checkmark16Filled, Pipeline20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { AnimatedNumber, type AnimatedNumberProps } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -91,7 +91,7 @@ function NodeGlyph({ kind, active }: { kind: Kind; active: boolean }) {
 
 /** Oil & gas · large. A crude line's hydraulic profile over terrain against MAOP: the pressure line breathes with each scan, Stanton's discharge holds a flashing high alarm until acknowledged, tap any station for its readings. */
 export function HydraulicProfileWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [units, setUnits] = useState<Units>("SI");
   const [selected, setSelected] = useState("stanton");
   const [acked, setAcked] = useState(false);

@@ -72,7 +72,7 @@ export function SheetOpen() {
               <p className="type-stat">
                 4 <span className="type-body-sm font-normal text-muted-foreground">of 5 free tries left</span>
               </p>
-              <p className="type-body-sm text-muted-foreground">A free account adds 100 credits a month and keeps what you make.</p>
+              <p className="type-body-sm text-muted-foreground">A free account adds 25 credits a week and keeps what you make.</p>
             </SheetBody>
             <SheetFooter>
               <Button>Sign up free</Button>
@@ -163,10 +163,10 @@ export function ToastDemo() {
       <Button variant="outline" size="sm" onClick={() => toast.success("Photo Library connected", { description: "86 items from Favorites." })}>
         Success
       </Button>
-      <Button variant="outline" size="sm" onClick={() => toast.info("Credits reset on Dec 31")}>
+      <Button variant="outline" size="sm" onClick={() => toast.info("Credits reset on Monday")}>
         Info
       </Button>
-      <Button variant="outline" size="sm" onClick={() => toast.warning("5 credits left this month")}>
+      <Button variant="outline" size="sm" onClick={() => toast.warning("5 credits left this week")}>
         Warning
       </Button>
       <Button variant="outline" size="sm" onClick={() => toast.error("Couldn't reach Garmin", { description: "Try again in a minute." })}>

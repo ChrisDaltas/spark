@@ -1,5 +1,5 @@
 import { Temperature20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -40,7 +40,7 @@ const devPct = (d: number) => 50 + (Math.max(-SPAN, Math.min(SPAN, d)) / SPAN) *
 
 /** Factory · medium. Six barrel heat zones as PV-vs-SP bullets over a drawn barrel whose screw turns during recovery; hover a zone for its output, tap the low zone to acknowledge. */
 export function BarrelZonesWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [zones, setZones] = useState(SEED);
   const [t, setT] = useState(5.4);
   const [hover, setHover] = useState<number | null>(null);

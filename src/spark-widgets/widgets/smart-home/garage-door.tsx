@@ -1,5 +1,5 @@
 import { Dismiss16Regular, HomeGarage20Filled } from "@fluentui/react-icons";
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { useEffect, useId, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -15,7 +15,7 @@ const OPENING = { x: 14, y: 38, w: 56, h: 40 };
 
 /** Smart home · small. A garage door drawn on the house front that rolls up on entry and has been left open 24 minutes; closing or opening takes a confirm tap, then the panels travel and the percent counts. */
 export function GarageDoorWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const clip = `gd-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const delay = 0.3 + (index ?? 0) * 0.06;
   const [phase, setPhase] = useState<Phase>("open");

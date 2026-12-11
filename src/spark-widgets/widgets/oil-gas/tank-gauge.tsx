@@ -1,5 +1,5 @@
 import { ArrowUp12Filled, Database20Filled, Timer16Regular } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -27,7 +27,7 @@ const yOf = (ft: number) => BOTTOM - (ft / SHELL_FT) * (BOTTOM - TOP);
 
 /** Oil & gas · small. A floating-roof tank on a receipt: the product and roof rise live against API 2350 ticks, tap to switch US and SI units. */
 export function TankGaugeWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [ft, setFt] = useState(38.33);
   const [si, setSi] = useState(false);
   const delay = enterDelay(index);

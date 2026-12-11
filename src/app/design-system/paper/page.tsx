@@ -93,21 +93,21 @@ const displayScale = [
 
 // Scale 2 of 2. Instrument Sans: the system font. All product UI, and body copy everywhere.
 const sansScale = [
-  { name: "stat", spec: "40 / 1.0 · 600 · -0.025em · tabular", use: "The big number in product", cls: "type-stat", text: "480 of 500" },
+  { name: "stat", spec: "40 / 1.0 · 600 · -0.025em · tabular", use: "The big number in product", cls: "type-stat", text: "120 of 125" },
   { name: "heading-xl", spec: "32 / 1.15 · 600 · -0.02em", use: "App page title", cls: "type-heading-xl", text: "Usage" },
   { name: "heading-lg", spec: "24 / 1.2 · 600 · -0.015em", use: "Section title, dialog title", cls: "type-heading-lg", text: "Add 1,000 credits?" },
-  { name: "heading-md", spec: "19 / 1.3 · 600 · -0.01em", use: "Card title", cls: "type-heading-md", text: "Credits this period" },
-  { name: "heading-sm", spec: "15 / 1.4 · 600 · -0.005em", use: "Banner title, list group title", cls: "type-heading-sm", text: "You've used 80% of this month's credits." },
+  { name: "heading-md", spec: "19 / 1.3 · 600 · -0.01em", use: "Card title", cls: "type-heading-md", text: "Credits this week" },
+  { name: "heading-sm", spec: "15 / 1.4 · 600 · -0.005em", use: "Banner title, list group title", cls: "type-heading-sm", text: "You've used 80% of this week's credits." },
   { name: "body-lg", spec: "19 / 1.5 · 400", use: "Lede", cls: "type-body-lg", text: "Start free, then pay as your workspace grows." },
   { name: "body", spec: "16 / 1.55 · 400", use: "Body", cls: "type-body", text: "Your files and past answers are safe. New queries pause until credits reset or you add more." },
-  { name: "body-sm", spec: "14 / 1.5 · 400", use: "Secondary body, table cells", cls: "type-body-sm text-muted-foreground", text: "At this pace you'll run out in about 6 days, before credits reset on Dec 31." },
+  { name: "body-sm", spec: "14 / 1.5 · 400", use: "Secondary body, table cells", cls: "type-body-sm text-muted-foreground", text: "At this pace you'll run out on Friday, before credits reset on Monday." },
   { name: "ui", spec: "14 / 1.0 · 500", use: "Buttons, nav, tabs, controls", cls: "type-ui", text: "Continue to checkout" },
-  { name: "caption", spec: "13 / 1.45 · 400", use: "Help text, errors, fine print", cls: "type-caption text-muted-foreground", text: "Top-up credits are used after your monthly credits." },
+  { name: "caption", spec: "13 / 1.45 · 400", use: "Help text, errors, fine print", cls: "type-caption text-muted-foreground", text: "Top-up credits are used after your weekly credits." },
 ]
 
 // Not a scale: two label styles in Instrument Sans.
 const labelStyles = [
-  { name: "type-label", spec: "Instrument Sans 12 / 1.5 · 400", use: "Captions, units, metadata", cls: "type-label", text: "Resets Dec 31 · 1 credit = 1 query" },
+  { name: "type-label", spec: "Instrument Sans 12 / 1.5 · 400", use: "Captions, units, metadata", cls: "type-label", text: "Resets Monday · 1 credit = 1 query" },
   { name: "type-key", spec: "Instrument Sans 12 / 1.5 · 500 · 0.06em · caps", use: "Column heads, meter keys", cls: "type-key", text: "Credits used" },
 ]
 
@@ -439,7 +439,7 @@ export default function DesignSystemPage() {
             <ChoiceItem
               value="monthly"
               title="Team, monthly"
-              description="25,000 credits a month · 1 TB storage · 10 users"
+              description="6,250 credits a week · 1 TB storage · 10 users"
               aside={<ChoicePrice amount="$100" note="per month" />}
             />
             <ChoiceItem
@@ -457,13 +457,13 @@ export default function DesignSystemPage() {
               value="monthly"
               title="Team, monthly"
               badge={<Badge variant="brand">Recommended</Badge>}
-              description="25,000 credits a month · 1 TB storage · 10 users"
+              description="6,250 credits a week · 1 TB storage · 10 users"
               aside={<ChoicePrice amount="$80" was="$100" note="per month" off="20% off" />}
             />
             <ChoiceItem
               value="yearly"
               title="Team, yearly"
-              description="$60 a month. Credits still arrive monthly."
+              description="$60 a month. Credits still reset every week."
               aside={<ChoicePrice amount="$720" was="$1,200" note="per year" off="40% off" />}
             />
           </ChoiceGroup>
@@ -505,13 +505,13 @@ export default function DesignSystemPage() {
         <Group title="Boxed banners (inside a panel or a conversation)" className="grid max-w-doc gap-4">
           <Alert variant="info">
             <Info />
-            <AlertTitle>You&apos;re halfway through this month&apos;s credits.</AlertTitle>
-            <AlertDescription>250 of 500 used. Credits reset Dec 31.</AlertDescription>
+            <AlertTitle>You&apos;re halfway through this week&apos;s credits.</AlertTitle>
+            <AlertDescription>63 of 125 used. Credits reset Monday.</AlertDescription>
           </Alert>
           <Alert variant="warning">
             <TriangleAlert />
-            <AlertTitle>You&apos;ve used 80% of this month&apos;s credits.</AlertTitle>
-            <AlertDescription>At this pace you&apos;ll run out in about 6 days, before credits reset on Dec 31.</AlertDescription>
+            <AlertTitle>You&apos;ve used 80% of this week&apos;s credits.</AlertTitle>
+            <AlertDescription>At this pace you&apos;ll run out on Friday, before credits reset on Monday.</AlertDescription>
             <AlertActions>
               <Button size="sm">Top up</Button>
               <Button size="sm" variant="link">
@@ -523,7 +523,7 @@ export default function DesignSystemPage() {
             <CircleAlert />
             <AlertTitle>You&apos;re out of credits.</AlertTitle>
             <AlertDescription>
-              Your files and past answers are safe. New searches, answers and research runs are paused until Dec 31.
+              Your files and past answers are safe. New searches, answers and research runs are paused until Monday.
             </AlertDescription>
             <AlertActions>
               <Button size="sm" variant="brand">
@@ -549,7 +549,7 @@ export default function DesignSystemPage() {
           <div className="border-x border-t border-foreground">
             <Banner variant="warning">
               <BannerText title="Running low on credits.">
-                At this pace you&apos;ll run out around Dec 22, in about 4 days. Then new questions pause until Dec 31.
+                At this pace you&apos;ll run out tomorrow, 3 days before they reset. Then new questions pause until Monday.
               </BannerText>
               <BannerActions>
                 <Button variant="brand" size="sm">
@@ -561,7 +561,7 @@ export default function DesignSystemPage() {
           <div className="border-x border-t border-foreground">
             <Banner variant="destructive">
               <BannerText title="You're out of credits.">
-                Your files and past answers are safe. New questions are paused until Dec 31, or until you add credits.
+                Your files and past answers are safe. New questions are paused until Monday, or until you add credits.
               </BannerText>
               <BannerActions>
                 <Button size="sm">Top up</Button>
@@ -577,7 +577,7 @@ export default function DesignSystemPage() {
               <TabsTrigger value="invoices">Invoices</TabsTrigger>
             </TabsList>
             <TabsContent value="usage" className="text-sm text-muted-foreground">
-              Credits and storage for this billing period.
+              Credits and storage for this week.
             </TabsContent>
             <TabsContent value="billing" className="text-sm text-muted-foreground">
               Your plan, payment method and auto top-up.
@@ -599,7 +599,7 @@ export default function DesignSystemPage() {
             <AccordionItem value="b">
               <AccordionTrigger>Do unused credits roll over?</AccordionTrigger>
               <AccordionContent>
-                Monthly credits reset on your billing date and don&apos;t roll over. Top-up credits do carry over, for 12
+                Weekly credits reset every Monday and don&apos;t roll over. Top-up credits do carry over, for 12
                 months.
               </AccordionContent>
             </AccordionItem>
@@ -642,11 +642,11 @@ export default function DesignSystemPage() {
 
       <Section id="usage" label="08 · Usage" title="Meters." note="Ink until 80%, mustard from 80%, red at the limit. Cyan is credit you just added.">
         <div className="grid max-w-doc gap-8">
-          <Meter label="Credits" used={60} total={500} hint="Resets Dec 31 · 1 credit = 1 query" />
-          <Meter label="Credits" used={250} total={500} ticks />
-          <Meter label="Credits" used={480} total={500} ticks hint="At this pace you'll run out in about 6 days." />
-          <Meter label="Credits" used={500} total={500} hint="Out of credits. New queries are paused until Dec 31." />
-          <Meter label="Credits" used={500} total={1500} added={1000} hint="1,000 credits added today. They don't expire at reset." />
+          <Meter label="Credits" used={15} total={125} hint="Resets Monday · 1 credit = 1 query" />
+          <Meter label="Credits" used={63} total={125} ticks />
+          <Meter label="Credits" used={120} total={125} ticks hint="At this pace you'll run out tomorrow." />
+          <Meter label="Credits" used={125} total={125} hint="Out of credits. New queries are paused until Monday." />
+          <Meter label="Credits" used={125} total={375} added={250} hint="250 credits added today. They don't expire at reset." />
           <Meter label="Storage" used={38} total={100} unit="GB" />
         </div>
         <Card variant="plain" className="max-w-doc gap-5 px-6">
@@ -654,7 +654,7 @@ export default function DesignSystemPage() {
             <div>
               <p className="type-key">Personal · monthly</p>
               <p className="mt-2 type-stat">
-                480 <span className="type-heading-md font-normal text-muted-foreground">of 500 credits</span>
+                120 <span className="type-heading-md font-normal text-muted-foreground">of 125 credits</span>
               </p>
             </div>
             <div className="flex gap-2">
@@ -662,7 +662,7 @@ export default function DesignSystemPage() {
               <Button variant="brand">Upgrade to {team.name}</Button>
             </div>
           </div>
-          <Meter label="This period" used={480} total={500} ticks hint="18 days in · resets Dec 31 · about 6 days of credits left at this pace" />
+          <Meter label="This week" used={120} total={125} ticks hint="4 days in · resets Monday · about 1 day of credits left at this pace" />
         </Card>
       </Section>
 

@@ -1,5 +1,5 @@
 import { Stack20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -29,7 +29,7 @@ const pileD = (t: number, cap: number) => {
 
 /** Mining · small. A stockpile in cross-section under its stacker, ore falling onto the cone and feeders drawing it down below; tonnage and hours of cover tick live, low cover turns orange, and a tap switches piles. */
 export function StockpileWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [page, setPage] = useState(0);
   const [live, setLive] = useState(() => PILES.map((p) => p.live));

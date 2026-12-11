@@ -1,5 +1,5 @@
 import { AirplaneLanding20Filled, Dismiss16Regular } from "@fluentui/react-icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -21,7 +21,7 @@ const pad3 = (n: number) => String(Math.round(n)).padStart(3, "0");
 
 /** Airport · small. The runway in use with live wind: a tailwind past the 5 kt limit turns it orange, and a select-then-confirm change flips the landing direction on the drawing. */
 export function RunwayConfigWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const [rwy, setRwy] = useState<Rwy>("26L");
   const [phase, setPhase] = useState<Phase>("idle");
   const [arm, setArm] = useState(ARM_S);

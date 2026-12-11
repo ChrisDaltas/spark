@@ -1,5 +1,5 @@
 import { BatteryCharge20Filled } from "@fluentui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { type PointerEvent, useId, useState } from "react";
 import { AnimatedNumber } from "@/spark-widgets/motion/animated-number";
 import { Widget, WidgetHeader } from "@/spark-widgets/motion/widget";
@@ -32,7 +32,7 @@ const AVG_Y = yOf(AVG);
 
 /** In-car · small. Charge and projected range over a 50 km consumption trace; scrub the trace to see the range at that pace. */
 export function RangeEnergyWidget({ index }: { index?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = false as boolean; // Spark: motion always plays
   const id = `re${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [hover, setHover] = useState<number | null>(null);
   const delay = 0.3 + (index ?? 0) * 0.06;
