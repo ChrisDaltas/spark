@@ -451,6 +451,24 @@ export default function DesignSystemPage() {
           </ChoiceGroup>
         </Group>
         <div className="mt-10" />
+        <Group title="Choice list · on introductory pricing (proposed)" className="max-w-140">
+          <ChoiceGroup defaultValue="monthly" aria-label="Team on introductory pricing">
+            <ChoiceItem
+              value="monthly"
+              title="Team, monthly"
+              badge={<Badge variant="brand">Recommended</Badge>}
+              description="25,000 credits a month · 1 TB storage · 10 users"
+              aside={<ChoicePrice amount="$80" was="$100" note="per month" off="20% off" />}
+            />
+            <ChoiceItem
+              value="yearly"
+              title="Team, yearly"
+              description="$60 a month. Credits still arrive monthly."
+              aside={<ChoicePrice amount="$720" was="$1,200" note="per year" off="40% off" />}
+            />
+          </ChoiceGroup>
+        </Group>
+        <div className="mt-10" />
         <Group title="Options · choose all that apply (sign-up)">
           <OptionDemo />
           <p className="mt-3 max-w-measure type-caption text-muted-foreground">

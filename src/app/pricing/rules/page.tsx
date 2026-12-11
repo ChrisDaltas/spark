@@ -56,11 +56,11 @@ const notes = [
   },
   {
     title: "Where it lives in code",
-    text: "Three values in src/lib/plans.ts: the percent for each plan, the yearly bonus and the notice period. Every price on the pricing page and in sign-up is worked out from them, and so is this page.",
+    text: "Three values in src/lib/plans.ts: the percent for each plan, the yearly bonus and the notice period. Every price is worked out from them, and so is this page. One switch beside them turns it off for the app and the emails.",
   },
   {
-    title: "Not built yet",
-    text: "The upgrade dialog, the billing page and the emails still show list prices.",
+    title: "Where it shows",
+    text: "The pricing page, sign-up, the upgrade dialog, the billing page, invoices and the receipt email. The top-up or upgrade advice uses the same prices, so the point where the next plan pays off comes sooner: about 1,800 credits a month for Team, not 2,150.",
   },
 ]
 

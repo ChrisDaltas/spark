@@ -209,6 +209,7 @@ export default function FormsPage() {
                 <p className="type-body-sm text-muted-foreground">Covers the rest of December at your pace.</p>
               </ChoiceItem>
               <ChoiceItem value="team" title="Upgrade to Team" description="25,000 credits every month." aside={<ChoicePrice amount="$100" note="a month" />} />
+              <ChoiceItem value="team-intro" title="Team, on an introductory price" description="The list price is struck through. The percent off follows the note." aside={<ChoicePrice amount="$80" was="$100" note="a month" off="20% off" />} />
               <ChoiceItem value="business" title="Business" description="Ask your admin to change the plan." disabled aside={<ChoicePrice amount="$500" note="a month" />} />
             </ChoiceGroup>
           </Specimen>
