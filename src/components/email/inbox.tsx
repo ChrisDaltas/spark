@@ -31,6 +31,7 @@ import {
   Users,
 } from "lucide-react"
 import { cn } from "cn"
+import { Button } from "@/components/ui/button"
 import { INBOX_TODAY, inboxAccounts, inboxMessages, type InboxAccount, type InboxMessage } from "@/lib/inbox"
 
 export type SparkMeta = Record<string, { subject: string; preheader: string }>
@@ -255,22 +256,18 @@ export function Inbox({ meta }: { meta: SparkMeta }) {
     <div className="grid gap-5">
       <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Whose inbox">
         {inboxAccounts.map((a) => (
-          <button
+          <Button
             key={a.id}
-            type="button"
             role="radio"
             aria-checked={a.id === accountId}
+            variant={a.id === accountId ? "default" : "outline"}
             onClick={() => {
               setAccountId(a.id)
               setOpenId(null)
             }}
-            className={cn(
-              "inline-flex h-10 cursor-pointer items-center border border-foreground px-4 type-ui",
-              a.id === accountId ? "bg-foreground text-background" : "hover:bg-accent"
-            )}
           >
             {a.name}
-          </button>
+          </Button>
         ))}
         <span className="type-label pl-2">{account.role}</span>
       </div>

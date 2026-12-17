@@ -68,8 +68,8 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
                           href={`/emails/${e.id}`}
                           aria-current={e.id === email.id ? "page" : undefined}
                           className={cn(
-                            "-mx-2 grid gap-0.5 border-l-2 border-transparent px-2 py-2 hover:bg-accent",
-                            e.id === email.id && "border-foreground bg-accent"
+                            "-mx-2 grid gap-0.5 rounded-md px-2 py-2 hover:bg-accent",
+                            e.id === email.id && "bg-accent"
                           )}
                         >
                           <span className="type-body-sm font-medium">{e.name}</span>
