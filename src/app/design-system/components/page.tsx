@@ -74,7 +74,7 @@ const groups: { title: string; href: string; items: Item[] }[] = [
     items: [
       { name: "Spark mark and logo", file: "brand/spark-logo", what: "The name, and the product's voice.", href: "/brand/logo" },
       { name: "Credit bar", file: "spark/credit-bar", what: "Credits or free tries, always in the top bar.", href: "#credit-bar" },
-      { name: "Usage banner", file: "spark/usage-banner", what: "50, 80 and 100% notices.", href: "#usage-banner" },
+      { name: "Usage banner", file: "spark/usage-banner", what: "80 and 100% notices.", href: "#usage-banner" },
       { name: "Connect sources", file: "spark/connect-sources", what: "Sources by name, one click each.", href: "#connect" },
       { name: "Sample card", file: "spark/example-card", what: "A dataset to try.", href: "#sample" },
       { name: "Side nav, top bar", file: "spark/side-nav", what: "The app's frame.", href: "/design-system/templates/web" },
@@ -85,11 +85,11 @@ const groups: { title: string; href: string; items: Item[] }[] = [
 
 const states = [
   ["Rest", "How it looks untouched."],
-  ["Hover", "A pointer is over it. Grounds take the accent color; edges darken."],
-  ["Focus", "Reached by keyboard. A 2px ink outline, 2px away (1px and tight on text fields)."],
+  ["Hover", "A pointer is over it. Grounds take the accent gray; edges darken; ink darkens a step."],
+  ["Focus", "Reached by keyboard. A 2px orange outline, 2px away (1px and tight on text fields, with an orange edge). Ink on paper."],
   ["Pressed", "Being clicked. Buttons lose their shadow and move 1px down."],
-  ["On", "Selected or checked. Solid ink, or an ink edge."],
-  ["Disabled", "Can't be used now. 45 to 50% strength, not focusable. Say why nearby."],
+  ["On", "Selected or checked. Solid ink (light in dark), or an ink edge. Never orange: orange is the brand, not a state."],
+  ["Disabled", "Can't be used now. 45% strength, not focusable. Say why nearby."],
   ["Working", "Waiting on the result of a press. A spinner in place, the label kept."],
   ["Error", "The value is wrong. A red edge and a red icon; the words stay ink."],
   ["Empty", "No content yet. A title, one line and the next step."],
@@ -105,12 +105,12 @@ export default function ComponentsIndexPage() {
     >
       {groups.map((g) => (
         <DsSection key={g.title} id={g.title.toLowerCase().replace(/\s+/g, "-")} title={g.title}>
-          <div className="divide-y rounded-lg border bg-background">
+          <div className="divide-y rounded-lg border bg-card">
             {g.items.map((item) => (
               <Link
                 key={item.name}
                 href={item.href.startsWith("#") ? `${g.href}${item.href}` : item.href}
-                className="grid grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-0.5 px-4 py-2.5 first:rounded-t-lg last:rounded-b-lg hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground sm:grid-cols-[200px_minmax(0,1fr)_220px]"
+                className="grid grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-0.5 px-4 py-2.5 first:rounded-t-lg last:rounded-b-lg hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:grid-cols-[200px_minmax(0,1fr)_220px]"
               >
                 <span className="type-body-sm font-medium">{item.name}</span>
                 <span className="type-body-sm text-muted-foreground">{item.what}</span>

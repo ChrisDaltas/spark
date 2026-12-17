@@ -38,7 +38,7 @@ export default function BrandStoryPage() {
       <DsSection id="name" title="The name and the mark">
         <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
           <Specimen title="The mark" note="nine strokes, one centre" className="flex h-full min-h-48 items-center justify-center">
-            <SparkMark className="size-20" />
+            <SparkMark className="size-20 text-brand" />
           </Specimen>
           <Spec rows={nameAndMark} />
         </div>

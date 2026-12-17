@@ -114,7 +114,7 @@ const noSubscribe = () => () => {}
 /** A small square of a sample's cover, as the icon in a suggestion or a match. */
 function Thumb({ slug, className }: { slug: string; className?: string }) {
   return (
-    <span className={cn("relative block shrink-0 overflow-hidden rounded-xs bg-muted", className)}>
+    <span className={cn("relative block shrink-0 overflow-hidden rounded-sm bg-muted", className)}>
       <Image src={coverSrc(slug)} alt="" fill sizes="64px" className="object-cover" />
     </span>
   )
@@ -129,8 +129,8 @@ function MadeWith() {
   return (
     <section aria-labelledby="made-title" className="grid grid-cols-1 gap-3">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="made-title" className="type-key">Made with Spark</h2>
-        <Link href="/spark/explore" className="type-label underline hover:text-foreground">
+        <h2 id="made-title" className="type-heading-md">Made with Spark</h2>
+        <Link href="/spark/explore" className="type-label transition-colors hover:text-foreground">
           See all sample data
         </Link>
       </div>
@@ -140,17 +140,17 @@ function MadeWith() {
           return (
             <li key={m.title}>
               <Link href={`/spark/${m.slug}${from?.makes ? "?make=0" : ""}`} className="group grid gap-2">
-                <span className="relative block aspect-video overflow-hidden rounded-md border border-edge bg-muted">
+                <span className="relative block aspect-video overflow-hidden rounded-lg border bg-muted">
                   <Image src={m.thumb} alt="" fill sizes="(min-width: 768px) 330px, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-                  <span aria-hidden className="absolute inset-0 m-auto flex size-10 items-center justify-center rounded-full bg-background">
+                  <span aria-hidden className="absolute inset-0 m-auto flex size-10 items-center justify-center rounded-full bg-card shadow-control">
                     <Play className="size-4 translate-x-px fill-foreground" />
                   </span>
-                  <span className="absolute right-2 bottom-2 bg-foreground px-1.5 py-0.5 text-[length:var(--text-label)] leading-none text-background tabular-nums">
+                  <span className="absolute right-2 bottom-2 rounded-sm bg-foreground px-1.5 py-0.5 text-[length:var(--text-label)] leading-none text-background tabular-nums">
                     {m.length}
                   </span>
                 </span>
                 <span className="grid gap-0.5">
-                  <span className="type-body-sm font-medium group-hover:underline">{m.title}</span>
+                  <span className="type-body-sm font-medium">{m.title}</span>
                   <span className="truncate type-label">
                     {m.by}
                     {from ? ` · from ${from.title}` : ""}
@@ -180,11 +180,11 @@ function Matches({ query }: { query: string }) {
         </Alert>
       )}
       {found.length > 0 ? (
-        <ul aria-label="Matching sample data" className="grid overflow-hidden rounded-lg border bg-card">
+        <ul aria-label="Matching sample data" className="grid gap-0.5 rounded-lg border bg-card p-1">
           {found.map((e, i) => (
-            <li key={e.slug} className={cn(i > 0 && "border-t")}>
-              <Link href={`/spark/${e.slug}`} className="flex items-center gap-3 px-3 py-2.5 hover:bg-accent">
-                <Thumb slug={e.slug} className="aspect-video w-12 rounded-xs" />
+            <li key={e.slug}>
+              <Link href={`/spark/${e.slug}`} className="flex items-center gap-3 rounded-md px-3 py-2 transition-colors hover:bg-accent">
+                <Thumb slug={e.slug} className="aspect-video w-12" />
                 <span className="grid min-w-0 flex-1">
                   <span className="truncate type-body-sm font-medium">{e.title}</span>
                   <span className="truncate type-label">“{e.primary.q}”</span>
@@ -238,30 +238,32 @@ export function SparkHome() {
         onClick={() => setPanelN(panel ? 2 : 1)}
         aria-label={panel ? "Hide the side panel" : "Show the side panel"}
         aria-pressed={panel}
-        className="absolute top-3 right-3 hidden size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent xl:inline-flex"
+        className="absolute top-4 right-4 hidden size-9 cursor-pointer items-center justify-center rounded-md border border-edge bg-control text-muted-foreground shadow-control transition-colors hover:bg-accent hover:text-foreground xl:inline-flex"
       >
         <PanelIcon className="size-4" />
       </button>
       {/* Below 1280 there is no room for the panel beside the column, so it opens as a sheet. */}
       <Sheet>
-        <SheetTrigger aria-label="Show the side panel" className="absolute top-3 right-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-accent xl:hidden">
+        <SheetTrigger aria-label="Show the side panel" className="absolute top-4 right-4 inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-edge bg-control text-muted-foreground shadow-control transition-colors hover:bg-accent hover:text-foreground xl:hidden">
           <PanelRightOpen className="size-4" />
         </SheetTrigger>
-        <SheetContent side="right" className="w-80 overflow-y-auto bg-sidebar p-0 sm:max-w-80">
+        <SheetContent side="right" className="w-80 overflow-y-auto bg-card p-0 sm:max-w-80">
           <SheetTitle className="px-6 pt-5 type-heading-sm">Your data and tools</SheetTitle>
           <HomePanel />
         </SheetContent>
       </Sheet>
-      <div className="mx-auto w-full max-w-chat px-5 pt-12 pb-16 sm:px-8 lg:pt-[14vh]">
-        <SparkMark className="mx-auto size-8" />
-        <h1 className="mt-4 text-center type-heading-lg">{member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}</h1>
+      <div className="mx-auto w-full max-w-chat px-5 pt-12 pb-16 sm:px-8 lg:pt-[12vh]">
+        {/* The kit's welcome: the mark in the brand color, centred, over a large greeting. */}
+        <SparkMark className="mx-auto size-10 text-brand" />
+        <h1 className="mt-5 text-center type-heading-xl">{member ? `${greeting ?? "Hello"}, Maya` : "What are you working on?"}</h1>
         {/* Like Perplexity's, Claude's and ChatGPT's home: no pitch under the heading. Only a new account gets a line. */}
         {member && preset.used === 0 && (
-          <p className="mt-2 text-center type-body-sm text-muted-foreground">Your workspace is ready. Connect your data, or start with sample data.</p>
+          <p className="mt-2 text-center type-body text-muted-foreground">Your workspace is ready. Connect your data, or start with sample data.</p>
         )}
         <div className="mt-8 grid grid-cols-1 gap-3">
-          <ConnectSources className="sm:justify-center" />
+          {/* The source pills ride in the composer's own tray, above the field (the kit's layout). */}
           <Composer
+            top={<ConnectSources className="mx-0 my-0 px-2 pt-2 pb-1 sm:px-2 sm:pt-2 sm:pb-1" />}
             id="spark-composer"
             rows={2}
             label="What you're working on"
@@ -289,7 +291,7 @@ export function SparkHome() {
             </Alert>
           )}
         </div>
-        <div className="mt-5 grid grid-cols-1 gap-6">
+        <div className={cn("grid grid-cols-1 gap-10", typing ? "mt-4" : "mt-8")}>
           {typing ? (
             <Matches query={draft} />
           ) : (
@@ -302,7 +304,7 @@ export function SparkHome() {
       </div>
     </div>
       {panel && (
-        <aside aria-label="Side panel" className="hidden w-80 shrink-0 overflow-y-auto border-l bg-sidebar xl:block">
+        <aside aria-label="Side panel" className="hidden w-80 shrink-0 overflow-y-auto border-l bg-card xl:block">
           <HomePanel />
         </aside>
       )}

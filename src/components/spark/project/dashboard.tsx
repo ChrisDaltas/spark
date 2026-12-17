@@ -54,7 +54,7 @@ function WidgetMenu({ ctx, spec, at, count, onAlert, onAsk }: { ctx: ProjectCtx;
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`${spec.kind === "kit" ? "Widget" : widgetName(spec)} options`}
-        className="absolute top-2 right-2 z-10 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border bg-card opacity-0 shadow-control group-focus-within/w:opacity-100 group-hover/w:opacity-100 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground data-[state=open]:opacity-100 pointer-coarse:opacity-100"
+        className="absolute top-2 right-2 z-10 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border bg-card opacity-0 shadow-control group-focus-within/w:opacity-100 group-hover/w:opacity-100 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:opacity-100 pointer-coarse:opacity-100"
       >
         <Ellipsis className="size-4" />
       </DropdownMenuTrigger>
@@ -148,7 +148,7 @@ export function Dashboard({ ctx }: { ctx: ProjectCtx }) {
             <OutOfCredits />
           </div>
         )}
-        <div className="flex items-end justify-between gap-3 pt-2">
+        <div className="flex items-center justify-between gap-3 pt-2">
           <h2 id="chats-title" className="type-heading-md">
             {chats.length > 0 ? "Recent chats" : "Try asking"}
           </h2>
@@ -162,7 +162,7 @@ export function Dashboard({ ctx }: { ctx: ProjectCtx }) {
           {chats.length > 0
             ? chats.slice(0, 3).map((c) => (
                 <li key={c.id}>
-                  <Link href={`${projectHref(project, "chat")}?c=${c.id}`} className="grid h-full content-between gap-3 rounded-lg border bg-card p-4 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
+                  <Link href={`${projectHref(project, "chat")}?c=${c.id}`} className="grid h-full content-between gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                     <span className="line-clamp-2 type-body-sm font-medium">{c.asks[0]}</span>
                     <span className="flex items-center gap-1.5 type-label">
                       <MessageSquare aria-hidden className="size-3.5" />
@@ -177,7 +177,7 @@ export function Dashboard({ ctx }: { ctx: ProjectCtx }) {
                     type="button"
                     disabled={out}
                     onClick={() => ask(q)}
-                    className="grid h-full w-full cursor-pointer content-between gap-3 rounded-lg border bg-card p-4 text-left hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-45"
+                    className="grid h-full w-full cursor-pointer content-between gap-3 rounded-lg border bg-card p-4 text-left transition-colors hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45"
                   >
                     <span className="line-clamp-2 type-body-sm font-medium">{q}</span>
                     <span className="type-label">{visitor ? "1 free try" : "1 credit"}</span>
@@ -188,7 +188,7 @@ export function Dashboard({ ctx }: { ctx: ProjectCtx }) {
       </section>
 
       <section aria-labelledby="widgets-title" className="grid gap-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="grid gap-0.5">
             <h2 id="widgets-title" className="type-heading-md">
               Dashboard
@@ -220,7 +220,7 @@ export function Dashboard({ ctx }: { ctx: ProjectCtx }) {
               <button
                 type="button"
                 onClick={() => setAdding(true)}
-                className="col-span-1 row-span-1 grid cursor-pointer content-center justify-items-center gap-2 rounded-lg border border-dashed text-muted-foreground hover:border-edge hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="col-span-1 row-span-1 grid cursor-pointer content-center justify-items-center gap-2 rounded-lg border border-dashed text-muted-foreground hover:border-edge hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Plus className="size-5" />
                 <span className="type-body-sm font-medium">Add widget</span>

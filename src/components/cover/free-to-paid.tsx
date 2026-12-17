@@ -63,7 +63,7 @@ function Panel({ id }: { id: StageId }) {
             <g key={r.from}>
               <polygon points={`${r.from},${r.top} ${r.to},100 ${r.from},100`} className="fill-muted" />
               <line x1={r.from} y1={r.top} x2={r.to} y2={100} vectorEffect="non-scaling-stroke" className="stroke-foreground stroke-[1.5]" />
-              {/* Free credits arriving: cyan, the color of credit just added. */}
+              {/* Free credits arriving: the brand orange, the color of credit just added. */}
               <line x1={r.from} y1={100} x2={r.from} y2={r.top} vectorEffect="non-scaling-stroke" className="stroke-brand stroke-[3]" />
             </g>
           )

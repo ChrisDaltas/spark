@@ -32,6 +32,7 @@ export const story: { title: string; body: string }[] = [
 export const nameAndMark: [string, string][] = [
   ["The name", "A spark is the smallest visible sign that a connection has been made. The word is short, it is a noun and a verb, and it says what the product feels like at its best: something lights up."],
   ["The mark", "Nine strokes turning around one centre: many sources, one point. It turns while Spark reads and rests when the result is on screen."],
+  ["The color", "Orange, a spark at its brightest. It belongs to the mark and to the one thing worth doing on a screen. Graphon Labs’ aqua is the alternate, kept for where Spark stands beside its parent."],
   ["In a sentence", "Spark gets you the answer that is already in your own stuff, in seconds, with the source to prove it."],
 ]
 
@@ -42,10 +43,10 @@ export const beside: { row: string; graphon: string; spark: string }[] = [
   { row: "Speaks to", graphon: "Researchers, developers, enterprises.", spark: "Anyone with a camera roll, a client list or a drawing set." },
   { row: "Talks about", graphon: "Persistent intelligence, graphs, benchmarks.", spark: "Your things: a birthday, a client, a floor plan." },
   { row: "Sounds like", graphon: "A good paper: considered, exact, a little dry.", spark: "A sharp friend: exact, quick, warm." },
-  { row: "Looks like", graphon: "Editorial. Serif headlines and painted plates.", spark: "A quiet tool. One sans family and hairlines." },
+  { row: "Looks like", graphon: "Editorial. Serif headlines, painted plates, cyan.", spark: "A quiet tool. Grays, one sans family, hairlines and one orange." },
 ]
 
-export const shared = "Paper and ink. One cyan. Show the source. Say only what is true."
+export const shared = "Ink on quiet grounds. Graphon’s aqua, where Spark signs as part of the family. Show the source. Say only what is true."
 
 export const traits: { title: string; body: string }[] = [
   { title: "Smart", body: "It understands what you mean, not only what you typed. “The hill that nearly finished me” is a search." },

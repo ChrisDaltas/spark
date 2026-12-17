@@ -99,7 +99,7 @@ export function ConnectSources({ className }: { className?: string }) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-55">
-            <DropdownMenuLabel className="type-key">Connect your data</DropdownMenuLabel>
+            <DropdownMenuLabel>Connect your data</DropdownMenuLabel>
             {sources.filter((s) => !UP_FRONT.includes(s.id)).map((s) => {
               const Icon = sourceIcons[s.kind]
               return isOn(s) ? (

@@ -1,7 +1,9 @@
 import { cn } from "cn"
 
 // The parts every design system page is made of. One left edge for everything on a page: the
-// title, each section title, each specimen frame and each table start on the same line.
+// title, each section title, each specimen frame and each table start on the same line. Frames are
+// Spark's cards (12px, a hairline, the canvas color) on the gray page, so a specimen sits on the same
+// ground it has in the product; table heads take the muted band, as Spark's tables do.
 
 export function DsPage({ group, title, lede, children }: { group: string; title: string; lede?: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -42,7 +44,7 @@ export function Specimen({
 }) {
   return (
     <figure data-ds-specimen={title} className="grid min-w-0 content-start gap-2">
-      <div className={cn("min-w-0 rounded-lg border bg-background", !flush && "p-6", className)}>{children}</div>
+      <div className={cn("min-w-0 rounded-lg border bg-card", !flush && "p-6", className)}>{children}</div>
       {(title || note) && (
         <figcaption className="type-label">
           {title && <span className="font-medium text-foreground">{title}</span>}
@@ -75,9 +77,9 @@ export function States({
   const template = { gridTemplateColumns: `${first}px repeat(${cols.length}, minmax(0, 1fr))` }
   return (
     <figure data-ds-specimen={title} className="grid min-w-0 gap-2">
-      <div className="overflow-x-auto rounded-lg border bg-background">
+      <div className="overflow-x-auto rounded-lg border bg-card">
         <div className="divide-y" style={{ minWidth: min }}>
-          <div className="grid bg-card" style={template}>
+          <div className="grid bg-muted" style={template}>
             <span />
             {cols.map((c) => (
               <span key={c} className="flex h-9 items-center px-4 type-label">
@@ -110,7 +112,7 @@ export function Dual({ className, children }: { className?: string; children: Re
   return (
     <div className="grid min-w-0 gap-4 lg:grid-cols-2">
       {(["light", "dark"] as const).map((theme) => (
-        <div key={theme} data-surface="tool" data-theme={theme} className="min-w-0 rounded-lg border bg-background p-6 text-foreground">
+        <div key={theme} data-surface="tool" data-theme={theme} className="min-w-0 rounded-lg border bg-card p-6 text-foreground">
           <p className="mb-4 type-label">{theme === "light" ? "Light" : "Dark"}</p>
           <div className={className}>{children}</div>
         </div>
@@ -122,7 +124,7 @@ export function Dual({ className, children }: { className?: string; children: Re
 /** Name and value rows: measurements, rules, where a thing is used. */
 export function Spec({ rows, first = 148 }: { rows: [string, React.ReactNode][]; first?: number }) {
   return (
-    <dl className="divide-y rounded-lg border bg-background">
+    <dl className="divide-y rounded-lg border bg-card">
       {rows.map(([k, v]) => (
         <div key={k} className="grid gap-x-4 gap-y-0.5 px-4 py-2.5 sm:grid-cols-[var(--first)_1fr]" style={{ "--first": `${first - 16}px` } as React.CSSProperties}>
           <dt className="type-body-sm font-medium">{k}</dt>
@@ -141,7 +143,7 @@ export function Rules({ yes, no }: { yes: string[]; no: string[] }) {
         { title: "Do", items: yes, bar: "bg-success" },
         { title: "Don't", items: no, bar: "bg-destructive" },
       ].map((col) => (
-        <div key={col.title} className="overflow-hidden rounded-lg border bg-background">
+        <div key={col.title} className="overflow-hidden rounded-lg border bg-card">
           <div aria-hidden className={cn("h-1", col.bar)} />
           <div className="grid gap-2 p-4">
             <p className="type-heading-sm">{col.title}</p>

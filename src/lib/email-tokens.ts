@@ -16,7 +16,7 @@ export const et = {
   success: ramps["green-500"], // --success
   warning: ramps["yellow-500"], // --warning
   destructive: ramps["red-600"], // --destructive
-  info: ramps["blue-700"], // --info on paper: graphon.ai's pen blue
+  info: ramps["pen"], // --info on paper: graphon.ai's pen blue
   // File types on paper: graphon.ai's chalky tones.
   tone: {
     video: ramps["chalk-red"],

@@ -40,7 +40,7 @@ function shrink(file: File): Promise<string> {
   })
 }
 
-const pickCls = "inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-transparent hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-pressed:border-foreground aria-pressed:bg-accent"
+const pickCls = "inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-transparent hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:bg-accent"
 
 function Body({ project, onSave, onClose }: { project: Project; onSave: (name: string, icon: ProjectIcon) => void; onClose: () => void }) {
   const [name, setName] = React.useState(project.name)
@@ -91,9 +91,9 @@ function Body({ project, onSave, onClose }: { project: Project; onSave: (name: s
 
         <div className="grid gap-3">
           <Segmented value={tab} onValueChange={(v) => setTab(v as typeof tab)} aria-label="Icon type" className="w-fit">
-            <SegmentedItem value="icon" className="h-8 px-3">Icon</SegmentedItem>
-            <SegmentedItem value="emoji" className="h-8 px-3">Emoji</SegmentedItem>
-            <SegmentedItem value="image" className="h-8 px-3">Picture</SegmentedItem>
+            <SegmentedItem value="icon" className="px-3">Icon</SegmentedItem>
+            <SegmentedItem value="emoji" className="px-3">Emoji</SegmentedItem>
+            <SegmentedItem value="image" className="px-3">Picture</SegmentedItem>
           </Segmented>
 
           {tab === "icon" && (
@@ -106,7 +106,7 @@ function Body({ project, onSave, onClose }: { project: Project; onSave: (name: s
                     aria-label={h}
                     aria-pressed={icon.type === "icon" && icon.hue === h}
                     onClick={() => setIcon({ type: "icon", name: picked || "heart", hue: h })}
-                    className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-pressed:border-foreground"
+                    className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground"
                   >
                     <span className={cn("size-4.5 rounded-full", hueSolid[h])} />
                   </button>

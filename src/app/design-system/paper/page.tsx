@@ -236,7 +236,7 @@ export default function DesignSystemPage() {
           </div>
           <Swatch name="Cyan" token="--brand" cls="bg-brand" />
           <p className="self-center text-sm text-muted-foreground">
-            Cyan means remembered: the Spark mark, credit that was just added, a recommendation&apos;s edge. Never a button fill, never behind text. Status uses the functional palette below.
+            Cyan is Graphon Labs&apos; color on the paper surface: credit that was just added, a recommendation&apos;s edge. Never a button fill, never behind text. Spark&apos;s own brand is orange (see Colors). Status uses the functional palette below.
           </p>
         </Group>
         <Group title="File-type tones" className="grid grid-cols-3 gap-4 lg:grid-cols-5">
@@ -706,7 +706,7 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <p className="type-caption text-muted-foreground">
-            Tool: 6px corners, --edge in gray, hairline structure, no cyan stripe on menus, a soft focus ring, buttons that darken on hover. Spark also follows Light / Dark / Match system from the account menu.
+            Tool (Spark, since Dec 16, 2026): apple.com&apos;s grays, Inter Display, 8px controls in 12px cards on a 16px white canvas, gray edges and hairlines, raised buttons, no cyan stripe on menus, an orange focus ring and one orange button per view. Spark also follows Light / Dark / Match system from the account menu.
           </p>
         </Group>
 

@@ -12,6 +12,7 @@ import { SourceDialog } from "@/components/spark/source-dialog"
 import { IconTile } from "@/components/ui/icon-tile"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
 import { meterStatus } from "@/components/ui/meter"
+import { getPlan, priceNow, usd } from "@/lib/plans"
 import { examples, coverSrc } from "@/lib/spark-examples"
 import { useConnected } from "@/lib/connected"
 import { apiKeys, connections, dataSources, isReady, sources, type Source } from "@/lib/workspace"
@@ -24,17 +25,17 @@ import { apiKeys, connections, dataSources, isReady, sources, type Source } from
 function Section({ title, children, defaultOpen = true }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = React.useState(defaultOpen)
   return (
-    <section className="border-b py-3 last:border-b-0">
+    <section className="py-2">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex h-8 w-full cursor-pointer items-center gap-1.5 px-2 text-left type-ui font-medium"
+        className="flex h-8 w-full cursor-pointer items-center gap-1.5 rounded-md px-2 text-left type-ui"
       >
         {title}
         <ChevronDown className={cn("size-4 transition-transform", !open && "-rotate-90")} />
       </button>
-      {open && <ul className="mt-1 grid grid-cols-1">{children}</ul>}
+      {open && <ul className="mt-1 grid grid-cols-1 gap-0.5">{children}</ul>}
     </section>
   )
 }
@@ -45,14 +46,14 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
  * with neither just sits there ("Soon").
  */
 function Row({ href, onClick, lead, name, end, action }: { href?: string; onClick?: () => void; lead: React.ReactNode; name: React.ReactNode; end?: React.ReactNode; action?: string }) {
-  const cls = "group flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 text-left hover:bg-accent"
+  const cls = "group flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 text-left transition-colors hover:bg-accent"
   const inner = (
     <>
       <span className="flex size-6 shrink-0 items-center justify-start">{lead}</span>
       <span className="min-w-0 flex-1 truncate type-body-sm">{name}</span>
       {end && <span className="shrink-0 type-label">{end}</span>}
       {action && (
-        <span className="shrink-0 rounded-md border border-input px-2 py-0.5 text-[length:var(--text-label)] font-medium group-hover:border-foreground">
+        <span className="inline-flex h-7 shrink-0 items-center rounded-md border border-edge bg-control px-2.5 type-label font-medium text-foreground shadow-control transition-colors group-hover:bg-accent">
           {action}
         </span>
       )}
@@ -77,7 +78,7 @@ function Row({ href, onClick, lead, name, end, action }: { href?: string; onClic
 
 const MoreLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <li>
-    <Link href={href} className="flex h-9 items-center px-2 type-label hover:text-foreground hover:underline">
+    <Link href={href} className="flex h-9 items-center px-2 type-label transition-colors hover:text-foreground">
       {children}
     </Link>
   </li>
@@ -110,7 +111,7 @@ function Personal({ connect }: { connect: (s: Source) => void }) {
             key={e.slug}
             href={`/spark/${e.slug}`}
             lead={
-              <span className="relative block size-6 overflow-hidden rounded-xs bg-muted">
+              <span className="relative block size-6 overflow-hidden rounded-sm bg-muted">
                 <Image src={coverSrc(e.slug)} alt="" fill sizes="24px" className="object-cover" />
               </span>
             }
@@ -128,10 +129,12 @@ function Developer({ open }: { open: (t: ConnectTarget) => void }) {
   const { preset, planId, used, total } = useDemo()
   const visitor = preset.mode === "anonymous"
   const pct = total > 0 ? Math.min(100, Math.round((used / total) * 100)) : 0
-  const fill = { ok: "bg-success", warning: "bg-warning", exhausted: "bg-destructive" }[meterStatus(used, total)]
+  // Brand orange while there is room, then the status colors: yellow from 80%, red at the limit.
+  const fill = { ok: "bg-brand", warning: "bg-warning", exhausted: "bg-destructive" }[meterStatus(used, total)]
   // A visitor's buttons keep their own verbs and open the dialog; a member's rows go to the page.
   const tool = (t: ConnectTarget) => (visitor ? { onClick: () => open({ ...t, href: "/spark/api" }) } : { href: "/spark/api" })
   const mcpLocked = visitor || planId === "free"
+  const personalNow = priceNow(getPlan("personal"))
   // A new account or a visitor has nothing to count yet.
   const has = !visitor && !preset.id.startsWith("new-")
   return (
@@ -168,7 +171,7 @@ function Developer({ open }: { open: (t: ConnectTarget) => void }) {
         <Row {...tool({ title: "Install the plugin", what: "One install for Claude Code, Codex and Cursor: the MCP server, the CLI and Graphon skills." })} lead={<Bot className="size-4" />} name="Coding agent plugin" action="Install" />
         {mcpLocked ? (
           <Row
-            onClick={() => open({ title: "Connect the MCP server", what: "One remote server for any MCP client, so your coding agent can search your data.", locked: true, note: "The MCP server starts on Personal, $25 a month. The plugin and the CLI are on Free." })}
+            onClick={() => open({ title: "Connect the MCP server", what: "One remote server for any MCP client, so your coding agent can search your data.", locked: true, note: `The MCP server starts on Personal, ${usd(personalNow.charged)} a month${personalNow.off ? " on introductory pricing" : ""}. The plugin and the CLI are on Free.` })}
             lead={<Bot className="size-4" />}
             name="MCP server"
             end="Personal"
@@ -198,10 +201,10 @@ export function HomePanel() {
   return (
     // One inset for everything (24px, the top bar's): tabs, section titles, icons, thumbnails and
     // the right-hand actions share the same two edges. The tabs are 36 tall, level with the panel button.
-    <div className="px-4 pt-3 pb-10">
+    <div className="px-4 pt-4 pb-10">
       <Segmented value={tab} onValueChange={setTab} aria-label="Show" className="mx-2 grid grid-cols-2">
-        <SegmentedItem value="personal" className="h-8.5 px-0">Personal</SegmentedItem>
-        <SegmentedItem value="developer" className="h-8.5 px-0">Developer</SegmentedItem>
+        <SegmentedItem value="personal" className="px-0">Personal</SegmentedItem>
+        <SegmentedItem value="developer" className="px-0">Developer</SegmentedItem>
       </Segmented>
       <div className="mt-2">{tab === "personal" ? <Personal connect={setSource} /> : <Developer open={setTarget} />}</div>
       <ConnectDialog target={target} onClose={() => setTarget(null)} />

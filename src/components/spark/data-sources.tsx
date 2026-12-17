@@ -55,7 +55,7 @@ export function DataSources() {
       actions={actions}
     >
       {notice && (
-        <Alert variant="info" className="mb-8">
+        <Alert variant="info">
           <AlertTitle>Uploading is a concept in this demo</AlertTitle>
           <AlertDescription>
             <p>In the product you would drag files or a folder here. Up to 200 MB a file in one go; larger files upload in parts.</p>
@@ -75,58 +75,60 @@ export function DataSources() {
           </PageSection>
 
           <PageSection title="Your sources" description="A source stays indexed as files change. A project answers from one source.">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="pl-0">Source</TableHead>
-                  <TableHead className="hidden text-right sm:table-cell">Files</TableHead>
-                  <TableHead className="text-right">Size</TableHead>
-                  <TableHead className="hidden md:table-cell">From</TableHead>
-                  <TableHead className="pr-0 text-right sm:pr-3.5">Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {dataSources.map((d) => {
-                  const project = projects.find((p) => p.source === d.id)
-                  return (
-                    <TableRow key={d.id}>
-                      <TableCell className="pl-0">
-                        <div className="grid min-w-30 gap-1.5">
-                          {project ? (
-                            <Link href={`/spark/${project.slug}`} className="type-heading-sm hover:underline">
-                              {d.name}
-                            </Link>
+            <div className="overflow-hidden rounded-lg border">
+              <Table>
+                <TableHeader className="bg-muted [&_tr]:border-border">
+                  <TableRow>
+                    <TableHead className="pl-4">Source</TableHead>
+                    <TableHead className="hidden text-right sm:table-cell">Files</TableHead>
+                    <TableHead className="text-right">Size</TableHead>
+                    <TableHead className="hidden md:table-cell">From</TableHead>
+                    <TableHead className="pr-4 text-right">Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {dataSources.map((d) => {
+                    const project = projects.find((p) => p.source === d.id)
+                    return (
+                      <TableRow key={d.id}>
+                        <TableCell className="py-4 pl-4">
+                          <div className="grid min-w-30 gap-1.5">
+                            {project ? (
+                              <Link href={`/spark/${project.slug}`} className="type-body-sm font-medium hover:underline">
+                                {d.name}
+                              </Link>
+                            ) : (
+                              <span className="type-body-sm font-medium">{d.name}</span>
+                            )}
+                            <FileMixBar mix={d.mix} className="max-w-50" />
+                            <span className="type-label">Updated {d.updated}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="hidden text-right type-body-sm tabular-nums sm:table-cell">{d.files}</TableCell>
+                        <TableCell className="text-right type-body-sm tabular-nums">{d.size.toFixed(1)} GB</TableCell>
+                        <TableCell className="hidden type-body-sm text-muted-foreground md:table-cell">{d.from}</TableCell>
+                        <TableCell className="pr-4 text-right">
+                          {d.status.state === "indexed" ? (
+                            <Badge variant="success">Indexed</Badge>
                           ) : (
-                            <span className="type-heading-sm">{d.name}</span>
+                            <Badge variant="warning"><span className="sr-only sm:not-sr-only">Indexing ·</span> {d.status.pct}%</Badge>
                           )}
-                          <FileMixBar mix={d.mix} className="max-w-50" />
-                          <span className="type-label">Updated {d.updated}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="hidden text-right text-[length:var(--text-caption)] tabular-nums sm:table-cell">{d.files}</TableCell>
-                      <TableCell className="text-right text-[length:var(--text-caption)] tabular-nums">{d.size.toFixed(1)} GB</TableCell>
-                      <TableCell className="hidden type-body-sm md:table-cell">{d.from}</TableCell>
-                      <TableCell className="pr-0 text-right sm:pr-3.5">
-                        {d.status.state === "indexed" ? (
-                          <Badge variant="success">Indexed</Badge>
-                        ) : (
-                          <Badge variant="warning"><span className="sr-only sm:not-sr-only">Indexing ·</span> {d.status.pct}%</Badge>
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
+                        </TableCell>
+                      </TableRow>
+                    )
+                  })}
+                </TableBody>
+              </Table>
+            </div>
           </PageSection>
         </>
       )}
 
       <PageSection title="From Graphon" description="Public data Graphon curates and keeps indexed. Use it like your own; it uses none of your storage.">
-        <ul className="border-t border-edge">
+        <ul className="divide-y rounded-lg border">
           {curated.map((c) => (
-            <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b py-3">
-              <span className="type-heading-sm">{c.name}</span>
+            <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3">
+              <span className="type-body-sm font-medium">{c.name}</span>
               <span className="type-label">
                 {c.documents.toLocaleString("en-US")} documents · {c.source} · {c.license}
               </span>

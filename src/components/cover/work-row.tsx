@@ -61,7 +61,7 @@ export function WorkRow({ work, className }: { work: Work; className?: string })
             <CarouselItem key={shot.href + shot.title} className={s.item}>
               <Link
                 href={shot.href}
-                className="group grid h-full content-start gap-3 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="group grid h-full content-start gap-3 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {shot.img ? (
                   <span className={cn("relative block overflow-hidden rounded-md border bg-muted", s.img)}>

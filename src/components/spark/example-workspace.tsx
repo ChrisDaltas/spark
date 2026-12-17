@@ -45,7 +45,7 @@ function AnswerText({ qa, onCite }: { qa: QA; onCite: (f: Focus) => void }) {
                 type="button"
                 onClick={() => cite && onCite(cite)}
                 aria-label={`Source ${m[1]}`}
-                className="mx-0.5 inline-flex size-4.5 -translate-y-px cursor-pointer items-center justify-center rounded-xs border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
+                className="mx-0.5 inline-flex size-4.5 -translate-y-px cursor-pointer items-center justify-center rounded-sm border border-edge bg-control align-middle text-[length:var(--text-label)] leading-none transition-colors hover:bg-accent"
               >
                 {m[1]}
               </button>
@@ -71,19 +71,19 @@ function Moments({ qa, files, onOpen }: { qa: QA; files: SourceFile[]; onOpen: (
         return (
           <li key={n}>
             <button type="button" onClick={() => onOpen(c)} className="group grid w-full cursor-pointer gap-2 text-left">
-              <span className="relative block aspect-video overflow-hidden rounded-md border border-edge bg-muted">
+              <span className="relative block aspect-video overflow-hidden rounded-lg border bg-muted">
                 {f.thumb && (
                   <Image src={f.thumb} alt="" fill sizes="(min-width: 640px) 220px, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                 )}
-                <span className="absolute top-2 left-2 inline-flex size-4.5 items-center justify-center rounded-xs bg-background text-[length:var(--text-label)] leading-none">
+                <span className="absolute top-2 left-2 inline-flex size-4.5 items-center justify-center rounded-sm bg-card text-[length:var(--text-label)] leading-none">
                   {n + 1}
                 </span>
                 {clip && (
                   <>
-                    <span aria-hidden className="absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span aria-hidden className="absolute inset-0 m-auto flex size-9 items-center justify-center rounded-full bg-card shadow-control opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       <Play className="size-4 translate-x-px fill-foreground" />
                     </span>
-                    <span className="absolute bottom-2 left-2 bg-foreground px-1.5 py-0.5 text-[length:var(--text-label)] leading-none text-background tabular-nums">
+                    <span className="absolute bottom-2 left-2 rounded-sm bg-foreground px-1.5 py-0.5 text-[length:var(--text-label)] leading-none text-background tabular-nums">
                       {c.at}
                     </span>
                   </>
@@ -118,8 +118,8 @@ function MakeMenu({ note, makes, onPick }: { note: string; makes: Make[]; onPick
   return (
     <section aria-labelledby="make-title" className="grid gap-5">
       <div className="grid gap-1">
-        <h2 id="make-title" className="type-heading-md">What do you want to make?</h2>
-        <p className="type-body-sm text-muted-foreground">{note}</p>
+        <h2 id="make-title" className="type-heading-sm">What do you want to make?</h2>
+        <p className="type-body-sm text-pretty text-muted-foreground">{note}</p>
       </div>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {makes.map((m) => {
@@ -129,10 +129,10 @@ function MakeMenu({ note, makes, onPick }: { note: string; makes: Make[]; onPick
               <button
                 type="button"
                 onClick={() => onPick(m)}
-                className="group grid h-full w-full cursor-pointer content-start gap-3 rounded-md border bg-card p-2 pb-3 text-left hover:border-foreground"
+                className="group grid h-full w-full cursor-pointer content-start gap-3 rounded-lg border bg-card p-2 pb-3 text-left transition-colors hover:border-edge"
               >
                 {m.thumbs ? (
-                  <span aria-hidden className="grid aspect-video grid-cols-3 gap-px overflow-hidden rounded-xs bg-border">
+                  <span aria-hidden className="grid aspect-video grid-cols-3 gap-px overflow-hidden rounded-md bg-border">
                     {m.thumbs.slice(0, 3).map((t) => (
                       <span key={t} className="relative block bg-muted">
                         <Image src={t} alt="" fill sizes="80px" className="object-cover" />
@@ -140,7 +140,7 @@ function MakeMenu({ note, makes, onPick }: { note: string; makes: Make[]; onPick
                     ))}
                   </span>
                 ) : (
-                  <span aria-hidden className="flex aspect-video items-center justify-center rounded-xs bg-muted">
+                  <span aria-hidden className="flex aspect-video items-center justify-center rounded-md bg-muted text-muted-foreground">
                     <Icon className="size-6" />
                   </span>
                 )}
@@ -172,7 +172,8 @@ export function OutOfCredits() {
           <p>Sign up free to keep going: 25 credits a week, all of your data, no card.</p>
         </AlertDescription>
         <AlertActions>
-          <Button asChild variant="brand" size="sm">
+          {/* Ink: the top bar's Sign up free is a visitor's one orange button on every page. */}
+          <Button asChild size="sm">
             <Link href="/signup?plan=free">Sign up free</Link>
           </Button>
           <Link href="/pricing" className="text-sm underline">
@@ -233,16 +234,16 @@ const previewRows = [
 function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
   const tone = toneBg[file.kind]
   return (
-    <figure className="overflow-hidden rounded-md border border-edge bg-background">
+    <figure className="overflow-hidden rounded-lg border bg-card">
       {file.thumb ? (
         <div className="relative flex aspect-video items-center justify-center bg-muted">
           <Image src={file.thumb} alt="" fill sizes="480px" className="object-cover" />
           {file.kind === "video" && (
             <>
-              <span className="relative flex size-12 items-center justify-center rounded-full bg-background">
+              <span className="relative flex size-12 items-center justify-center rounded-full bg-card shadow-control">
                 <Play className="size-5 translate-x-px fill-foreground" />
               </span>
-              <span className="absolute bottom-3 left-3 bg-foreground px-2 py-1 text-[length:var(--text-label)] text-background tabular-nums">
+              <span className="absolute bottom-3 left-3 rounded-sm bg-foreground px-2 py-1 text-[length:var(--text-label)] text-background tabular-nums">
                 {at}
               </span>
             </>
@@ -255,7 +256,7 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
           ) : (
             <AudioLines className="size-12" strokeWidth={1} />
           )}
-          <span className="absolute bottom-3 left-3 bg-foreground px-2 py-1 text-[length:var(--text-label)] text-background tabular-nums">
+          <span className="absolute bottom-3 left-3 rounded-sm bg-foreground px-2 py-1 text-[length:var(--text-label)] text-background tabular-nums">
             {at}
           </span>
         </div>
@@ -264,7 +265,7 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
           {Array.from({ length: 6 }, (_, r) => (
             <div key={r} className={cn("grid grid-cols-4 gap-px", r === 3 && "outline-2 outline-foreground")}>
               {Array.from({ length: 4 }, (_, c) => (
-                <span key={c} className={cn("h-7 px-2 leading-7", r === 0 ? "bg-muted" : r === 3 ? cn(tone) : "bg-background")}>
+                <span key={c} className={cn("h-7 px-2 leading-7", r === 0 ? "bg-muted" : r === 3 ? cn(tone) : "bg-card")}>
                   {r === 0 ? ["row", "A", "B", "C"][c] : previewRows[r - 1][c]}
                 </span>
               ))}
@@ -278,7 +279,7 @@ function SourcePreview({ file, at }: { file: SourceFile; at: string }) {
           ))}
         </div>
       )}
-      <figcaption className="flex items-center justify-between gap-3 border-t border-edge px-3 py-2">
+      <figcaption className="flex items-center justify-between gap-3 border-t px-3 py-2">
         <span className="min-w-0 truncate type-body-sm font-medium">{file.name}</span>
         <span className="shrink-0 type-label">{at}</span>
       </figcaption>
@@ -309,10 +310,11 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
   const first = (id: string) => cited.get(id)?.[0]?.n ?? Infinity
   const ordered = [...example.files].sort((a, b) => first(a.id) - first(b.id))
   return (
-    <div className="grid gap-8 px-5 pt-6 pb-16 sm:px-8 lg:px-6">
-      <div className="grid gap-1">
-        <h2 className="type-heading-md">Sources</h2>
-        <p className="type-label" aria-live="polite">
+    <>
+      {/* From lg the pane's heading sits in the same 60px band as the page title, on one rule. */}
+      <div className="grid px-5 pt-6 sm:px-8 lg:sticky lg:top-0 lg:z-10 lg:min-h-15 lg:content-center lg:border-b lg:bg-card lg:px-6 lg:py-2">
+        <h2 className="type-heading-sm">Sources</h2>
+        <p className="truncate type-label" aria-live="polite">
           {reading.length > 0
             ? `Reading ${reading.length} of ${fmt(example.fileCount)} files…`
             : cited.size > 0
@@ -321,9 +323,11 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
         </p>
       </div>
 
+    <div className="grid gap-8 px-5 pt-8 pb-16 sm:px-8 lg:px-6 lg:pt-6">
+
       {focused && focus && reading.length === 0 && <SourcePreview file={focused} at={focus.at} />}
 
-      <ul className="border-t border-edge">
+      <ul className="-mx-3 grid gap-0.5">
         {ordered.map((f) => {
           // While a new answer is being worked out, the last answer's numbers no longer apply.
           const marks = reading.length > 0 ? [] : (cited.get(f.id) ?? [])
@@ -337,9 +341,9 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
                 onClick={() => marks[0] && onFocus({ file: f.id, at: marks[0].at })}
                 aria-current={active ? "true" : undefined}
                 className={cn(
-                  "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-l-2 border-l-transparent px-3 py-2.5 text-left",
+                  "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-md px-3 py-2.5 text-left transition-colors",
                   marks.length > 0 && "cursor-pointer hover:bg-accent",
-                  active && "border-l-foreground bg-accent",
+                  active && "bg-accent",
                   isReading && "bg-muted",
                   reading.length > 0 && !isReading && "opacity-45"
                 )}
@@ -350,7 +354,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
                     <span className="type-label animate-pulse">reading</span>
                   ) : (
                     marks.map((m) => (
-                      <span key={m.n} className="inline-flex size-4.5 items-center justify-center rounded-xs border border-edge text-[length:var(--text-label)] leading-none">
+                      <span key={m.n} className="inline-flex size-4.5 items-center justify-center rounded-sm border border-edge bg-control text-[length:var(--text-label)] leading-none">
                         {m.n}
                       </span>
                     ))
@@ -369,7 +373,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
         <div className="-mt-5 grid gap-4">
           {example.fileCount > example.files.length && <p className="type-label">and {fmt(example.fileCount - example.files.length)} more in your {own.noun}</p>}
           {!member && (
-            <div className="grid gap-2 rounded-md border p-4">
+            <div className="grid gap-2 rounded-lg border p-4">
               <p className="type-body-sm font-medium">This is a free try</p>
               <p className="type-label">{own.tryLimit}. A free account connects all of it and keeps it up to date.</p>
               <Button asChild variant="outline" size="sm" className="mt-1 w-full">
@@ -398,7 +402,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
 
       <section aria-labelledby="related-title" className="grid gap-3">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 id="related-title" className="type-heading-md">More sample data to try</h2>
+          <h2 id="related-title" className="type-heading-sm">More sample data to try</h2>
           <Link href="/spark" className="type-label underline hover:text-foreground">
             See all
           </Link>
@@ -412,6 +416,7 @@ function SourcesPane({ example, own, focus, cited, reading, onFocus }: {
         </>
       )}
     </div>
+    </>
   )
 }
 
@@ -507,12 +512,12 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
   return (
     <div ref={paneRowRef} className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
       <div className={cn("flex min-w-0 flex-1 flex-col lg:overflow-y-auto", view === "sources" && "hidden lg:flex")}>
-        <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-background px-5 py-2 sm:px-6 lg:top-0">
-          <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
+        <div className="sticky top-15 z-20 flex min-h-15 items-center gap-3 border-b bg-card px-5 py-2 sm:px-6 lg:top-0">
+          <Link href="/spark" aria-label="All examples" className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
             <ArrowLeft className="size-4" />
           </Link>
           <div className="grid min-w-0 flex-1">
-            <h1 className="truncate type-heading-sm">{example.title}</h1>
+            <h1 className="truncate type-heading-md">{example.title}</h1>
             <p className="truncate type-label">
               {own ? `${own.detail}${visitor ? " · free try" : ""}` : `${example.category} · sample data, free to try`}
             </p>
@@ -530,15 +535,15 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
             </Button>
           )}
           <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0 lg:hidden">
-            <SegmentedItem value="chat" className="h-8 px-3">Chat</SegmentedItem>
-            <SegmentedItem value="sources" className="h-8 px-3">Sources</SegmentedItem>
+            <SegmentedItem value="chat" className="px-3">Chat</SegmentedItem>
+            <SegmentedItem value="sources" className="px-3">Sources</SegmentedItem>
           </Segmented>
           <button
             type="button"
             onClick={() => setPaneOpen((o) => !o)}
             aria-label={paneOpen ? "Hide sources" : "Show sources"}
             aria-pressed={paneOpen}
-            className="hidden size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent lg:inline-flex"
+            className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-edge bg-control text-muted-foreground shadow-control transition-colors hover:bg-accent hover:text-foreground lg:inline-flex"
           >
             {paneOpen ? <PanelRightClose className="size-4" /> : <PanelRightOpen className="size-4" />}
           </button>
@@ -563,7 +568,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
                 {"qa" in t && t.pending ? (
                   <div className="grid gap-2 border-l-2 border-border pl-5" aria-live="polite">
                     <p className="flex items-center gap-2 type-body-sm">
-                      <SparkMark thinking className="size-4" />
+                      <SparkMark thinking className="size-4 text-brand" />
                       Reading {reading.length} files…
                     </p>
                     <ul className="grid gap-1">
@@ -603,7 +608,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
                     )}
                     <p className="flex flex-wrap items-center gap-x-2 type-label">
                       {/* As in Claude: the mark rests under the latest answer. */}
-                      {t === latest && <SparkMark className="size-4 text-foreground" />}
+                      {t === latest && <SparkMark className="size-4 text-brand" />}
                       <span>
                       {t.cost === "saved"
                         ? "Saved result · free"
@@ -634,7 +639,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
                 <p className="type-key">Keep going</p>
                 <div className="flex flex-wrap gap-2">
                   {suggestions.map((s) => (
-                    <Button key={s.q} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => askSuggested(s)}>
+                    <Button key={s.q} variant="outline" size="sm" disabled={busy} className="h-auto min-h-8 py-1 text-left leading-5 whitespace-normal" onClick={() => askSuggested(s)}>
                       {s.q}
                     </Button>
                   ))}
@@ -648,7 +653,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
                     {otherMakes.map((m) => {
                       const Icon = makeIcons[m.kind]
                       return (
-                        <Button key={m.title} variant="outline" size="sm" disabled={busy} className="h-auto py-2 text-left whitespace-normal" onClick={() => pick(m)}>
+                        <Button key={m.title} variant="outline" size="sm" disabled={busy} className="h-auto min-h-8 py-1 text-left leading-5 whitespace-normal" onClick={() => pick(m)}>
                           <Icon />
                           {m.title}
                         </Button>
@@ -670,7 +675,7 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
           <div ref={endRef} />
         </div>
 
-        <div className="sticky bottom-0 z-10 bg-background">
+        <div className="sticky bottom-0 z-10 bg-card">
           <Composer
             id="followup"
             label={own ? `Ask your ${own.noun}` : `Keep working with ${example.title}`}
@@ -700,19 +705,19 @@ export function ExampleWorkspace({ example, make, own }: { example: Example; mak
             !paneOpen && "lg:hidden"
           )}
         >
-          <div className="sticky top-14 z-20 flex min-h-14 items-center gap-3 border-b bg-card px-5 py-2 sm:px-8 lg:hidden">
-            <Link href="/spark" aria-label="All examples" className="inline-flex size-8 shrink-0 items-center justify-center hover:bg-accent">
+          <div className="sticky top-15 z-20 flex min-h-15 items-center gap-3 border-b bg-card px-5 py-2 sm:px-8 lg:hidden">
+            <Link href="/spark" aria-label="All examples" className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
               <ArrowLeft className="size-4" />
             </Link>
             <div className="grid min-w-0 flex-1">
-              <p className="truncate type-heading-sm">{example.title}</p>
+              <p className="truncate type-heading-md">{example.title}</p>
               <p className="truncate type-label">
                 {own ? `${own.detail}${visitor ? " · free try" : ""}` : `${example.category} · sample data, free to try`}
               </p>
             </div>
             <Segmented value={view} onValueChange={(v) => setView(v as "chat" | "sources")} aria-label="Show" className="shrink-0">
-              <SegmentedItem value="chat" className="h-8 px-3">Chat</SegmentedItem>
-              <SegmentedItem value="sources" className="h-8 px-3">Sources</SegmentedItem>
+              <SegmentedItem value="chat" className="px-3">Chat</SegmentedItem>
+              <SegmentedItem value="sources" className="px-3">Sources</SegmentedItem>
             </Segmented>
           </div>
           <SourcesPane example={example} own={own} focus={focus} cited={cited} reading={reading} onFocus={showSource} />

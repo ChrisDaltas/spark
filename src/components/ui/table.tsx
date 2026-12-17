@@ -3,6 +3,10 @@
 import * as React from "react"
 import { cn } from "cn"
 
+// Tables: a 40px head row of medium 12 keys over 1px row dividers. On paper the head sits on the page
+// with an ink rule under it; in the tool it is the GrowAI kit's gray head band on a quiet edge.
+// Rows take a soft fill on hover. Cells stay on one line on paper; in the tool (--table-cell-wrap)
+// long text wraps, so a table fits a phone before its container has to scroll sideways.
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
@@ -22,7 +26,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b [&_tr]:border-foreground [&_tr]:hover:bg-transparent", className)}
+      className={cn("bg-table-head [&_tr]:border-b [&_tr]:border-edge [&_tr]:hover:bg-transparent", className)}
       {...props}
     />
   )
@@ -56,7 +60,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-accent has-aria-expanded:bg-muted data-[state=selected]:bg-accent",
+        "border-b transition-colors hover:bg-muted has-aria-expanded:bg-muted data-[state=selected]:bg-accent",
         className
       )}
       {...props}
@@ -82,7 +86,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "px-3.5 py-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-0.5",
+        "px-3.5 py-3 align-middle [white-space:var(--table-cell-wrap)] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-0.5",
         className
       )}
       {...props}

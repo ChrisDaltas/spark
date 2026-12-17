@@ -153,7 +153,7 @@ export function NewBoard() {
                   type="button"
                   aria-pressed={prompt === b.prompt}
                   onClick={() => setPrompt(b.prompt)}
-                  className="grid h-full w-full cursor-pointer content-start gap-2.5 rounded-lg border bg-card p-3.5 text-left hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-pressed:border-foreground"
+                  className="grid h-full w-full cursor-pointer content-start gap-2.5 rounded-lg border bg-card p-3.5 text-left hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-foreground"
                 >
                   <ProjectGlyph project={{ icon: b.icon, sources: [], kind: "board" }} size="sm" />
                   <span className="type-body-sm font-medium">{b.prompt}</span>

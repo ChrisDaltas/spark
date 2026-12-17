@@ -46,7 +46,7 @@ function OptionGroup({
 }
 
 const base =
-  "cursor-pointer border border-border bg-control text-foreground shadow-control transition-[border-color,background-color] hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-45 data-[state=on]:shadow-none"
+  "cursor-pointer border border-border bg-control text-foreground shadow-control transition-[border-color,background-color] hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 data-[state=on]:shadow-none"
 
 function OptionChip({
   icon: Icon,
@@ -91,7 +91,7 @@ function OptionCard({
     >
       <span
         aria-hidden
-        className="mt-0.75 grid size-4 place-content-center rounded-xs border border-input bg-background text-primary-foreground group-data-[state=on]/option:border-primary group-data-[state=on]/option:bg-primary"
+        className="mt-0.75 grid size-4 place-content-center rounded-xs border border-input bg-field-fill text-primary-foreground group-data-[state=on]/option:border-primary group-data-[state=on]/option:bg-primary"
       >
         <CheckIcon className="size-3.5 opacity-0 group-data-[state=on]/option:opacity-100" strokeWidth={2} />
       </span>

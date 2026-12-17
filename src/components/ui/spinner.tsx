@@ -4,7 +4,7 @@ import { cn } from "cn"
 /**
  * A small busy mark for controls: inside a button that is working ("Connecting…"), or beside a
  * line that is loading. 16px, `currentColor`. Whole-page waits use the Spark mark instead
- * (`SparkMark thinking`). It stops turning for people who ask for reduced motion.
+ * (`SparkMark thinking`). It always turns.
  */
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (

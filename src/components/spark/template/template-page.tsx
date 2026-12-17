@@ -29,7 +29,7 @@ function Building({ template: t, mine, onDone }: { template: Template; mine: Min
   }, [done, steps.length, onDone])
   return (
     <div className="mx-auto grid w-full max-w-120 flex-1 content-center justify-items-center gap-6 px-5 py-16 text-center">
-      <SparkMark thinking className="size-8" />
+      <SparkMark thinking className="size-8 text-brand" />
       <div className="grid gap-2">
         <h1 className="type-heading-lg">Building {mine.name}</h1>
         <p className="type-body-sm text-muted-foreground">“{t.prompt}”</p>
@@ -77,10 +77,13 @@ export function TemplatePage({ template: t }: { template: Template }) {
   const reads = lower(list(t.slots.map((s) => s.as)))
 
   return (
+    // Templates lay their widgets out in rows of four, so the page is as wide as a four-column grid
+    // (4 × 196 + 3 × 16 = 832, plus the 32px gutters): no empty fifth column, and the header's button
+    // ends where the widgets do.
     <div className="flex flex-1 flex-col">
-      <header className="border-b bg-background">
-        <div className="mx-auto grid w-full max-w-277 gap-5 px-5 pt-6 pb-6 sm:px-8">
-          <Link href="/spark" className="inline-flex items-center gap-1.5 justify-self-start type-label underline hover:text-foreground">
+      <header className="border-b">
+        <div className="mx-auto grid w-full max-w-224 gap-5 px-5 pt-6 pb-6 sm:px-8">
+          <Link href="/spark" className="inline-flex items-center gap-1.5 justify-self-start type-label transition-colors hover:text-foreground">
             <ArrowLeft aria-hidden className="size-3.5" /> Templates
           </Link>
           <div className="flex flex-wrap items-start gap-x-4 gap-y-4">
@@ -90,7 +93,7 @@ export function TemplatePage({ template: t }: { template: Template }) {
             <div className="grid min-w-0 flex-1 basis-80 gap-1">
               <p className="type-label">{yours ? `Yours · from the ${group.name} template “${t.title}”` : `${group.name} template · sample data`}</p>
               <h1 className="type-heading-lg">{yours && mine ? mine.name : t.title}</h1>
-              <p className="max-w-160 type-body-sm text-muted-foreground">{t.what}</p>
+              <p className="max-w-160 type-body-sm text-pretty text-muted-foreground">{t.what}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {yours ? (
@@ -108,8 +111,8 @@ export function TemplatePage({ template: t }: { template: Template }) {
           </div>
           <ul aria-label={yours ? "Your sources" : "Sample data it is built on"} className="flex flex-wrap gap-2">
             {slots.map(({ slot, feed, from }) => (
-              <li key={slot.as} className="inline-flex h-8 max-w-full items-center gap-2 rounded-full border bg-card pr-3 pl-1 type-label">
-                <IconTile hue={feed.hue} size="sm" className="rounded-full">
+              <li key={slot.as} className="inline-flex h-8 max-w-full items-center gap-2 rounded-md border bg-card pr-3 pl-1 type-label">
+                <IconTile hue={feed.hue} size="sm">
                   <TemplateIcon name={feed.icon} />
                 </IconTile>
                 <span className="font-medium text-foreground">{slot.as}</span>
@@ -121,7 +124,7 @@ export function TemplatePage({ template: t }: { template: Template }) {
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-277 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-12 px-5 pt-8 pb-16 sm:px-8">
+      <main className="mx-auto grid w-full max-w-224 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-12 px-5 pt-8 pb-16 sm:px-8">
         <section aria-labelledby="found-title" className="grid gap-4">
           <div className="grid gap-0.5">
             <h2 id="found-title" className="type-heading-md">
@@ -148,7 +151,7 @@ export function TemplatePage({ template: t }: { template: Template }) {
             <h2 id="how-title" className="type-heading-md">
               How it works
             </h2>
-            <figure className="grid gap-1.5 border-l-2 border-edge pl-4">
+            <figure className="grid gap-1.5 rounded-lg bg-muted p-4">
               <figcaption className="type-key">The prompt behind it</figcaption>
               <blockquote className="type-body">“{t.prompt}”</blockquote>
             </figure>

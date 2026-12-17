@@ -123,8 +123,8 @@ export default function FormsPage() {
           <Spec
             first={120}
             rows={[
-              ["Rest", "1px input line on the page ground. Placeholder in subtle text: an example, never the label."],
-              ["Focus", "The line turns ink and gains a 1px ink outline (2px in all). No glow."],
+              ["Rest", "40px, 8px radius, a 1px input-gray line on a white fill (the field fill; gray-900 in dark). Placeholder in the muted gray: an example, never the label."],
+              ["Focus", "The line turns orange and gains a 1px orange outline (2px in all). No glow. Ink on paper."],
               ["Error", <>Set <code>aria-invalid</code> on the control and point <code>aria-describedby</code> at the FieldError. Say how to fix it.</>],
               ["Disabled", "Half strength and not focusable. Use read-only text instead when the value matters."],
               ["Width", "As wide as the answer is long: 320px for names and emails, full width in dialogs and sheets."],
@@ -141,7 +141,7 @@ export default function FormsPage() {
           rows={[
             {
               label: "Checkbox",
-              note: "16px, 3px radius",
+              note: "16px, 4px radius",
               cells: [
                 <Row key="a" label="Email me"><Checkbox aria-label="Email me" /></Row>,
                 <Row key="b" label="Email me"><Checkbox aria-label="Email me" defaultChecked /></Row>,
@@ -163,7 +163,7 @@ export default function FormsPage() {
             },
             {
               label: "Switch",
-              note: "36 × 20px",
+              note: "36 × 20px, round; gray track off, ink on",
               cells: [
                 <Row key="a" label="Auto top-up"><Switch aria-label="Auto top-up" /></Row>,
                 <Row key="b" label="Auto top-up"><Switch aria-label="Auto top-up" defaultChecked /></Row>,
@@ -175,7 +175,7 @@ export default function FormsPage() {
           ]}
         />
         <div className="grid gap-4 lg:grid-cols-2">
-          <Specimen title="A group of checks" note="10px from box to label, 12px between rows" className="grid gap-3">
+          <Specimen title="A group of checks" note="16px boxes with 4px corners on a white fill; 10px from box to label, 12px between rows" className="grid gap-3">
             <p className="type-key">Email me when</p>
             {["I've used 80% of my credits", "I'm out of credits", "A monthly summary is ready"].map((t, i) => (
               <label key={t} className="flex items-center gap-2.5 type-body-sm">
@@ -218,14 +218,14 @@ export default function FormsPage() {
               <OptionCard value="ask" title="Make a highlight video" description="The best moments, cut together." />
               <OptionCard value="find" title="Find a moment" description="Describe it; Spark finds the clip." />
               <OptionCard value="hover" data-show="hover" title="Chart my health data" description="Hover: the edge darkens." />
-              <OptionCard value="focus" data-show="focus" title="Summarise my inbox" description="Focus: a 2px ink outline." />
+              <OptionCard value="focus" data-show="focus" title="Summarise my inbox" description="Focus: a 2px orange outline." />
               <OptionCard value="off" disabled title="Search my team's files" description="Disabled: needs a Team plan." />
             </OptionGroup>
           </Specimen>
         </div>
       </DsSection>
 
-      <DsSection id="composer" title="Prompt box" note="composer.tsx. Where a person says what they are looking for. Enter sends; Shift and Enter adds a line.">
+      <DsSection id="composer" title="Prompt box" note="composer.tsx. Where a person says what they are looking for, as the GrowAI kit's composer: a soft gray tray holding a white field. Enter sends; Shift and Enter adds a line.">
         <div className="grid gap-4 lg:grid-cols-3">
           <Specimen title="Empty" note="send is off until there is text">
             <ComposerDemo id="c-empty" placeholder="Describe a moment, or ask for a video" cost="1 credit" />
@@ -240,9 +240,9 @@ export default function FormsPage() {
         <Spec
           first={120}
           rows={[
-            ["Anatomy", "12px radius, control ground, float shadow. Text at 16px. The cost of sending sits left of the round send button."],
+            ["Anatomy", "A 16px-corner tray in the shell gray with a 4px frame, holding a white field with 12px corners, no border and no shadow; the field takes a quiet edge while you type. Text at 16px. The cost of sending sits left of the 32px round ink send button. Anything passed as top (a row of source pills) sits in the tray above the field."],
             ["Growth", "Starts one or two lines tall and grows to 240px, then scrolls."],
-            ["Off", "The whole box fades to 60% and the placeholder says why. A banner or the free-try note above explains what to do."],
+            ["Off", "The whole box fades to 45% (disabled) and the placeholder says why. A banner or the free-try note above explains what to do."],
           ]}
         />
       </DsSection>

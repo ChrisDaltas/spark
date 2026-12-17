@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { Check } from "lucide-react"
+import { useDemo } from "@/components/spark/demo-provider"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Segmented, SegmentedItem } from "@/components/ui/segmented"
@@ -12,15 +13,20 @@ import { Textarea } from "@/components/ui/textarea"
 export function FeedbackForm() {
   const [sent, setSent] = React.useState(false)
   const [rating, setRating] = React.useState("")
+  // A visitor's one orange button is "Sign up free" in the top bar, so theirs is ink.
+  const visitor = useDemo().preset.mode === "anonymous"
 
   if (sent)
     return (
       <div className="grid justify-items-start gap-3">
-        <p className="flex items-center gap-2 type-label text-foreground">
-          <Check className="size-3.5 text-success" strokeWidth={2} /> Sent
+        <p className="flex items-center gap-2 type-body-sm font-medium">
+          <span aria-hidden className="inline-flex size-6 items-center justify-center rounded-full bg-success text-primary-foreground">
+            <Check className="size-3.5" strokeWidth={2.5} />
+          </span>
+          Sent
         </p>
         <h1 className="type-heading-lg">Thank you. We read every one.</h1>
-        <p className="type-body text-muted-foreground">
+        <p className="type-body-sm text-muted-foreground">
           If you left a question, a person on the team will reply by email within two working days.
         </p>
         <Button asChild variant="outline" className="mt-2">
@@ -37,10 +43,9 @@ export function FeedbackForm() {
         setSent(true)
       }}
     >
-      <div>
-        <p className="type-label">Feedback</p>
-        <h1 className="mt-2 type-heading-lg">How is Spark so far?</h1>
-        <p className="mt-2 type-body text-muted-foreground">Two questions, under a minute. It goes straight to the people building it.</p>
+      <div className="grid gap-1">
+        <h1 className="type-heading-lg">How is Spark so far?</h1>
+        <p className="type-body-sm text-muted-foreground">Two questions, under a minute. It goes straight to the people building it.</p>
       </div>
       <div className="grid gap-2">
         <Label>So far, Spark is</Label>
@@ -56,8 +61,8 @@ export function FeedbackForm() {
         <Label htmlFor="note">One thing that would make it better</Label>
         <Textarea id="note" rows={4} placeholder="What were you trying to do? What got in the way?" />
       </div>
-      <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={!rating}>
+      <div className="flex flex-wrap items-center gap-4 border-t pt-5">
+        <Button type="submit" variant={visitor ? "default" : "brand"} disabled={!rating}>
           Send feedback
         </Button>
         <span className="type-label">Concept: nothing is sent.</span>

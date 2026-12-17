@@ -41,12 +41,13 @@ export const hueSolid: Record<Hue, string> = {
 const sizes = {
   sm: "size-6 rounded-sm [&>svg]:size-3.5",
   default: "size-8 rounded-md [&>svg]:size-4",
-  lg: "size-10 rounded-md [&>svg]:size-5",
+  lg: "size-10 rounded-lg [&>svg]:size-5",
 }
 
 /**
  * An icon on a tinted square: how Spark gives a kind of thing its color (a source, a category, a
- * kind of result). The ground is the hue's soft step, the icon its strong step. Color says what
+ * kind of result), as the GrowAI kit's tinted tiles. The ground is the hue's soft step, the icon its
+ * strong step; corners step with size (6 · 8 · 12 in the tool, square on paper). Color says what
  * kind of thing this is, never how it is doing: status uses the status tokens. Decorative, so the
  * name always sits beside it in ink.
  */

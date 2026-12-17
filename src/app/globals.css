@@ -107,6 +107,12 @@
   --color-subtle-foreground: var(--subtle-foreground);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-action: var(--brand-action);
+  --color-brand-action-foreground: var(--brand-action-foreground);
+  --color-brand-action-hover: var(--brand-action-hover);
+  --color-brand-alt: var(--brand-alt);
+  --color-brand-alt-foreground: var(--brand-alt-foreground);
   /* Functional status: green go, yellow slow down, red stop, blue for information. One color
      each, for bars, dots, edges and icons. Never text. */
   --color-success: var(--success);
@@ -139,10 +145,11 @@
   --shadow-stage-row: var(--stage-shadow-row);
   --shadow-stage-raised: var(--stage-shadow-raised);
 
-  /* Two voices: Instrument Sans for everything, Fraunces for marketing headlines. No mono font.
+  /* The system font is --font-ui, set per surface: Inter Display in Spark (the tool surface),
+     Instrument Sans on Graphon Labs' paper pages. Fraunces for marketing headlines. No mono font:
      font-mono is pointed at the sans so a stray class can't bring a monospace back. */
-  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
-  --font-mono: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-ui);
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-display--font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
 
@@ -159,7 +166,7 @@
 
   --tracking-caps: 0.06em;
 
-  /* Radius steps scale from --radius: 0 on paper (everything square), 6px on the tool surface. */
+  /* Radius steps scale from --radius: 0 on paper (everything square), 8px on the tool surface (the GrowAI kit's 16/12/8 steps). */
   --radius-xs: calc(var(--radius) * 0.5);
   --radius-sm: calc(var(--radius) * 0.75);
   --radius-md: var(--radius);
@@ -172,11 +179,47 @@
   /* Rules, not shadows. Only two shadows exist. */
   --shadow-featured: var(--featured-shadow);
   --shadow-float: var(--float-shadow);
+  --shadow-canvas: var(--canvas-shadow);
   /* Buttons: none on paper (square ink, as graphon.ai); lift and depth in the tool. */
   --shadow-control: var(--control-shadow);
   --shadow-control-primary: var(--control-primary-shadow);
   --color-control: var(--control);
   --color-control-primary-edge: var(--control-primary-edge);
+
+  /* Component fills that differ by surface (Dec 16, 2026). Each paper value reproduces graphon.ai's
+     look exactly; the tool takes the GrowAI kit's (white fields, a gray composer tray, a filled table
+     head, a round switch, orange meters). Set in the alias block and the two tool blocks. */
+  --color-field-fill: var(--field-fill);
+  --color-chip-edge: var(--chip-edge);
+  --color-edge-hover: var(--edge-hover);
+  --color-featured-edge: var(--featured-edge);
+  --color-composer-tray: var(--composer-tray);
+  --color-composer-field: var(--composer-field);
+  --color-composer-edge: var(--composer-edge);
+  --color-composer-edge-focus: var(--composer-edge-focus);
+  --shadow-composer: var(--composer-shadow);
+  --color-table-head: var(--table-head);
+  --color-switch-track: var(--switch-track);
+  --color-switch-thumb: var(--switch-thumb);
+  --color-meter-fill: var(--meter-fill);
+  --color-meter-added: var(--meter-added);
+  --color-progress-fill: var(--progress-fill);
+  --color-placeholder: var(--placeholder);
+  --color-banner: var(--banner);
+  --color-callout: var(--callout);
+  --color-callout-brand: var(--callout-brand);
+  --color-callout-edge: var(--callout-edge);
+  --color-badge-success: var(--badge-success);
+  --color-badge-warning: var(--badge-warning);
+  --color-badge-destructive: var(--badge-destructive);
+  --color-switch-edge: var(--switch-edge);
+  --color-meter-track: var(--meter-track);
+  --color-meter-tick: var(--meter-tick);
+  --color-ring-inset: var(--ring-inset);
+  --color-dialog-close-hover: var(--dialog-close-hover);
+  --color-chip-count: var(--chip-count);
+  /* Round on the tool (switches, meters), square on paper like everything else. */
+  --radius-round: var(--round);
 
   /* Widths with a name. Other sizes are steps of the 4px spacing scale (w-80 is 320). */
   --container-wrap: 80rem; /* 1280 · the page */
@@ -247,39 +290,68 @@
   /* black: the dark of scrims and shadows in dark mode, where ink would not show on ink. */
   --black: #000000;
 
+  /* gray: Spark's neutral, taken from apple.com (Dec 16, 2026). White is the canvas, 100 the shell
+     around it, 200 hover and the quiet fills, 300 the edge of controls; 900 is ink. Dark mode reads
+     the same ramp from the other end: black shell, 950 canvas, 900 cards. */
+  --gray-0: #ffffff;
+  --gray-100: #f5f5f7;
+  --gray-200: #e8e8ed;
+  --gray-300: #d2d2d7;
+  --gray-500: #86868b;
+  --gray-600: #6e6e73;
+  --gray-700: #424245;
+  --gray-800: #333336;
+  --gray-850: #272729;
+  --gray-900: #1d1d1f;
+  --gray-950: #161617;
+
+  /* orange: Spark's brand, drawn from the Workout tile (#F94500 at 500). A full ramp because it is
+     the brand: 500 the solid (logo, meters, the mark), 600 the brand button (a white label reads on
+     it, 4.6:1), 700 its hover and icons on a soft ground, 50 and 950 the soft grounds. */
+  --orange-50: #fef3ed;
+  --orange-100: #fee5d9;
+  --orange-200: #fecdb6;
+  --orange-300: #fea984;
+  --orange-400: #ff6921;
+  --orange-500: #f94500;
+  --orange-600: #da370b;
+  --orange-700: #b62409;
+  --orange-800: #8d1c0e;
+  --orange-900: #62160c;
+  --orange-950: #3b1009;
+
   /* Hues. 50 soft ground in light · 300 icon in dark · 500 the solid, in both themes ·
-     700 icon in light · 950 soft ground in dark. red-600 is "stop" (destructive) only. */
-  --red-50: #f2d5cf;
-  --red-300: #ff9a93;
-  --red-500: #f0473c;
-  --red-600: #dc2626;
-  --red-700: #b3261e;
-  --red-950: #421d1a;
-  --orange-50: #f4ddca;
-  --orange-300: #ffb27a;
-  --orange-500: #ff7a1a;
-  --orange-700: #a84a08;
-  --orange-950: #452813;
-  --yellow-50: #f4e7c5;
-  --yellow-300: #ffd970;
-  --yellow-500: #ffb800;
-  --yellow-700: #7a5800;
-  --yellow-950: #45360d;
-  --green-50: #d0e6d5;
-  --green-300: #74e0a3;
-  --green-500: #1fb25f;
-  --green-700: #13733d;
-  --green-950: #143422;
+     700 icon in light · 950 soft ground in dark. red-600 is "stop" (destructive) only;
+     yellow-600 is "slow down" on a light ground, where Apple's pale yellow vanishes on a gray track.
+     Green, yellow and blue are apple.com's own fills; red is Apple's red turned a little toward
+     crimson so "stop" never reads as the brand orange. */
+  --red-50: #feeeed;
+  --red-300: #ff9592;
+  --red-500: #f50a3a;
+  --red-600: #d70230;
+  --red-700: #b80228;
+  --red-950: #3f1919;
+  --yellow-50: #f9f3d9;
+  --yellow-300: #ffec93;
+  --yellow-500: #ffe045;
+  --yellow-600: #eba002;
+  --yellow-700: #947206;
+  --yellow-950: #2e2600;
+  --green-50: #e5f9e4;
+  --green-300: #77d073;
+  --green-500: #03a10e;
+  --green-700: #036c09;
+  --green-950: #122e11;
   --cyan-50: #cde9e6;
   --cyan-300: #6fe6e8;
   --cyan-500: #08c6ca;
   --cyan-700: #06777a;
   --cyan-950: #0f393a;
-  --blue-50: #d3dbee;
-  --blue-300: #9aaeff;
-  --blue-500: #2f6bff;
-  --blue-700: #2a3fb8;
-  --blue-950: #182545;
+  --blue-50: #ebf3fe;
+  --blue-300: #2997ff;
+  --blue-500: #0071e3;
+  --blue-700: #004894;
+  --blue-950: #112743;
   --violet-50: #e1d8ed;
   --violet-300: #bea6ff;
   --violet-500: #8757f5;
@@ -299,6 +371,9 @@
   --chalk-green: #9fb096;
   --chalk-violet: #b3a5c4;
   --chalk-pink: #cfa0ac;
+  /* pen: graphon.ai's pen blue, info on the paper surface (light, then dark). */
+  --pen: #2a3fb8;
+  --pen-light: #9aaeff;
   /* paint: the stops of graphon.ai's cyan paint texture, kept exactly as the site has them. */
   --paint-1: #00ecf0;
   --paint-2: #0bd3d8;
@@ -315,6 +390,57 @@
   --mail-shadow: #3c4043;
   --mail-close: #ff5f57;
   --mail-zoom: #28c840;
+}
+
+/* The system font and the sans type scale, Graphon Labs' by default. Each role is a font shorthand
+   (weight, size, leading, tracking); the type-* utilities read them. Spark's tool
+   surface sets Inter Display and the GrowAI kit's sizes below. */
+:root {
+  --font-ui: var(--font-instrument-sans), system-ui, sans-serif;
+  --type-heading-xl-weight: 600;
+  --type-heading-xl-size: 2rem;
+  --type-heading-xl-leading: 1.15;
+  --type-heading-xl-tracking: -0.02em;
+  --type-heading-lg-weight: 600;
+  --type-heading-lg-size: 1.5rem;
+  --type-heading-lg-leading: 1.2;
+  --type-heading-lg-tracking: -0.015em;
+  --type-heading-md-weight: 600;
+  --type-heading-md-size: 1.1875rem;
+  --type-heading-md-leading: 1.3;
+  --type-heading-md-tracking: -0.01em;
+  --type-heading-sm-weight: 600;
+  --type-heading-sm-size: 0.9375rem;
+  --type-heading-sm-leading: 1.4;
+  --type-heading-sm-tracking: -0.005em;
+  --type-stat-weight: 600;
+  --type-stat-size: 2.5rem;
+  --type-stat-leading: 1;
+  --type-stat-tracking: -0.025em;
+  --type-body-lg-weight: 400;
+  --type-body-lg-size: 1.1875rem;
+  --type-body-lg-leading: 1.5;
+  --type-body-lg-tracking: 0;
+  --type-body-weight: 400;
+  --type-body-size: 1rem;
+  --type-body-leading: 1.55;
+  --type-body-tracking: 0;
+  --type-body-sm-weight: 400;
+  --type-body-sm-size: 0.875rem;
+  --type-body-sm-leading: 1.5;
+  --type-body-sm-tracking: 0;
+  --type-ui-weight: 500;
+  --type-ui-size: 0.875rem;
+  --type-ui-leading: 1;
+  --type-ui-tracking: 0;
+  --type-caption-weight: 400;
+  --type-caption-size: 0.8125rem;
+  --type-caption-leading: 1.45;
+  --type-caption-tracking: 0;
+  --type-label-weight: 400;
+  --type-label-size: 0.75rem;
+  --type-label-leading: 1.5;
+  --type-label-tracking: 0;
 }
 
 /*
@@ -346,6 +472,17 @@
   /* the one brand color: "remembered" */
   --brand: var(--cyan-500);
   --brand-foreground: var(--sand-950);
+  --brand-soft: var(--cyan-50);
+  /* The one recommended button in a view. On paper it is the ink button; Spark makes it orange. */
+  --brand-action: var(--primary);
+  --brand-action-foreground: var(--primary-foreground);
+  --brand-action-hover: var(--primary-hover);
+  /* The brand's alternate: Graphon's aqua, for Spark's brand material only (see the tool block). On
+     paper it is simply Graphon's own color. */
+  --brand-alt: var(--cyan-500);
+  --brand-alt-foreground: var(--sand-950);
+  /* The canvas: Spark's work area. Paper has none. */
+  --canvas-shadow: none;
   /* graphon.ai's cyan paint: the stripe on menus and sheets on the paper surface. */
   --brand-paint:
     repeating-linear-gradient(176deg, color-mix(in srgb, var(--sand-50) 13%, transparent) 0 1px, transparent 1px 3px, color-mix(in srgb, var(--paint-shade) 7%, transparent) 3px 4px, transparent 4px 6px),
@@ -396,9 +533,78 @@
   --control-primary-shadow: none;
   --control-primary-edge: var(--edge);
   --control-sheen: none;
+  /* The brand button's sheen. A white lift would take its white label under 4.5:1, so in the tool it
+     deepens toward the bottom instead; the inner top highlight still gives it the raised look. */
+  --brand-action-sheen: none;
   --control-press: 0px;
-  /* Onboarding glow: a soft cyan light rising from the bottom edge. Tool surface only. */
+  /* Onboarding glow: a soft orange light rising from the bottom edge. Tool surface only. */
   --glow: none;
+
+  /* Component fills (see @theme). Paper: fields sit on the page color with an ink focus edge, chips
+     have the input edge and turn ink on hover, the composer is one bordered floating box, tables have
+     an ink rule under the head, the switch is an ink thumb in an outline, meters are green and
+     progress is ink. The tool blocks below give each the kit's look. */
+  --field-fill: var(--background);
+  --chip-edge: var(--input);
+  --edge-hover: var(--foreground);
+  --featured-edge: var(--edge);
+  --composer-tray: transparent;
+  --composer-field: var(--control);
+  --composer-edge: var(--edge);
+  --composer-edge-focus: var(--input);
+  --composer-shadow: var(--float-shadow);
+  --table-head: transparent;
+  --switch-track: transparent;
+  --switch-thumb: var(--foreground);
+  --meter-fill: var(--success);
+  --meter-added: var(--brand);
+  --progress-fill: var(--primary);
+  /* Placeholder text in fields: the subtle gray on paper; in the tool the muted gray, so it reads (4.5:1). */
+  --placeholder: var(--subtle-foreground);
+  /* The page banner's ground: the page on paper, the canvas in the tool (the kit's white strip). */
+  --banner: var(--background);
+  /* Callouts (Alert, Banner). Paper: the page ground, an ink edge and a 4px status bar down the left.
+     Tool: the kit's soft box on a hairline, no bar (status rides on the icon or a dot, see the tool
+     rules below); the brand callout sits on the soft orange ground. */
+  --callout: var(--background);
+  --callout-brand: var(--background);
+  --callout-edge: var(--edge);
+  /* Status tags: outline only on paper; the kit's tinted fill in the tool. */
+  --badge-success: transparent;
+  --badge-warning: transparent;
+  --badge-destructive: transparent;
+  /* The switch's edge when off: ink on paper; the input gray in the tool, so the off state reads (3:1). */
+  --switch-edge: var(--edge);
+  /* Meter track and its 50/80% ticks: paper's quiet track, ticks cut in the page color and hanging
+     4px below; in the tool a visible gray track with canvas-colored ticks inside the bar. */
+  --meter-track: var(--muted);
+  --meter-tick: var(--background);
+  /* A focus ring drawn inside a filled control (segmented): its own text color on paper, so it shows
+     on the ink segment; the tool's orange ring shows on both. */
+  --ring-inset: currentColor;
+  /* The dialog's close button: a bare 16px glyph on paper; the kit's 32px button on the title line,
+     with a hover fill, in the tool. */
+  --dialog-close-hover: transparent;
+  /* Sizes that differ by surface: the large and icon buttons (kit: 48 and 36), the composer tray's
+     frame and the segmented control's inner gap (none on paper), and the round corner. */
+  --round: 0rem;
+  --size-button-lg: 2.75rem;
+  --size-button-icon: 2.5rem;
+  /* The small button's label: 13 on paper, the kit's 14 in the tool. */
+  --size-button-sm-font: 0.8125rem;
+  --size-composer-inset: 0rem;
+  --size-segmented-inset: 0rem;
+  --size-callout-stripe: 0.25rem;
+  --size-meter-tick-overhang: 0.25rem;
+  /* Tags: as tall as their text on paper (22), the kit's 24 in the tool. */
+  --size-badge: auto;
+  /* The dialog close button's size and place (paper: a 16px glyph 16px in; tool: a 32px button
+     centered on the 32px title line, its glyph lined up with the 28px padding). */
+  --size-dialog-close: 1rem;
+  --size-dialog-close-top: 1rem;
+  --size-dialog-close-right: 1rem;
+  /* Table cells: kept on one line on paper; in the tool long text wraps so a narrow table fits a phone. */
+  --table-cell-wrap: nowrap;
 
   /* App shell layout (Spark): the conversation's minimum width. A right pane gives way before the
      conversation goes below this. Mirrors CHAT_MIN in src/components/spark/shell.tsx. */
@@ -445,12 +651,14 @@
   --destructive-foreground: var(--sand-50);
   --destructive-hover: var(--red-700);
   /* Info on paper is graphon.ai's pen blue. */
-  --info: var(--blue-700);
+  --info: var(--pen);
   /* What dims the page behind a dialog or sheet. Always dark, in both themes. */
   --scrim: color-mix(in srgb, var(--sand-950) 40%, transparent);
   /* A sticky bar the page shows through. */
   --veil: color-mix(in srgb, var(--sand-100) 90%, transparent);
   --float-shadow: 0 18px 40px color-mix(in srgb, var(--sand-950) 10%, transparent);
+  /* The count on a filter chip: ink at 60% on paper; the muted gray in the tool (4.5:1). */
+  --chip-count: color-mix(in srgb, var(--sand-950) 60%, transparent);
 
   --hue-red-soft: var(--red-50);
   --hue-red-strong: var(--red-700);
@@ -486,10 +694,11 @@
   --destructive: var(--red-500);
   --destructive-foreground: var(--sand-950);
   --destructive-hover: var(--red-300);
-  --info: var(--blue-300);
+  --info: var(--pen-light);
   --scrim: color-mix(in srgb, var(--black) 60%, transparent);
   --veil: color-mix(in srgb, var(--sand-950) 90%, transparent);
   --float-shadow: 0 18px 40px color-mix(in srgb, var(--black) 50%, transparent);
+  --chip-count: color-mix(in srgb, var(--sand-100) 60%, transparent);
 
   --hue-red-soft: var(--red-950);
   --hue-red-strong: var(--red-300);
@@ -511,63 +720,244 @@
 
 /*
  * TOOL SURFACE · Spark, the product (data-surface="tool" on <html>, always with data-theme).
- * Same ramps, same type family; it stops looking like a printed page and starts looking like
- * software: small radii, quiet gray edges instead of ink, no cyan stripe on menus, no hard offset
- * shadow. (Buttons darken on hover on both surfaces; no button uses the cyan paint.) Cyan stays for what Graphon
- * remembers (credit bars, citations, the brand button). Works in light and dark.
+ * Restyled from the ground up on Dec 16, 2026: the GrowAI kit's structure (a soft shell around a
+ * white canvas, 12px cards on hairline strokes, 8px controls, quiet raised buttons), apple.com's
+ * neutrals instead of the kit's green-tinted grays, Inter Display, and one brand color, orange.
+ * Every token the tool reads is set here, in both themes, from the gray and orange ramps; the
+ * paper surface above (Graphon Labs' pages) is untouched.
+ * Contrast, light, against the white canvas: border 1.2:1 (dividers, card strokes) · edge 1.5:1
+ * with a shadow (buttons, menus) · input 3.6:1 (form fields, WCAG 1.4.11) · muted text 5.1:1 ·
+ * subtle text 3.6:1 (disabled, decoration only; placeholders take --placeholder, the muted gray).
  */
 [data-surface="tool"] {
-  --radius: 0.375rem;
-  /* Contrast for software, not print. Paper's hairlines (border 1.24:1, hover fills 1.13:1) are
-     fine on an editorial page but vanish in a dense tool, so the tool takes firmer steps:
-     border 1.5:1 (dividers, card edges) · edge 2.35:1 (buttons, menus, framed things) ·
-     input 3:1 (form fields, check boxes and radios, WCAG 1.4.11) · accent 1.24:1 (hover, selected
-     rows) · muted text 8:1 · subtle text 4.9:1 (placeholders). Ratios against --background. */
-  --accent: var(--sand-200);
-  --border: var(--sand-250);
-  --edge: var(--sand-400);
-  --input: var(--sand-500);
-  --muted-foreground: var(--sand-700);
-  --subtle-foreground: var(--sand-600);
-  --sidebar: var(--card);
-  --featured-shadow: 0 0 0 3px color-mix(in srgb, var(--sand-950) 10%, transparent);
-  --float-shadow: 0 8px 24px color-mix(in srgb, var(--sand-950) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--sand-950) 5%, transparent);
-  /* Buttons read as buttons: a raised fill, a soft drop shadow, a top sheen on the ink one,
-     and a 1px press. */
-  --control: var(--sand-50);
-  --control-shadow: 0 1px 2px color-mix(in srgb, var(--sand-950) 10%, transparent), 0 2px 6px color-mix(in srgb, var(--sand-950) 5%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--sand-950) 5%, transparent);
-  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--sand-950) 30%, transparent), 0 3px 10px color-mix(in srgb, var(--sand-950) 15%, transparent);
+  --radius: 0.5rem;
+  --font-ui: var(--font-inter), system-ui, sans-serif;
+  /* Inter Display: Inter held at its largest optical size, everywhere in Spark. Inherited. */
+  font-variation-settings: "opsz" 32;
+  /* The sans scale on the GrowAI kit's 4px rhythm: 12 · 13 · 14 · 16 · 18 · 24 · 32 · 40. Titles
+     tighten as they grow; the two small sizes open up a little, since the display cut is set close. */
+  --type-heading-xl-weight: 600;
+  --type-heading-xl-size: 2rem;
+  --type-heading-xl-leading: 2.5rem;
+  --type-heading-xl-tracking: -0.022em;
+  --type-heading-lg-weight: 600;
+  --type-heading-lg-size: 1.5rem;
+  --type-heading-lg-leading: 2rem;
+  --type-heading-lg-tracking: -0.018em;
+  --type-heading-md-weight: 500;
+  --type-heading-md-size: 1.125rem;
+  --type-heading-md-leading: 1.5rem;
+  --type-heading-md-tracking: -0.012em;
+  --type-heading-sm-weight: 500;
+  --type-heading-sm-size: 1rem;
+  --type-heading-sm-leading: 1.5rem;
+  --type-heading-sm-tracking: -0.01em;
+  --type-stat-weight: 600;
+  --type-stat-size: 2.5rem;
+  --type-stat-leading: 2.75rem;
+  --type-stat-tracking: -0.025em;
+  --type-body-lg-weight: 400;
+  --type-body-lg-size: 1.125rem;
+  --type-body-lg-leading: 1.75rem;
+  --type-body-lg-tracking: -0.01em;
+  --type-body-weight: 400;
+  --type-body-size: 1rem;
+  --type-body-leading: 1.5rem;
+  --type-body-tracking: -0.008em;
+  --type-body-sm-weight: 400;
+  --type-body-sm-size: 0.875rem;
+  --type-body-sm-leading: 1.25rem;
+  --type-body-sm-tracking: -0.004em;
+  --type-ui-weight: 500;
+  --type-ui-size: 0.875rem;
+  --type-ui-leading: 1;
+  --type-ui-tracking: -0.004em;
+  --type-caption-weight: 400;
+  --type-caption-size: 0.8125rem;
+  --type-caption-leading: 1.125rem;
+  --type-caption-tracking: 0;
+  --type-label-weight: 400;
+  --type-label-size: 0.75rem;
+  --type-label-leading: 1rem;
+  --type-label-tracking: 0.005em;
+  /* The shell (sidebar, page around the canvas) and the canvas (where the work is) */
+  --background: var(--gray-100);
+  --sidebar: var(--gray-100);
+  --card: var(--gray-0);
+  --popover: var(--gray-0);
+  --foreground: var(--gray-900);
+  --muted: var(--gray-100);
+  --accent: var(--gray-200);
+  --border: var(--gray-200);
+  --edge: var(--gray-300);
+  --input: var(--gray-500);
+  --muted-foreground: var(--gray-600);
+  --subtle-foreground: var(--gray-500);
+  --primary: var(--gray-900);
+  --primary-foreground: var(--gray-0);
+  --primary-hover: var(--gray-800);
+  --ring: var(--orange-500);
+  /* Brand: the solid for marks, meters and the logo; the action for the one recommended button. */
+  --brand: var(--orange-500);
+  --brand-foreground: var(--gray-0);
+  --brand-soft: var(--orange-50);
+  --brand-action: var(--orange-600);
+  --brand-action-foreground: var(--gray-0);
+  --brand-action-hover: var(--orange-700);
+  /* The brand's alternate: Graphon Labs' aqua, the parent's color. Brand material only (a logo
+     colorway, one sticker, the maker's label), never a button or anything in the product. */
+  --brand-alt: var(--cyan-500);
+  --brand-alt-foreground: var(--gray-900);
+  --destructive: var(--red-600);
+  --destructive-foreground: var(--gray-0);
+  --destructive-hover: var(--red-700);
+  --info: var(--blue-500);
+  --warning: var(--yellow-600);
+  /* 40%, a step over the kit's 30%, so an orange button on the page under a dialog doesn't compete with the dialog's own. */
+  --scrim: color-mix(in srgb, var(--gray-900) 40%, transparent);
+  --veil: color-mix(in srgb, var(--gray-0) 90%, transparent);
+  /* Elevation, as the kit: the canvas and cards sit on strokes, not shadows. Filled buttons get a
+     15% white sheen and an inner top highlight; outline controls a hairline lift; menus and
+     dialogs float. */
+  --canvas-shadow: none;
+  --featured-shadow: 0 0 0 3px color-mix(in srgb, var(--orange-500) 20%, transparent);
+  /* The kit's seven-layer "smooth" stack, collapsed to three: a contact shadow, a near lift, a far haze. */
+  --float-shadow: 0 1px 2px color-mix(in srgb, var(--gray-900) 5%, transparent), 0 6px 12px -4px color-mix(in srgb, var(--gray-900) 5%, transparent), 0 20px 32px -12px color-mix(in srgb, var(--gray-900) 10%, transparent);
+  /* Components, as the kit: white fields and chips on a quiet edge, a soft gray composer tray holding
+     a white field with no border or shadow, a gray table head, a gray switch track with a white thumb,
+     orange meters and progress, the recommended card edged in orange. */
+  --field-fill: var(--gray-0);
+  --chip-edge: var(--gray-300);
+  --edge-hover: var(--gray-500);
+  --featured-edge: var(--orange-500);
+  --composer-tray: var(--gray-100);
+  --composer-field: var(--gray-0);
+  --composer-edge: transparent;
+  --composer-edge-focus: var(--gray-300);
+  --composer-shadow: none;
+  --table-head: var(--gray-100);
+  --switch-track: var(--gray-200);
+  --switch-thumb: var(--gray-0);
+  --meter-fill: var(--orange-500);
+  --meter-added: var(--orange-200);
+  --progress-fill: var(--orange-500);
+  --placeholder: var(--gray-600);
+  --banner: var(--gray-0);
+  --callout: var(--muted);
+  --callout-brand: var(--brand-soft);
+  --callout-edge: var(--border);
+  --badge-success: var(--hue-green-soft);
+  --badge-warning: var(--hue-yellow-soft);
+  --badge-destructive: var(--hue-red-soft);
+  --switch-edge: var(--input);
+  --meter-track: var(--gray-200);
+  --meter-tick: var(--card);
+  --ring-inset: var(--ring);
+  --dialog-close-hover: var(--accent);
+  --chip-count: var(--muted-foreground);
+  --round: 9999px;
+  --size-button-lg: 3rem;
+  --size-button-icon: 2.25rem;
+  --size-button-sm-font: 0.875rem;
+  --size-composer-inset: 0.25rem;
+  --size-segmented-inset: 0.125rem;
+  --size-callout-stripe: 0rem;
+  --size-meter-tick-overhang: 0rem;
+  --size-badge: 1.5rem;
+  --size-dialog-close: 2rem;
+  --size-dialog-close-top: 1.75rem;
+  --size-dialog-close-right: 1.25rem;
+  --table-cell-wrap: normal;
+  --control: var(--gray-0);
+  --control-shadow: 0 1px 2px color-mix(in srgb, var(--gray-900) 5%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--gray-900) 5%, transparent);
+  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--gray-0) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--gray-900) 20%, transparent), 0 2px 6px color-mix(in srgb, var(--gray-900) 10%, transparent);
   --control-primary-edge: var(--primary);
-  --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--sand-50) 10%, transparent), transparent);
+  --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--gray-0) 15%, transparent), transparent);
+  --brand-action-sheen: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--black) 10%, transparent));
   --control-press: 1px;
-  --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--cyan-500) 15%, transparent), transparent 100%);
-  /* Color with more life than the printed page: Spark's file types take the accent hues (the
-     marketing surface keeps graphon.ai's chalky tones), and info is the blue hue. */
+  --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--orange-500) 15%, transparent), transparent 100%);
+  /* File types take the accent hues in Spark (the paper surface keeps graphon.ai's chalk). */
   --tone-video: var(--hue-red);
   --tone-audio: var(--hue-yellow);
   --tone-pdf: var(--hue-blue);
   --tone-text: var(--hue-green);
   --tone-data: var(--hue-violet);
   --tone-photo: var(--hue-pink);
-  --info: var(--blue-500);
 }
 [data-surface="tool"][data-theme="dark"] {
-  /* The same jobs in dark: border 1.5:1 · edge 2.1:1 · input 3.4:1 · muted text 9.7:1 · subtle 7:1.
-     Hover and border share a step here; a chip or thumbnail on a hovered row keeps its own ground. */
-  --accent: var(--sand-800);
-  --border: var(--sand-800);
-  --edge: var(--sand-700);
-  --input: var(--sand-600);
-  --muted-foreground: var(--sand-300);
-  --subtle-foreground: var(--sand-400);
-  --featured-shadow: 0 0 0 3px color-mix(in srgb, var(--sand-100) 10%, transparent);
-  --float-shadow: 0 8px 24px color-mix(in srgb, var(--black) 50%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 40%, transparent);
-  /* Raised things share the card's step, as in light; the edge and shadow do the lifting. */
-  --control: var(--sand-900);
-  --control-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 5%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 50%, transparent);
-  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--sand-50) 50%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 60%, transparent), 0 3px 10px color-mix(in srgb, var(--black) 30%, transparent);
-  --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--sand-50) 10%, transparent), color-mix(in srgb, var(--black) 5%, transparent));
-  --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--cyan-500) 20%, transparent), transparent 100%);
+  /* Dark reads the ramp from the other end: a black shell, the canvas one step up, cards on it.
+     Against the canvas: border 1.5:1 · edge 2:1 · input 3.6:1 · muted text 5:1 · subtle 3.6:1. */
+  --background: var(--black);
+  --sidebar: var(--black);
+  --card: var(--gray-950);
+  --popover: var(--gray-900);
+  --foreground: var(--gray-100);
+  --muted: var(--gray-900);
+  --accent: var(--gray-850);
+  --border: var(--gray-800);
+  --edge: var(--gray-700);
+  --input: var(--gray-600);
+  --muted-foreground: var(--gray-500);
+  --subtle-foreground: var(--gray-600);
+  --primary: var(--gray-100);
+  --primary-foreground: var(--gray-900);
+  --primary-hover: var(--gray-300);
+  --ring: var(--orange-500);
+  --brand: var(--orange-500);
+  --brand-foreground: var(--gray-0);
+  --brand-soft: var(--orange-950);
+  --brand-action: var(--orange-600);
+  --brand-action-foreground: var(--gray-0);
+  --brand-action-hover: var(--orange-700);
+  --brand-alt: var(--cyan-500);
+  --brand-alt-foreground: var(--gray-900);
+  --destructive: var(--red-600);
+  --destructive-foreground: var(--gray-0);
+  --destructive-hover: var(--red-500);
+  --info: var(--blue-300);
+  --warning: var(--yellow-500);
+  --scrim: color-mix(in srgb, var(--black) 60%, transparent);
+  --veil: color-mix(in srgb, var(--gray-950) 90%, transparent);
+  --canvas-shadow: 0 0 0 1px color-mix(in srgb, var(--gray-0) 5%, transparent);
+  --featured-shadow: 0 0 0 3px color-mix(in srgb, var(--orange-500) 30%, transparent);
+  --float-shadow: 0 12px 32px color-mix(in srgb, var(--black) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--gray-0) 5%, transparent);
+  /* Fields and chips one step up from the canvas; the composer tray lighter than the canvas, its
+     field the canvas itself (the kit's dark frame); the active filter pill inverts to stay visible. */
+  --field-fill: var(--gray-900);
+  --chip-edge: var(--gray-700);
+  --edge-hover: var(--gray-500);
+  --featured-edge: var(--orange-500);
+  --composer-tray: var(--gray-850);
+  --composer-field: var(--gray-950);
+  --composer-edge: transparent;
+  --composer-edge-focus: var(--gray-700);
+  --composer-shadow: none;
+  --table-head: var(--gray-900);
+  --switch-track: var(--gray-800);
+  --switch-thumb: var(--gray-0);
+  --meter-fill: var(--orange-500);
+  --meter-added: var(--orange-800);
+  --progress-fill: var(--orange-500);
+  --placeholder: var(--gray-500);
+  --banner: var(--gray-950);
+  --callout: var(--muted);
+  --callout-brand: var(--brand-soft);
+  --callout-edge: var(--border);
+  --badge-success: var(--hue-green-soft);
+  --badge-warning: var(--hue-yellow-soft);
+  --badge-destructive: var(--hue-red-soft);
+  --switch-edge: var(--input);
+  --meter-track: var(--gray-800);
+  --meter-tick: var(--card);
+  --ring-inset: var(--ring);
+  --dialog-close-hover: var(--accent);
+  --chip-count: var(--muted-foreground);
+  --control: var(--gray-900);
+  --control-shadow: inset 0 1px 0 color-mix(in srgb, var(--gray-0) 5%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 50%, transparent);
+  --control-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--gray-0) 50%, transparent), 0 1px 2px color-mix(in srgb, var(--black) 60%, transparent);
+  --control-sheen: linear-gradient(to bottom, color-mix(in srgb, var(--gray-0) 10%, transparent), color-mix(in srgb, var(--black) 5%, transparent));
+  --brand-action-sheen: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--black) 10%, transparent));
+  --glow: radial-gradient(60% 42% at 50% 100%, color-mix(in srgb, var(--orange-500) 20%, transparent), transparent 100%);
 }
 /* Unlayered on purpose: these win over the component utilities without touching the components. */
 /* No all-caps in the tool: keys (column heads, group titles, meter keys) read in sentence case. */
@@ -585,21 +975,56 @@
 [data-surface="tool"] [data-slot="sheet-stripe"] {
   display: none;
 }
+/* Callouts carry no side bar in the tool (--size-callout-stripe is 0). An Alert without its own
+   status icon shows its status as an 8px dot on the title line instead, where the bar was. */
+[data-surface="tool"] [data-slot="alert"]:not(:has(> svg)) {
+  padding-left: 2.25rem;
+}
+[data-surface="tool"] [data-slot="alert"]:not(:has(> svg))::before {
+  top: 1.375rem;
+  bottom: auto;
+  left: 1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+/* Scrollbars in the tool's grays, not the browser's default dark thumb. (Selector kept apart from the
+   token block above, which the lint reads by its exact selector.) */
+html[data-surface="tool"] {
+  scrollbar-color: var(--edge) transparent;
+}
+/* The search field's clear button: the browser's blue glyph redrawn as a muted 16px cross. */
+[data-surface="tool"] input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  background-color: var(--muted-foreground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+[data-surface="tool"] input[type="search"]::-webkit-search-cancel-button:hover {
+  background-color: var(--foreground);
+}
 
 /*
  * SPARK WIDGETS · the restyle, in one place (Dec 10, 2026). The kit draws with Ant Design, whose
  * components read --ant-* variables, and with its own --ios-* colors written inline. Inside a widget
- * (data-spark-widgets) both point at Graphon tokens, so a widget wears paper and ink, Instrument
- * Sans, the tool's 6px corner steps and the eight hues. Ant Design writes its variables in the
+ * (data-spark-widgets) both point at Graphon tokens, so a widget wears the surface's colors, its
+ * system font (--font-ui: Inter Display in Spark), its corner steps and the eight hues. Ant Design writes its variables in the
  * `antd` layer, so these unlayered ones win. Its menus and tooltips render outside the widget, so
- * they are listed too.
+ * they are listed too, and so is the kit's <App> wrapper (.ant-app), which sits outside the widget and
+ * would otherwise set its theme file's font (Instrument Sans) on everything inside.
  */
 [data-spark-widgets],
 [data-spark-widgets] [class*="css-var-"],
+.ant-app,
 .ant-tooltip,
 .ant-popover,
 .ant-dropdown {
-  --ant-font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  --ant-font-family: var(--font-ui);
   --ant-color-text: var(--foreground);
   --ant-color-text-base: var(--foreground);
   --ant-color-text-heading: var(--foreground);
@@ -758,7 +1183,12 @@
     background: var(--brand);
     color: var(--brand-foreground);
   }
-  /* One focus treatment everywhere: 2px ink outline, 2px away. */
+}
+
+/* One focus treatment everywhere: 2px outline in --ring (ink on paper, orange in Spark), 2px away.
+   In the components layer, not base, so the widget kit's antd reset (`a:focus { outline: 0 }`, in
+   the later antd layer) can't take it away; utilities still win. */
+@layer components {
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -773,22 +1203,23 @@
 
 /* Label: captions, units, metadata. Instrument Sans 12, muted. */
 @utility type-label {
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-size: var(--text-label);
-  line-height: 1.5;
-  letter-spacing: 0;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: var(--type-label-weight);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-leading);
+  letter-spacing: var(--type-label-tracking);
   color: var(--muted-foreground);
 }
 
 /* Key: uppercase column heads, meter keys, footer keys. Instrument Sans 12 medium, caps. */
 @utility type-key {
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-size: var(--text-label);
-  line-height: 1.5;
+  /* Key: uppercase column heads, meter keys, footer keys. The label size, medium, caps. */
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-leading);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  font-weight: 500;
   color: var(--muted-foreground);
 }
 
@@ -897,48 +1328,48 @@
    ========================================================================== */
 @utility type-heading-xl {
   /* 32 · app page title ("Usage") */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 2rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--font-ui);
+  font-weight: var(--type-heading-xl-weight);
+  font-size: var(--type-heading-xl-size);
+  line-height: var(--type-heading-xl-leading);
+  letter-spacing: var(--type-heading-xl-tracking);
 }
 @utility type-heading-lg {
   /* 24 · section title, dialog title */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--font-ui);
+  font-weight: var(--type-heading-lg-weight);
+  font-size: var(--type-heading-lg-size);
+  line-height: var(--type-heading-lg-leading);
+  letter-spacing: var(--type-heading-lg-tracking);
 }
 @utility type-heading-md {
   /* 19 · card title */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1.1875rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-family: var(--font-ui);
+  font-weight: var(--type-heading-md-weight);
+  font-size: var(--type-heading-md-size);
+  line-height: var(--type-heading-md-leading);
+  letter-spacing: var(--type-heading-md-tracking);
 }
 @utility type-heading-sm {
   /* 15 · banner title, list group title */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  letter-spacing: -0.005em;
+  font-family: var(--font-ui);
+  font-weight: var(--type-heading-sm-weight);
+  font-size: var(--type-heading-sm-size);
+  line-height: var(--type-heading-sm-leading);
+  letter-spacing: var(--type-heading-sm-tracking);
 }
 @utility type-stat {
   /* 40 · the big number in product ("480") */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 2.5rem;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-family: var(--font-ui);
+  font-weight: var(--type-stat-weight);
+  font-size: var(--type-stat-size);
+  line-height: var(--type-stat-leading);
+  letter-spacing: var(--type-stat-tracking);
   font-variant-numeric: tabular-nums;
 }
 @utility type-statement {
   /* 56 · one statement on a presentation page: the cover and the plan. Never in the product. */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: clamp(2rem, 4.4vw, 3.5rem);
   line-height: 1.05;
@@ -946,43 +1377,43 @@
 }
 @utility type-body-lg {
   /* 19 · lede */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: 1.1875rem;
-  line-height: 1.5;
-  letter-spacing: 0;
+  font-family: var(--font-ui);
+  font-weight: var(--type-body-lg-weight);
+  font-size: var(--type-body-lg-size);
+  line-height: var(--type-body-lg-leading);
+  letter-spacing: var(--type-body-lg-tracking);
 }
 @utility type-body {
   /* 16 · body */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.55;
-  letter-spacing: 0;
+  font-family: var(--font-ui);
+  font-weight: var(--type-body-weight);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
 }
 @utility type-body-sm {
   /* 14 · secondary body, table cells, descriptions */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  letter-spacing: 0;
+  font-family: var(--font-ui);
+  font-weight: var(--type-body-sm-weight);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  letter-spacing: var(--type-body-sm-tracking);
 }
 @utility type-ui {
   /* 14 · buttons, nav, tabs, controls */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 0.875rem;
-  line-height: 1;
-  letter-spacing: 0;
+  font-family: var(--font-ui);
+  font-weight: var(--type-ui-weight);
+  font-size: var(--type-ui-size);
+  line-height: var(--type-ui-leading);
+  letter-spacing: var(--type-ui-tracking);
 }
 @utility type-caption {
   /* 13 · help text, errors, fine print */
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  letter-spacing: 0;
+  font-family: var(--font-ui);
+  font-weight: var(--type-caption-weight);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  letter-spacing: var(--type-caption-tracking);
 }
 
 /* The Spark mark while Spark reads: a slow turn with a breath, like Claude's spark. */
@@ -991,7 +1422,7 @@
   50% { transform: rotate(180deg) scale(0.86); }
   100% { transform: rotate(360deg) scale(1); }
 }
-/* Full-screen onboarding backdrop (sign-up): a soft cyan light rising from the element's bottom edge. */
+/* Full-screen onboarding backdrop (sign-up): a soft orange light rising from the element's bottom edge (tool only). */
 @utility glow {
   background-image: var(--glow);
 }

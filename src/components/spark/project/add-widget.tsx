@@ -153,7 +153,7 @@ function Body({ ctx, onClose }: { ctx: ProjectCtx; onClose: () => void }) {
                       setFromPrompt(false)
                       setMissed(false)
                     }}
-                    className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground aria-pressed:bg-accent"
+                    className="flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-accent"
                   >
                     {m ? (
                       <IconTile hue={m.hue} size="sm">
@@ -184,7 +184,7 @@ function Body({ ctx, onClose }: { ctx: ProjectCtx; onClose: () => void }) {
           )}
         </div>
 
-        <div className="flex min-h-0 flex-col gap-3 rounded-md border bg-muted p-4">
+        <div className="flex min-h-0 flex-col gap-3 rounded-lg border bg-muted p-4">
           <div className="flex min-h-8 items-center justify-between gap-3">
             <p className="type-key">{picked ? (fromPrompt ? "Spark built this" : "Preview") : "Preview"}</p>
             {sizes.length > 1 && picked && (

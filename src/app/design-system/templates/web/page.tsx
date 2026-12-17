@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Web templates" }
 const W = 1440
 const H = 900
 const nav: Region = { label: "Side nav", note: "240", size: 240, tone: "frame" }
-const top: Region = { label: "Top bar", note: "56", size: 56, tone: "frame" }
+const top: Region = { label: "Top bar", note: "60", size: 60, tone: "frame" }
 const gutter = (label: string): Region => ({ label, tone: "quiet" })
 
 const templates: { id: string; title: string; note: string; src: string; regions: Region[]; spec: [string, string][] }[] = [
@@ -113,7 +113,7 @@ const templates: { id: string; title: string; note: string; src: string; regions
         label: "page",
         children: [
           top,
-          { label: "Usage banner", note: "only past 50%", size: 52, tone: "frame" },
+          { label: "Usage banner", note: "from 80% used", size: 52, tone: "frame" },
           {
             label: "body",
             children: [
@@ -126,8 +126,8 @@ const templates: { id: string; title: string; note: string; src: string; regions
       },
     ],
     spec: [
-      ["Column", "1040px at most, centred. Title 32/600 with one line under it, 640 wide."],
-      ["Sections", "Stacked, 56px apart, each a heading and a card or table."],
+      ["Column", "1040px at most, centred. Title 24/600 with one muted line under it and the page's actions beside it."],
+      ["Sections", "Stacked 16px apart, each a 16px-corner card on the canvas with 20px padding: a title, a muted line, an action on the right, then its content. A section that holds cards of its own drops the card, so nothing sits three deep."],
       ["Actions", "Each section owns its action. There is no save bar: changes apply when made."],
     ],
   },
@@ -186,13 +186,15 @@ export default function WebTemplatesPage() {
       title="Web"
       lede="Six layouts cover every page in Spark. Each is drawn as a blueprint with its measurements, then shown as the real page at 1440 × 900. Start a new screen from the one that fits."
     >
-      <DsSection id="frame" title="The frame" note="Every page except a full-screen flow sits in the same frame.">
+      <DsSection id="frame" title="The frame" note="Every page except a full-screen flow sits in the same frame: the GrowAI kit's gray shell around a white canvas.">
         <Spec
           rows={[
-            ["Side nav", "240px, card ground. Folds to a 56px rail by choice from 1024, always from 640 to 1023, and becomes a drawer under 640."],
-            ["Top bar", "56px. Page tools on the left, then pricing, the credit bar and the account on the right, 24px from the edge."],
-            ["Usage banner", "Under the top bar, full width of the page column, only past 50% used."],
-            ["Page", "Fills the rest and scrolls by itself, so the nav and bars stay put."],
+            ["Shell", "The gray ground (gray-100; black in dark). The side nav sits on it with no rule of its own."],
+            ["Canvas", "From 1100 up the page column is a white card inset 12px from the top, right and bottom of the window: 16px corners, a hairline, no shadow in light. It holds the top bar, the usage banner and the page. Under 1100 it fills the screen."],
+            ["Side nav", "240px on the shell. Folds to a 56px rail by choice from 1100, always the rail from 640 to 1099, and a drawer under 640. The current page is a raised white tile."],
+            ["Top bar", "60px on the canvas, a hairline under it. Page tools on the left, then pricing, the credit bar and the account on the right, 24px from the edge."],
+            ["Usage banner", "Under the top bar, the full width of the canvas, from 80% used."],
+            ["Page", "Fills the rest of the canvas and scrolls by itself, so the nav and bars stay put."],
           ]}
         />
       </DsSection>

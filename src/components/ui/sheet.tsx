@@ -5,8 +5,9 @@ import { cn } from "cn"
 import { XIcon } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
-// Graphon side panel: paper, an ink edge on the page side, and the cyan stripe across the top
-// that menus and dialogs wear. Slides in from the right; the page dims slightly behind it.
+// Graphon side panel: the popover ground (paper on Graphon Labs' pages, white in Spark), an edge on
+// the page side, and on paper the cyan stripe across the top that menus and dialogs wear (the tool
+// hides it). Slides in from the right; the page dims slightly behind it.
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
@@ -53,7 +54,7 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed inset-y-0 z-50 flex h-full w-full flex-col bg-background shadow-float transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:duration-300 sm:max-w-105",
+          "fixed inset-y-0 z-50 flex h-full w-full flex-col bg-popover shadow-float transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:duration-300 sm:max-w-105",
           side === "right" &&
             "right-0 border-l border-edge data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
           side === "left" &&
@@ -65,7 +66,7 @@ function SheetContent({
         <div aria-hidden data-slot="sheet-stripe" className="h-1.5 shrink-0 border-y border-edge bg-(image:--brand-paint)" />
         {children}
         {!hideClose && (
-          <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-md hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
+          <SheetPrimitive.Close className="absolute top-5 right-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-md hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>

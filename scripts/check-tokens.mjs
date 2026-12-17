@@ -58,7 +58,9 @@ const PROSE_OK = [/^src\/app\/notes\//]
 // Feature files allowed to name a ramp step (they draw the ramps).
 const PRIMITIVE_OK = [CSS, RAMPS, /^src\/app\/design-system\/color\//, /^src\/components\/design-system\/ramps?\.tsx$/]
 // Tokens tool may set without a dark twin (theme-independent on the tool surface).
-const TOOL_ONLY = /^--(radius|control-press|control-primary-edge|sidebar|tone-\w+|chart-\d|info)$/
+const TOOL_ONLY = /^--(radius|round|size-[\w-]+|table-cell-wrap|control-press|control-primary-edge|sidebar|tone-\w+|chart-\d|info|font-ui|type-[\w-]+)$/
+// Set once on a bare `:root { }` (not per theme): the system font. The tool block overrides it.
+const ROOT_ONLY = /^--(font-ui|type-[\w-]+)$/
 // Logo and type specimens: a size here is the thing being shown, not UI.
 const SPECIMEN_OK = [/^src\/app\/brand\//, /^src\/components\/brand\//, /^src\/app\/design-system\/typography\//]
 // The mail-client stage is someone else's software, in the system font: it may use Tailwind's own text sizes.
@@ -77,11 +79,11 @@ const ALPHA_SCALE = new Set([5, 10, 15, 20, 30, 40, 50, 60, 90])
 // graphon.ai's paint texture keeps its own stripe strengths.
 const ALPHA_FREE = /^--brand-paint$/
 const OPACITY_SCALE = new Set(["0", "45", "60", "100"])
-const SHADOWS = new Set(["featured", "float", "control", "control-primary", "stage", "stage-row", "stage-raised", "none"])
+const SHADOWS = new Set(["featured", "float", "canvas", "control", "control-primary", "composer", "stage", "stage-row", "stage-raised", "none"])
 const NAMED =
   "aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgr[ae]y|darkgreen|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategr[ae]y|darkturquoise|darkviolet|deeppink|deepskyblue|dimgr[ae]y|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gr[ae]y|green|greenyellow|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgr[ae]y|lightgreen|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategr[ae]y|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategr[ae]y|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen"
 
-const RAMP_NAMES = "sand|black|red|orange|yellow|green|cyan|blue|violet|pink|chalk|paint|mail"
+const RAMP_NAMES = "sand|black|red|orange|yellow|green|cyan|blue|violet|pink|chalk|paint|mail|gray|pen"
 const PALETTE =
   "white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)"
 const COLOR_UTIL =
@@ -187,7 +189,7 @@ function checkCss() {
   else {
     const order = [...byPrelude.keys()].filter((k) => !k.startsWith("@theme:"))
     if (T && order.indexOf(':root, [data-theme], [data-surface]') > order.indexOf('[data-surface="tool"]')) report("css-scopes", CSS, 1, "the alias block must come before the tool block")
-    if (T && L) for (const k of T.keys()) if (!A.has(k) && !L.has(k)) report("css-scopes", CSS, 1, `${k} is set for tool but has no paper value`)
+    if (T && L) for (const k of T.keys()) if (!A.has(k) && !L.has(k) && !ROOT_ONLY.test(k)) report("css-scopes", CSS, 1, `${k} is set for tool but has no paper value`)
     if (L) for (const k of A.keys()) if (L.has(k)) report("css-scopes", CSS, 1, `${k} is in both the alias block and the light block`)
   }
   if (T && TD) {

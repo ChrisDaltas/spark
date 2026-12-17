@@ -23,7 +23,7 @@ const creditStates: { id: DemoPresetId; label: string }[] = [
   { id: "p20", label: "Member, 20% used" },
   { id: "p80", label: "80%: turns yellow" },
   { id: "p100", label: "Out: turns red" },
-  { id: "topped", label: "Topped up: cyan end" },
+  { id: "topped", label: "Topped up: pale orange end" },
 ]
 
 const bannerStates: { id: DemoPresetId; label: string }[] = [
@@ -51,14 +51,14 @@ export default function SparkPartsPage() {
         </div>
         <Spec
           rows={[
-            ["Anatomy", "36px, control ground, edge outline. The key (Free tries or Credits), a 96px bar, then the percentage."],
-            ["Color", "Green to 80%, yellow from 80%, red at the limit. Credit just added is a cyan segment at the end of the bar."],
+            ["Anatomy", "36px, raised like an outline button (control ground, edge outline, hairline lift). The key (Free tries or Credits) in muted 14/500, a 96px round bar on the accent gray, then the percentage in ink."],
+            ["Color", "Brand orange to 80%, amber from 80%, red at the limit; the percentage stays ink. Credit just added is a soft orange segment at the end of the bar."],
             ["Phone", "The key drops away and the bar shortens to 32px."],
           ]}
         />
       </DsSection>
 
-      <DsSection id="usage-banner" title="Usage banner" note="spark/usage-banner.tsx. Under the top bar on every page, for people with an account, from 80% used. It says what happens next and offers the one action the numbers recommend. Under 80% there is no banner: the credit bar already shows the share.">
+      <DsSection id="usage-banner" title="Usage banner" note="spark/usage-banner.tsx. Under the top bar on every page, for people with an account, from 80% used. It says what happens next and offers the one action the numbers recommend, as an ink button: the banner is chrome on every page, so the page body keeps the view's one orange button. The status shows on its icon (amber at 80%, red when out). Under 80% there is no banner: the credit bar already shows the share.">
         <div className="grid gap-4">
           {bannerStates.map((s) => (
             <Specimen key={s.id} title={s.label} flush className="overflow-hidden [&_[data-slot=banner]]:border-b-0">
@@ -79,7 +79,7 @@ export default function SparkPartsPage() {
         <Spec
           rows={[
             ["Names", "Real source names with a generic icon for the kind of data. No borrowed logos."],
-            ["Hues", "Photos pink · health red · watch blue · rides orange · mail violet · sheets green. The same hue follows the source into the nav and its page."],
+            ["Hues", "Photos pink · health red · watch blue · rides orange · water cyan · mail violet · sheets green. The same hue follows the source into the nav and its page. Orange here is the hue for movement, not the brand button."],
             ["No account", "Connecting is free and needs no sign-up. The dialog says what Spark reads and what the free try covers."],
           ]}
         />
@@ -128,7 +128,7 @@ export default function SparkPartsPage() {
         </Specimen>
         <Spec
           rows={[
-            ["Width", "720px at most. Text at 16/25."],
+            ["Width", "720px at most. Text at 16/24."],
             ["Citations", "File chips under the paragraph they support. At least three, from more than one kind of file when the answer allows."],
             ["Cost", "What it cost and how much was read, in a label on the right. Never hidden."],
           ]}
@@ -141,10 +141,10 @@ export default function SparkPartsPage() {
         <Spec
           rows={[
             ["Cell", "196px square, 16px apart. Small 1×1, medium 2×1, large 2×2 (.widget-grid; .widget-gallery leaves room for a name under each)."],
-            ["Shell", "A card: --card ground, 1px --border, rounded-lg (9px in the tool), 16px padding. No glow, no squircle. A live widget (an alarm, a ring at the door) takes shadow-featured and an --edge border."],
+            ["Shell", "A card: --card ground, 1px --border, rounded-lg (12px in the tool), 16px padding. No glow, no squircle. A live widget (an alarm, a ring at the door) takes shadow-featured and an --edge border."],
             ["Header", "An icon on a hue tile (IconTile sm), the title 13/600 ink, the subtitle 12 muted. The kit's iOS colors map to the eight hues: indigo is blue, teal and mint are cyan, purple is violet."],
             ["Color", "Every kit color reads a Graphon token, bridged in globals.css (SPARK WIDGETS). A word the kit colored reads in ink; its icon keeps the hue at the strong step."],
-            ["Type", "Instrument Sans throughout. The kit's sizes stay as drawn for the 196px cell."],
+            ["Type", "Inter Display throughout (the surface's font). The kit's sizes stay as drawn for the 196px cell."],
             ["Data", "Sample numbers until the widget's source is connected; the name under it says which source fills it in."],
           ]}
         />

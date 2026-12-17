@@ -62,7 +62,7 @@ function Building({ project, onDone }: { project: Project; onDone: () => void })
   }, [done, steps.length, onDone])
   return (
     <div className="mx-auto grid w-full max-w-120 flex-1 content-center justify-items-center gap-6 px-5 py-16 text-center">
-      <SparkMark thinking className="size-8" />
+      <SparkMark thinking className="size-8 text-brand" />
       <div className="grid gap-2">
         <h1 className="type-heading-lg">Building {project.kind === "board" ? project.name : `your ${project.name} dashboard`}</h1>
         {project.prompt && <p className="type-body-sm text-muted-foreground">“{project.prompt}”</p>}
@@ -91,14 +91,14 @@ function Header({ ctx, tab, source, onDelete }: { ctx: ProjectCtx; tab: ProjectT
       : [source?.name === p.name ? undefined : source?.name, `${kinds} kinds of data`, `synced ${NOW_LABEL}`, visitor ? "free try" : undefined].filter(Boolean).join(" · ")
   const on = p.alerts.filter((a) => a.on).length
   return (
-    <header className="border-b bg-background">
+    <header className="border-b">
       <div className="mx-auto w-full max-w-277 px-5 pt-6 sm:px-8">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setEditing(true)}
             aria-label="Change name and icon"
-            className="group/icon relative shrink-0 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="group/icon relative shrink-0 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <ProjectGlyph project={p} size="lg" />
             <span className="absolute inset-0 hidden items-center justify-center rounded-md bg-accent group-hover/icon:flex group-focus-visible/icon:flex">
@@ -110,7 +110,7 @@ function Header({ ctx, tab, source, onDelete }: { ctx: ProjectCtx; tab: ProjectT
             <p className="truncate type-label">{detail}</p>
           </div>
           <DropdownMenu>
-            <DropdownMenuTrigger aria-label="Project options" className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-accent data-[state=open]:bg-accent">
+            <DropdownMenuTrigger aria-label="Project options" className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-edge bg-control text-muted-foreground shadow-control transition-colors hover:bg-accent hover:text-foreground data-[state=open]:bg-accent">
               <Ellipsis className="size-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-52">
@@ -131,7 +131,7 @@ function Header({ ctx, tab, source, onDelete }: { ctx: ProjectCtx; tab: ProjectT
               key={t.id}
               href={projectHref(p, t.id === "dashboard" ? undefined : t.id)}
               aria-current={tab === t.id ? "page" : undefined}
-              className="inline-flex items-center gap-1.5 border-b-2 border-transparent pt-1 pb-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
+              className="inline-flex items-center gap-1.5 border-b-2 border-transparent pt-1 pb-3 type-ui whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
             >
               {t.name}
               {t.id === "alerts" && on > 0 && <span className="type-label tabular-nums">{on}</span>}

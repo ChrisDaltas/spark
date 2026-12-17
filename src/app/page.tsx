@@ -31,9 +31,9 @@ const brand: Work = {
     { href: "/brand/logo", title: "The logo", what: "The mark, the wordmark, clear space and sizes." },
     { href: "/brand/in-use", title: "Films and the kit", what: "Two short films, then everything the logo goes on." },
     { href: "/brand/in-use#items", title: "The kit", what: "Seven pieces, shot the same way.", img: `${KIT}/kit.jpg` },
-    { href: "/brand/in-use#items", title: "Tee", what: "Paper and ink carry every object.", img: `${KIT}/tee.jpg` },
-    { href: "/brand/in-use#items", title: "Mug", what: "Cyan appears once: inside.", img: `${KIT}/mug.jpg` },
-    { href: "/brand/in-use#items", title: "Cards", what: "The card’s edge is the one cyan.", img: `${KIT}/cards.jpg` },
+    { href: "/brand/in-use#items", title: "Tee", what: "Ink and white carry it; the neck label is Graphon’s aqua.", img: `${KIT}/tee.jpg` },
+    { href: "/brand/in-use#items", title: "Mug", what: "Orange appears once: inside.", img: `${KIT}/mug.jpg` },
+    { href: "/brand/in-use#items", title: "Cards", what: "The card’s edge is the one orange.", img: `${KIT}/cards.jpg` },
     { href: "/brand/in-use#items", title: "Tote", what: "The mark alone, large.", img: `${KIT}/tote.jpg` },
   ],
 }

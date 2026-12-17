@@ -7,6 +7,7 @@ import { Check } from "lucide-react"
 import { useDemo } from "@/components/spark/demo-provider"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { connect } from "@/lib/connected"
@@ -62,12 +63,12 @@ function Body({ source, onClose, onConnected }: { source: Source; onClose: () =>
         <DialogTitle>{connectLabel(source)}</DialogTitle>
         <DialogDescription>{source.what}</DialogDescription>
       </DialogHeader>
-      <div className="grid gap-3 rounded-md border p-4">
-        <p className="type-key">{visitor ? "Free to try" : `On your ${plan.name} plan`}</p>
+      <div className="grid gap-3 rounded-lg border bg-muted p-4">
+        <p className="type-body-sm font-medium">{visitor ? "Free to try" : `On your ${plan.name} plan`}</p>
         <ul className="grid gap-2">
           {includes.map((line) => (
             <li key={line} className="flex gap-2 type-body-sm">
-              <Check aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               {line}
             </li>
           ))}
@@ -75,9 +76,7 @@ function Body({ source, onClose, onConnected }: { source: Source; onClose: () =>
       </div>
       {source.from && (
         <div className="grid gap-2">
-          <label htmlFor="source-from" className="type-key">
-            Connect from
-          </label>
+          <Label htmlFor="source-from">Connect from</Label>
           <Select value={from} onValueChange={setFrom}>
             <SelectTrigger id="source-from" className="w-full">
               <SelectValue />
@@ -95,10 +94,10 @@ function Body({ source, onClose, onConnected }: { source: Source; onClose: () =>
       )}
       {source.albums && (
         <fieldset className="grid gap-2">
-          <legend className="mb-2 type-key">{visitor ? "Pick an album to start with" : "Start with"}</legend>
-          <RadioGroup value={album} onValueChange={setAlbum} className="gap-0 rounded-md border">
+          <legend className="mb-2 type-label">{visitor ? "Pick an album to start with" : "Start with"}</legend>
+          <RadioGroup value={album} onValueChange={setAlbum} className="gap-0 divide-y overflow-hidden rounded-lg border">
             {source.albums.map((a, i) => (
-              <label key={a.name} className="flex h-10 cursor-pointer items-center gap-3 border-b px-3 last:border-b-0 hover:bg-accent">
+              <label key={a.name} className="flex h-11 cursor-pointer items-center gap-3 px-4 hover:bg-accent">
                 <RadioGroupItem value={String(i)} />
                 <span className="flex-1 type-body-sm">{a.name}</span>
                 <span className="type-label tabular-nums">{a.items} items</span>
@@ -117,7 +116,7 @@ function Body({ source, onClose, onConnected }: { source: Source; onClose: () =>
         <Button asChild variant="outline">
           <Link href={visitor ? "/pricing" : "/spark/billing"}>See plans</Link>
         </Button>
-        <Button onClick={go} disabled={busy} aria-live="polite">
+        <Button variant="brand" onClick={go} disabled={busy} aria-live="polite">
           {busy && <Spinner />}
           {busy ? "Connecting…" : "Connect"}
         </Button>

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Mobile templates" }
 
 const W = 375
 const H = 812
-const top: Region = { label: "Top bar", note: "56 · menu, Spark, credits", size: 56, tone: "frame" }
+const top: Region = { label: "Top bar", note: "60 · menu, Spark, credits", size: 60, tone: "frame" }
 
 // On a phone the top level is one column, so each template is a single region with rows inside.
 const column = (rows: Region[]): Region[] => [{ label: "page", children: rows }]
@@ -118,7 +118,7 @@ export default function MobileTemplatesPage() {
         <Spec
           rows={[
             ["Side nav", "A drawer from the left, 280px wide, opened from the menu button. The page dims behind it."],
-            ["Top bar", "56px: menu, the wordmark, then the credit bar (bar only) and the account or sign-up."],
+            ["Top bar", "60px on the white canvas, a hairline under it: menu, the wordmark, then the credit bar (bar only) and the account or sign-up. On a phone there is no shell around the canvas: it fills the screen."],
             ["Inset", "20px left and right on every page."],
             ["Targets", "Anything tappable is at least 40px tall, with 8px between neighbors."],
             ["Sheets", "Right panes and menus with more than five items open as sheets; under 400px a sheet takes the full width."],

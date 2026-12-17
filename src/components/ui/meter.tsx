@@ -11,14 +11,17 @@ export function meterStatus(used: number, total: number): MeterStatus {
 }
 
 const fillByStatus: Record<MeterStatus, string> = {
-  ok: "bg-success",
+  ok: "bg-meter-fill",
   warning: "bg-warning",
   exhausted: "bg-destructive",
 }
 
 /**
- * Usage meter. Ink until 80%, mustard from 80%, red at the limit.
- * `added` draws credit that was just topped up as a flat cyan segment on the end of the track.
+ * Usage meter. The surface's meter fill until 80% (green on paper, Spark's orange in the tool),
+ * yellow from 80%, red at the limit. `added` draws credit that was just topped up as a lighter
+ * segment on the end of the track (cyan on paper, a pale orange in the tool). Round in the tool.
+ * The track and the 50/80% ticks are tokens: on paper the ticks hang 4px below the bar in the page
+ * color; in the tool the track is a visible gray and the ticks are canvas-colored cuts inside it.
  */
 function Meter({
   label,
@@ -33,7 +36,7 @@ function Meter({
   label: string
   used: number
   total: number
-  /** Top-up credits included in `total`, drawn in cyan. */
+  /** Top-up credits included in `total`, drawn as a lighter segment at the end. */
   added?: number
   unit?: string
   hint?: React.ReactNode
@@ -64,16 +67,16 @@ function Meter({
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={used}
-        className="relative h-2 w-full bg-muted"
+        className="relative h-2 w-full rounded-round bg-meter-track"
       >
         {added > 0 && (
           <div
-            className="absolute inset-y-0 right-0 bg-brand"
+            className="absolute inset-y-0 right-0 rounded-round bg-meter-added"
             style={{ width: `${addedPct}%` }}
           />
         )}
         <div
-          className={cn("absolute inset-y-0 left-0 transition-[width] duration-300", fillByStatus[status])}
+          className={cn("absolute inset-y-0 left-0 rounded-round transition-[width] duration-300", fillByStatus[status])}
           style={{ width: `${pct}%` }}
         />
         {ticks &&
@@ -81,7 +84,7 @@ function Meter({
             <span
               key={t}
               aria-hidden
-              className="absolute -bottom-1 h-[calc(100%+4px)] w-px bg-background"
+              className="absolute bottom-[calc(var(--size-meter-tick-overhang)*-1)] h-[calc(100%+var(--size-meter-tick-overhang))] w-px bg-meter-tick"
               style={{ left: `${t}%` }}
             />
           ))}

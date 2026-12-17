@@ -56,8 +56,9 @@ function RailItem({ href, icon: Icon, glyph, label, active, onClick }: {
   onClick?: () => void
 }) {
   const cls = cn(
-    "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent",
-    active && "bg-accent"
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+    // The kit's active "Menu Item": a raised canvas tile, so the current page reads on the gray shell.
+    active && "bg-card text-foreground shadow-control ring-1 ring-border hover:bg-card"
   )
   const icon = glyph ?? (Icon ? <Icon className="size-4" /> : null)
   return (
@@ -93,12 +94,14 @@ function NavItem({ href, icon: Icon, glyph, children, active, onNavigate }: {
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[length:var(--text-caption)] font-medium hover:bg-accent",
-        active && "bg-accent"
+        // As the kit's sidebar item: 36 tall, 8/12 padding, a 16px icon, muted until hovered or current.
+        "flex h-9 items-center gap-2 rounded-md px-3 type-ui text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+        // Current page: a raised canvas tile (the kit's active "Menu Item"), not a gray that barely leaves the shell.
+        active && "bg-card text-foreground shadow-control ring-1 ring-border hover:bg-card"
       )}
     >
       {glyph ?? (Icon && <Icon className="size-4 shrink-0" />)}
-      <span className="flex-1 truncate leading-normal">{children}</span>
+      <span className="flex-1 truncate leading-5">{children}</span>
     </Link>
   )
 }
@@ -132,7 +135,7 @@ function useFolded(title: string): [boolean, () => void] {
 
 /** What an empty group says. */
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="px-2.5 py-1 type-body-sm text-muted-foreground">{children}</p>
+  return <p className="px-3 py-1 type-body-sm text-muted-foreground">{children}</p>
 }
 
 /** A titled group in the nav. The title is a button with a small arrow that folds the group away. */
@@ -140,13 +143,13 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   const [folded, toggle] = useFolded(title)
   const id = React.useId()
   return (
-    <div className="grid grid-cols-1 gap-0.5">
+    <div className="grid grid-cols-1 gap-1">
       <button
         type="button"
         onClick={toggle}
         aria-expanded={!folded}
         aria-controls={id}
-        className="group/fold flex h-7 cursor-pointer items-center gap-1 rounded-md px-2.5 text-left type-key hover:text-foreground"
+        className="group/fold flex h-7 cursor-pointer items-center gap-1 rounded-md px-3 text-left type-key hover:text-foreground"
       >
         <span className="flex-1">{title}</span>
         {/* Full strength, like the title: at 60% it was too faint to find. */}
@@ -167,7 +170,7 @@ function AccountMenu() {
   const [theme, setTheme] = useTheme()
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2.5 py-2 text-left hover:bg-accent">
+      <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent data-[state=open]:bg-accent">
         <Avatar name="Maya Ortiz" />
         <span className="grid min-w-0 flex-1">
           <span className="truncate type-ui leading-normal">Maya Ortiz</span>
@@ -228,7 +231,9 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const drawer = !!onNavigate
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b pr-2 pl-4">
+      {/* From 1024 the logo row sits level with the top bar inside the canvas (inset 12, 60 tall), on the
+          shell with no rule; in the phone drawer it is the drawer's own 60px header. */}
+      <div className="flex h-15 shrink-0 items-center gap-3 border-b pr-3 pl-5 lg:mt-3 lg:border-b-0">
         <Link href="/spark" aria-label="Spark, home" onClick={onNavigate} className="flex min-w-0 items-center">
           <SparkLogo />
         </Link>
@@ -236,7 +241,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         {drawer ? (
           <SheetClose
             aria-label="Close menu"
-            className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent"
+            className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <X className="size-4" />
           </SheetClose>
@@ -247,7 +252,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
                 type="button"
                 onClick={toggleCollapsed}
                 aria-label="Collapse side nav"
-                className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-accent"
+                className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <PanelLeftClose className="size-4" />
               </button>
@@ -256,15 +261,16 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           </Tooltip>
         )}
       </div>
-      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-x-hidden overflow-y-auto px-3 pt-4 pb-4">
+      <nav aria-label="Spark" className="grid min-h-0 flex-1 grid-cols-1 content-start gap-5 overflow-x-hidden overflow-y-auto px-3 pt-3 pb-4 [scrollbar-width:thin]">
         {/* As in Claude: "New Spark" is home. It's where you start something new, and the sample data lives there.
-            Like Claude's "New chat" it's an action, so it never wears the selected fill. */}
+            Like Claude's "New chat" it's an action, so it never wears the selected fill. Its round ink
+            button sits in the same 16px icon column as the items under it. */}
         <div className="grid gap-0.5">
           <Link
             href="/spark"
             onClick={onNavigate}
             aria-current={path === "/spark" ? "page" : undefined}
-            className="group/new flex h-9 items-center gap-1.5 rounded-md px-1.5 text-sm font-medium hover:bg-accent"
+            className="group/new flex h-9 items-center gap-1 rounded-md px-2 type-ui transition-colors hover:bg-accent"
           >
             <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
               <Plus className="size-3.5" strokeWidth={2} />
@@ -321,11 +327,13 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         </Group>
       </nav>
 
-      <div className="grid shrink-0 gap-3 border-t px-3 pt-3 pb-4">
+      <div className="grid shrink-0 gap-3 px-3 pt-2 pb-3">
         {visitor ? (
-          <div className="grid gap-2 px-1">
+          // The kit's upgrade card: a soft bordered card on the shell. Its button is ink: the top
+          // bar's Sign up free is a visitor's one orange button, on every page.
+          <div className="grid gap-3 rounded-lg border bg-card p-3">
             <p className="type-body-sm text-muted-foreground">Keep your Sparks and connect all of your data.</p>
-            <Button asChild variant="outline">
+            <Button asChild>
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
           </div>
@@ -353,7 +361,7 @@ function RailMenu({ icon: Icon, label, empty, items }: {
         <TooltipTrigger asChild>
           <DropdownMenuTrigger
             aria-label={label}
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent data-[state=open]:bg-accent"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground"
           >
             <Icon className="size-4" />
           </DropdownMenuTrigger>
@@ -395,7 +403,9 @@ function NavRail({ narrow }: { narrow?: boolean }) {
   const signedUp = !visitor && !fresh
   return (
     <div className="flex h-full flex-col items-center">
-      <div className="flex h-14 w-full shrink-0 items-center justify-center border-b">
+      {/* Level with the top bar: under 1024 it is the page's own 60px bar (with its rule), from 1024 the
+          canvas's, inset 12px in the shell. */}
+      <div className="flex h-15 w-full shrink-0 items-center justify-center border-b lg:mt-3 lg:border-b-0">
         {/* As in Claude and ChatGPT: the mark sits at the top of the rail and turns into the open button on hover. */}
         <Tooltip>
           <TooltipTrigger asChild>
@@ -403,23 +413,23 @@ function NavRail({ narrow }: { narrow?: boolean }) {
               type="button"
               aria-label="Open side nav"
               onClick={open}
-              className="group/open inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-accent"
+              className="group/open inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent"
             >
-              <SparkMark className="size-5 group-hover/open:hidden group-focus-visible/open:hidden" />
+              <SparkMark className="size-5 text-brand group-hover/open:hidden group-focus-visible/open:hidden" />
               <PanelLeftOpen className="hidden size-4 group-hover/open:block group-focus-visible/open:block" />
             </button>
           </TooltipTrigger>
           <TooltipContent side="right">Open side nav</TooltipContent>
         </Tooltip>
       </div>
-      <div className="grid justify-items-center gap-1 overflow-y-auto pt-4 pb-4">
+      <div className="grid justify-items-center gap-0.5 overflow-y-auto pt-3 pb-4">
         <Tooltip>
           <TooltipTrigger asChild>
             <Link
               href="/spark"
               aria-label="New Spark"
               aria-current={path === "/spark" ? "page" : undefined}
-              className="group/new mb-3 inline-flex size-9 items-center justify-center rounded-md hover:bg-accent"
+              className="group/new mb-3 inline-flex size-9 items-center justify-center rounded-md transition-colors hover:bg-accent"
             >
               <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-control-primary transition-transform group-hover/new:scale-105">
                 <Plus className="size-3.5" strokeWidth={2} />
@@ -454,16 +464,26 @@ function NavRail({ narrow }: { narrow?: boolean }) {
           }
         />
       </div>
-      <div className="mt-auto flex w-full shrink-0 justify-center border-t py-3">
+      <div className="mt-auto flex w-full shrink-0 justify-center pt-2 pb-3">
         {visitor ? (
-          <RailItem href="/signup?plan=free" icon={UserPlus} label="Sign up free" />
+          // The open nav's sign-up card, folded to its ink button (the top bar carries the orange one).
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button asChild size="icon" className="size-9">
+                <Link href="/signup?plan=free" aria-label="Sign up free">
+                  <UserPlus />
+                </Link>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">Sign up free</TooltipContent>
+          </Tooltip>
         ) : (
           <Tooltip>
             <TooltipTrigger asChild>
               <Link
                 href="/spark/billing"
                 aria-label={`Maya Ortiz, ${getPlan(planId).name} plan`}
-                className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Avatar name="Maya Ortiz" />
               </Link>
@@ -488,7 +508,7 @@ export function SideNav() {
     <aside
       data-shell-nav
       aria-label="Side nav"
-      className="sticky top-0 z-50 hidden h-dvh shrink-0 overflow-hidden border-r bg-sidebar transition-[width] duration-200 ease-out max-lg:w-14! sm:block"
+      className="sticky top-0 z-50 hidden h-dvh shrink-0 overflow-hidden border-r bg-sidebar transition-[width] lg:border-r-0 duration-200 ease-out max-lg:w-14! sm:block"
       style={{ width: collapsed ? NAV_RAIL : NAV_WIDTH }}
     >
       {/* CSS picks the rail below 1100, so the first paint is right before the width is known. */}
@@ -512,12 +532,12 @@ export function TopBar() {
   const { preset } = useDemo()
   const visitor = preset.mode === "anonymous"
   return (
-    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-5 lg:static lg:px-6">
+    <header className="sticky top-0 z-40 flex h-15 shrink-0 items-center gap-2 border-b bg-card px-3 sm:px-5 lg:static lg:px-6">
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center hover:bg-accent sm:hidden">
+        <SheetTrigger aria-label="Menu" className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-edge bg-control shadow-control transition-colors hover:bg-accent sm:hidden">
           <Menu className="size-5" />
         </SheetTrigger>
-        <SheetContent side="left" hideClose className="w-70 p-0 sm:max-w-70">
+        <SheetContent side="left" hideClose className="w-70 bg-sidebar p-0 sm:max-w-70">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <NavContent onNavigate={() => setOpen(false)} />
         </SheetContent>
@@ -526,16 +546,17 @@ export function TopBar() {
         <SparkLogo />
       </Link>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
-        <Button asChild variant="outline" size="sm" className="h-9 px-2.5 sm:px-3">
+        {/* The kit's header buttons: 36 tall with a 14px label. */}
+        <Button asChild variant="outline" className="h-9 px-3">
           <Link href="/pricing">Pricing</Link>
         </Button>
         <CreditBar />
         {visitor && (
           <>
-            <Button asChild variant="outline" size="sm" className="hidden h-9 md:inline-flex">
+            <Button asChild variant="outline" className="hidden h-9 px-3 md:inline-flex">
               <Link href="/signup?mode=signin">Sign in</Link>
             </Button>
-            <Button asChild size="sm" className="hidden h-9 sm:inline-flex">
+            <Button asChild variant="brand" className="hidden h-9 px-3 sm:inline-flex">
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
           </>

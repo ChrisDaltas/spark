@@ -22,10 +22,11 @@ import { getPlan } from "@/lib/plans"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
 
-const fillByStatus = { ok: "bg-success", warning: "bg-warning", exhausted: "bg-destructive" } as const
+// Brand orange while there is room; the status colors take over from 80% (yellow) and at the limit (red).
+const fillByStatus = { ok: "bg-brand", warning: "bg-warning", exhausted: "bg-destructive" } as const
 
 function PanelHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="type-key border-b pb-2">{children}</h3>
+  return <h3 className="type-heading-sm">{children}</h3>
 }
 
 /** What a signed-in workspace sees: where the credits stand, where they went, and what to do. */
@@ -33,7 +34,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
   const { preset, planId, used, total, added, remaining, status } = useDemo()
   const plan = getPlan(planId)
   const advice = creditAdvice(planId, used, total, preset.day)
-  // From 80% the recommended action gets the cyan button; before that both stay quiet.
+  // From 80% the recommended action gets the brand button; before that both stay quiet.
   const lead = status === "ok" ? null : advice.pick === "topup" ? "topup" : "upgrade"
   const split = breakdown(used)
   const max = Math.max(...split.map((s) => s.count), 1)
@@ -96,8 +97,8 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
             {split.map((s) => (
               <li key={s.label} className="grid grid-cols-[110px_1fr_48px] items-center gap-3 type-body-sm">
                 <span>{s.label}</span>
-                <span className="h-1.5 bg-muted">
-                  <i className="block h-full bg-foreground" style={{ width: `${(s.count / max) * 100}%` }} />
+                <span className="h-1.5 overflow-hidden rounded-round bg-muted">
+                  <i className="block h-full rounded-round bg-brand" style={{ width: `${(s.count / max) * 100}%` }} />
                 </span>
                 <span className="text-right text-[length:var(--text-caption)] tabular-nums">{fmt(s.count)}</span>
               </li>
@@ -109,7 +110,7 @@ function MemberPanel({ onGetCredits }: { onGetCredits: (pick: CreditPick) => voi
           <PanelHeading>Recent</PanelHeading>
           <ul>
             {recentActivity.map((r) => (
-              <li key={r.title} className="grid grid-cols-[1fr_auto] gap-x-4 border-b py-2.5">
+              <li key={r.title} className="grid grid-cols-[1fr_auto] gap-x-4 border-b py-2.5 last:border-b-0">
                 <span className="truncate type-body-sm">{r.title}</span>
                 <span className="text-[length:var(--text-caption)] tabular-nums">−1</span>
                 <span className="type-label col-span-2">
@@ -186,7 +187,7 @@ function VisitorPanel() {
 }
 
 /**
- * The credit bar: always in the app's top bar, showing the share used as a percentage (green,
+ * The credit bar: always in the app's top bar, showing the share used as a percentage (brand orange,
  * yellow from 80%, red at 100%). The exact count lives one click away: the bar opens the credit
  * panel, which leads with the number of credits left.
  */
@@ -208,14 +209,14 @@ export function CreditBar({ className }: { className?: string }) {
           className
         )}
       >
-        <span className="type-key hidden sm:inline">{visitor ? "Free tries" : "Credits"}</span>
-        <span aria-hidden className="relative h-1.5 w-8 bg-muted sm:w-24">
+        <span className="hidden type-ui text-muted-foreground sm:inline">{visitor ? "Free tries" : "Credits"}</span>
+        <span aria-hidden className="relative h-1.5 w-8 overflow-hidden rounded-round bg-accent sm:w-24">
           {added > 0 && (
-            <i className="absolute inset-y-0 right-0 bg-brand" style={{ width: `${addedPct}%` }} />
+            <i className="absolute inset-y-0 right-0 bg-brand-soft" style={{ width: `${addedPct}%` }} />
           )}
           <i className={cn("absolute inset-y-0 left-0", fillByStatus[status])} style={{ width: `${pct}%` }} />
         </span>
-        <span className="text-[length:var(--text-caption)] leading-none whitespace-nowrap tabular-nums">
+        <span className="type-ui whitespace-nowrap tabular-nums">
           {Math.round(pct)}%
         </span>
       </SheetTrigger>

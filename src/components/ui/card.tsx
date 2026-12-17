@@ -2,12 +2,14 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-// Rules, not shadows. `featured` is the only card with a shadow (hard ink offset).
+// Rules, not shadows. `featured` is the only card with a shadow: a hard ink offset on paper; in the
+// tool an orange edge with a soft orange halo. Cards are 12px in the tool (rounded-lg), sitting in the
+// 16px canvas; anything nested in a card steps down to 8px (rounded-md), as the GrowAI kit nests.
 const cardVariants = cva("relative flex flex-col rounded-lg gap-6 py-7 text-card-foreground", {
   variants: {
     variant: {
       default: "border bg-card",
-      featured: "border-(length:--border-featured) border-edge bg-card shadow-featured",
+      featured: "border-(length:--border-featured) border-featured-edge bg-card shadow-featured",
       dashed: "border border-dashed border-muted-foreground bg-transparent",
       plain: "border border-edge bg-background",
     },

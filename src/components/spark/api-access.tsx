@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Check, Copy, ExternalLink } from "lucide-react"
+import { Check, CircleAlert, Copy, ExternalLink } from "lucide-react"
+import { cn } from "cn"
 import { useDemo } from "@/components/spark/demo-provider"
 import { NeedsAccount, PageSection, PageShell } from "@/components/spark/page-shell"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -14,24 +15,43 @@ import { agentSetups, apiKeys, apis } from "@/lib/workspace"
 
 const API_BASE = "https://api.graphon.ai/v1"
 
-/** A line to copy: Instrument Sans in a ruled box (no mono anywhere), with a copy button. */
+/**
+ * A line to copy: the UI sans on the muted field (no mono anywhere), with a copy button. It says
+ * "Copied" only once the clipboard write has gone through; when the browser refuses, it says so
+ * under the line and selects the text, ready to copy by hand.
+ */
 function CopyLine({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [state, setState] = React.useState<"idle" | "copied" | "failed">("idle")
+  const reset = React.useRef<number | undefined>(undefined)
+  const line = React.useRef<HTMLElement>(null)
+  React.useEffect(() => () => window.clearTimeout(reset.current), [])
+  const settle = (next: "copied" | "failed") => {
+    setState(next)
+    window.clearTimeout(reset.current)
+    reset.current = window.setTimeout(() => setState("idle"), next === "copied" ? 1600 : 3200)
+  }
+  const copy = async () => {
+    try {
+      if (!navigator.clipboard) throw new Error("No clipboard")
+      await navigator.clipboard.writeText(text)
+      settle("copied")
+    } catch {
+      settle("failed")
+      const sel = window.getSelection()
+      if (line.current && sel) sel.selectAllChildren(line.current)
+    }
+  }
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-md border border-input bg-background py-1 pr-1 pl-3">
-      <code className="min-w-0 flex-1 truncate font-sans type-body-sm leading-normal">{text}</code>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label={copied ? "Copied" : `Copy ${label}`}
-        onClick={() => {
-          void navigator.clipboard?.writeText(text)
-          setCopied(true)
-          window.setTimeout(() => setCopied(false), 1600)
-        }}
-      >
-        {copied ? <Check className="text-success" /> : <Copy />}
-      </Button>
+    <div className="grid min-w-0 gap-1.5">
+      <div className="flex min-w-0 items-center gap-2 rounded-md border bg-muted py-1 pr-1 pl-3">
+        <code ref={line} className="min-w-0 flex-1 truncate font-sans type-body-sm leading-normal">{text}</code>
+        <Button variant="ghost" size="icon-sm" aria-label={`Copy ${label}`} onClick={() => void copy()}>
+          {state === "copied" ? <Check className="text-success" /> : state === "failed" ? <CircleAlert className="text-destructive" /> : <Copy />}
+        </Button>
+      </div>
+      <p role="status" className={cn("type-label", state !== "failed" && "sr-only")}>
+        {state === "copied" ? `${label} copied` : state === "failed" ? "Your browser blocked copying. The text is selected: press ⌘C or Ctrl+C." : ""}
+      </p>
     </div>
   )
 }
@@ -68,6 +88,7 @@ export function ApiAccess() {
           id="keys"
           title="API keys"
           description="Send one as a bearer token. A key is shown once, when you make it; after that only its last four characters."
+          action={<Button onClick={() => setNotice(true)}>Create key</Button>}
         >
           {notice && (
             <Alert variant="info">
@@ -77,41 +98,39 @@ export function ApiAccess() {
               </AlertDescription>
             </Alert>
           )}
-          <div className="overflow-x-auto">
+          <div className="overflow-hidden rounded-lg border">
             <Table>
-              <TableHeader>
+              <TableHeader className="bg-muted [&_tr]:border-border">
                 <TableRow>
-                  <TableHead>Name</TableHead>
+                  <TableHead className="pl-4">Name</TableHead>
                   <TableHead>Key</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Created</TableHead>
-                  <TableHead>Last used</TableHead>
+                  {/* Under sm only what tells keys apart and whether they're in use stays. */}
+                  <TableHead className="hidden sm:table-cell">Role</TableHead>
+                  <TableHead className="hidden sm:table-cell">Created</TableHead>
+                  <TableHead className="pr-4">Last used</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {apiKeys.map((k) => (
-                  <TableRow key={k.last4}>
-                    <TableCell className="font-medium">{k.name}</TableCell>
-                    <TableCell className="text-muted-foreground">•••• {k.last4}</TableCell>
-                    <TableCell>{k.role}</TableCell>
-                    <TableCell className="text-muted-foreground">{k.created}</TableCell>
-                    <TableCell className="text-muted-foreground">{k.lastUsed}</TableCell>
+                  <TableRow key={k.last4} className="h-14">
+                    <TableCell className="pl-4 type-body-sm font-medium">{k.name}</TableCell>
+                    <TableCell className="type-body-sm text-muted-foreground tabular-nums">•••• {k.last4}</TableCell>
+                    <TableCell className="hidden type-body-sm sm:table-cell">{k.role}</TableCell>
+                    <TableCell className="hidden type-body-sm text-muted-foreground sm:table-cell">{k.created}</TableCell>
+                    <TableCell className="pr-4 type-body-sm text-muted-foreground">{k.lastUsed}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button onClick={() => setNotice(true)}>Create key</Button>
-            {!teamKeys && (
-              <p className="type-body-sm text-muted-foreground">
-                Workspace keys, roles and webhooks come with Team.{" "}
-                <Link href="/pricing" className="text-foreground underline">
-                  Compare plans
-                </Link>
-              </p>
-            )}
-          </div>
+          {!teamKeys && (
+            <p className="type-body-sm text-muted-foreground">
+              Workspace keys, roles and webhooks come with Team.{" "}
+              <Link href="/pricing" className="text-foreground underline">
+                Compare plans
+              </Link>
+            </p>
+          )}
         </PageSection>
       )}
 
@@ -120,7 +139,7 @@ export function ApiAccess() {
         title="Connect an agent"
         description="Use your Sparks from Claude Code, Codex, Cursor or any MCP client."
       >
-        <ul className="grid grid-cols-1 gap-3">
+        <ul className="grid grid-cols-1 gap-4">
           {agentSetups.map((a) => (
             <li key={a.name} className="grid gap-3 rounded-lg border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -146,10 +165,10 @@ export function ApiAccess() {
 
       <PageSection id="endpoints" title="Endpoints" description="Four APIs on one base URL.">
         <CopyLine text={API_BASE} label="the base URL" />
-        <dl className="border-t border-edge">
+        <dl className="divide-y rounded-lg border">
           {apis.map((a) => (
-            <div key={a.name} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b py-3 sm:grid-cols-[160px_minmax(0,1fr)_auto] sm:items-center">
-              <dt className="type-heading-sm">{a.name}</dt>
+            <div key={a.name} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 px-4 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center">
+              <dt className="type-body-sm font-medium">{a.name}</dt>
               <dd className="type-body-sm text-muted-foreground">{a.what}</dd>
               <dd className="col-start-2 flex sm:col-start-3">
                 <a href={a.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 type-label text-foreground underline">

@@ -96,7 +96,7 @@ function Slide({
   )
 }
 
-const frameLink = "group grid content-start gap-3 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+const frameLink = "group grid content-start gap-3 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 export default function PlanPage() {
   return (
@@ -121,7 +121,7 @@ export default function PlanPage() {
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="flex items-center gap-1.5 rounded-sm border bg-control px-2.5 py-1.5 text-xs leading-none font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                  className="flex items-center gap-1.5 rounded-sm border bg-control px-2.5 py-1.5 text-xs leading-none font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <span className="tabular-nums text-muted-foreground">{i + 1}</span> {label}
                 </a>

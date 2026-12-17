@@ -16,7 +16,7 @@ export function CoverNav({ current }: { current?: string }) {
     <header className="sticky top-0 z-40 border-b bg-veil backdrop-blur-sm">
       <div className="wrap flex h-14 items-center gap-3">
         <Link href="/" aria-label="Spark concept, home" className="flex shrink-0 items-center">
-          <SparkLockup className="text-[length:var(--text-cta)]" />
+          <SparkLockup className="text-[length:var(--text-cta)]" markClassName="text-brand" />
         </Link>
         <span className="hidden truncate type-label leading-none sm:inline">A concept for {concept.madeFor}</span>
         <nav aria-label="Concept" className="ml-auto flex items-center gap-1">

@@ -52,7 +52,7 @@ function NotificationPreview({ project, rule }: { project: Project; rule: Omit<A
   const m = getMetric(rule.metric)
   return (
     <div className="flex items-start gap-3 rounded-lg border bg-card p-3 shadow-control">
-      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-brand text-brand-foreground">
         <SparkMark className="size-4" />
       </span>
       <div className="grid min-w-0 flex-1 gap-0.5">
@@ -229,8 +229,9 @@ function AlertRow({ ctx, rule, onEdit }: { ctx: ProjectCtx; rule: AlertRule; onE
       <IconTile hue={m.hue} className={cn(!rule.on && "opacity-45")}>
         <MetricGlyph metric={m} />
       </IconTile>
-      <div className={cn("grid min-w-0 flex-1 gap-0.5", !rule.on && "opacity-60")}>
-        <p className="truncate type-body-sm font-medium">{alertSentence(rule)}</p>
+      <div className="grid min-w-0 flex-1 gap-0.5">
+        {/* Off reads in the muted ink (still 4.5:1); only the icon tile dims. */}
+        <p className={cn("truncate type-body-sm font-medium", !rule.on && "text-muted-foreground")}>{alertSentence(rule)}</p>
         <p className="truncate type-label">
           {rule.on ? now.text : "Off"} · {channels(rule)}
         </p>
@@ -299,7 +300,7 @@ export function AlertsSection({ ctx, adding, onAdding, seed }: { ctx: ProjectCtx
   const more = project.alerts.length - 3
   return (
     <section aria-labelledby="alerts-title" className="grid gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="grid gap-0.5">
           <h2 id="alerts-title" className="type-heading-md">
             Alerts
@@ -344,7 +345,7 @@ export function AlertsPage({ ctx }: { ctx: ProjectCtx }) {
   return (
     <main className="mx-auto grid w-full max-w-277 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-10 px-5 pt-8 pb-16 sm:px-8">
       <section aria-labelledby="rules-title" className="grid gap-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="grid gap-0.5">
             <h2 id="rules-title" className="type-heading-md">
               {project.alerts.length === 0 ? "Alerts" : `${on.length} of ${project.alerts.length} on`}
@@ -379,7 +380,7 @@ export function AlertsPage({ ctx }: { ctx: ProjectCtx }) {
               <Empty size="sm" icon={<BellOff />} title="Nothing has gone off" description="None of the alerts that are on were met in the last 14 days." />
             </div>
           ) : (
-            <div className="rounded-lg border bg-card">
+            <div className="overflow-hidden rounded-lg border bg-card">
               <Table>
                 <TableHeader>
                   <TableRow>

@@ -4,6 +4,11 @@ import { cn } from "cn"
  * Spark's logo, from the supplied artwork (public/brand/spark/*.svg), drawn inline in
  * `currentColor` so it follows the text color in light and dark.
  *
+ * Color (Dec 16, 2026): the wordmark and the lockup are ink or white. The mark may also be the brand
+ * orange (`text-brand`), which is how the product shows it, and on an orange ground the whole logo
+ * is white (the app icon, public/brand/spark/spark-icon.svg). Graphon Labs' aqua (`brand-alt`) is
+ * the alternate, for brand material only: the logo in ink on aqua where Spark stands beside Graphon.
+ *
  * Graphon Labs is to Spark what Anthropic is to Claude. As in Claude:
  * - the top-left corner carries the wordmark alone (`SparkLogo`);
  * - the mark (`SparkMark`) is the product's voice: beside the home greeting, under the latest
@@ -36,10 +41,7 @@ const WORD = [
   "M311.757 36.48L334.797 78.48C336.837 82.2 340.077 84.72 342.597 84.72C343.317 84.84 343.797 85.44 343.797 86.04C343.797 86.64 343.317 87.12 342.597 87.12H309.837C309.117 87.12 308.637 86.64 308.637 86.04C308.637 85.44 309.117 84.84 309.717 84.72C313.557 83.04 314.637 78 312.117 73.56L298.917 49.8L292.917 56.28V73.56C293.277 79.2 295.317 83.04 298.917 84.72C299.637 84.84 300.117 85.44 300.117 86.04C300.117 86.64 299.637 87.12 298.917 87.12H269.637C268.917 87.12 268.437 86.64 268.437 86.04C268.437 85.44 268.917 84.84 269.517 84.72C273.117 83.04 275.277 79.08 275.517 73.56V24C275.517 17.76 271.797 12.24 266.997 11.16C264.357 10.56 264.357 9.24 265.797 8.75999L290.877 0.239997C291.957 -0.120006 292.917 0.839996 292.917 2.16V52.68L317.997 25.68C317.997 24.36 317.157 23.28 315.957 22.8C315.237 22.56 314.757 22.08 314.757 21.36C314.757 20.76 315.237 20.4 315.957 20.4H333.717C334.437 20.4 334.917 20.76 334.917 21.36C334.917 22.08 334.437 22.56 333.837 22.8C325.197 25.68 319.797 29.04 311.757 36.48Z",
 ]
 
-/**
- * The mark alone. `thinking` turns it slowly while Spark reads files (still for people who
- * prefer reduced motion).
- */
+/** The mark alone. `thinking` turns it slowly while Spark reads files; it always turns. */
 export function SparkMark({ thinking = false, className }: { thinking?: boolean; className?: string }) {
   return (
     <svg
@@ -91,11 +93,12 @@ export function SparkLogo({ by = false, className }: { by?: boolean; className?:
  * business cards, social, the sign-up page). Sized by the wordmark's cap height through
  * `font-size`: the mark is 1.71 caps tall and sits 0.45 of a cap away, as in the artwork
  * (public/brand/spark/spark-lockup.svg). Inside the app, use the wordmark or the mark alone.
+ * `markClassName` colors the mark alone (`text-brand`); the word always keeps the text color.
  */
-export function SparkLockup({ className, style }: { className?: string; style?: React.CSSProperties }) {
+export function SparkLockup({ className, markClassName, style }: { className?: string; markClassName?: string; style?: React.CSSProperties }) {
   return (
     <span role="img" aria-label="Spark" className={cn("inline-flex shrink-0 items-center gap-[0.45em] text-[24px] leading-none text-foreground", className)} style={style}>
-      <SparkMark className="h-[1.71em] w-[1.56em]" />
+      <SparkMark className={cn("h-[1.71em] w-[1.56em]", markClassName)} />
       <svg viewBox="0 0 344 88" aria-hidden className="h-[1em] w-auto shrink-0 overflow-visible" fill="currentColor">
         {WORD.map((d) => (
           <path key={d} d={d} />

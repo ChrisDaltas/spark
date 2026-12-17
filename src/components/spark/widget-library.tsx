@@ -51,12 +51,8 @@ export function WidgetLibrary() {
       title="Widgets"
       lede={`${fmt(totalWidgets)} live widgets for your dashboards. Each one fills in from something you connect: your health data, your home, your car. Until then it shows sample numbers.`}
     >
-      <div className="mb-8 grid gap-4">
-        <div className="relative max-w-80">
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search widgets" aria-label="Search widgets" className="pl-9" />
-        </div>
-        <ChipGroup value={filter} onValueChange={setFilter} aria-label="Show widgets for">
+      <div className="flex flex-wrap-reverse items-center justify-between gap-3">
+        <ChipGroup value={filter} onValueChange={setFilter} aria-label="Show widgets for" className="min-w-0 max-w-full">
           <Chip value="all" count={totalWidgets}>
             All
           </Chip>
@@ -66,10 +62,14 @@ export function WidgetLibrary() {
             </Chip>
           ))}
         </ChipGroup>
+        <div className="relative w-full sm:w-60">
+          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search widgets" aria-label="Search widgets" className="h-9 pl-9 text-sm [&::-webkit-search-cancel-button]:appearance-none" />
+        </div>
       </div>
 
       <SparkWidgets fallback={<div className="h-dvh" />}>
-        {groups.length === 0 && <p className="type-body text-muted-foreground">No widget matches “{query}”.</p>}
+        {groups.length === 0 && <p className="py-8 text-center type-body-sm text-muted-foreground">No widget matches “{query}”.</p>}
         {groups.map((g) => (
           <GroupSection key={g.id} group={g} />
         ))}
@@ -82,9 +82,9 @@ function GroupSection({ group }: { group: WidgetGroup }) {
   const Icon = groupIcons[group.id] ?? Briefcase
   const many = group.shelves.length > 1
   return (
-    <section aria-labelledby={`group-${group.id}`} className="border-t pt-6">
+    <section aria-labelledby={`group-${group.id}`} className="pt-6">
       <header className="mb-6 flex items-start gap-3">
-        <IconTile hue={group.hue}>
+        <IconTile hue={group.hue} size="lg">
           <Icon />
         </IconTile>
         <div className="grid min-w-0 flex-1 gap-0.5">
@@ -105,7 +105,7 @@ function GroupSection({ group }: { group: WidgetGroup }) {
               <LazyWidget key={entry.id} entry={entry} index={i}>
                 <div className="absolute inset-x-0 top-full grid gap-0.5 pt-2">
                   <span className="truncate type-body-sm font-medium">{sentence(entry.title)}</span>
-                  <span className="truncate text-[length:var(--text-label)] text-muted-foreground">Sample data · {group.source}</span>
+                  <span className="truncate type-label">Sample data · {group.source}</span>
                 </div>
               </LazyWidget>
             ))}

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Carousel, CarouselControls, CarouselItem, CarouselTrack } from "@/components/ui/carousel"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty } from "@/components/ui/empty"
+import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -40,15 +41,15 @@ export default function SurfacesPage() {
     <DsPage
       group="Components"
       title="Surfaces"
-      lede="What content sits on and in: cards, dialogs, sheets, tabs, accordions, tables and rows that scroll sideways. Structure comes from 1px lines; only layers that float get a shadow."
+      lede="What content sits on and in: the canvas, cards, dialogs, sheets, tabs, accordions, tables and rows that scroll sideways. Structure comes from 1px hairlines; only layers that float get a shadow. Corners step down as things nest: canvas 16, card 12, control 8."
     >
-      <DsSection id="card" title="Card" note="card.tsx. Four looks. A card groups one thing; don't put cards inside cards.">
+      <DsSection id="card" title="Card" note="card.tsx. Four looks. A card groups one thing on the canvas; don't put cards inside cards (a row or a well inside one takes 8px).">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { v: "default", title: "Default", body: "Card ground, a quiet border. Most content." },
-            { v: "featured", title: "Featured", body: "A 1.5px edge and a lift. The one recommendation." },
+            { v: "featured", title: "Featured", body: "A 1.5px orange edge and a soft orange halo. The one recommendation." },
             { v: "dashed", title: "Dashed", body: "The lesser or optional choice; a drop target." },
-            { v: "plain", title: "Plain", body: "Page ground with an edge. Inside a card-colored area." },
+            { v: "plain", title: "Plain", body: "The shell gray with an edge: a well on the canvas." },
           ].map((c) => (
             <Card key={c.v} variant={c.v as "default"}>
               <CardHeader>
@@ -58,6 +59,21 @@ export default function SurfacesPage() {
             </Card>
           ))}
         </div>
+        <Specimen title="Nesting" note="the gray shell, the 16px canvas with a hairline, a 12px card on it, 8px controls in the card" flush className="bg-background p-3">
+          <div className="grid gap-4 rounded-xl border bg-card p-5 shadow-canvas">
+            <div className="grid gap-1">
+              <p className="type-heading-lg">Billing and plan</p>
+              <p className="type-body-sm text-muted-foreground">The canvas: where a page&apos;s work sits.</p>
+            </div>
+            <div className="grid gap-3 rounded-lg border p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <div className="grid gap-1.5">
+                <p className="type-heading-md">Auto top-up</p>
+                <Input aria-label="Monthly limit" defaultValue="$45 a month" />
+              </div>
+              <Button variant="outline">Save limit</Button>
+            </div>
+          </div>
+        </Specimen>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
@@ -78,9 +94,9 @@ export default function SurfacesPage() {
           <Spec
             first={120}
             rows={[
-              ["Anatomy", "9px radius, 24px padding. Header (title 19/600, one muted line, an action on the right), content, footer."],
+              ["Anatomy", "12px radius, a 1px hairline on the canvas color, 24px padding. Header (title 18/500, one muted line, an action on the right), content, footer."],
               ["Spacing", "24px between header, content and footer. 16px between cards in a grid."],
-              ["Clickable", "A card that is a link darkens its border on hover and takes the ink focus outline. The whole card is the target."],
+              ["Clickable", "A card that is a link takes the edge gray on hover and the orange focus outline. The whole card is the target."],
               ["Loading", "Keep the card's frame and replace its text with skeleton lines."],
             ]}
           />
@@ -92,7 +108,7 @@ export default function SurfacesPage() {
           <figure className="grid content-start gap-2">
             <DialogOpen />
             <figcaption className="type-label">
-              <span className="font-medium text-foreground">Dialog, open</span> · 440px, title 24/600, one muted line, actions right-aligned with the primary last
+              <span className="font-medium text-foreground">Dialog, open</span> · 440px, 16px corners, 28px padding, title 24/600, one muted line, a 32px close button on the title line, actions right-aligned with the primary last
             </figcaption>
           </figure>
           <figure className="grid content-start gap-2">
@@ -105,7 +121,7 @@ export default function SurfacesPage() {
         <Spec
           first={120}
           rows={[
-            ["Ground", "Popover ground, edge outline, float shadow, 9px radius. The page behind dims to 40% ink."],
+            ["Ground", "Popover ground (white; gray-900 in dark, a step above the canvas), edge outline, float shadow, 16px radius. No stripe on top in Spark. The page behind dims to 40% ink (60% black in dark)."],
             ["Closing", "Esc, the close button, or a click outside. Focus returns to what opened it."],
             ["Phone", "A dialog becomes full width with 16px margins. A sheet takes the full width under 400px."],
             ["Destructive", "The dialog names the thing and says what is kept: Disconnect Photo Library? Your photos stay where they are."],
@@ -167,7 +183,7 @@ export default function SurfacesPage() {
         </div>
       </DsSection>
 
-      <DsSection id="table" title="Table" note="table.tsx. Hairlines between rows, no zebra. Numbers are right-aligned with tabular figures; the head is 12px muted.">
+      <DsSection id="table" title="Table" note="table.tsx. The GrowAI kit's table: a 40px head band in the shell gray with 12px medium keys over an edge line, hairlines between rows, no zebra, a soft fill on hover. Numbers are right-aligned with tabular figures. Long text wraps in Spark so a table fits a phone.">
         <Specimen title="Rows" note="the second row is hovered" flush>
           <Table>
             <Head />
@@ -262,7 +278,7 @@ export default function SurfacesPage() {
             ["Moving", "Touch, trackpad, or the arrow keys once the row has focus. A button moves it by 90% of its width."],
             ["Ends", "The button for a direction with nothing left is disabled. The row does not loop."],
             ["Phone", "The row runs to both screen edges; the first item lines up with the page margin."],
-            ["Never", "No autoplay, no dots, no fade on the edge. Under reduced motion the buttons jump instead of glide."],
+            ["Never", "No autoplay, no dots, no fade on the edge. The buttons always glide."],
           ]}
         />
       </DsSection>

@@ -30,11 +30,11 @@ import { cn } from "cn"
 export const metadata: Metadata = { title: { absolute: "Overview · Spark design system" } }
 
 const principles = [
-  { title: "Paper and ink", body: "A warm off-white ground and near-black ink. No pure white, no gray chrome." },
-  { title: "One brand color", body: "Cyan marks what Spark made or remembered. It is never a button and never behind text." },
-  { title: "Text stays ink", body: "Status color lives on bars, edges and icons. Words are ink or muted, never colored." },
-  { title: "Hairlines, not shadows", body: "Structure is 1px lines. Shadows are kept for things that float." },
-  { title: "One type family", body: "Instrument Sans runs the whole product. No serif in the tool, no monospace anywhere." },
+  { title: "A shell around a canvas", body: "A soft gray shell holds the nav; the work sits on a white canvas inset in it. Cards on the canvas, controls in the cards: 16, 12, 8." },
+  { title: "One brand color", body: "Orange marks what Spark is (the mark, meters, progress) and the one action that matters in a view. Ink is the default button." },
+  { title: "Text stays ink", body: "Status and brand color live on fills, bars, edges and icons. Words are ink or muted, never colored." },
+  { title: "Hairlines, not shadows", body: "Structure is 1px strokes. Buttons get a quiet lift so they look pressable; only floating layers cast a shadow." },
+  { title: "One face", body: "Inter Display runs the whole product: medium titles with tight tracking, regular text. No serif, no monospace." },
   { title: "Say what happens", body: "Buttons name the result: Connect, Add 250 credits, Upgrade to Team." },
 ]
 
@@ -74,7 +74,7 @@ function Highlight({ href, title, what, wide, flush, children }: { href: string;
           Open <ArrowRight className="size-4 translate-y-px transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
-      <div inert className={cn("min-w-0 bg-background", !flush && "p-5")}>
+      <div inert className={cn("min-w-0 bg-card", !flush && "p-5")}>
         {children}
       </div>
     </li>
@@ -90,11 +90,11 @@ export default function OverviewPage() {
     >
       <DsSection id="highlights" title="Highlights" note="The system at a glance. Open a tile for the full page.">
         <ul className="grid gap-4 lg:grid-cols-2">
-          <Highlight href="/design-system/color" title="Colors" what="One warm neutral from paper to ink, and eight hues that say what kind of thing this is." wide>
+          <Highlight href="/design-system/color" title="Colors" what="apple.com's grays, one brand orange, Apple's status colors, and eight hues that say what kind of thing this is." wide>
             <RampStrips />
           </Highlight>
 
-          <Highlight href="/design-system/typography" title="Typography" what="One family, Instrument Sans. Ten sizes, two label styles.">
+          <Highlight href="/design-system/typography" title="Typography" what="One face, Inter Display. Ten sizes, two label styles.">
             <div className="grid gap-3">
               <p className="type-stat">120 of 125</p>
               <p className="type-heading-xl">You already have the answer.</p>
@@ -104,7 +104,7 @@ export default function OverviewPage() {
             </div>
           </Highlight>
 
-          <Highlight href="/design-system/layout" title="Space and shape" what="Five corner sizes, 1px lines, and shadows only for things that float.">
+          <Highlight href="/design-system/layout" title="Space and shape" what="Corners that step down as things nest (16, 12, 8), hairlines, and quiet lifts on controls.">
             <div className="grid gap-5">
               <div className="grid grid-cols-5 gap-3">
                 {radii.map((r) => (
@@ -117,7 +117,7 @@ export default function OverviewPage() {
               <div className="grid grid-cols-4 gap-3">
                 {lines.map((l) => (
                   <div key={l.name} className="grid gap-1.5">
-                    <div className={cn("h-14 rounded-lg bg-background", l.cls)} />
+                    <div className={cn("h-14 rounded-lg bg-card", l.cls)} />
                     <span className="type-label">{l.name}</span>
                   </div>
                 ))}
@@ -128,13 +128,13 @@ export default function OverviewPage() {
           <Highlight href="/design-system/components/buttons" title="Buttons" what="Things a person presses: buttons, toggles, filter chips, tags and menus.">
             <div className="grid gap-4">
               <div className="flex flex-wrap items-center gap-2">
+                <Button variant="brand">Upgrade to Team</Button>
                 <Button>
                   <Plus /> New Spark
                 </Button>
                 <Button variant="outline">
                   <Images /> Connect
                 </Button>
-                <Button variant="secondary">Add files</Button>
                 <Button variant="ghost">Cancel</Button>
                 <Button variant="destructive">Delete</Button>
                 <Button variant="outline" size="icon" aria-label="Settings">
@@ -264,16 +264,16 @@ export default function OverviewPage() {
             </div>
           </Highlight>
 
-          <Highlight href="/design-system/paper" title="Paper surface" what="The same parts as graphon.ai wears them: square, ink-edged, with serif headlines." wide flush>
+          <Highlight href="/design-system/paper" title="Paper surface" what="Graphon Labs' pages: the same parts as graphon.ai wears them, square, ink-edged, in Instrument Sans with serif headlines." wide flush>
             <LiveFrame src="/pricing" width={1440} height={620} title="The pricing page on the paper surface, live" className="mx-auto w-full rounded-none border-0" />
           </Highlight>
         </ul>
       </DsSection>
 
-      <DsSection id="principles" title="Principles" note="Six rules that decide most questions before they are asked.">
+      <DsSection id="principles" title="Principles" note="Six rules that decide most questions before they are asked. The structure follows the GrowAI kit; the color is apple.com's, with one orange.">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((p, i) => (
-            <li key={p.title} className="grid content-start gap-1 rounded-lg border bg-background p-4">
+            <li key={p.title} className="grid content-start gap-1 rounded-lg border bg-card p-4">
               <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <span className="type-heading-sm">{p.title}</span>
               <span className="type-body-sm text-muted-foreground">{p.body}</span>
@@ -290,6 +290,7 @@ export default function OverviewPage() {
             ["Components", <><code>src/components/ui/*</code> for primitives, <code>src/components/spark/*</code> for product parts.</>],
             ["This reference", <><code>src/app/design-system/*</code>, built with <code>src/components/design-system/kit.tsx</code>.</>],
             ["Paper file", "“graphon spark”: one page per item in this navigation, in the same order."],
+            ["Figma", <>The GrowAI UI kit (<a href="https://www.figma.com/design/R3ZOMJt2L3NOwxyn3junEs" className="underline hover:decoration-2">R3ZOMJt2L3NOwxyn3junEs</a>): the structure and sizes Spark follows since Dec 16, 2026. Its colors are replaced by apple.com&apos;s grays and Spark&apos;s orange.</>],
             ["Missing something?", "Add it to the system first (DESIGN.md, globals.css, this reference, the Paper file), then use it."],
           ]}
         />

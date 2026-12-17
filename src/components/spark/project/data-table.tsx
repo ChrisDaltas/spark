@@ -38,7 +38,7 @@ function SortHead({ col, sort, onSort, align = "left", children, title }: { col:
         title={title}
         onClick={() => onSort(col)}
         className={cn(
-          "inline-flex h-10 w-full cursor-pointer items-center gap-1.5 px-3.5 type-key hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
+          "inline-flex h-10 w-full cursor-pointer items-center gap-1.5 px-3.5 type-key hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
           align === "right" && "justify-end",
           on && "text-foreground"
         )}
@@ -145,10 +145,10 @@ export function DataPage({ ctx }: { ctx: ProjectCtx }) {
     <main className="mx-auto grid w-full max-w-277 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 px-5 pt-8 pb-16 sm:px-8">
       <div className="flex flex-wrap items-center gap-2">
         <Segmented value={view} onValueChange={(v) => changeView(v as View)} aria-label="Show">
-          <SegmentedItem value="days" className="h-9 px-3.5">
+          <SegmentedItem value="days" className="px-3.5">
             By day
           </SegmentedItem>
-          <SegmentedItem value="readings" className="h-9 px-3.5">
+          <SegmentedItem value="readings" className="px-3.5">
             Every reading
           </SegmentedItem>
         </Segmented>
@@ -307,7 +307,7 @@ export function DataPage({ ctx }: { ctx: ProjectCtx }) {
           </Empty>
         </div>
       ) : view === "days" ? (
-        <div className="rounded-lg border bg-card">
+        <div className="overflow-hidden rounded-lg border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
@@ -357,7 +357,7 @@ export function DataPage({ ctx }: { ctx: ProjectCtx }) {
         </div>
       ) : (
         <>
-          <div className="rounded-lg border bg-card">
+          <div className="overflow-hidden rounded-lg border bg-card">
             <Table>
               <TableHeader>
                 <TableRow>

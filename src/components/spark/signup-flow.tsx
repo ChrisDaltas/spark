@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { ChoiceGroup, ChoiceItem, ChoicePrice } from "@/components/ui/choice"
 import { FileChip } from "@/components/ui/file-chip"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { OptionCard, OptionChip, OptionGroup } from "@/components/ui/option"
 import { Segmented, SegmentedItem, SegmentedNote } from "@/components/ui/segmented"
 import { fieldOptions, saveProfile, sourceOptions, suggestPlan, useOptions } from "@/lib/profile"
@@ -34,21 +35,21 @@ const SIGNUP_PLANS: PlanId[] = ["free", "personal", "team"]
 /** ⌘↵ on the primary button, from sm up. */
 function Shortcut() {
   return (
-    <span aria-hidden className="hidden text-xs font-normal opacity-60 sm:inline">
+    <span aria-hidden className="hidden text-xs font-normal sm:inline">
       ⌘↵
     </span>
   )
 }
 
-/** An earlier answer, Perplexity-style: the question faded, the answer in a bubble on the right. */
+/** An earlier answer, Perplexity-style: the question in muted ink (no fading, so it keeps 4.5:1), the answer in a bubble on the right. */
 function Answered({ question, answer, onEdit }: { question: string; answer: string; onEdit: () => void }) {
   return (
     <button
       type="button"
       onClick={onEdit}
-      className="group grid w-full cursor-pointer gap-2 text-left opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+      className="group grid w-full cursor-pointer gap-2 text-left"
     >
-      <span className="type-body-sm">{question}</span>
+      <span className="type-body-sm text-muted-foreground transition-colors group-hover:text-foreground group-focus-visible:text-foreground">{question}</span>
       <span className="max-w-[85%] justify-self-end rounded-lg rounded-br-xs bg-accent px-3.5 py-2 type-body-sm">
         {answer}
         <span className="sr-only">. Change this answer.</span>
@@ -123,6 +124,9 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
     uses: [...uses.map((id) => useOptions.find((u) => u.id === id)?.title), other.trim() || undefined].filter(Boolean).join(", "),
     sources: sources.map((id) => sourceOptions.find((s) => s.id === id)?.label).filter(Boolean).join(", "),
   }
+
+  // Every way in on the first screen goes to the same place: nothing is checked or kept.
+  const enter = signIn ? () => router.push("/spark?demo=p40") : () => setStep("welcome")
 
   function finish() {
     saveProfile({ fields, uses, other: other.trim() || undefined, sources, plan: plan.id })
@@ -208,26 +212,46 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
           )}
 
           {step === "account" && (
-            <div className="mx-auto grid max-w-100 justify-items-center text-center">
-              <SparkMark className="size-9" />
-              <div className="mt-6">
-                <StepTitle size="xl" lead={signIn ? "Welcome back." : "Free to start. No card needed."}>
+            <div className="mx-auto grid w-full max-w-110 gap-6 rounded-xl border bg-card p-6 sm:p-8">
+              <div className="grid justify-items-center gap-6 text-center">
+                <SparkMark className="size-9" />
+                <StepTitle lead={signIn ? "Welcome back." : "Free to start. No card needed."}>
                   {signIn ? "Sign in to Spark" : "Create your Spark account"}
                 </StepTitle>
               </div>
-              <div className="mt-8 grid w-full gap-2.5">
-                {["Continue with Google", "Continue with Microsoft", "Continue with email"].map((label, i) => (
-                  <Button key={label} variant="outline" size="lg" onClick={signIn ? () => router.push("/spark?demo=p40") : () => setStep("welcome")}>
-                    {i === 2 && <Mail />} {label}
+              <div className="grid gap-3">
+                {["Continue with Google", "Continue with Microsoft"].map((label) => (
+                  <Button key={label} variant="outline" size="lg" className="h-12 w-full" onClick={enter}>
+                    {label}
                   </Button>
                 ))}
               </div>
-              <p className="mt-4 type-label">
+              <div aria-hidden className="flex items-center gap-3 type-label">
+                <span className="h-px flex-1 bg-border" />
+                or
+                <span className="h-px flex-1 bg-border" />
+              </div>
+              <form
+                className="grid gap-3"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  enter()
+                }}
+              >
+                <div className="grid gap-1.5">
+                  <Label htmlFor="signup-email">Email</Label>
+                  <Input id="signup-email" type="email" autoComplete="off" placeholder="you@example.com" className="h-12" />
+                </div>
+                <Button type="submit" variant="brand" size="lg" className="h-12 w-full">
+                  <Mail /> Continue with email
+                </Button>
+              </form>
+              <p className="text-center type-label">
                 Concept: these buttons don&rsquo;t sign in to anything. You&rsquo;ll continue as Maya Ortiz, a sample account.
               </p>
-              <p className="mt-8 type-body-sm text-muted-foreground">
+              <p className="border-t pt-5 text-center type-body-sm text-muted-foreground">
                 {signIn ? "New to Spark? " : "Already have an account? "}
-                <Link href={signIn ? "/signup" : "/signup?mode=signin"} className="text-foreground underline hover:decoration-2">
+                <Link href={signIn ? "/signup" : "/signup?mode=signin"} className="font-medium text-foreground underline hover:decoration-2">
                   {signIn ? "Create an account" : "Sign in"}
                 </Link>
               </p>
@@ -237,7 +261,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
           {step === "welcome" && (
             <div className="grid gap-8">
               <div className="grid justify-items-center gap-4 text-center">
-                <p className="type-key">Welcome to Spark</p>
+                <p className="type-label">Welcome to Spark</p>
                 <StepTitle size="xl" lead="Bring your files. Ask anything. Every answer shows where it came from.">
                   One answer from all your files
                 </StepTitle>
@@ -338,7 +362,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
                 , including Business and Enterprise.
               </p>
               {footer(
-                <Button size="lg" onClick={next.plan}>
+                <Button variant="brand" size="lg" onClick={next.plan}>
                   {paid ? `Continue with ${plan.name}` : "Continue with Free"} <Shortcut />
                 </Button>
               )}
@@ -349,7 +373,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
             <>
               <StepTitle lead="One step left: payment, on Stripe.">Check out</StepTitle>
               <div className="mt-6 grid gap-1 rounded-lg border bg-card px-5 py-4">
-                <p className="type-key">You picked</p>
+                <p className="type-label">You picked</p>
                 <p className="flex flex-wrap items-baseline gap-x-3">
                   <span className="type-heading-md">{plan.name}</span>
                   <span className="type-body-sm text-muted-foreground">
@@ -370,7 +394,7 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
                 In the product this opens Stripe Checkout. In this concept nothing is charged and no card is asked for: you go straight to your workspace.
               </p>
               {footer(
-                <Button size="lg" onClick={next.checkout}>
+                <Button variant="brand" size="lg" onClick={next.checkout}>
                   Continue to checkout <span className="hidden sm:inline">(Stripe)</span> <Shortcut />
                 </Button>
               )}
@@ -386,7 +410,8 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
         </div>
       </main>
 
-      <footer className="shrink-0 px-5 pb-5 text-center type-label">Nothing you enter here is collected.</footer>
+      {/* Ink, not muted: it sits on the brightest part of the glow. */}
+      <footer className="shrink-0 px-5 pb-5 text-center type-label text-foreground">Nothing you enter here is collected.</footer>
     </div>
   )
 }

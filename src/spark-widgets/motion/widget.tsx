@@ -7,7 +7,7 @@ import { IconTile, type Hue } from "@/components/ui/icon-tile";
 
 /**
  * The shell every Spark Widget renders in. Rebuilt for Spark on Dec 10, 2026 from the Panora kit's
- * shell: a Graphon card (card ground, 1px border, the tool's lg corner, 9px) instead of an iOS
+ * shell: a Graphon card (card ground, 1px border, the tool's lg corner, 12px) instead of an iOS
  * squircle, no hover glow (Graphon keeps glow for onboarding only), and the header's icon on a
  * hue tile. A live widget (an alarm, a doorbell ringing) gets the featured ring instead of a glow.
  * The props stay the kit's, so its 366 widgets render unchanged.
@@ -125,8 +125,9 @@ export function WidgetHeader({
           {icon}
         </IconTile>
       ) : null}
-      <div className="min-w-0 flex-1 leading-tight">
-        <div className="truncate text-[length:var(--text-caption)] font-semibold text-foreground">{title}</div>
+      {/* Two 16px lines (32 with the tile's 24 on the 4px grid). */}
+      <div className="min-w-0 flex-1 leading-4">
+        <div className="truncate text-[length:var(--text-caption)] font-medium text-foreground">{title}</div>
         {subtitle ? (
           <div className="truncate text-[length:var(--text-label)] text-muted-foreground">{subtitle}</div>
         ) : null}

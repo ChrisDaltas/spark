@@ -36,7 +36,7 @@ function AnswerText({ answer, project }: { answer: Answer; project: Project }) {
                 key={j}
                 href={`${projectHref(project, "data")}${cite?.metric ? `?col=${cite.metric}` : ""}`}
                 aria-label={`Source ${m[1]}: ${cite?.label ?? ""}`}
-                className="mx-0.5 inline-flex size-4.5 -translate-y-px items-center justify-center rounded-xs border border-input align-middle text-[length:var(--text-label)] leading-none hover:border-foreground hover:bg-accent"
+                className="mx-0.5 inline-flex size-4.5 -translate-y-px items-center justify-center rounded-sm border border-edge bg-control align-middle text-[length:var(--text-label)] leading-none transition-colors hover:bg-accent"
               >
                 {m[1]}
               </Link>
@@ -57,7 +57,7 @@ function Turn({ ctx, q, pending, latest }: { ctx: ProjectCtx; q: string; pending
       <p className="type-heading-md">{q}</p>
       {pending ? (
         <p className="flex items-center gap-2 border-l-2 border-border pl-5 type-body-sm" aria-live="polite">
-          <SparkMark thinking className="size-4" />
+          <SparkMark thinking className="size-4 text-brand" />
           Reading {project.name}…
         </p>
       ) : !answer ? (
@@ -98,7 +98,7 @@ function Turn({ ctx, q, pending, latest }: { ctx: ProjectCtx; q: string; pending
               <li key={n}>
                 <Link
                   href={`${projectHref(project, "data")}${c.metric ? `?col=${c.metric}` : ""}`}
-                  className="inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[length:var(--text-label)] leading-none hover:border-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-edge bg-control px-2 py-1 text-[length:var(--text-label)] leading-none shadow-control transition-colors hover:bg-accent"
                 >
                   <span className="tabular-nums">{n + 1}</span>
                   <span className="font-medium">{c.label}</span>
@@ -108,7 +108,7 @@ function Turn({ ctx, q, pending, latest }: { ctx: ProjectCtx; q: string; pending
             ))}
           </ul>
           <p className="flex items-center gap-2 type-label">
-            {latest && <SparkMark className="size-4 text-foreground" />}
+            {latest && <SparkMark className="size-4 text-brand" />}
             {ctx.visitor ? "1 free try" : "1 credit"} · worked out from {answer.cites.length} {answer.cites.length === 1 ? "kind" : "kinds"} of data
           </p>
         </div>
@@ -189,7 +189,7 @@ export function ChatPage({ ctx }: { ctx: ProjectCtx }) {
                     <p className="type-key">Keep going</p>
                     <div className="flex flex-wrap gap-2">
                       {ideas.slice(0, 3).map((q) => (
-                        <Button key={q} variant="outline" size="sm" disabled={!!pending} className="h-auto py-2 text-left whitespace-normal" onClick={() => ask(q)}>
+                        <Button key={q} variant="outline" size="sm" disabled={!!pending} className="h-auto min-h-8 py-1 text-left leading-5 whitespace-normal" onClick={() => ask(q)}>
                           {q}
                         </Button>
                       ))}
@@ -210,7 +210,7 @@ export function ChatPage({ ctx }: { ctx: ProjectCtx }) {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {ideas.slice(0, 5).map((q) => (
-                    <Button key={q} variant="outline" size="sm" className="h-auto py-2 text-left whitespace-normal" onClick={() => ask(q)}>
+                    <Button key={q} variant="outline" size="sm" className="h-auto min-h-8 py-1 text-left leading-5 whitespace-normal" onClick={() => ask(q)}>
                       {q}
                     </Button>
                   ))}
@@ -227,10 +227,10 @@ export function ChatPage({ ctx }: { ctx: ProjectCtx }) {
                   <Empty size="sm" icon={<MessageSquare />} title="No chats yet" description="Ask something above or in the box below. Your chats with this project are kept here." />
                 </div>
               ) : (
-                <ul className="rounded-lg border bg-card px-4">
+                <ul className="grid rounded-lg border bg-card p-1">
                   {chats.map((c) => (
-                    <li key={c.id} className="border-b last:border-b-0">
-                      <Link href={`${base}?c=${c.id}`} className="flex items-center gap-3 py-3 hover:underline">
+                    <li key={c.id}>
+                      <Link href={`${base}?c=${c.id}`} className="flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-accent">
                         <MessageSquare aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1 truncate type-body-sm font-medium">{c.asks[0]}</span>
                         <span className="shrink-0 type-label">
@@ -246,7 +246,7 @@ export function ChatPage({ ctx }: { ctx: ProjectCtx }) {
         )}
         <div ref={endRef} />
       </main>
-      <div className="sticky bottom-0 z-10 bg-background">
+      <div className="sticky bottom-0 z-10 bg-card">
         <Composer
           id="project-chat"
           label={`Ask ${project.name}`}

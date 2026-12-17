@@ -16,7 +16,8 @@ export const metadata: Metadata = { title: "Buttons" }
 
 const buttonStates = ["Rest", "Hover", "Focus", "Pressed", "Disabled", "Working"]
 const variants = [
-  { v: "default", label: "Primary", note: "One per view", text: "Connect" },
+  { v: "brand", label: "Brand", note: "The one that matters, one per view", text: "Upgrade" },
+  { v: "default", label: "Primary", note: "Ink, the default", text: "Connect" },
   { v: "outline", label: "Outline", note: "Everything else", text: "See plans" },
   { v: "secondary", label: "Secondary", note: "On a card", text: "Add files" },
   { v: "ghost", label: "Ghost", note: "In bars and rows", text: "Cancel" },
@@ -33,7 +34,7 @@ export default function ButtonsPage() {
       title="Buttons"
       lede="Things a person presses: buttons, toggles, filter chips, tags and menus. Every state is drawn from the real component, pinned in place with data-show so it can be inspected without a mouse."
     >
-      <DsSection id="button" title="Button" note="src/components/ui/button.tsx. One primary button per view; the rest are outline or ghost. The label says what happens.">
+      <DsSection id="button" title="Button" note="src/components/ui/button.tsx. Ink is the primary. Orange (brand) goes on the one action that matters in a view, and only one; the rest are outline or ghost. The usage banner shows on every page, so its button stays ink and the page body can own the orange; a visitor's Sign up free in the top bar is the one orange piece of chrome. The label says what happens.">
         <States
           title="Variants by state"
           cols={buttonStates}
@@ -55,13 +56,13 @@ export default function ButtonsPage() {
           }))}
         />
         <div className="grid gap-4 lg:grid-cols-2">
-          <Specimen title="Sizes" note="lg 44 · default 40 · sm 32 · xs 28" className="flex flex-wrap items-center gap-3">
+          <Specimen title="Sizes" note="lg 48 · default 40 · sm 32 · xs 28, as the GrowAI kit" className="flex flex-wrap items-center gap-3">
             <Button size="lg">Upgrade to Team</Button>
             <Button>Upgrade to Team</Button>
             <Button size="sm">Upgrade</Button>
             <Button size="xs">Upgrade</Button>
           </Specimen>
-          <Specimen title="Icon buttons" note="always with an aria-label and a tooltip" className="flex flex-wrap items-center gap-3">
+          <Specimen title="Icon buttons" note="48 · 36 · 32 · 28; always with an aria-label and a tooltip" className="flex flex-wrap items-center gap-3">
             <Button variant="outline" size="icon-lg" aria-label="Settings"><Settings /></Button>
             <Button variant="outline" size="icon" aria-label="Settings"><Settings /></Button>
             <Button variant="outline" size="icon-sm" aria-label="Settings"><Settings /></Button>
@@ -70,6 +71,7 @@ export default function ButtonsPage() {
             <Button variant="ghost" size="icon-sm" aria-label="Pin"><Pin /></Button>
           </Specimen>
           <Specimen title="With an icon" note="16px icon, 10px from the label; leading for what it is, trailing for where it goes" className="flex flex-wrap items-center gap-3">
+            <Button variant="brand"><Plus /> Add 250 credits</Button>
             <Button><Plus /> New Spark</Button>
             <Button variant="outline"><Images /> Connect your photo library</Button>
             <Button variant="outline">See all plans <ArrowRight className="translate-y-px" /></Button>
@@ -81,16 +83,18 @@ export default function ButtonsPage() {
               <Button>Disconnect</Button>
             </div>
             <div className="flex gap-2">
-              <Button>Top up 250 credits</Button>
+              <Button variant="brand">Top up 250 credits</Button>
               <Button variant="ghost">Not now</Button>
             </div>
           </Specimen>
         </div>
         <Spec
           rows={[
-            ["Anatomy", "40px tall, 16px side padding, 6px radius, 1px edge, 14/500 label. Raised: a soft shadow that goes flat when pressed, and a 1px move down."],
+            ["Anatomy", "40px tall, 16px side padding, 8px radius, 1px edge, 14/500 label. Raised so it reads as a button: outline is white with a gray edge and a hairline lift; ink and orange carry a top sheen, an inner highlight and a soft drop. Pressed, the shadow goes and it moves 1px down."],
+            ["Brand", "orange-600 with a white label (4.6:1), orange-700 on hover. One per view, never beside a second orange thing that asks to be pressed. On paper the same variant is the ink button."],
+            ["Hover", "Ink darkens a step; outline and secondary take the accent fill; ghost gains it."],
             ["Working", <>Disable the button, set <code>aria-busy</code>, put a Spinner before the label and keep the label. Don&apos;t change the button&apos;s width.</>],
-            ["Focus", "A 2px ink outline, 2px away from the edge. Only shown for keyboard focus."],
+            ["Focus", "A 2px orange outline, 2px away from the edge (ink on paper). Only shown for keyboard focus."],
             ["Width", "As wide as the label. Full width only in a narrow column (phone sheets, the credit panel)."],
           ]}
         />
@@ -131,7 +135,7 @@ export default function ButtonsPage() {
               <ToggleGroupItem value="underline" aria-label="Underline"><Underline /></ToggleGroupItem>
             </ToggleGroup>
           </Specimen>
-          <Specimen title="Segmented" note="one is always on; 38px, or 34px in a panel" className="flex flex-wrap items-center gap-4">
+          <Specimen title="Segmented" note="one is always on; a 40px raised strip, a 2px inner gap, the chosen segment a 6px ink pill (light in dark)" className="flex flex-wrap items-center gap-4">
             <Segmented defaultValue="monthly" aria-label="Billing period">
               <SegmentedItem value="monthly">Monthly</SegmentedItem>
               <SegmentedItem value="yearly">Yearly</SegmentedItem>
@@ -161,14 +165,14 @@ export default function ButtonsPage() {
         />
       </DsSection>
 
-      <DsSection id="chip" title="Chips" note="chip.tsx and option.tsx. Filter chips narrow a list (one at a time). Option chips answer a question (pick any).">
+      <DsSection id="chip" title="Chips" note="chip.tsx and option.tsx. Filter chips narrow a list (one at a time): white with a quiet edge, the chosen one solid ink, as the GrowAI kit's filter pills (light in dark). Option chips answer a question (pick any).">
         <States
           title="Chip states"
           cols={["Rest", "Hover", "Focus", "On", "Disabled"]}
           rows={[
             {
               label: "Filter chip",
-              note: "32px, 6px radius",
+              note: "32px, 8px radius",
               cells: ["", "hover", "focus", "on", "disabled"].map((s) => (
                 <ChipGroup key={s} defaultValue={s === "on" ? "a" : ""} aria-label={`Filter, ${s || "rest"}`}>
                   <Chip value="a" count={12} data-show={s === "hover" || s === "focus" ? s : undefined} disabled={s === "disabled"}>
@@ -202,7 +206,7 @@ export default function ButtonsPage() {
 
       <DsSection id="badge" title="Tags" note="badge.tsx and file-chip.tsx. A tag labels a thing; it is never pressed. Status tags carry color on the outline, not the text.">
         <div className="grid gap-4 lg:grid-cols-2">
-          <Specimen title="Badge" note="12/500, 4.5px radius" className="grid gap-4">
+          <Specimen title="Badge" note="12/500, 24px tall, 8px radius; status tags take a tinted fill and an edge in the status color" className="grid gap-4">
             {[
               { name: "default", el: <Badge>Recommended</Badge>, use: "The one pick" },
               { name: "secondary", el: <Badge variant="secondary">Current plan</Badge>, use: "A neutral fact" },
@@ -248,13 +252,13 @@ export default function ButtonsPage() {
             <figure className="grid gap-2">
               <TooltipOpen />
               <figcaption className="type-label">
-                <span className="font-medium text-foreground">Tooltip, open</span> · names an icon button; ink ground, 12px text
+                <span className="font-medium text-foreground">Tooltip, open</span> · names an icon button; ink ground, 12px text, 8px radius
               </figcaption>
             </figure>
             <Spec
               first={120}
               rows={[
-                ["Menu", "Popover ground, edge outline, float shadow, 4px padding. Items 32px, 4.5px radius; the highlighted item takes the accent ground."],
+                ["Menu", "Popover ground (white; one step up in dark), edge outline, float shadow, 8px radius, 4px padding. Items 32px, 6px radius; the highlighted item takes the accent ground."],
                 ["Keyboard", "Arrow keys move, Enter chooses, Esc closes and returns focus to the trigger."],
                 ["Tooltip", "Only for naming an icon. Never the only place something is explained."],
               ]}
@@ -263,7 +267,7 @@ export default function ButtonsPage() {
         </div>
         <Rules
           yes={["Name the result: Connect your photo library, Add 250 credits.", "Keep one primary button in a view.", "Give every icon button a label and a tooltip."]}
-          no={["Use cyan or a status color for a button.", "Put two primary buttons side by side.", "Disable a button without saying why nearby."]}
+          no={["Put two orange buttons in one view, or make the usage banner's button orange.", "Use a hue or a status color for a button.", "Disable a button without saying why nearby."]}
         />
       </DsSection>
     </DsPage>

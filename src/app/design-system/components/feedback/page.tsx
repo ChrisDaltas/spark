@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { CircleCheck, CloudOff, Images, Info, OctagonX, SearchX, TriangleAlert, Unplug, X } from "lucide-react"
+import { CircleAlert, CircleCheck, CloudOff, Images, Info, OctagonX, SearchX, TriangleAlert, Unplug, X } from "lucide-react"
 import { SparkMark } from "@/components/brand/spark-logo"
 import { ToastDemo } from "@/components/design-system/demos"
 import { DsPage, DsSection, Rules, Spec, Specimen } from "@/components/design-system/kit"
@@ -49,7 +49,7 @@ export default function FeedbackPage() {
         />
       </DsSection>
 
-      <DsSection id="alert" title="Alert" note="alert.tsx. Paper ground, edge outline, a 4px bar on the left in the status color. Title 15/600, body 14 muted, then at most two actions.">
+      <DsSection id="alert" title="Alert" note="alert.tsx. The GrowAI kit's soft box: 12px corners, a hairline, the muted ground (the brand one on soft orange). Status rides on the leading icon in the status color, or on an 8px dot on the title line when there is no icon. Title 16/500, body 14 muted, then at most two actions. On paper the same component has an ink edge and a 4px status bar.">
         <div className="grid gap-4 lg:grid-cols-2">
           <Alert>
             <AlertTitle>Checkout opens on Stripe</AlertTitle>
@@ -67,6 +67,7 @@ export default function FeedbackPage() {
             </AlertActions>
           </Alert>
           <Alert variant="warning">
+            <TriangleAlert />
             <AlertTitle>You&apos;ve used 80% of this week&apos;s credits</AlertTitle>
             <AlertDescription>At this pace you&apos;ll run out on Friday.</AlertDescription>
             <AlertActions>
@@ -90,37 +91,41 @@ export default function FeedbackPage() {
             </AlertActions>
           </Alert>
         </div>
-        <p className="type-label">default · info · success · warning · destructive · brand</p>
+        <p className="type-label">default · info · success · warning (with its icon) · destructive · brand. Without an icon, the status is the dot on the title line.</p>
       </DsSection>
 
-      <DsSection id="banner" title="Banner" note="banner.tsx. A full-width strip under the top bar. One sentence and one action. A note can be dismissed; a warning stays until it is resolved.">
+      <DsSection id="banner" title="Banner" note="banner.tsx. A full-width strip on the canvas under the top bar, a hairline under it. A status icon, one sentence (an ink title, then muted text) and one action, which stays ink: the banner is chrome, and the page carries the view's orange button. A note can be dismissed; a warning stays until it is resolved.">
         <Specimen flush className="overflow-hidden">
           <Banner dismissible>
             <BannerText title="Your weekly credits reset on Monday.">Top-up credits carry over.</BannerText>
           </Banner>
           <Banner variant="info" dismissible>
+            <Info aria-hidden className="size-4 shrink-0 text-info" />
             <BannerText title="Photo Library finished reading.">86 items are ready to search.</BannerText>
             <BannerActions>
               <Button size="sm" variant="outline">Open</Button>
             </BannerActions>
           </Banner>
           <Banner variant="warning">
+            <TriangleAlert aria-hidden className="size-4 shrink-0 text-warning" />
             <BannerText title="You've used 80% of your credits.">At this pace you&apos;ll run out on Friday.</BannerText>
             <BannerActions>
               <Button size="sm">Top up</Button>
             </BannerActions>
           </Banner>
           <Banner variant="destructive">
+            <CircleAlert aria-hidden className="size-4 shrink-0 text-destructive" />
             <BannerText title="You're out of credits.">Your data is safe. New Sparks are paused until Monday.</BannerText>
             <BannerActions>
               <Button size="sm">Get credits</Button>
             </BannerActions>
           </Banner>
           <Banner variant="brand" className="border-b-0">
+            <CircleCheck aria-hidden className="size-4 shrink-0 text-brand" />
             <BannerText title="250 credits added.">Used after your weekly credits.</BannerText>
           </Banner>
         </Specimen>
-        <p className="type-label">default (dismissible) · info · warning · destructive · brand. On a phone the action wraps under the sentence.</p>
+        <p className="type-label">default (dismissible) · info · warning · destructive · brand. In Spark the status icon carries the color (paper draws a 4px bar instead). On a phone the action wraps under the sentence.</p>
       </DsSection>
 
       <DsSection id="toast" title="Toast" note="sonner.tsx. Bottom centre, one at a time, four seconds. Use toast() from sonner. Never for errors a person must fix.">
@@ -140,7 +145,7 @@ export default function FeedbackPage() {
             <Spec
               first={120}
               rows={[
-                ["Anatomy", "356px wide at most, 16px padding, 9px radius, edge outline, float shadow. Title 14/500; one muted line under it."],
+                ["Anatomy", "356px wide at most, 16px padding, 12px radius, edge outline, float shadow. Title 14/500; one muted line under it."],
                 ["Wording", "Past tense, what happened: Link copied, Photo Library disconnected. No full stop."],
                 ["Action", "At most one, and only to undo or retry."],
               ]}
@@ -149,7 +154,7 @@ export default function FeedbackPage() {
         </div>
       </DsSection>
 
-      <DsSection id="meter" title="Meter and progress" note="meter.tsx and progress.tsx. The meter is green, turns mustard at 80% and red at the limit. Credit just added is drawn in cyan at the end.">
+      <DsSection id="meter" title="Meter and progress" note="meter.tsx and progress.tsx. Round, 8px tall, on a gray track. The meter is brand orange until 80%, then amber (warning), then red at the limit; the numbers stay ink. Credit just added is a pale orange segment at the end. Progress is orange.">
         <div className="grid gap-4 lg:grid-cols-2">
           <Specimen title="Meter by level" className="grid gap-6">
             <Meter label="Credits" used={25} total={125} hint="Resets Monday" />
@@ -214,7 +219,7 @@ export default function FeedbackPage() {
             ["Under 300ms", "Show nothing. A flash of loading is worse than a short wait."],
             ["Up to 2s", "A spinner in the button that was pressed, or skeletons in place of the content."],
             ["Longer", "Say what is happening and how far along it is: a line of text, or Progress when the length is known."],
-            ["Less motion", "Spinner, skeleton and the mark all hold still when the person has asked for reduced motion."],
+            ["Motion", "Spinner, skeleton and the mark always move. Spark doesn't hold them still for a reduced-motion setting."],
           ]}
         />
       </DsSection>

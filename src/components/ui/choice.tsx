@@ -5,7 +5,8 @@ import { cn } from "cn"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 // Choice list: a radio group drawn as stacked rows (pick one plan, one pack, one option).
-// Row: 1px --border, ink on hover and when chosen. The chosen row can open extra controls below.
+// Row: 1px --border, a stronger edge on hover (ink on paper), ink when chosen. The chosen row can open extra controls below.
+// 12px in the tool (a card inside a 16px dialog); anything nested in a row takes 8.
 
 const ChoiceCtx = React.createContext<string | undefined>(undefined)
 
@@ -65,7 +66,7 @@ function ChoiceItem({
       data-state={checked ? "checked" : "unchecked"}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "rounded-md border border-border hover:border-foreground data-[state=checked]:border-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+        "rounded-lg border border-border hover:border-edge-hover data-[state=checked]:border-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className
       )}
     >

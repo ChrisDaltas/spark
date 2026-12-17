@@ -41,7 +41,7 @@ export function FilmPlayer() {
               setStarted(true)
               void video.current?.play()
             }}
-            className="group absolute inset-0 grid cursor-pointer place-items-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground"
+            className="group absolute inset-0 grid cursor-pointer place-items-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
           >
             <span className="grid size-16 place-items-center rounded-full border bg-background text-foreground shadow-float transition-transform group-hover:scale-105">
               <Play className="size-6 translate-x-0.5 fill-current" />
@@ -62,7 +62,7 @@ export function FilmPlayer() {
                   setStarted(true)
                 }}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
+                  "flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                   active && "bg-accent"
                 )}
               >

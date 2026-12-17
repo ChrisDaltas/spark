@@ -42,7 +42,7 @@ export function ExampleCard({ example, compact = false, className }: { example: 
     <Link
       href={`/spark/${example.slug}`}
       data-slot="example-card"
-      className={cn("group flex flex-col overflow-hidden rounded-lg border bg-card hover:border-edge", className)}
+      className={cn("group flex flex-col overflow-hidden rounded-lg border bg-card transition-colors hover:border-edge", className)}
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b bg-muted">
         <Image
@@ -54,13 +54,13 @@ export function ExampleCard({ example, compact = false, className }: { example: 
         />
       </div>
       <FileMixBar mix={example.mix} className="border-b" />
-      <div className="flex flex-1 flex-col px-5 pt-4 pb-4">
+      <div className="flex flex-1 flex-col p-4">
         <p className="flex items-baseline justify-between gap-3">
-          <span className="shrink-0 type-key">{example.category}</span>
+          <span className="shrink-0 type-label">{example.category}</span>
           <span className="min-w-0 truncate type-label">{example.fileCount.toLocaleString("en-US")} files</span>
         </p>
         <h3 className="mt-2 type-heading-md">{example.title}</h3>
-        <p className="mt-1.5 type-body-sm text-muted-foreground">“{example.primary.q}”</p>
+        <p className="mt-1.5 type-body-sm text-pretty text-muted-foreground">“{example.primary.q}”</p>
         <div className={cn("mt-4 flex flex-wrap gap-1.5", compact && "hidden")}>
           {kinds
             .filter((k) => example.mix[k])
@@ -73,7 +73,7 @@ export function ExampleCard({ example, compact = false, className }: { example: 
         <div className="mt-auto pt-4">
         <p className="flex items-center justify-between gap-3 border-t pt-3">
           <span className="type-label">Free to try</span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium">
+          <span className="inline-flex items-center gap-1.5 type-ui">
             Try it <ArrowRight className="size-3.5 translate-y-px transition-transform group-hover:translate-x-0.5" />
           </span>
         </p>

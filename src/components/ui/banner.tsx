@@ -6,9 +6,11 @@ import { X } from "lucide-react"
 import { cn } from "cn"
 
 // Page banner: a full-width strip under the app bar. One line on wide screens, the action
-// wraps under the text on phones. Same 4px status bar on the left as the boxed Alert.
+// wraps under the text on phones. On paper the same 4px status bar on the left as the boxed Alert;
+// the tool has no bar (--size-callout-stripe is 0) and the caller's status icon carries the status.
+// The ground is the page on paper and the white canvas in the tool, text stays ink.
 const bannerVariants = cva(
-  "relative border-b border-edge bg-background before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-['']",
+  "relative border-b border-edge bg-banner before:absolute before:inset-y-0 before:left-0 before:w-(--size-callout-stripe) before:content-['']",
   {
     variants: {
       variant: {
@@ -48,13 +50,15 @@ function Banner({
       {...props}
     >
       <div className="flex items-start gap-3 py-2.5 pr-2 pl-5 sm:items-center sm:pr-5 sm:pl-6 lg:pr-6">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">{children}</div>
+        {/* On phones the message wraps: the status icon pins to the first line and the text and the
+            wrapped action share one column beside it. */}
+        <div className="relative flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:has-[>svg]:pl-8 max-sm:[&>svg]:absolute max-sm:[&>svg]:top-0.5 max-sm:[&>svg]:left-0">{children}</div>
         {closable && (
           <button
             type="button"
             onClick={() => (onDismiss ? onDismiss() : setHidden(true))}
             aria-label="Dismiss"
-            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <X className="size-4" />
           </button>

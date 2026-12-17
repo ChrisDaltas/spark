@@ -1058,6 +1058,24 @@ const planReferences = [
   },
 ]
 
+const lookSources = [
+  {
+    name: "GrowAI UI kit · Figma",
+    href: "https://www.figma.com/design/R3ZOMJt2L3NOwxyn3junEs",
+    took: "The structure and sizes: a gray shell around an inset white canvas, corners that step down as things nest (16, 12, 8), hairline strokes, quiet raised controls, an ink primary, ink filter pills, tinted icon tiles, a gray tray around the prompt box. Its green-tinted colors and its font were not used.",
+  },
+  {
+    name: "apple.com · palette",
+    href: "https://www.apple.com",
+    took: "The neutral grays (#F5F5F7 shell, #1D1D1F ink, #6E6E73 muted text, #D2D2D7 edges) and the green, yellow, blue and crimson-leaning red that became Spark's status colors. Calm and neutral, without the kit's green cast.",
+  },
+  {
+    name: "Apple Fitness · Workout tile",
+    href: "https://www.apple.com/apple-fitness-plus/",
+    took: "The one brand color: the Workout tile's orange, sampled as orange-500 (#F94500). It marks what Spark is (the mark, credit meters, the focus ring) and the one action that matters in a view, on orange-600 so its white label reads at 4.6:1.",
+  },
+]
+
 const buildLog = [
   { date: "Dec 4", what: "Read all 13 pages of graphon.ai and 222 docs pages into two research digests." },
   { date: "Dec 4", what: "Extracted the site's design tokens and delivered them as a shadcn/ui theme, with a living reference at /design-system and a matching Paper file." },
@@ -1122,6 +1140,7 @@ const buildLog = [
   { date: "Dec 10", what: "Introductory prices carried into the upgrade dialog, the billing page, invoices and the receipt, and the email the terms promise: a notice 30 days before a price changes, with the date, the price before and after, what stays the same, and yearly as the way to pay less. Four billing screens on Mobbin set its shape." },
   { date: "Dec 10", what: "Rebuilt the cover page and the plan to show, not tell. The cover opens on the project objective, then each part of the work (brand, onboarding, workspace for everyone, workspace for developers, pricing and credits, emails, design system) in a side-scrolling row of live screens, after four carousels on Mobbin. Added a chart of how free becomes paid: five tries with no account, 25 credits for signing up, 25 more every Monday, then paid, with what each step teaches us. /prd is now nine screens with one headline and one picture each, and the open questions say what we don't know and how we find out. The design system opens on highlights from every section, Actions is now Buttons, and the carousel joined the system. Live previews load only when they come on screen." },
   { date: "Dec 10", what: "Two clocks. Credits now reset every Monday on every plan, paid ones included, and billing stays monthly: the plans read 25, 125, 6,250 and 25,000 credits a week, the pace line names the day you will run out (\"on Friday\"), the usage history is drawn by the week, and the billing page says when the next bill is and when credits reset as two separate rows. The pricing page has a question for it, and the emails follow: 80% and 100% at most once a week, the earlier ones once each. The auto top-up limit stays monthly because it is money." },
+  { date: "Dec 16", what: "Restyled Spark from the ground up. The structure and sizes come from the GrowAI UI kit in Figma (a gray shell around a white canvas inset 12px, 16/12/8px corners as things nest, hairlines, quiet raised buttons, an ink primary, ink filter pills, a gray tray around the prompt box), the neutrals from apple.com's grays (a new gray ramp), the status colors from Apple's green, yellow, blue and a crimson-leaning red, and one brand color: orange, sampled from the Workout tile. Orange marks what Spark is and the one action that matters in a view; the usage banner's button stays ink so a page never shows two. Inter Display (Inter at its 32pt optical size) is now the only font in Spark, and the type scale became tokens per surface, so the same classes read Inter Display in Spark and Instrument Sans on Graphon Labs' pages, which did not change. Measured on the color reference: text 16.8:1 on the canvas, muted text 5.1:1, the orange button's label 4.6:1, field outlines 3.6:1. DESIGN.md and every page of the design system were rewritten to match the code." },
 ]
 
 export default function NotesPage() {
@@ -1200,6 +1219,27 @@ export default function NotesPage() {
               ))}
             </TableBody>
           </Table>
+          <h2 className="mt-14 type-heading-lg">Spark&apos;s look (Dec 16, 2026)</h2>
+          <p className="mt-3 max-w-measure type-body text-muted-foreground">
+            Spark is software people work in for hours, so it should read as a calm product, not a brochure. The structure
+            comes from a UI kit built for that, the colors from apple.com, and one orange makes it recognisable. Graphon
+            Labs&apos; own pages keep the paper and ink of graphon.ai.
+          </p>
+          <ul className="mt-8 border-t border-foreground">
+            {lookSources.map((r) => (
+              <li key={r.href} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[260px_1fr]">
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="type-heading-sm underline hover:decoration-2"
+                >
+                  {r.name}
+                </a>
+                <span className="type-body-sm text-muted-foreground">{r.took}</span>
+              </li>
+            ))}
+          </ul>
           <h2 className="mt-14 type-heading-lg">Billing and plan</h2>
           <p className="mt-3 max-w-measure type-body text-muted-foreground">
             Where a workspace sees its plan, its credits over time, auto top-up and invoices. Every number follows the demo

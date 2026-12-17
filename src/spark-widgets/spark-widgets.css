@@ -234,6 +234,28 @@
   gap: 64px 16px;
   padding-bottom: 48px;
 }
+/* Narrower than two cells (a phone): the widgets are laid out for 196, so instead of squeezing the
+ * cells (their text and charts clipped at ~167) the grid keeps its 196px cells and is scaled down
+ * whole, like a phone's widgets on a smaller screen. */
+@container (max-width: 407.98px) {
+  .widget-grid,
+  .widget-gallery {
+    --cell: 196px;
+    zoom: 0.85;
+  }
+}
+@container (max-width: 346px) {
+  .widget-grid,
+  .widget-gallery {
+    zoom: 0.78;
+  }
+}
+@container (max-width: 317px) {
+  .widget-grid,
+  .widget-gallery {
+    zoom: 0.7;
+  }
+}
 @container (min-width: 620px) {
   .widget-grid,
   .widget-gallery {
@@ -250,6 +272,11 @@
   .widget-grid,
   .widget-gallery {
     --cols: 5;
+  }
+  /* A layout drawn for four columns (a template's preview) stops at four, so no empty fifth column
+   * pushes the content short of its header. */
+  .widget-grid.widget-grid--4 {
+    --cols: 4;
   }
 }
 

@@ -4,6 +4,16 @@ import { DsPage, DsSection, Dual, Rules, Spec, Specimen } from "@/components/des
 
 export const metadata: Metadata = { title: "Logo" }
 
+/** The logo's colorways: the core three, then orange as a ground, then the aqua alternate. */
+const colorways: { theme: "light" | "dark"; ground: string; ink: string; mark?: string; form?: "icon"; by?: boolean; label: string }[] = [
+  { theme: "light", ground: "bg-card", ink: "text-foreground", label: "Ink on white · the default" },
+  { theme: "dark", ground: "bg-card", ink: "text-foreground", label: "White on ink · dark mode, dark goods" },
+  { theme: "light", ground: "bg-card", ink: "text-foreground", mark: "text-brand", label: "Orange mark · as the product shows it" },
+  { theme: "light", ground: "bg-brand", ink: "text-brand-foreground", label: "White on orange · social, stickers, print" },
+  { theme: "light", ground: "bg-card", ink: "", form: "icon", label: "App icon · white mark on an orange tile" },
+  { theme: "light", ground: "bg-brand-alt", ink: "text-brand-alt-foreground", by: true, label: "Ink on aqua · the alternate, beside Graphon Labs" },
+]
+
 /** A logo on a centred stage of a fixed height, so every form sits on the same baseline grid. */
 function Plate({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
@@ -19,7 +29,7 @@ export default function LogoPage() {
     <DsPage
       group="Brand"
       title="Logo"
-      lede="Spark is a product of Graphon Labs, as Claude is a product of Anthropic. It has three forms: the lockup, the wordmark and the mark. All three are one color, ink or paper."
+      lede="Spark is a product of Graphon Labs, as Claude is a product of Anthropic. It has three forms: the lockup, the wordmark and the mark. The logo is ink or white; orange, Spark's one color, belongs to the mark."
     >
       <DsSection id="forms" title="Three forms" note="Drawn from the supplied artwork (public/brand/spark). The mark is nine strokes turning around a centre.">
         <Dual className="grid gap-4">
@@ -29,15 +39,15 @@ export default function LogoPage() {
           <Plate label="Wordmark · the app's corner">
             <SparkWordmark className="h-7" />
           </Plate>
-          <Plate label="Mark · the product's voice">
-            <SparkMark className="size-14" />
+          <Plate label="Mark · the product's voice, in orange">
+            <SparkMark className="size-14 text-brand" />
           </Plate>
         </Dual>
         <Spec
           rows={[
             ["Lockup", "Merchandise, business cards, social, slides, the sign-up page. Never inside the app."],
             ["Wordmark", "The top-left corner of the app, alone, 15px cap height. Add “by Graphon Labs” where the product is being introduced."],
-            ["Mark", "Beside the home heading, under the latest result, turning while Spark reads, at the top of the collapsed rail, and as the tab icon."],
+            ["Mark", "In orange: beside the home heading, under the latest result, turning while Spark reads, at the top of the collapsed rail. White on an orange tile, it is the app and tab icon."],
           ]}
         />
       </DsSection>
@@ -57,16 +67,16 @@ export default function LogoPage() {
               <span className="absolute bottom-0 left-1/2 flex h-[1em] -translate-x-1/2 items-center type-label">x</span>
             </div>
           </Specimen>
-          <Specimen title="Sizes" note="by cap height" className="grid h-64 content-center gap-5">
+          <Specimen title="Sizes" note="by cap height" className="grid min-h-64 content-center gap-5">
             {[
               { size: 40, use: "Posters, slides" },
               { size: 24, use: "Print, sign-up" },
               { size: 15, use: "App corner (wordmark)" },
               { size: 12, use: "Smallest lockup" },
             ].map((s) => (
-              <div key={s.size} className="grid grid-cols-[1fr_auto] items-center gap-6">
+              <div key={s.size} className="grid items-center gap-x-6 gap-y-1 sm:grid-cols-[1fr_auto]">
                 <SparkLockup style={{ fontSize: s.size }} />
-                <span className="w-44 type-label">
+                <span className="type-label sm:w-44">
                   {s.size}px · {s.use}
                 </span>
               </div>
@@ -82,31 +92,45 @@ export default function LogoPage() {
         />
       </DsSection>
 
-      <DsSection id="color" title="Color" note="The logo is ink on paper or paper on ink. In print the mark may sit in ink on cyan; in the product it never does.">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            { theme: "light", ground: "bg-background", label: "Ink on paper · the default", mark: false },
-            { theme: "dark", ground: "bg-background", label: "Paper on ink · dark mode, dark goods", mark: false },
-            { theme: "light", ground: "bg-brand", label: "Mark in ink on cyan · print and stickers only", mark: true },
-          ].map((c) => (
-            <div key={c.label} className="grid gap-2">
-              <div data-surface="tool" data-theme={c.theme} className={`flex h-40 items-center justify-center rounded-lg border text-foreground ${c.ground}`}>
-                {c.mark ? <SparkMark className="size-14" /> : <SparkLockup />}
+      <DsSection
+        id="color"
+        title="Color"
+        note="Orange is Spark's color and the mark wears it. On an orange ground the whole logo turns white. Graphon Labs' aqua is the alternate: it shows where Spark stands beside its parent, never beside orange, and never in the product."
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {colorways.map((c) => (
+            <div key={c.label} className="grid content-start gap-2">
+              <div data-surface="tool" data-theme={c.theme} className={`flex h-40 flex-col items-center justify-center gap-3 rounded-lg border ${c.ground}`}>
+                {c.form === "icon" ? (
+                  <span className="flex size-16 items-center justify-center rounded-[22%] bg-brand text-brand-foreground">
+                    <SparkMark className="size-[62%]" />
+                  </span>
+                ) : (
+                  <SparkLockup className={c.ink} markClassName={c.mark} />
+                )}
+                {c.by && <span className="type-label text-brand-alt-foreground">by Graphon Labs</span>}
               </div>
               <p className="type-label">{c.label}</p>
             </div>
           ))}
         </div>
+        <Spec
+          rows={[
+            ["Orange", "orange-500. The mark in the product, the app icon, stickers, the painted edge of a card, the inside of a mug. Once per object."],
+            ["Ink and white", "The wordmark and the lockup are always one of these. On orange, white; on aqua, ink."],
+            ["Aqua, the alternate", "cyan-500, Graphon Labs' color. For “Spark by Graphon Labs” moments: an event shared with Graphon, the maker's label in a garment, one sticker in a set. Never on the same object as orange, never a button, never in the product."],
+          ]}
+        />
         <Rules
           yes={[
-            "Use the supplied artwork, in ink or in paper.",
+            "Use the supplied artwork in ink or white; let the mark alone be orange.",
+            "Put it on a flat, quiet ground: white, ink, natural materials, or flat orange.",
             "Give it one cap height of clear space.",
-            "Put it on a flat, quiet ground: paper, ink, natural materials.",
           ]}
           no={[
-            "Recolor it, outline it, or add a shadow or gradient.",
-            "Stretch, rotate or rearrange the mark and the wordmark.",
-            "Set “Spark” in a font, or put the lockup inside the app.",
+            "Color the wordmark, outline it, or add a shadow or gradient.",
+            "Use aqua on its own for Spark, or put orange and aqua on one object.",
+            "Stretch, rotate or rearrange the mark and the wordmark, or set “Spark” in a font.",
           ]}
         />
       </DsSection>
@@ -124,20 +148,20 @@ export default function LogoPage() {
           <div className="grid grid-cols-[120px_1fr] items-center gap-4">
             <span className="type-label">Home heading</span>
             <span className="flex items-center gap-3 type-heading-lg">
-              <SparkMark className="size-7" /> What are you working on?
+              <SparkMark className="size-7 text-brand" /> What are you working on?
             </span>
           </div>
           <div className="grid grid-cols-[120px_1fr] items-center gap-4">
             <span className="type-label">Reading</span>
             <span className="flex items-center gap-2 type-body-sm">
-              <SparkMark thinking className="size-4" /> Reading 3 files…
+              <SparkMark thinking className="size-4 text-brand" /> Reading 3 files…
             </span>
           </div>
           <div className="grid grid-cols-[120px_1fr] items-center gap-4">
             <span className="type-label">Tab and app icon</span>
             <span className="flex items-end gap-3">
               {[64, 40, 24, 16].map((s) => (
-                <span key={s} className="inline-flex items-center justify-center rounded-[22%] bg-foreground text-background" style={{ width: s, height: s }}>
+                <span key={s} className="inline-flex items-center justify-center rounded-[22%] bg-brand text-brand-foreground" style={{ width: s, height: s }}>
                   <SparkMark className="size-[62%]" />
                 </span>
               ))}

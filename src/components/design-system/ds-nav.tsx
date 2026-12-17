@@ -45,7 +45,7 @@ function Links({ section, onNavigate }: { section: SectionId; onNavigate?: () =>
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-8 items-center rounded-md px-2.5 type-ui font-normal hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
+                    "flex h-8 items-center rounded-md px-2.5 type-ui font-normal hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                     active && "bg-accent font-medium"
                   )}
                 >
