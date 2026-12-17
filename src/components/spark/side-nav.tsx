@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Blocks, ChevronDown, Folder, History, LayoutDashboard, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plus, UserPlus, X } from "lucide-react"
+import { Blocks, ChevronDown, Folder, History, LayoutDashboard, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, Pin, Plus, UserPlus, UserRound, X } from "lucide-react"
 import { cn } from "cn"
 import { SparkLogo, SparkMark } from "@/components/brand/spark-logo"
 import { useTheme, type Theme } from "@/components/spark/appearance"
@@ -165,38 +165,83 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   )
 }
 
-function AccountMenu() {
-  const { planId } = useDemo()
+/**
+ * The account menu, at the foot of the nav and of the rail (`rail`: the avatar alone, opening to the
+ * right). A visitor has one too, under the sign-up card: Appearance must be reachable before there
+ * is an account, so the card never stands in the menu's place.
+ */
+function AccountMenu({ rail = false }: { rail?: boolean }) {
+  const { preset, planId } = useDemo()
   const [theme, setTheme] = useTheme()
+  const visitor = preset.mode === "anonymous"
+  const name = visitor ? "Visitor" : "Maya Ortiz"
+  const sub = visitor ? "No account yet" : `${getPlan(planId).name} plan`
+  const avatar = visitor ? (
+    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-edge bg-control text-muted-foreground">
+      <UserRound className="size-4" />
+    </span>
+  ) : (
+    <Avatar name={name} />
+  )
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent data-[state=open]:bg-accent">
-        <Avatar name="Maya Ortiz" />
-        <span className="grid min-w-0 flex-1">
-          <span className="truncate type-ui leading-normal">Maya Ortiz</span>
-          <span className="truncate type-label">{getPlan(planId).name} plan</span>
-        </span>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" side="top" className="min-w-55">
-        <DropdownMenuLabel>maya@example.com</DropdownMenuLabel>
-        <DropdownMenuItem asChild>
-          <Link href="/spark/billing">Billing and plan</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/spark/feedback">Give feedback</Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        {/* Developer pages left the nav (Dec 9, 2026); they stay one menu away from any page. */}
-        <DropdownMenuLabel className="type-key">Developer</DropdownMenuLabel>
-        <DropdownMenuItem asChild>
-          <Link href="/spark/data">Data sources</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/spark/connections">Connections</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/spark/api">API</Link>
-        </DropdownMenuItem>
+      {rail ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger
+              aria-label={`${name}, ${sub}. Open the account menu.`}
+              className="inline-flex cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {avatar}
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent side="right">
+            {name} · {sub}
+          </TooltipContent>
+        </Tooltip>
+      ) : (
+        <DropdownMenuTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-accent data-[state=open]:bg-accent">
+          {avatar}
+          <span className="grid min-w-0 flex-1">
+            <span className="truncate type-ui leading-normal">{name}</span>
+            <span className="truncate type-label">{sub}</span>
+          </span>
+        </DropdownMenuTrigger>
+      )}
+      <DropdownMenuContent align={rail ? "end" : "start"} side={rail ? "right" : "top"} className="min-w-55">
+        {visitor ? (
+          <>
+            <DropdownMenuLabel>Not signed in</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+              <Link href="/signup?plan=free">Sign up free</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/signup?mode=signin">Sign in</Link>
+            </DropdownMenuItem>
+          </>
+        ) : (
+          <>
+            <DropdownMenuLabel>maya@example.com</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+              <Link href="/spark/billing">Billing and plan</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/spark/feedback">Give feedback</Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            {/* Developer pages left the nav (Dec 9, 2026); they stay one menu away from any page. */}
+            <DropdownMenuLabel className="type-key">Developer</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+              <Link href="/spark/data">Data sources</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/spark/connections">Connections</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/spark/api">API</Link>
+            </DropdownMenuItem>
+          </>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="type-key">Appearance</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
@@ -204,10 +249,14 @@ function AccountMenu() {
           <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="system">Match system</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/emails/inbox">See the emails</Link>
-        </DropdownMenuItem>
+        {!visitor && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/emails/inbox">See the emails</Link>
+            </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -328,18 +377,18 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="grid shrink-0 gap-3 px-3 pt-2 pb-3">
-        {visitor ? (
+        {visitor && (
           // The kit's upgrade card: a soft bordered card on the shell. Its button is ink: the top
-          // bar's Sign up free is a visitor's one orange button, on every page.
+          // bar's Sign up free is a visitor's one orange button, on every page. It sits over the
+          // account menu, never in its place.
           <div className="grid gap-3 rounded-lg border bg-card p-3">
             <p className="type-body-sm text-muted-foreground">Keep your Sparks and connect all of your data.</p>
             <Button asChild>
               <Link href="/signup?plan=free">Sign up free</Link>
             </Button>
           </div>
-        ) : (
-          <AccountMenu />
         )}
+        <AccountMenu />
       </div>
     </div>
   )
@@ -393,7 +442,7 @@ function RailMenu({ icon: Icon, label, empty, items }: {
  * nav (there the top button opens the full nav over the page instead of pushing it).
  */
 function NavRail({ narrow }: { narrow?: boolean }) {
-  const { preset, planId } = useDemo()
+  const { preset } = useDemo()
   const { toggleCollapsed, setDrawerOpen } = useShell()
   const path = usePathname()
   const visitor = preset.mode === "anonymous"
@@ -464,8 +513,8 @@ function NavRail({ narrow }: { narrow?: boolean }) {
           }
         />
       </div>
-      <div className="mt-auto flex w-full shrink-0 justify-center pt-2 pb-3">
-        {visitor ? (
+      <div className="mt-auto flex w-full shrink-0 flex-col items-center gap-3 pt-2 pb-3">
+        {visitor && (
           // The open nav's sign-up card, folded to its ink button (the top bar carries the orange one).
           <Tooltip>
             <TooltipTrigger asChild>
@@ -477,20 +526,8 @@ function NavRail({ narrow }: { narrow?: boolean }) {
             </TooltipTrigger>
             <TooltipContent side="right">Sign up free</TooltipContent>
           </Tooltip>
-        ) : (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                href="/spark/billing"
-                aria-label={`Maya Ortiz, ${getPlan(planId).name} plan`}
-                className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <Avatar name="Maya Ortiz" />
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="right">Maya Ortiz · {getPlan(planId).name} plan</TooltipContent>
-          </Tooltip>
         )}
+        <AccountMenu rail />
       </div>
     </div>
   )

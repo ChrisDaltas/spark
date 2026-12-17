@@ -264,7 +264,7 @@ export default function DesignSystemPage() {
       >
         <ScaleTable
           title="Scale 1 · Display · Fraunces"
-          rule="Marketing page headlines only: landing, pricing, email hero, footer. Never in product UI. Weight 400, always with SOFT 100, WONK 1, opsz 144."
+          rule="Marketing page headlines only: landing, pricing, footer. Never in product UI. Weight 400, always with SOFT 100, WONK 1, opsz 144."
           rows={displayScale}
         />
         <ScaleTable
@@ -728,7 +728,8 @@ export default function DesignSystemPage() {
         </Group>
         <Group title="Email" className="grid max-w-doc gap-3">
           <p className="type-body-sm text-muted-foreground">
-            Emails use the same tokens as literal values (<code className="type-key">src/lib/email-tokens.ts</code>), tables and
+            Emails left this surface on Dec 17, 2026: they are Spark&apos;s, so they wear Spark&apos;s look (a white card, hairlines, one
+            orange button, Inter). They take Spark&apos;s tokens as literal values (<code className="type-key">src/lib/email-tokens.ts</code>), in tables and
             inline styles. Every one opens with thanks, shows used and left, offers one thing to try, three community examples
             with what they cost, and a feedback line.
           </p>

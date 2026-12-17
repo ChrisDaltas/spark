@@ -8,6 +8,7 @@ import { Carousel, CarouselControls, CarouselItem, CarouselTrack } from "@/compo
 
 // One part of the project as a row of snapshots that scrolls sideways. Each snapshot is the real
 // page, drawn small and live, and opens that page; the button in the row's header opens the whole part.
+// Both open in a new tab, so the cover page stays open to come back to.
 
 export type Shot = {
   /** Where the snapshot goes when pressed. */
@@ -49,7 +50,7 @@ export function WorkRow({ work, className }: { work: Work; className?: string })
           </div>
           <div className="flex items-center gap-2">
             <Button asChild size="sm" variant="outline">
-              <Link href={work.open.href}>
+              <Link href={work.open.href} target="_blank">
                 {work.open.label} <ArrowRight className="translate-y-px" />
               </Link>
             </Button>
@@ -61,6 +62,7 @@ export function WorkRow({ work, className }: { work: Work; className?: string })
             <CarouselItem key={shot.href + shot.title} className={s.item}>
               <Link
                 href={shot.href}
+                target="_blank"
                 className="group grid h-full content-start gap-3 rounded-lg border bg-card p-3 hover:border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {shot.img ? (

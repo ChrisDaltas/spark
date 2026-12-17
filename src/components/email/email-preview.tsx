@@ -1,7 +1,9 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { cn } from "cn"
-import { Logo } from "@/components/brand/logo"
+import { SparkLockup } from "@/components/brand/spark-logo"
+import { ToolSurface } from "@/components/spark/appearance"
+import { ThemeToggle } from "@/components/spark/theme-toggle"
 import { EmailViewer } from "@/components/email/email-viewer"
 import { emailMeta, FROM, type EmailGroup, type EmailMeta } from "@/components/email/emails"
 import { Button } from "@/components/ui/button"
@@ -31,10 +33,12 @@ const audience: [string, string, string, string][] = [
 export function EmailPreview({ email }: { email: EmailMeta }) {
   return (
     <div className="flex min-h-screen flex-1 flex-col">
-      <header className="sticky top-0 z-40 border-b border-foreground bg-background">
+      {/* The emails are Spark's, so the pages that show them wear Spark's look too (Dec 17, 2026). */}
+      <ToolSurface />
+      <header className="sticky top-0 z-40 border-b bg-background">
         <div className="flex h-14 items-center gap-4 px-4 sm:px-6">
           <Link href="/" aria-label="Concept index" className="flex shrink-0 items-center">
-            <Logo />
+            <SparkLockup className="text-[length:var(--text-cta)]" markClassName="text-brand" />
           </Link>
           <span className="type-label">Spark emails · concept</span>
           <nav className="ml-auto flex items-center gap-5">
@@ -44,12 +48,13 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
             <Link href="/notes" className="text-sm hover:underline">
               Notes
             </Link>
+            <ThemeToggle />
           </nav>
         </div>
       </header>
 
       <div className="grid flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]">
-        <nav aria-label="Emails" className="order-2 border-t border-foreground lg:order-1 lg:border-t-0 lg:border-r">
+        <nav aria-label="Emails" className="order-2 border-t lg:order-1 lg:border-t-0 lg:border-r">
           <div className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
             {groups.map((g) => (
               <div key={g} className="border-b px-5 pt-4 pb-3">
@@ -91,7 +96,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
 
         <main className="order-1 min-w-0 px-4 pt-6 pb-16 sm:px-8 lg:order-2">
           <div className="mx-auto grid max-w-doc grid-cols-[minmax(0,1fr)] gap-6">
-            <dl className="grid grid-cols-[72px_1fr] gap-x-4 gap-y-1.5 border-t border-foreground pt-4">
+            <dl className="grid grid-cols-[72px_1fr] gap-x-4 gap-y-1.5 border-t pt-4">
               <dt className="type-label pt-0.5">From</dt>
               <dd className="type-body-sm">{FROM}</dd>
               <dt className="type-label pt-0.5">To</dt>
@@ -126,7 +131,7 @@ export function EmailPreview({ email }: { email: EmailMeta }) {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-140 text-left">
                   <thead>
-                    <tr className="border-b border-foreground">
+                    <tr className="border-b">
                       {["Email", "Personal", "Team admins", "Team members"].map((h) => (
                         <th key={h} className="py-2 pr-4 type-key">
                           {h}

@@ -27,7 +27,7 @@ const brand: Work = {
   note: `Spark is a product of Graphon Labs with its own name, voice and story: “${idea}”`,
   open: { href: "/brand", label: "Open the brand" },
   shots: [
-    { href: "/brand", title: "The story", what: "The idea, in four beats, and how Spark sits beside Graphon." },
+    { href: "/brand", title: "The story", what: "The idea, and how Spark sits beside Graphon." },
     { href: "/brand/logo", title: "The logo", what: "The mark, the wordmark, clear space and sizes." },
     { href: "/brand/in-use", title: "Films and the kit", what: "Two short films, then everything the logo goes on." },
     { href: "/brand/in-use#items", title: "The kit", what: "Seven pieces, shot the same way.", img: `${KIT}/kit.jpg` },
@@ -139,7 +139,7 @@ export default function CoverPage() {
     <>
       <ToolSurface />
       <div className="flex min-h-dvh flex-1 flex-col">
-        <CoverNav />
+        <CoverNav newTab />
         <main className="flex-1">
           {/* What this is, who made it, and the films */}
           <section aria-labelledby="cover-title" className="wrap grid items-center gap-x-12 gap-y-10 pt-10 pb-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-14">
@@ -155,12 +155,12 @@ export default function CoverPage() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button asChild size="lg">
-                  <Link href="/spark">
+                  <Link href="/spark" target="_blank">
                     Open the demo <ArrowRight className="translate-y-px" />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/prd">Read the plan</Link>
+                  <Link href="/prd" target="_blank">Read the plan</Link>
                 </Button>
               </div>
               <dl className="flex flex-wrap gap-x-8 gap-y-3 border-t pt-4">
@@ -196,7 +196,7 @@ export default function CoverPage() {
                 <p className="max-w-130 type-body-lg text-muted-foreground">{objective.body}</p>
                 <div>
                   <Button asChild variant="outline">
-                    <Link href="/prd">
+                    <Link href="/prd" target="_blank">
                       See the plan <ArrowRight className="translate-y-px" />
                     </Link>
                   </Button>
@@ -247,14 +247,14 @@ export default function CoverPage() {
           <section aria-label="More" className="border-t">
             <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-8">
               <Button asChild size="lg">
-                <Link href="/spark">
+                <Link href="/spark" target="_blank">
                   Open the demo <ArrowRight className="translate-y-px" />
                 </Link>
               </Button>
-              <Link href="/prd" className="type-ui leading-normal underline hover:decoration-2">
+              <Link href="/prd" target="_blank" className="type-ui leading-normal underline hover:decoration-2">
                 The plan
               </Link>
-              <Link href="/notes" className="type-ui leading-normal underline hover:decoration-2">
+              <Link href="/notes" target="_blank" className="type-ui leading-normal underline hover:decoration-2">
                 Notes and build log
               </Link>
               <a href={concept.repo} target="_blank" rel="noreferrer" className="flex items-center gap-1 type-ui leading-normal underline hover:decoration-2">

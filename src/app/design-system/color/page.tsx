@@ -208,7 +208,7 @@ export default function ColorPage() {
         <HueRamps />
         <div className="grid gap-2">
           <h3 className="type-heading-sm">sand · Graphon Labs&apos; paper</h3>
-          <p className="max-w-measure type-body-sm text-muted-foreground">The warm neutral of graphon.ai, kept for Graphon Labs&apos; own pages (pricing, emails, the marketing site). Spark never reads it. Paper is sand-100, ink sand-950.</p>
+          <p className="max-w-measure type-body-sm text-muted-foreground">The warm neutral of graphon.ai, kept for Graphon Labs&apos; own pages (pricing, the marketing site). Spark never reads it. Paper is sand-100, ink sand-950.</p>
         </div>
         <NeutralRamp name="sand" />
         <Spec

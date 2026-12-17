@@ -1,5 +1,5 @@
 // The Spark brand in words. The story page (/brand) and the cover page (/) both read from here,
-// so the idea, the story and the lines are written once.
+// so the idea and the lines are written once.
 // Every line sells what a person gets (the answer, the time back), never how it works.
 
 export const idea = "You already have the answer."
@@ -8,26 +8,6 @@ export const ideaNote =
   "It’s somewhere in your photo library, your client list, your blueprints, your user data. Spark gets it out in seconds and shows you where it was. Think Google plus ChatGPT, for your own stuff."
 
 export const pair = "Graphon keeps. Spark finds."
-
-/** The story in four beats. Each is a heading and a short paragraph. */
-export const story: { title: string; body: string }[] = [
-  {
-    title: "Keeping got easy.",
-    body: "Forty thousand photos. Six years of client email. Every drawing set, every export, every recording. Storage got cheap, so we kept all of it.",
-  },
-  {
-    title: "Using it didn’t.",
-    body: "The web has Google. The world’s knowledge has ChatGPT. Your own stuff has folders. So the answer you need sits in there unused, while you spend an afternoon looking or go without.",
-  },
-  {
-    title: "Now you get it in seconds.",
-    body: "The clips for the birthday video. The clients who have gone quiet. The sheet that settles it on site. Why users left in March. Spark hands it over and shows you where it was. Nothing to organise first. Nothing to learn.",
-  },
-  {
-    title: "Underneath is Graphon.",
-    body: "Graphon Labs builds the graph: everything you store, connected to everything else, across video, audio, photos, documents and data. A graph on its own is silent. A spark is what happens when a few words cross it and a connection closes.",
-  },
-]
 
 export const nameAndMark: [string, string][] = [
   ["The name", "A spark is the smallest visible sign that a connection has been made. The word is short, it is a noun and a verb, and it says what the product feels like at its best: something lights up."],

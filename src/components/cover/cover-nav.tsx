@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { SparkLockup } from "@/components/brand/spark-logo"
+import { ThemeToggle } from "@/components/spark/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { concept } from "@/lib/concept"
 
@@ -10,8 +11,12 @@ const links = [
   { href: "/prd", label: "PRD" },
 ]
 
-/** The bar across the cover page and the PRD: the lockup, who it is for, and the four ways in. */
-export function CoverNav({ current }: { current?: string }) {
+/**
+ * The bar across the cover page and the PRD: the lockup, who it is for, the four ways in, and the
+ * light and dark button. `newTab` (the cover page) opens each way in beside the page, so the cover
+ * stays open to come back to.
+ */
+export function CoverNav({ current, newTab = false }: { current?: string; newTab?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-veil backdrop-blur-sm">
       <div className="wrap flex h-14 items-center gap-3">
@@ -22,12 +27,13 @@ export function CoverNav({ current }: { current?: string }) {
         <nav aria-label="Concept" className="ml-auto flex items-center gap-1">
           {links.map((l) => (
             <Button key={l.href} asChild size="sm" variant={l.href === current ? "secondary" : "ghost"} className={l.href === "/spark" ? undefined : "hidden sm:inline-flex"}>
-              <Link href={l.href} aria-current={l.href === current ? "page" : undefined}>
+              <Link href={l.href} aria-current={l.href === current ? "page" : undefined} {...(newTab ? { target: "_blank" } : null)}>
                 {l.label}
               </Link>
             </Button>
           ))}
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   )

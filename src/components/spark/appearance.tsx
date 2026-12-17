@@ -37,9 +37,16 @@ export function useTheme(): [Theme, (t: Theme) => void] {
   return [theme, set]
 }
 
+const isDark = (theme: Theme) => theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+
+/** Is Spark dark right now? Follows the setting and, on "Match system", the device. */
+export function useDark(): boolean {
+  return React.useSyncExternalStore(subscribe, () => isDark(read()), () => false)
+}
+
 /** Keep in step with appearanceScript, which does the same before the first paint. */
 function apply(theme: Theme) {
-  const dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+  const dark = isDark(theme)
   const html = document.documentElement
   html.dataset.surface = "tool"
   if (dark) html.dataset.theme = "dark"

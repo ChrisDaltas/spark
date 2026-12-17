@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react"
 import { SparkMark } from "@/components/brand/spark-logo"
 import { DsPage, DsSection, Rules, Spec, Specimen } from "@/components/design-system/kit"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { beside, idea, ideaNote, lines, nameAndMark, pair, shared, story, traits, underneath, voice } from "@/lib/brand-story"
+import { beside, idea, ideaNote, lines, nameAndMark, shared, traits, underneath, voice } from "@/lib/brand-story"
 
 export const metadata: Metadata = { title: { absolute: "Story · Spark brand" } }
 
@@ -20,19 +20,6 @@ export default function BrandStoryPage() {
           <p className="max-w-chat type-stat leading-[1.1] text-balance">{idea}</p>
           <p className="max-w-measure type-body-lg text-muted-foreground">{ideaNote}</p>
         </div>
-      </DsSection>
-
-      <DsSection id="story" title="The story" note="Four beats. Read in order they are the whole narrative; each also stands alone as a caption, a slide or the opening of a film.">
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {story.map((beat, i) => (
-            <li key={beat.title} className="grid content-start gap-2 rounded-lg border bg-background p-5">
-              <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <span className="type-heading-md">{beat.title}</span>
-              <span className="type-body text-muted-foreground">{beat.body}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="type-heading-lg">{pair}</p>
       </DsSection>
 
       <DsSection id="name" title="The name and the mark">
