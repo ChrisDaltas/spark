@@ -4,5 +4,5 @@ export const concept = {
   madeFor: "Graphon Labs",
   date: "December 9, 2026",
   timeSpent: "3 hours 15 minutes",
-  repo: "https://github.com/ChrisDaltas/graphon-spark-concept",
+  repo: "https://github.com/ChrisDaltas/spark",
 }
