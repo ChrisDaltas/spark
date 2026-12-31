@@ -56,7 +56,7 @@ const onboarding: Work = {
 const consumer: Work = {
   id: "workspace",
   title: "Workspace, for everyone",
-  note: "The consumer side. Ask your own photos and health data in plain words, and keep what you find as a dashboard.",
+  note: "The consumer side. Connect sleep, runs, food and photos, see what links them, and keep what you find as a dashboard.",
   open: { href: "/spark/photo-library?demo=new-free", label: "Open a workspace" },
   shots: [
     { href: "/spark/photo-library?demo=new-free", title: "Ask your photo library", what: "Describe the moment. Get every clip, opened at the second it happens." },
@@ -150,7 +150,7 @@ export default function CoverPage() {
                   Spark, a self-serve product for Graphon Labs.
                 </h1>
                 <p className="max-w-130 type-body-lg text-muted-foreground">
-                  Get the answer that is already in your own stuff: a photo library, a client list, blueprints, user data. Google plus ChatGPT, for what’s yours. Free to try, with no account. Everything here is working code.
+                  A private AI for all your data. Connect your sleep app, your running app, photos, video or work files, and Spark finds what links them. Nothing is shared between them, or handed to a third party. Free to try, with no account. Everything here is working code.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">

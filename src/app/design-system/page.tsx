@@ -25,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { idea } from "@/lib/brand-story"
 import { cn } from "cn"
 
 export const metadata: Metadata = { title: { absolute: "Overview · Spark design system" } }
@@ -97,7 +98,7 @@ export default function OverviewPage() {
           <Highlight href="/design-system/typography" title="Typography" what="One face, Inter Display. Ten sizes, two label styles.">
             <div className="grid gap-3">
               <p className="type-stat">120 of 125</p>
-              <p className="type-heading-xl">You already have the answer.</p>
+              <p className="type-heading-xl">{idea}</p>
               <p className="type-heading-md">Found 7 moments across 6 years.</p>
               <p className="type-body text-muted-foreground">Opened at 12:41, where she adds the miso. Every result shows where it came from.</p>
               <p className="type-label">Label · 12 · captions, units and field labels</p>

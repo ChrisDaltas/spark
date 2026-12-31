@@ -35,17 +35,17 @@ const chapters = [
 const people = [
   {
     name: "Everyone",
-    line: "Anyone with years of photos, videos, workouts or email.",
+    line: "Anyone whose life is spread across apps: sleep, runs, food, photos, video.",
     href: "/spark/my/health?demo=new-free&connect=health",
     rows: [
-      ["Wants", "The thing I remember, and what my own data says."],
-      ["First win", "One answer from their own library, in minutes."],
+      ["Wants", "To see how one thing affects another, without giving the data away."],
+      ["First win", "One connection between two of their own sources, in minutes."],
       ["Pays for", "More searches, and all of their data kept in sync."],
     ],
   },
   {
     name: "Developers",
-    line: "Engineers and technical teams building on the same technology.",
+    line: "Teams building on the same technology: a small shop, a supply chain, a hospital, a police department with body-cam footage.",
     href: "/spark/api?demo=new-personal",
     rows: [
       ["Wants", "Keys, tools for coding agents, storage, predictable usage."],

@@ -1,27 +1,29 @@
 // The Spark brand in words. The story page (/brand) and the cover page (/) both read from here,
 // so the idea and the lines are written once.
-// Every line sells what a person gets (the answer, the time back), never how it works.
+// Every line sells what a person gets (what their data says together, kept private), never how it works.
+// Don't go back to "it's already in there, Spark finds it": the product is the connection between sources.
 
-export const idea = "You already have the answer."
+// A no-break space keeps "private AI" on one line.
+export const idea = "Your own private\u00a0AI, for all your data."
 
 export const ideaNote =
-  "It’s somewhere in your photo library, your client list, your blueprints, your user data. Spark gets it out in seconds and shows you where it was. Think Google plus ChatGPT, for your own stuff."
+  "Connect your sleep app, your running app, your photos, your files. Spark looks across all of them and finds what connects, like how a short night slows the next day’s run. Video, audio and photos count too. Nothing is shared between your apps, or handed to a third party."
 
-export const pair = "Graphon keeps. Spark finds."
+export const pair = "Graphon keeps. Spark connects."
 
 export const nameAndMark: [string, string][] = [
   ["The name", "A spark is the smallest visible sign that a connection has been made. The word is short, it is a noun and a verb, and it says what the product feels like at its best: something lights up."],
   ["The mark", "Nine strokes turning around one centre: many sources, one point. It turns while Spark reads and rests when the result is on screen."],
   ["The color", "Orange, a spark at its brightest. It belongs to the mark and to the one thing worth doing on a screen. Graphon Labs’ aqua is the alternate, kept for where Spark stands beside its parent."],
-  ["In a sentence", "Spark gets you the answer that is already in your own stuff, in seconds, with the source to prove it."],
+  ["In a sentence", "Spark is a private AI that finds the connections between your data sources, without sharing your data between them or handing it to a third party."],
 ]
 
 /** Spark beside its parent. The last row is what the two share. */
 export const beside: { row: string; graphon: string; spark: string }[] = [
   { row: "Role", graphon: "The lab. It builds the technology.", spark: "The product. It puts the technology in people’s hands." },
-  { row: "Promise", graphon: "Nothing here is ever lost.", spark: "And all of it is there when you need it." },
-  { row: "Speaks to", graphon: "Researchers, developers, enterprises.", spark: "Anyone with a camera roll, a client list or a drawing set." },
-  { row: "Talks about", graphon: "Persistent intelligence, graphs, benchmarks.", spark: "Your things: a birthday, a client, a floor plan." },
+  { row: "Promise", graphon: "Nothing here is ever lost.", spark: "And all of it works together, in private." },
+  { row: "Speaks to", graphon: "Researchers, developers, enterprises.", spark: "Anyone with more than one source: a runner, a shop owner, a hospital." },
+  { row: "Talks about", graphon: "Persistent intelligence, graphs, benchmarks.", spark: "Your things: last night’s sleep, this morning’s run, a late shipment." },
   { row: "Sounds like", graphon: "A good paper: considered, exact, a little dry.", spark: "A sharp friend: exact, quick, warm." },
   { row: "Looks like", graphon: "Editorial. Serif headlines, painted plates, cyan.", spark: "A quiet tool. Grays, one sans family, hairlines and one orange." },
 ]
@@ -39,7 +41,7 @@ export const voice = {
   yes: [
     "“Found 7 moments across 6 years.”",
     "“Opened at 12:41, where she adds the miso.”",
-    "“Three clients have gone quiet since March. Here are their last emails.”",
+    "“After a short night, your easy runs are 14 seconds per km slower.”",
     "“I couldn’t find that. The closest is two clips from August.”",
     "“Connect a source to search it and ask it. It takes about a minute.”",
   ],
@@ -59,14 +61,15 @@ export const underneath: [string, string][] = [
   ["The moment, not the file", "A result opens at a timestamp, a page or a row. Say: “It opens at the second it happens.”"],
   ["Sources shown", "Every result and every answer cites where it came from. Say: “It shows you where it found it.”"],
   ["Nothing lost", "Running out of credits pauses new searches. It never removes data. Say: “Everything you’ve added stays.”"],
-  ["Not said", "No AGI, no magic, and no selling the mechanism. People pay for the answer, not for how it was found. The proof is the source on screen."],
+  ["Private", "Each source stays separate, and files are not handed to a third party. Confirm how with engineering before this runs in an ad. Say: “Your sleep app never sees your runs.”"],
+  ["Not said", "No AGI, no magic, and no selling the mechanism. People pay for what they learn, not for how it was found. The proof is the source on screen."],
 ]
 
 export const lines: [string, string][] = [
   ["The idea", idea],
-  ["The shorthand", "Google plus ChatGPT, for your own stuff."],
-  ["The payoff", "Seconds, not an afternoon of looking."],
+  ["The shorthand", "Like having your own private AI, running on everything you connect."],
+  ["The payoff", "See what your apps can’t tell you on their own."],
   ["Films and the end slug", "Relive every moment."],
   ["Beside Graphon", pair],
-  ["Short", "It’s in there. Spark gets it out."],
+  ["Short", "All your data together, and still private."],
 ]

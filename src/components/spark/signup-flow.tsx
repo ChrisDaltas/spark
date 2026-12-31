@@ -262,8 +262,8 @@ export function SignupFlow({ initialPlan, initialBilling, signIn = false, intro 
             <div className="grid gap-8">
               <div className="grid justify-items-center gap-4 text-center">
                 <p className="type-label">Welcome to Spark</p>
-                <StepTitle size="xl" lead="Bring your files. Ask anything. Every answer shows where it came from.">
-                  One answer from all your files
+                <StepTitle size="xl" lead="Connect your sources. Ask across all of them. Your data stays private, and every answer shows where it came from.">
+                  See how all your data connects
                 </StepTitle>
               </div>
               <WelcomeCards />

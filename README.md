@@ -9,7 +9,7 @@
 | Last updated | December 10, 2026 |
 | Stack | Next.js 16, React 19, TypeScript, Tailwind 4, shadcn/ui. All data is mocked. |
 
-Spark gets a person the answer that is already somewhere in their own stuff: photos, videos, health data, email, files. Think Google plus ChatGPT, for what is yours. It is free to try with no account. This document says what we built, what we assumed in order to build it, why we made the main decisions, and how we would know whether it is working.
+Spark is a private AI that runs on all of a person's data sources and finds the connections between them. Someone can put their sleep app next to their running app, or anything else they connect, and see what one does to the other. It reads video, audio and photos as well as files and numbers. Nothing is shared between the sources, and personal files are not handed to a third party. It is free to try with no account. This document says what we built, what we assumed in order to build it, why we made the main decisions, and how we would know whether it is working.
 
 **Short on time?** The same plan is told in nine screens, with pictures and live previews, at `/prd` in the running build. This document is the long written version behind it.
 
@@ -191,12 +191,14 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 
 | | Personal | Developer and business |
 |---|---|---|
-| Who | Anyone with years of photos, videos, workouts or email | Engineers and technical teams building on the APIs |
-| Wants | "Find the thing I remember" and "show me what my data says" | Keys, an MCP server, a CLI, storage and predictable usage |
+| Who | Anyone whose life is spread across apps: sleep, runs, food, photos, video | Teams building on the APIs, from a small shop to a hospital |
+| Wants | "Show me how one thing affects another", without giving the data away | Keys, an MCP server, a CLI, storage and predictable usage |
 | Brings | Their photo library (from whatever device they use), their health data (Apple Health, Google Health and others), Garmin, Strava, email, spreadsheets | Files, buckets, their own apps and agents |
 | Language | Photos, moments, rides, rounds | Endpoints, tokens, buckets, roles |
-| First win | One answer from their own library within a few minutes | First successful API call |
+| First win | One connection between two of their own sources within a few minutes | First successful API call |
 | Pays for | More searches, all of their data kept in sync | Volume, seats, roles, support |
+
+The same idea, private insight across sources, carries to work of any size: small businesses, large businesses, supply chains, security cameras, hospitals, police body-cam footage. The larger and more regulated of these are Graphon Enterprise conversations. Spark is where people see what it does first.
 
 ## 5. Key decisions and why
 
@@ -232,7 +234,7 @@ Two audiences use the same product. We keep them apart in the interface (see dec
 *Trade-off.* A tab is a choice the visitor has to make. Personal is the default, so nobody has to choose in order to start.
 
 ### 6. A new brand and product: Spark, by Graphon Labs
-**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "You already have the answer."
+**Built** (brand story, logo, design system, brand kit, two short films). The story is at `/brand`: "Your own private AI, for all your data."
 
 *Why.*
 - **Focus.** Graphon Labs can stay a research company, and Spark can stay a customer product. Each gets its own voice. Spark's messaging can be simple ("relive every moment") without diluting the research story.
@@ -501,11 +503,12 @@ One test at a time per funnel step, with the guardrails in section 9 checked for
 Each of these is a guess we needed in order to keep going. The full list, with detail, is on the `/notes` page.
 
 **Product and positioning**
-- A consumer audience exists for searching your own media and data, and it is large enough to matter.
+- A consumer audience exists for private insight across your own data sources, and it is large enough to matter.
 - Spark is a product under Graphon Labs, with its own name and look.
 - People will connect personal sources without an account if the limits and the data handling are stated plainly.
 
 **Technology**
+- Data can be combined for one person without being shared between their sources or handed to a third party. (Graphon's site says data can live in its cloud, your own VPC or on a device. Which of these Spark uses, and which outside providers touch the data, needs an answer before we promise it.)
 - A visitor can query read-only sample data without an account. (Today every API route needs a workspace key.)
 - The first answer on each example can be saved and replayed at no cost.
 - Consumer connectors (photo libraries, health exports, Garmin, Strava, email, spreadsheets) are feasible. The docs only describe upload and S3-style storage.
